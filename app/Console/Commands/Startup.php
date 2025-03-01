@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\RoleSeeder;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Hash;
+
+class Startup extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'app:startup';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Konfigurasi aplikasi';
+
+    /**
+     * Execute the console command.
+     */
+    public function handle(DatabaseSeeder $seeder,User $user)
+    {
+        $seeder->call(RoleSeeder::class);
+
+        $user->create([
+            "name"=>"Superuser",
+            "username"=>"superuser",
+            "role_id"=>1,
+            "password"=>Hash::make('superuser')
+        ]);
+    }
+}
