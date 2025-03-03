@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Http\Requests\AdminRequest;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -56,5 +58,16 @@ class User extends Authenticatable
     public function hasRole(string $role)
     {
         return $this->role->name == $role;
+    }
+
+    public function createdDefaultAdmin(AdminRequest $request){
+
+        $data = $request->validated();
+
+        $data['role_id']=$this->roleId('admin');
+
+        $data['password']='admin';
+
+        User::create($data); 
     }
 }

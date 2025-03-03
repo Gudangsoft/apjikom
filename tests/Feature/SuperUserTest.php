@@ -49,14 +49,16 @@ class SuperUserTest extends TestCase
     public function test_superuser_bisa_create_admin_user()
     {
         $adminuser = [
-            'name'=>'Admin 1',
+            'name'=>'Anita',
             'username'=>'admin',
             'password'=>'admin'
         ];
-        
-        $this->markTestIncomplete('ngantuk wis an');
 
-        $this->postJson(route('super.admin.store'),$adminuser)->assertSessionHasAll(['info']);
+        $this->as_superuser();
+
+        $this->markTestIncomplete();
+        
+        $this->postJson(route('super.admin.store'),$adminuser)->assertCreated();
 
     }
 

@@ -26,6 +26,24 @@ Peserta
 
 - #1 ~~saat gagal autentifikasi, laravel sistem otomatis redirect ke route login~~
 
+Notes
+=====
+
+- Response
+
+200 Success
+201 Created ( Create )
+204 No Content ( Update,Delete )
+400 Bad Request ( Error Validasi,Error yang disebabkan oleh user,Error Format tidak sesuai)
+401 Unauthorized
+403 Access Denied
+404 Not Found
+500 Server Error
+
+- Notifikasi
+
+    - INFO
+    - ALERT
 
 LOG
 ====

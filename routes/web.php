@@ -8,7 +8,9 @@ use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\LoginController as SuperLoginController;
 
 Route::get('/', function () {
+
     return view('welcome');
+    
 });
 
 Route::prefix('super')->name('super.')->group(function(){
