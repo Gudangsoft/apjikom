@@ -18,17 +18,6 @@ class SuperUserTest extends TestCase
 
         $this->artisan('app:startup');
     }
-
-    protected function as_superuser(){
-        $user= User::factory()->makeOne([
-            "name"=>"Superuser",
-            "username"=>"superuser",
-            "password"=>Hash::make('superuser'),
-            "role_id"=>1
-        ]);
-
-        $this->actingAs($user);
-    }
     
     public function test_pertama_kali_setting_aplikasi_harus_ada_superuser()
     {

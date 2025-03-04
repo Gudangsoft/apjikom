@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ManageSeminarController;
 use App\Http\Controllers\Super\ManageAdminUserController;
+use App\Http\Controllers\Super\PermissionController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +16,8 @@ Route::prefix('super')->name('super.')->group(function(){
     Route::middleware(['auth:sanctum','superuser'])->group(function(){
 
         Route::apiResource('admin',ManageAdminUserController::class);
+
+        Route::apiResource('permission',PermissionController::class);
 
     });
 

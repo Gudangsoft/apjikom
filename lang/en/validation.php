@@ -192,5 +192,7 @@ return [
     */
 
     'attributes' => [],
+    'type_permission'=>':attribute permission is not valid',
+
 
 ];

@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
+use App\Utils\ActionablePermission;
 use Illuminate\Database\Eloquent\Model;
 
-class Role extends Model
+class Role extends Model implements ActionablePermission
 {
     protected $guarded =[];
 
@@ -12,5 +13,11 @@ class Role extends Model
 
         return $this->where(['name'=>$role])->first()->id ?? null;
         
+    }
+
+    public function getID()
+    {
+        return $this->id;
+
     }
 }

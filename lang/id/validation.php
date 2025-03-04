@@ -97,7 +97,7 @@ return [
         'numeric' => 'The :attribute field must not be greater than :max.',
         'string' => 'Data :attribute tidak boleh lebih dari :max karakter',
     ],
-    'max_digits' => 'The :attribute field must not have more than :max digits.',
+    'max_digits' => ':attribute tidak boleh dari :max angka',
     'mimes' => 'The :attribute field must be a file of type: :values.',
     'mimetypes' => 'The :attribute field must be a file of type: :values.',
     'min' => [
@@ -163,5 +163,6 @@ return [
     'uuid' => 'The :attribute field must be a valid UUID.',
 
     /** CUSTOMIZE */
-    'login_failed'=>'Gagal login',
+
+    'type_permission'=>':attribute permission tidak valid',
 ];

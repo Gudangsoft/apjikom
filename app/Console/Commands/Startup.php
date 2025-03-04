@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
@@ -30,6 +31,7 @@ class Startup extends Command
     public function handle(DatabaseSeeder $seeder,User $user)
     {
         $seeder->call(RoleSeeder::class);
+        $seeder->call(PermissionSeeder::class);
 
         $user->create([
             "name"=>"Superuser",

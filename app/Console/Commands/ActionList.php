@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Actions\Helper\ActionFinder;
+use App\Facades\Action;
 use Illuminate\Console\Command;
 
 class ActionList extends Command
@@ -24,9 +24,9 @@ class ActionList extends Command
     /**
      * Execute the console command.
      */
-    public function handle(ActionFinder $finder)
+    public function handle()
     {
-        print_r($finder->list());
+        print_r(Action::list());
     }
 
 
