@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Rules\TypePermissionExists;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PermissionRequest extends FormRequest
@@ -23,9 +22,7 @@ class PermissionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'group'=>'bail|required|integer|digits_between:1,19|exists:group_permissions,id',
-            'type'=>['bail','required','integer','digits_between:1,19',new TypePermissionExists],
-            'value'=>'required|json'
+            'value'=>['required','json','max:65535']
         ];
     }
 }

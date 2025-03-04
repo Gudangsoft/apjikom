@@ -37,6 +37,7 @@ Notes
 400 Bad Request ( Error Validasi,Error yang disebabkan oleh user,Error Format tidak sesuai)
 401 Unauthorized
 403 Access Denied
+422 Error Validasi default laravel
 404 Not Found
 500 Server Error
 

@@ -165,4 +165,5 @@ return [
     /** CUSTOMIZE */
 
     'type_permission'=>':attribute permission tidak valid',
+    'json_format_permission'=>'json :attribute tidak valid'
 ];

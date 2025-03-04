@@ -13,8 +13,8 @@ class GroupPermission extends Model
         return $this->where(['name'=>$group])->first()->id ?? null;
     }
 
-    public function getTypeAction()
+    public function typePermission($group)
     {
-        
+        return $this->where(['name'=>$group])->first() ?? null;
     }
 }

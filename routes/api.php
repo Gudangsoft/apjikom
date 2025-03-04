@@ -2,7 +2,8 @@
 
 use App\Http\Controllers\Admin\ManageSeminarController;
 use App\Http\Controllers\Super\ManageAdminUserController;
-use App\Http\Controllers\Super\PermissionController;
+use App\Http\Controllers\Super\Permission\ByRoleController;
+use App\Http\Controllers\Super\Permission\ByUserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,7 +18,9 @@ Route::prefix('super')->name('super.')->group(function(){
 
         Route::apiResource('admin',ManageAdminUserController::class);
 
-        Route::apiResource('permission',PermissionController::class);
+        Route::apiResource('permission-role/{group}/{role}',ByRoleController::class)->only(['store']);
+
+        Route::apiResource('permission-user/{group}/{user}',ByUserController::class)->only(['store']);
 
     });
 

@@ -15,6 +15,11 @@ class Role extends Model implements ActionablePermission
         
     }
 
+    public function typeRole(string $role)
+    {
+        return $this->where(['name'=>$role])->first() ?? null;
+    }
+
     public function getID()
     {
         return $this->id;

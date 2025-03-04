@@ -94,14 +94,35 @@ class PermissionTest extends TestCase
         $jsonData = json_encode(['a',['b'=>'f'],'c']);
 
         $data = [
-            'group'=>1,
-            'type'=>1,
             'value'=>$jsonData
-
         ];
 
-        $this->markTestIncomplete();
+        $groupRole = (New GroupPermission())->typePermission('role');
 
-        $this->postJson(route('super.permission.store'),$data)->assertOk();
+        $adminRole = (new Role())->typeRole('admin');
+
+        $this->postJson(route('super.{role}.store',[$groupRole,$adminRole]),$data)->assertCreated();
+
+        $this->assertDatabaseHas('action_permission',['value'=>json_encode(['a','c'])]);
+
+        /** json empty array */
+
+        $emptyArray = [
+            'value'=>json_encode([])
+        ];
+
+        $this->postJson(route('super.{role}.store',[$groupRole,$adminRole]),$emptyArray)->assertStatus(422);
+
+        /** salah group */
+
+        $adminOne = User::create([
+            'name'=>'admin one',
+            'username'=>'adminone',
+            'password'=>'adad'
+        ]);
+
+        $this->postJson(route('super.{role}.store',[$groupRole,$adminOne]),$data)->assertStatus(400);
+
+
     }
 }
