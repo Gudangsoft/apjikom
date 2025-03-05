@@ -54,12 +54,6 @@ class PermissionTest extends TestCase
 
         $this->assertDatabaseCount('action_permission',1);
 
-        /** Kesalahan membuat dari data yang sudah ada, contoh role admin yang sudah dibuat */
-
-        $this->assertNull($permission->createPermission($byRole,$roleAdmin,'admin'));
-
-        $this->assertDatabaseCount('action_permission',1);
-
         /** membuat permission by user */
 
         $this->assertInstanceOf(ActionPermission::class,$permission->createPermission($byUser,$adminOne,'banned admin'));
@@ -68,8 +62,7 @@ class PermissionTest extends TestCase
 
     }
 
-    public function test_membuat_permission_dari_endpoint()
-    {
+    protected function generateData(){
 
         $this->mock('action',function(MockInterface $mock){
 
@@ -80,6 +73,12 @@ class PermissionTest extends TestCase
         $this->artisan('app:startup');
 
         $this->as_superuser();
+    }
+
+    public function test_membuat_permission_dari_endpoint()
+    {
+
+        $this->generateData();
 
         $jsonData = json_encode(['a',['b'=>'f'],'c']);
 
@@ -113,5 +112,24 @@ class PermissionTest extends TestCase
 
         $this->postJson(route('super.{role}.store',[$groupRole,$adminOne]),$data)->assertStatus(404);
 
+    }
+
+    public function test_membuat_permission_yang_sudah_ada()
+    {
+        $this->generateData();
+
+        $groupRole= (New GroupPermission())->typePermission('role');
+
+        $adminRole = (new Role())->typeRole('admin')->getId();
+
+        $data = [
+            'value'=>json_encode(['a'])
+        ];
+
+        $this->postJson(route('super.{role}.store',[$groupRole,$adminRole]),$data)->assertCreated();
+
+        $this->postJson(route('super.{role}.store',[$groupRole,$adminRole]),$data)->assertStatus(422);
+
+        $this->assertDatabaseCount('action_permission',1);
     }
 }

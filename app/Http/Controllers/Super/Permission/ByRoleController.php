@@ -7,7 +7,6 @@ use App\Http\Requests\PermissionRequest;
 use App\Models\ActionPermission;
 use App\Models\GroupPermission;
 use App\Models\Role;
-use App\Rules\JsonFormatPermission;
 use Illuminate\Http\Request;
 
 
@@ -20,20 +19,10 @@ class ByRoleController extends Controller
         ActionPermission $actionPermission
     )
     {
-        $jsonFormat = new JsonFormatPermission;
-
-        $permission->validate(['value'=>[$jsonFormat]]);
-
-        $buatPermission = $actionPermission->createPermission($group,$role,$jsonFormat->getResult());
-        
-        if($buatPermission){
-
+        if($actionPermission->createPermission($group,$role,$permission->validatedWithChanges()))
+        {
             return response()->noContent(201);
         }
-
-        return response()->json(['message'=>__('validation.error_create_permission')],400);
-
-
     }
 
 }
