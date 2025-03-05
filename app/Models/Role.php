@@ -3,10 +3,13 @@
 namespace App\Models;
 
 use App\Utils\ActionablePermission;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 
 class Role extends Model implements ActionablePermission
 {
+    use HasUlids;
+
     protected $guarded =[];
 
     public function roleId(string $role){

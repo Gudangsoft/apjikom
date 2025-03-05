@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\PermissionSeeder;
@@ -36,7 +37,7 @@ class Startup extends Command
         $user->create([
             "name"=>"Superuser",
             "username"=>"superuser",
-            "role_id"=>1,
+            "role_id"=>Role::first()->id,
             "password"=>Hash::make('superuser')
         ]);
     }

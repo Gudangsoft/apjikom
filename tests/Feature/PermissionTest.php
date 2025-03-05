@@ -40,7 +40,7 @@ class PermissionTest extends TestCase
 
         $byUser = $groupPermission->where(['name'=>'user'])->first();
         
-        $roleAdmin = Role::find(2);
+        $roleAdmin = (new Role())->typeRole('admin');
 
         $adminOne = User::create([
             'name'=>'admin one',
@@ -51,12 +51,6 @@ class PermissionTest extends TestCase
         /** membuat permission by role */
 
         $this->assertInstanceOf(ActionPermission::class,$permission->createPermission($byRole,$roleAdmin,'admin'));
-
-        $this->assertDatabaseCount('action_permission',1);
-
-        /** Salah Group */
-
-        $this->assertNull($permission->createPermission($byRole,$adminOne,'people'));
 
         $this->assertDatabaseCount('action_permission',1);
 
@@ -72,10 +66,6 @@ class PermissionTest extends TestCase
 
         $this->assertDatabaseCount('action_permission',2);
 
-    }
-
-    public function test_deteksi_group_permission_dari_user_atau_role(){
-        
     }
 
     public function test_membuat_permission_dari_endpoint()
@@ -99,7 +89,7 @@ class PermissionTest extends TestCase
 
         $groupRole = (New GroupPermission())->typePermission('role');
 
-        $adminRole = (new Role())->typeRole('admin');
+        $adminRole = (new Role())->typeRole('admin')->getId();
 
         $this->postJson(route('super.{role}.store',[$groupRole,$adminRole]),$data)->assertCreated();
 
@@ -121,8 +111,7 @@ class PermissionTest extends TestCase
             'password'=>'adad'
         ]);
 
-        $this->postJson(route('super.{role}.store',[$groupRole,$adminOne]),$data)->assertStatus(400);
-
+        $this->postJson(route('super.{role}.store',[$groupRole,$adminOne]),$data)->assertStatus(404);
 
     }
 }

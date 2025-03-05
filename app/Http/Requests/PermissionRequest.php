@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use ReflectionClass;
 
 class PermissionRequest extends FormRequest
 {
@@ -11,7 +12,9 @@ class PermissionRequest extends FormRequest
      */
     public function authorize(): bool
     {
+
         return true;
+
     }
 
     /**
@@ -21,6 +24,8 @@ class PermissionRequest extends FormRequest
      */
     public function rules(): array
     {
+       
+
         return [
             'value'=>['required','json','max:65535']
         ];

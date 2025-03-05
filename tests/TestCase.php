@@ -2,6 +2,7 @@
 
 namespace Tests;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Hash;
@@ -13,7 +14,7 @@ abstract class TestCase extends BaseTestCase
             "name"=>"Superuser",
             "username"=>"superuser",
             "password"=>Hash::make('superuser'),
-            "role_id"=>1
+            "role_id"=>Role::first()->id
         ]);
 
         $this->actingAs($user);
