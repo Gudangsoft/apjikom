@@ -29,7 +29,7 @@ class Startup extends Command
     /**
      * Execute the console command.
      */
-    public function handle(DatabaseSeeder $seeder,User $user)
+    public function handle(DatabaseSeeder $seeder,User $user,Role $role)
     {
         $seeder->call(RoleSeeder::class);
         $seeder->call(PermissionSeeder::class);
@@ -37,7 +37,7 @@ class Startup extends Command
         $user->create([
             "name"=>"Superuser",
             "username"=>"superuser",
-            "role_id"=>Role::first()->id,
+            "role_id"=>$role->typeRole('superuser')->id,
             "password"=>Hash::make('superuser')
         ]);
     }
