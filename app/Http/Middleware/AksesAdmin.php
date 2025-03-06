@@ -3,7 +3,6 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use Exception;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -17,7 +16,9 @@ class AksesAdmin
     public function handle(Request $request, Closure $next): Response
     {
         if(!$request->user()->hasRole('admin')){
-            return throw new Exception('not authorize',100);
+
+            abort(403);
+            
         }
 
         return $next($request);

@@ -34,7 +34,7 @@ Notes
 200 Success
 201 Created ( Create )
 204 No Content ( Update,Delete )
-400 Bad Request ( Error Validasi,Error yang disebabkan oleh user,Error Format tidak sesuai)
+400 Bad Request ( Error Validasi,Error yang disebabkan oleh user,Error Format tidak sesuai) | jangan digunakan dulu
 401 Unauthorized
 403 Access Denied
 422 Error Validasi default laravel

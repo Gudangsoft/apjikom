@@ -31,3 +31,11 @@
     --font-sans: 'custom font','Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+.button{
+    @apply border px-4 py-1 rounded hover:bg-gray-900 hover:text-white hover:cursor-pointer
+}
+
+
+@plugin "@tailwindcss/forms"
+

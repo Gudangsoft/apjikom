@@ -18,10 +18,10 @@ Route::prefix('super')->name('super.')->group(function(){
     Route::resource('login',SuperLoginController::class)->only(['index','store']);
     
     Route::middleware(['auth','superuser'])->group(function(){
-  
+        
         Route::get('dashboard',[SuperDashboardController::class,'index'])->name('dashboard');
     });
-
+        
 });
 
 Route::prefix('admin')->name('admin.')->group(function(){
