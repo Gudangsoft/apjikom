@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('action_permission', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('group_permission_id');
-            $table->foreignId('permission_type');
+            $table->foreignUlid('group_permission_id');
+            $table->foreignUlid('permission_type');
             $table->text('value');
             $table->timestamps();
 

@@ -10,6 +10,7 @@ class AdminAction extends Executor{
 
     public function createAdminUser(AdminRequest $request,User $user)
     {
+
         $user->createdDefaultAdmin($request);
     }
 

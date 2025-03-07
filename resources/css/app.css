@@ -36,6 +36,14 @@
     @apply border px-4 py-1 rounded hover:bg-gray-900 hover:text-white hover:cursor-pointer
 }
 
+.menu-selected{
+    @apply bg-gray-100 text-yellow-800 rounded p-1 px-2
+}
+
+.menu-item{
+    @apply hover:bg-gray-100 hover:text-yellow-800 hover:rounded p-1 px-2 hover:cursor-pointer
+}
+
 
 @plugin "@tailwindcss/forms"
 

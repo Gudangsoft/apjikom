@@ -11,6 +11,11 @@ class LoginController extends Controller
 {
     public function index()
     {
+        if(Auth::check())
+        {
+            return redirect(route('super.dashboard'));
+        }
+
         return view('super.login.index');
     }
 
