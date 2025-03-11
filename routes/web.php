@@ -1,5 +1,6 @@
 <?php
 
+use App\Facades\Menu;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LoginController;
@@ -9,9 +10,32 @@ use App\Http\Controllers\Super\LoginController as SuperLoginController;
 
 Route::get('/', function () {
 
-    return view('welcome');
+    $menu = Menu::createMenu()
+            ->simpleMenu(route('home'),'Home')
+            ->simpleDropdownMenu('Berita',function($dropdown){
+                $dropdown->simpleMenu('#','Artikel')
+                ->simpleMenu('#','Video');
+            })
+            ->simpleMenu('#','Jurnal')
+            ->simpleDropdownMenu('Seminar & Webinar',function($dropdown){
+                $dropdown->simpleMenu('#','Terjadwal')
+                ->simpleMenu('#','Selesai');
+            })
+            ->simpleDropdownMenu('Konsorsium',function($dropdown){
+                $dropdown->simpleMenu('#','Pengurus')
+                ->simpleMenu('#','Tentang');
+            })
+            ->simpleMenu('#','Kerjasama')
+            ->simpleDropdownMenu('Member',function($dropdown){
+                $dropdown->simpleMenu('#','Daftar')
+                ->simpleMenu('#','Anggota');
+            })
+            ->simpleMenu('#','Login')
+            ->getList();
+
+    return view('welcome',compact('menu'));
     
-});
+})->name('home');
 
 Route::prefix('super')->name('super.')->group(function(){
 
