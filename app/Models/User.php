@@ -59,7 +59,7 @@ class User extends Authenticatable implements ActionablePermission
 
     public function hasRole(string $role)
     {
-        return $this->role->name == $role;
+        return $this->role?->name == $role;
     }
 
     public function createdDefaultAdmin(AdminRequest $request){

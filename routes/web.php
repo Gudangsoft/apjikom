@@ -42,3 +42,7 @@ Route::prefix('peserta')->name('peserta')->middleware('peserta')->group(function
 /** PUBLIC AREA */
 
 Route::resource('login',PesertaLoginController::class)->only(['index','store']);
+
+Route::get('sample',function(){
+    return view('samples.index');
+});

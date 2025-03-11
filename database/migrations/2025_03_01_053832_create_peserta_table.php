@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('peserta', function (Blueprint $table) {
-            $table->id();
+            $table->ulid('id')->primary();
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->foreignId('role_id')->nullable()->index();
+            $table->foreignUlid('role_id')->nullable()->index();
             $table->rememberToken();
             $table->timestamps();
         });

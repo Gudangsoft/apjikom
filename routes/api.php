@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ManageAdminPesertaController;
 use App\Http\Controllers\Admin\ManageSeminarController;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\Permission\ByRoleController;
@@ -31,6 +32,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
     Route::middleware(['auth:sanctum','admin'])->group(function(){
 
         Route::apiResource('seminar',ManageSeminarController::class);
+
+        Route::apiResource('peserta',ManageAdminPesertaController::class)->only(['store']);
 
     });
 });

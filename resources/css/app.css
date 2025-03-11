@@ -6,6 +6,8 @@
 @source "../**/*.js";
 @source "../**/*.vue";
 
+[x-cloak] { display: none !important; }
+
 @font-face {
     font-family: "custom font";
     src: url("../fonts/adobecleanlight.woff2") format("woff2");

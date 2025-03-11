@@ -17,7 +17,8 @@ class AksesSuper
     public function handle(Request $request, Closure $next): Response
     {
         if(!$request->user()->hasRole('superuser')){
-            return throw new Exception('not authorize',100);
+
+            abort('403');
         }
 
         return $next($request);
