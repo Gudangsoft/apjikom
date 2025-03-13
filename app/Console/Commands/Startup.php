@@ -8,6 +8,7 @@ use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 
 class Startup extends Command
@@ -40,5 +41,7 @@ class Startup extends Command
             "role_id"=>$role->typeRole('superuser')->id,
             "password"=>Hash::make('superuser')
         ]);
+
+        File::copyDirectory(storage_path('app/init'),storage_path('app/assets'));
     }
 }

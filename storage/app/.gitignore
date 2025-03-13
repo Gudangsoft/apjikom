@@ -1,4 +1,6 @@
 *
+!init/
+!assets/
 !private/
 !public/
 !.gitignore
