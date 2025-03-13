@@ -16,7 +16,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable implements ActionablePermission
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable,HasUlids;
+    use HasFactory, Notifiable,HasUlids,HasApiTokens;
 
     /**
      * The attributes that are mass assignable.

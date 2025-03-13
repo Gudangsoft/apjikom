@@ -1,0 +1,1 @@
+<x-themes.basic.dashboard :menu="$menu"></x-themes.basic.dashboard>

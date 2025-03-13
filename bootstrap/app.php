@@ -23,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'superuser'=>AksesSuper::class,
             'peserta'=>AksesPeserta::class
         ]);
+        $middleware->statefulApi();
     })
     ->withExceptions(function (Exceptions $exceptions) {
 

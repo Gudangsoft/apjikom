@@ -8,15 +8,15 @@ use App\Http\Controllers\Super\Permission\ByUserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Route::get('/user', function (Request $request) {
-//     return $request->user();
-// })->middleware('auth:sanctum');
+Route::get('/user', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
 
 
 Route::prefix('super')->name('super.')->group(function(){
 
     Route::middleware(['auth:sanctum','superuser'])->group(function(){
-
+        
         Route::apiResource('admin',ManageAdminUserController::class);
 
         Route::apiResource('permission-role/{group}/{role}',ByRoleController::class)->only(['store']);

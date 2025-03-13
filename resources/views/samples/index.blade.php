@@ -3,14 +3,6 @@
 
 <div class="bg-white">
     
-  <!--
-  This example requires updating your template:
-
-  ```
-  <html class="h-full bg-white">
-  <body class="h-full">
-  ```
-  -->
   <div x-data="menu_controller" @keydown.window.escape="open = false">
 
     <!-- Sidebar for mobile -->   

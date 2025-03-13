@@ -11,7 +11,12 @@ class LoginController extends Controller
 {
     public function index()
     {
-        
+        if(Auth::check())
+        {
+            return redirect(route('admin.dashboard'));
+        }
+
+        return view('admin.login.index',['action'=>route('admin.login.store')]);
     }
 
     public function store(LoginUserRequest $request)
