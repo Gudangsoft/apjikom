@@ -46,6 +46,14 @@ return [
             'throw' => false,
             'report' => false,
         ],
+        'assets' => [
+            'driver' => 'local',
+            'root' => storage_path('app/assets'),
+            'url' => env('APP_URL').'/assets',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
 
         's3' => [
             'driver' => 's3',
@@ -74,7 +82,8 @@ return [
     */
 
     'links' => [
-        public_path('assets') => storage_path('app/public'),
+        public_path('public') => storage_path('app/public'),
+        public_path('assets') => storage_path('app/assets'),
     ],
 
 ];
