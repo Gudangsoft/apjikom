@@ -82,11 +82,7 @@ return [
     */
 
     'links' => [
-<<<<<<< HEAD
         public_path('bucket') => storage_path('app/public'),
-=======
-        public_path('public') => storage_path('app/public'),
->>>>>>> refs/remotes/origin/proto
         public_path('assets') => storage_path('app/assets'),
     ],
 
