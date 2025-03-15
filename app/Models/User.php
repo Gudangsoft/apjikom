@@ -62,15 +62,16 @@ class User extends Authenticatable implements ActionablePermission
         return $this->role?->name == $role;
     }
 
-    public function createdDefaultAdmin(AdminRequest $request){
+    public function createdDefaultAdmin(AdminRequest $request): User
+    {
 
         $data = $request->validated();
 
-        $data['role_id']=$this->roleId('admin');
+        $data['role_id']=(new Role)->roleId('admin');
 
         $data['password']='admin';
 
-        User::create($data); 
+        return User::create($data); 
     }
 
     public function getId()

@@ -2,8 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Http\Requests\AdminRequest;
+use App\Rules\FullName;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
 class CekFormErrorTest extends TestCase
@@ -18,5 +21,12 @@ class CekFormErrorTest extends TestCase
             "username"=>"super",
             "password"=>"superuser"
         ])->assertSessionHasErrors(['alert']);
+    }
+
+    public function test_full_name_user_admin_sembarangan()
+    {
+        $validator = Validator::make(['name'=>'Jn     '],['name'=>[new FullName]]);
+
+        $this->assertFalse($validator->passes());
     }
 }

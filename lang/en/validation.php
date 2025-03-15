@@ -193,6 +193,9 @@ return [
 
     'attributes' => [],
     'type_permission'=>':attribute permission is not valid',
+    'json_format_permission'=>'json :attribute is not valid',
+    'error_create_permission_constraint'=>'Data is already exists',
+    'full_name'=>'The :attribute only letter and space allowed',
 
 
 ];

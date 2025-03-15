@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\FullName;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AdminRequest extends FormRequest
@@ -22,8 +23,8 @@ class AdminRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'=>'required|min:3|max:255',
-            'username'=>'required|unique:users|alpha_dash:ascii'
+            'name'=>['required','min:3','max:100',new FullName],
+            'username'=>'required|min:2|max:50|unique:users|alpha_dash:ascii'
         ];
     }
 }

@@ -3,7 +3,187 @@ import.meta.glob([
     '../images/**',
   ]);
 import Alpine from 'alpinejs';
+import Joi  from "joi";
+import i18next from 'i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
 
 window.Alpine = Alpine
+
+i18next.use(LanguageDetector).init({
+  detection:{
+    order:['htmlTag']
+  },
+  fallbackLng:['en','id'],
+  supportedLngs:['en','id'],
+  resources:{
+    en:{
+      translation:{
+        "hello":"Hello",
+        "create":"Create",
+        "add":"Add",
+        "save":"Save",
+        "edit":"Edit",
+        "delete":"Delete",
+        "cancel":"Cancel",
+        "username":"Username",
+        "fullname":"Full Name",
+        "profile":{
+          "_":"Profile",
+          "desc":"Add Administrator account"
+        },
+        'validation_error':"Check your submitted data again!",
+        'string.alphaDash':"{{field}} field must only contain letters, numbers, dashes, and underscores.",
+        'string.fullName':"The {{field}} only letter and space allowed"
+      }
+    },
+    id:{
+      translation:{
+        "string.empty":"{{field}} tidak boleh kosong",
+        'hello':'Halo',
+        "create":"Buat",
+        "add":"Tambah",
+        "save":"Simpan",
+        "edit":"Ubah",
+        "delete":"Hapus",
+        "cancel":"Batal",
+        "username":"Username",
+        "fullname":"Nama Lengkap",
+        "profile":{
+          "_":"Profil",
+          "desc":"Tambahkan akun administrator"
+        },
+        'validation_error':"Periksa isian anda kembali",
+        'string.alphaDash':"{{field}} hanya boleh huruf, angka, dash(-), dan underscore(_) ",
+        'string.fullName':"Data {{field}} hanya huruf dan spasi yang diperbolehkan"
+      }
+    }
+  }
+})
+
+window.__ = (word,option={})=>i18next.t(word,option)
+
+let customJoi = Joi.defaults((schema)=>{  
+
+  if(i18next.language!="en"){
+
+    return schema.messages({
+      "string.empty":__('string.empty',{field:"{{#label}}"})
+    })
+  }
+
+  return schema
+  
+})
+
+customJoi = customJoi.extend((joi)=>({
+  type:"string",
+  base:joi.string(),
+  messages:{
+    "string.alphaDash":__('string.alphaDash',{field:"{{#label}}"}),
+    "string.fullName":__('string.fullName',{field:"{{#label}}"})
+  },
+  rules:{
+    alphaDash:{
+      validate(value,helpers){
+        if(!/^[A-Za-z0-9_-]+$/.test(value)){
+          return helpers.error("string.alphaDash")
+        }
+        return value
+      }
+    },
+    fullName:{
+      validate(value,helpers){
+        if(!/^(?! )[A-Za-z ]+(?<! )$/.test(value)){
+          return helpers.error("string.fullName")
+        }
+        return value
+      }
+    }
+  }
+}))
+
+window.Joi = customJoi
+
+Alpine.store('notification',{
+  show:false,
+  type:'success',
+  title:'',
+  message:'',
+  action(title,message,type='success'){
+    this.toggle()
+    this.title = title
+    this.message = message
+    this.type =type
+  },
+  toggle(){
+    this.show = !this.show
+    setTimeout(() => {
+      this.show = !this.show
+    }, 2000);
+  }
+})
+
+Alpine.store('dialog',{
+    show:false,
+    toggle(){      
+      this.show=!this.show
+    }
+})
+
+window.notification = (title,message,type)=>Alpine.store('notification').action(title,message,type)
+
+window.dialog = Alpine.store('dialog')
+
+class FormsRequest{
+  constructor(properties){
+      this.field ={}
+
+      properties.forEach((prop)=>{
+          this.field[prop]=''
+      })
+      this.errorForm = null;
+  }
+  getError(err){
+      return this.errorForm!=null && (err in this.errorForm) ? 'errorForm' : ''
+  }
+  check(err){
+      let e = {}
+
+      err.forEach(el=>{
+          e[el.context.key]=el.message
+      })
+
+      this.errorForm = e
+  }
+  checkResponse(err){
+    let e = {}
+
+    for(let key of Object.keys(err)){
+      e[key]=err[key][0]
+    }
+    this.errorForm = e
+
+    
+  }
+  reset(){
+    this.errorForm = null
+    for(let key of Object.keys(this.field)){
+      this.field[key] = ''
+    }
+  }
+  done(value){
+    this.errorForm = null
+    let form = new FormData;
+
+    for(let key of Object.keys(value))
+    {
+      form.append(key,value[key])
+    }
+
+    return form
+  }
+}
+
+window.FormRequest = (args)=>new FormsRequest(args)
 
 Alpine.start()

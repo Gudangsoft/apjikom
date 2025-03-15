@@ -155,7 +155,7 @@ return [
     'starts_with' => 'The :attribute field must start with one of the following: :values.',
     'string' => 'The :attribute field must be a string.',
     'timezone' => 'The :attribute field must be a valid timezone.',
-    'unique' => 'The :attribute has already been taken.',
+    'unique' => 'Data :attribute sudah ada di database.',
     'uploaded' => 'The :attribute failed to upload.',
     'uppercase' => 'The :attribute field must be uppercase.',
     'url' => 'The :attribute field must be a valid URL.',
@@ -166,5 +166,6 @@ return [
 
     'type_permission'=>':attribute permission tidak valid',
     'json_format_permission'=>'json :attribute tidak valid',
-    'error_create_permission_constraint'=>'Data sudah tersedia'
+    'error_create_permission_constraint'=>'Data sudah tersedia',
+    'full_name'=>'Data :attribute hanya huruf dan spasi yang diperbolehkan',
 ];

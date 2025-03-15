@@ -15,11 +15,11 @@ class Executor{
 
     protected function cekPermision(){
 
-        if(!$this->found){
+        // if(!$this->found){
 
-            return throw new Exception("no");
+        //     return throw new Exception("no");
             
-        }
+        // }
     }
 
 }

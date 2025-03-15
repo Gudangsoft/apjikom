@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers\Super;
 
-use App\Actions\Executors\AdminAction;
 use App\Http\Requests\AdminRequest;
-use App\Models\Role;
 use App\Models\User;
 
 class ManageAdminUserController extends SuperController
@@ -19,11 +17,13 @@ class ManageAdminUserController extends SuperController
         return 'tester';
     }
 
-    public function store(AdminRequest $request,AdminAction $admin,User $user)
+    public function store(AdminRequest $request,User $user)
     {
-        $admin->createAdminUser($request,$user);
+       if($user->createdDefaultAdmin($request))
+       {
+           return response()->noContent(201);
+       }
 
-        return response()->noContent(201);
     }
 
     public function name()

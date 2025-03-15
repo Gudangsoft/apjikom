@@ -42,8 +42,6 @@ class SuperUserTest extends TestCase
         ];
 
         $this->as_superuser();
-
-        $this->markTestIncomplete();
         
         $this->postJson(route('super.admin.store'),$adminuser)->assertCreated();
 

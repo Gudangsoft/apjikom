@@ -7,6 +7,7 @@ use App\Utils\LoginRedirector;
 use App\Utils\MenuBuilder;
 use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Foundation\Application;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -30,6 +31,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Blade::directive('js',function($data){
+
+            return "{{Illuminate\Support\Js::from(".$data.")}}";
+
+        });
         
         Authenticate::redirectUsing(function(){
 
