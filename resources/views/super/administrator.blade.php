@@ -90,7 +90,7 @@
             init(){   
                 // dialog.toggle()    
             },
-            dialogContent:'createdmin',
+            dialogContent:'',
             forms:FormRequest(['username','name']),
             createAdmin(){
                 dialog.toggle()
@@ -111,23 +111,27 @@
 
                 this.sending =true
 
-                axios.post('/api/super/admin',form)
-                .then(e=>{
-                    if(e.status==201)
-                    {
-                        this.cancelCreate()
-                        notification('Data disimpan!','Data berhasil ditambahkan')
+                api.useResponse(
+                        Res.statusCode(201,()=>{
+                            
+                            this.cancelCreate()
+                            
+                            notification('',__('created_success',{name:'Admin'}))
+                            
+                        }),
+                        Res.errorValidation((error)=>{         
+                            
+                            this.forms.checkResponse(error.errors)
+                            
+                            notification('',__('created_failed'),'warning')
+                        })
+                    )
+                    .post('/api/super/admin',form)
+                    .finally(()=>{
+                        
+                        this.sending = false
                     }
-                    
-                })
-                .catch(e=>{
-                    this.forms.checkResponse(e.response.data.errors)
-                    notification('Data Gagal disimpan!',e.response.data.message,'alert')
-                }).finally(()=>{
-                    this.sending = false
-                })
-                
-                
+                )                  
             },
             cancelCreate(){
                 this.forms.reset()

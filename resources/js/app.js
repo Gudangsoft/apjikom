@@ -7,7 +7,7 @@ import Joi  from "joi";
 import i18next from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-window.Alpine = Alpine
+/** TRANSLATIONS */
 
 i18next.use(LanguageDetector).init({
   detection:{
@@ -31,9 +31,11 @@ i18next.use(LanguageDetector).init({
           "_":"Profile",
           "desc":"Add Administrator account"
         },
-        'validation_error':"Check your submitted data again!",
-        'string.alphaDash':"{{field}} field must only contain letters, numbers, dashes, and underscores.",
-        'string.fullName':"The {{field}} only letter and space allowed"
+        "validation_error":"Check your submitted data again!",
+        "string.alphaDash":"{{field}} field must only contain letters, numbers, dashes, and underscores.",
+        "string.fullName":"The {{field}} only letter and space allowed.",
+        "created_success":"Data {{name}} has been successfully added to the database.",
+        "created_failed":"An error occurred while saving data. Please try again."
       }
     },
     id:{
@@ -52,15 +54,19 @@ i18next.use(LanguageDetector).init({
           "_":"Profil",
           "desc":"Tambahkan akun administrator"
         },
-        'validation_error':"Periksa isian anda kembali",
-        'string.alphaDash':"{{field}} hanya boleh huruf, angka, dash(-), dan underscore(_) ",
-        'string.fullName':"Data {{field}} hanya huruf dan spasi yang diperbolehkan"
+        "validation_error":"Periksa isian anda kembali",
+        "string.alphaDash":"{{field}} hanya boleh huruf, angka, dash(-), dan underscore(_) ",
+        "string.fullName":"Data {{field}} hanya huruf dan spasi yang diperbolehkan",
+        "created_success":"Data {{name}} berhasil ditambahkan ke database",
+        "created_failed":"Terjadi kesalahan saat menyimpan data. Silakan coba lagi."
       }
     }
   }
 })
 
 window.__ = (word,option={})=>i18next.t(word,option)
+
+/** FORM VALIDATION */
 
 let customJoi = Joi.defaults((schema)=>{  
 
@@ -104,35 +110,7 @@ customJoi = customJoi.extend((joi)=>({
 
 window.Joi = customJoi
 
-Alpine.store('notification',{
-  show:false,
-  type:'success',
-  title:'',
-  message:'',
-  action(title,message,type='success'){
-    this.toggle()
-    this.title = title
-    this.message = message
-    this.type =type
-  },
-  toggle(){
-    this.show = !this.show
-    setTimeout(() => {
-      this.show = !this.show
-    }, 2000);
-  }
-})
-
-Alpine.store('dialog',{
-    show:false,
-    toggle(){      
-      this.show=!this.show
-    }
-})
-
-window.notification = (title,message,type)=>Alpine.store('notification').action(title,message,type)
-
-window.dialog = Alpine.store('dialog')
+/** FORM REQUEST */
 
 class FormsRequest{
   constructor(properties){
@@ -185,5 +163,39 @@ class FormsRequest{
 }
 
 window.FormRequest = (args)=>new FormsRequest(args)
+
+/** ALPINE */
+
+window.Alpine = Alpine
+
+Alpine.store('notification',{
+  show:false,
+  type:'success',
+  title:'',
+  message:'',
+  action(title,message,type='success'){
+    this.toggle()
+    this.title = title
+    this.message = message
+    this.type =type
+  },
+  toggle(){
+    this.show = !this.show
+    setTimeout(() => {
+      this.show = !this.show
+    }, 2000);
+  }
+})
+
+Alpine.store('dialog',{
+    show:false,
+    toggle(){      
+      this.show=!this.show
+    }
+})
+
+window.notification = (title,message,type)=>Alpine.store('notification').action(title,message,type)
+
+window.dialog = Alpine.store('dialog')
 
 Alpine.start()

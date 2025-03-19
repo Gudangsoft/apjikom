@@ -1,6 +1,90 @@
 import axios from 'axios';
+
 window.axios = axios;
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 window.axios.defaults.withCredentials = true
 window.axios.defaults.withXSRFToken = true;
+
+class AxiosWrapper {
+    
+    constructor(){
+        const instance = axios.create()
+        
+        instance.defaults.headers.common['X-Requested-With']='XMLHttpRequest';
+        instance.defaults.withCredentials = true;
+        instance.defaults.withXSRFToken=true;
+        
+        this.instance = instance
+        this.defaultErrorHandler = (error)=>{
+            
+            if(error.response?.status == 401)
+            {
+                notification('',error.response.data.message,'alert')
+                return "Unauthorized"
+            } 
+            
+            if(error.response?.status < 500){
+
+                return Promise.reject(error)      
+            }
+
+        }
+    }
+    useResponse(response,error){
+
+        this.tempInterceptorId = this.instance.interceptors.response.use(
+            response || ((res)=>res),
+            error || ((error)=>Promise.reject(error))
+        );
+        
+        return this;
+    }
+    
+    request(method, url, data, config = {}) {
+        return this.instance[method](url, data ?? config)
+            .catch(this.defaultErrorHandler)
+            .finally(() => this._removeInterceptor());
+    }
+
+    get(url, config) { return this.request('get', url, null, config); }
+
+    post(url, data, config) { return this.request('post', url, data, config); }
+
+    patch(url, data, config) { return this.request('patch', url, data, config); }
+
+    put(url, data, config) { return this.request('put', url, data, config); }
+
+    delete(url, config) { return this.request('delete', url, null, config); }
+    
+    _removeInterceptor() {        
+        if (this.tempInterceptorId !== undefined) {
+            this.instance.interceptors.response.eject(this.tempInterceptorId);
+            this.tempInterceptorId = undefined;
+        }
+    }
+
+}
+
+const api = new AxiosWrapper();
+
+window.api = api;
+
+const response = {
+    statusCode:(status,callback =null)=>(response)=>{        
+        if(response.status === status && callback!==null && typeof callback == 'function'){
+          callback()
+        }
+        return response
+      },
+    errorValidation:(callback)=>(error)=> {
+        
+        if(error.status==422 && typeof callback == 'function')
+        {
+            callback(error.response.data)
+        }
+        return error
+    }
+}
+
+window.Res = response
