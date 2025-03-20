@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Super;
 
+use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginUserRequest;
 use App\Models\Role;
@@ -20,21 +21,19 @@ class LoginController extends Controller
         return view('super.login.index',['action'=>route('super.login.store')]);
     }
 
-    public function store(LoginUserRequest $request)
+    public function store(LoginUserRequest $request,AuthManagerController $auth)
     {
-        if (Auth::attempt($request->validated())) {
-
-            abort_if(!$request->user()->hasRole('superuser'),403);
-            
+        if($auth->super($request))
+        {           
             $request->session()->regenerate();
 
             return redirect()->intended(route('super.dashboard'));
         }
+        
+        $error = ['message' => __('auth.failed')];
 
-        return back()->withErrors(
+        $auth->logout($request);
 
-            ['alert' => __('auth.failed')]
-
-        )->onlyInput('username');
+        return back()->withErrors($error)->onlyInput('username');
     }
 }

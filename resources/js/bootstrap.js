@@ -73,7 +73,7 @@ window.api = api;
 const response = {
     statusCode:(status,callback =null)=>(response)=>{        
         if(response.status === status && callback!==null && typeof callback == 'function'){
-          callback()
+          callback(response)
         }
         return response
       },

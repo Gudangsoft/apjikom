@@ -111,6 +111,10 @@
     @apply  ring-1  ring-gray-500 rounded px-2 py-1 text-sm font-semibold hover:cursor-pointer hover:ring-2 active:ring-2
   }
 
+  .button-optional{
+    @apply text-sm/6 hover:cursor-pointer hover:underline font-semibold text-gray-900
+  }
+
   .input{
     @apply block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6
   }

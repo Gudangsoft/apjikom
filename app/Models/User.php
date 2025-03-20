@@ -52,6 +52,11 @@ class User extends Authenticatable implements ActionablePermission
         ];
     }
 
+    public function superuser()
+    {
+        return $this->query()->where(['role_id'=>(new Role())->roleId('superuser')])->first();
+    }
+
     public function role():BelongsTo
     {
         return $this->belongsTo(Role::class,'role_id');

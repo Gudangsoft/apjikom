@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
@@ -45,6 +46,15 @@ class SuperUserTest extends TestCase
         
         $this->postJson(route('super.admin.store'),$adminuser)->assertCreated();
 
+    }
+
+    public function test_superuser_bisa_lihat_list_admin()
+    {
+        User::factory(20)->roleAdmin()->create();
+
+        $this->as_superuser();
+
+        $this->get(route('super.admin.index'))->assertJsonCount(15,'data');
     }
 
 }

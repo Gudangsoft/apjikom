@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Super;
 
 use App\Http\Requests\AdminRequest;
+use App\Http\Requests\SearchRequest;
+use App\Models\Role;
 use App\Models\User;
 
 class ManageAdminUserController extends SuperController
@@ -12,9 +14,20 @@ class ManageAdminUserController extends SuperController
         return view('super.administrator')->with('menu',$this->menu());
     }
     
-    public function index()
+    public function index(SearchRequest $request)
     {
-        return 'tester';
+        $adminRole = (new Role())->roleId('admin');
+
+        $query = User::query();
+
+        if($request->search)
+        {
+            $query->where('username','like','%'.$request->search.'%')
+                ->orWhere('name','like','%'.$request->search.'%');
+        }
+
+        return $query->where('role_id',$adminRole)->latest()->paginate();
+
     }
 
     public function store(AdminRequest $request,User $user)
@@ -26,8 +39,4 @@ class ManageAdminUserController extends SuperController
 
     }
 
-    public function name()
-    {
-        
-    }
 }

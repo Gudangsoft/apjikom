@@ -23,7 +23,5 @@ class ManageAdminPesertaController extends Controller
         {
             return response()->noContent(201);
         }
-
-
     }
 }

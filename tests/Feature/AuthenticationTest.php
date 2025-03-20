@@ -2,8 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Http\Requests\AdminRequest;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
@@ -17,16 +20,23 @@ class AuthenticationTest extends TestCase
         $this->artisan('app:startup');
     }
 
-    public function test_superuser_bisa_akses_ke_admin_dan_dashboardnya()
+    public function test_login_user_dengan_api()
     {
-        // $this->withoutExceptionHandling();
+        $admin = [
+            'username'=>'admin',
+            'password'=>'admin'
+        ];
 
-        $this->as_superuser();
+        $doesntExist = [
+            'username'=>'admin',
+            'password'=>'lo'
+        ];
 
-        // $this->get(route('super.dashboard'))->dump();
+        User::factory()->roleAdmin()->create($admin);
 
-        // $this->getJson(route('admin.dashboard'))->dd();
+        $this->postJson(route('token.user'),$admin)->assertStatus(201);
 
+        $this->postJson(route('token.user',$doesntExist))->assertStatus(401);
 
     }
 }

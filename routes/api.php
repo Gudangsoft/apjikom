@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ManageAdminPesertaController;
 use App\Http\Controllers\Admin\ManageSeminarController;
+use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\Permission\ByRoleController;
 use App\Http\Controllers\Super\Permission\ByUserController;
@@ -11,6 +12,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
+
+Route::prefix('token')->name('token.')->group(function(){
+
+    Route::post('user',[AuthManagerController::class,'createUserToken'])->name('user');
+
+});
 
 
 Route::prefix('super')->name('super.')->group(function(){

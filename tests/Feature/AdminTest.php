@@ -52,7 +52,9 @@ class AdminTest extends TestCase
             'password'=>'admin'
         ];
         
-        $this->post(route('super.login.store',$admin))->assertStatus(403);
+        $this->post(route('super.login.store',$admin))->assertSessionHasErrors(['message'=>__('auth.failed')]);
+
+        $this->assertFalse(Auth::check());
     }
 
     public function test_admin_bisa_buat_akun_peserta()

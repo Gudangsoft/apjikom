@@ -9,7 +9,7 @@
                 <div x-show="dialogContent=='createAdmin'" class="bg-white rounded-lg w-80">
 
                     <!--lock form-->
-                    <div x-cloak x-show="sending" class="fixed inset-0 bg-gray-500/20 transition-opacity" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" x-description="Background backdrop, show/hide based on modal state." aria-hidden="true"></div>
+                    <div x-cloak x-show="load.add" class="fixed inset-0 bg-gray-500/20 transition-opacity" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" x-description="Background backdrop, show/hide based on modal state." aria-hidden="true"></div>
                     <div>
                         
                         <form @submit.prevent="addUser" x-ref="userAdmin">
@@ -56,9 +56,9 @@
                             
                             <!--Navigation-->
                             <div class="flex items-center justify-end gap-x-6 px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg">
-                                <button type="button"  @click="cancelCreate" class="text-sm/6 hover:cursor-pointer hover:underline font-semibold text-gray-900" x-text="__('cancel')"></button>
+                                <button type="button"  @click="cancelCreate" class="button-optional" x-text="__('cancel')"></button>
                                 <button type="submit" class="button-primary">
-                                    <div x-cloak x-show="sending" class="loading loading-sm loading-bars"></div>
+                                    <div x-cloak x-show="load.add" class="loading loading-sm loading-bars"></div>
                                     <p  x-text="__('save')"></p>
                                 </button>
                             </div>
@@ -69,6 +69,7 @@
             </template>
 
         </div>
+
         <nav class="flex gap-3">
             <a href="#" class="button-primary" @click.prevent="createAdmin">
                 
@@ -79,24 +80,143 @@
                 <p x-text="__('add')+' Admin'"></p>
             </a>
         </nav>
+
+        <!-- Lists -->
+        <div :class="!load.get&&'outline-1'" class="my-4 outline-gray-300 rounded-lg">
+
+            <div x-cloak x-show="load.get">
+                <x-themes.basic.loading-page></x-themes.basic.loading-page>
+            </div>
+
+            <di x-cloak x-show="!load.get">
+
+                <!--Header-->
+                <div x-cloak x-show="users?.data.length || userQuery.search" class="bg-gray-100/20 rounded-t-lg p-2">
+                    <div class="flex gap-3">
+                        <input type="text" x-model="userQuery.search" class="input max-w-64">
+                        <button x-show="userQuery.search" @click="clear" class="button-optional" x-text="__('clear')"></button>
+                        <button @click.prevent="search" class="button-primary gap-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 text-gray-600">
+                                <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
+                              </svg>
+                            <p  x-text="__('search')"></p>
+                        </button>
+                    </div>
+                </div>
+
+                <!--User-->
+                <div x-cloak x-show="!load.get && users?.data.length" class="bg-white p-6">
+                    <template x-for="(user,index) in users?.data" :key="index">
+                        <button class="flex flex-col my-2 w-full hover:cursor-pointer hover:shadow-sm rounded border-b px-2  border-gray-200 ">
+                        <div class="flex justify-between items-center">
+                            <div class="flex py-4 gap-2 ">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-700">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                </svg>
+                                
+                                <div class="flex flex-col items-start">
+                                    <p class="font-bold text-gray-800" x-text="user.name"></p>
+                                    <p class="text-gray-600 text-sm" x-text="'@'+user.username"></p>
+                                </div>
+                            </div>
+                            <div class="text-gray-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                                  </svg>
+                                  
+                            </div>
+                        </div>
+                        </button>
+                    </template>
+                </div>
+
+                <div x-cloak x-show="!load.get && !users?.data.length" class="w-full bg-white p-[10%] py-[40%] md:p-[20%] flex justify-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-500">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m6 4.125 2.25 2.25m0 0 2.25 2.25M12 13.875l2.25-2.25M12 13.875l-2.25 2.25M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+                      </svg>
+                      
+                    <h1 class="text-gray-700 font-normal text-sm md:font-semibold" x-text="__('empty')"></h1>
+                </div>
+
+                <!--FOOTER-->
+                <div x-cloak x-show="users?.data.length">
+                    <div class="bg-gray-100">
+                        <div class="mx-auto max-w-none">
+                            <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
+                                
+                                <nav class="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-3 sm:px-6" aria-label="Pagination">
+                                    <div class="hidden sm:block">
+                                        <p class="text-sm text-gray-700" x-text="__('nav_show',{from:users?.from,to:users?.to,total:users?.total})"></p>
+                                    </div>
+                                    <div class="flex flex-1 justify-between sm:justify-end">
+                                        <a href="#" x-show="users?.current_page!==1" @click.prevent="prev" class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('previous')"></a>
+                                        <a href="#" x-show="users?.current_page<users?.last_page" @click.prevent="next" class="relative ml-3 inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('next')"></a>
+                                    </div>
+                                </nav>
+                                                            
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
            
     </div>
 </x-themes.basic.dashboard>
 
 <script>
-
     document.addEventListener('alpine:init',()=>{
         Alpine.data('administrator',()=>({
             init(){   
-                // dialog.toggle()    
+                // dialog.toggle() 
+                 this.indexUser()
             },
+            load:Loader(['get','add']),
+            userQuery:{
+                search:'',
+                currentPage:1
+            },
+            users:null,
             dialogContent:'',
             forms:FormRequest(['username','name']),
             createAdmin(){
                 dialog.toggle()
                 this.dialogContent='createAdmin'
             },
-            sending:false,
+            indexUser(){
+                this.load.toggle('get')
+
+                let params = new URLSearchParams()
+
+                params.append('page',this.userQuery.currentPage)
+
+                if(this.userQuery.search!=='')
+                {
+                    params.append('search',this.userQuery.search)
+                }
+                
+                api.useResponse(Res.statusCode(200,(res)=>this.users = res.data)).get(`/api/super/admin?${params}`)
+                .finally(()=>{this.load.toggle('get')})
+            },
+            prev(){
+                this.userQuery.currentPage--
+                this.indexUser()
+            },
+            next(){
+                this.userQuery.currentPage++
+                this.indexUser()
+            },
+            search(){
+                this.userQuery.currentPage=1
+                this.indexUser()
+            },
+            clear()
+            {
+                this.userQuery.search = ''
+                this.indexUser()
+            },
             addUser(el){
                 const schema = Joi.object({
                     username:Joi.string().required().min(3).max(100).alphaDash().label(__('username')),
@@ -109,7 +229,7 @@
 
                 let form = this.forms.done(value);
 
-                this.sending =true
+                this.load.toggle('add')
 
                 api.useResponse(
                         Res.statusCode(201,()=>{
@@ -129,7 +249,7 @@
                     .post('/api/super/admin',form)
                     .finally(()=>{
                         
-                        this.sending = false
+                        this.load.toggle('add')
                     }
                 )                  
             },

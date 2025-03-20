@@ -35,7 +35,13 @@ i18next.use(LanguageDetector).init({
         "string.alphaDash":"{{field}} field must only contain letters, numbers, dashes, and underscores.",
         "string.fullName":"The {{field}} only letter and space allowed.",
         "created_success":"Data {{name}} has been successfully added to the database.",
-        "created_failed":"An error occurred while saving data. Please try again."
+        "created_failed":"An error occurred while saving data. Please try again.",
+        "nav_show":"Showing {{start}} to {{to}} of {{of}} results.",
+        "previous":"Previous",
+        "next":"Next",
+        "search":"Search",
+        "clear":"Clear",
+        "empty":"Opps!! data not found"
       }
     },
     id:{
@@ -58,7 +64,13 @@ i18next.use(LanguageDetector).init({
         "string.alphaDash":"{{field}} hanya boleh huruf, angka, dash(-), dan underscore(_) ",
         "string.fullName":"Data {{field}} hanya huruf dan spasi yang diperbolehkan",
         "created_success":"Data {{name}} berhasil ditambahkan ke database",
-        "created_failed":"Terjadi kesalahan saat menyimpan data. Silakan coba lagi."
+        "created_failed":"Terjadi kesalahan saat menyimpan data. Silakan coba lagi.",
+        "nav_show":"Menampilkan {{from}} hingga {{to}} dari {{total}} hasil.",
+        "previous":"Sebelumnya",
+        "next":"Selanjutnya",
+        "search":"Cari",
+        "clear":"Bersihkan",
+        "empty":"Opps!! Data tidak ditemukan"
       }
     }
   }
@@ -163,6 +175,22 @@ class FormsRequest{
 }
 
 window.FormRequest = (args)=>new FormsRequest(args)
+
+
+/** LOADER */
+
+class LoadingControl{
+  constructor(loading){
+      loading.forEach(el=>{
+          this[el]=false
+      })
+  }
+  toggle(name){
+      this[name]=!this[name]
+  }
+}
+
+window.Loader = (loader)=>new LoadingControl(loader)
 
 /** ALPINE */
 

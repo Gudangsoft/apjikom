@@ -23,6 +23,11 @@ class LoginRedirector{
 
         if($tujuan=='api'){
 
+            if(request()->wantsJson())
+            {
+                return response()->noContent(401);
+            }
+
             return route('unauthenticated');
 
         }

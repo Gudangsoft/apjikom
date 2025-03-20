@@ -20,7 +20,7 @@ class CekFormErrorTest extends TestCase
         $this->post(route('super.login.store'),[
             "username"=>"super",
             "password"=>"superuser"
-        ])->assertSessionHasErrors(['alert']);
+        ])->assertSessionHasErrors(['message'=>__('auth.failed')]);
     }
 
     public function test_full_name_user_admin_sembarangan()
