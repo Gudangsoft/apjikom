@@ -6,13 +6,13 @@
             
             <!--Create-->
             <template x-teleport="#dialog-content">
-                <div x-show="dialogContent=='createAdmin'" class="bg-white rounded-lg w-80">
+                <div x-show="dialogContent=='createAdmin' || dialogContent=='updateAdmin'" class="bg-white rounded-lg w-80">
 
                     <!--lock form-->
                     <div x-cloak x-show="load.add" class="fixed inset-0 bg-gray-500/20 transition-opacity" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" x-description="Background backdrop, show/hide based on modal state." aria-hidden="true"></div>
                     <div>
                         
-                        <form @submit.prevent="addUser" x-ref="userAdmin">
+                        <form @submit.prevent="formAction" x-ref="userAdmin">
                             <div class="p-5">
                                 <div>
 
@@ -25,20 +25,35 @@
                                         </div>
                                           <div>
                                               <h2 class="text-base/7 font-semibold text-gray-600" x-text="__('profile._')"></h2>
-                                              <p class="text-sm/6 text-gray-400" x-text="__('profile.desc')"></p>
+                                              <p class="text-sm/6 text-gray-400" x-text="__('profile.desc',{action:__(action)})"></p>
                                           </div>
                                     </div>
                                     
                                     <!--Form-control-->
                                     <div class="mt-6 grid  grid-cols-1  gap-6 sm:grid-cols-5">
 
-                                        <div class="sm:col-span-5 ">
+                                        <div class="sm:col-span-5">
                                             <label for="username" class="input-label" x-text="__('username')"></label>
-                                            <div class="mt-2">
-                                            <input type="text" :class="forms.getError('username')" x-model="forms.field.username" id="username" class="input">
+                                            <div class="mt-2 flex flex-col">
+                                                <div class="flex rounded w-full">
+                                                    <p class="rounded-l-md flex justify-center items-center text-gray-600 w-10 bg-gray-500/20 outline-1 outline-gray-300 -outline-offset-1">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                                            <path fill-rule="evenodd" d="M5.404 14.596A6.5 6.5 0 1 1 16.5 10a1.25 1.25 0 0 1-2.5 0 4 4 0 1 0-.571 2.06A2.75 2.75 0 0 0 18 10a8 8 0 1 0-2.343 5.657.75.75 0 0 0-1.06-1.06 6.5 6.5 0 0 1-9.193 0ZM10 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" clip-rule="evenodd" />
+                                                        </svg>
+                                                    </p>
+                                                    <input type="text" :disabled="action=='update' && !isEditUsername" :class="forms.getError('username')" x-model="forms.field.username" id="username" class="input rounded-l-none!">
+                                                </div>
+                                                <div x-show="action=='update'  && !isEditUsername" class="flex justify-end">
+                                                    <button @click.prevent="isEditUsername=!isEditUsername" class="button-optional mt-1 p-1 text-gray-500">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+                                                            <path d="M13.488 2.513a1.75 1.75 0 0 0-2.475 0L6.75 6.774a2.75 2.75 0 0 0-.596.892l-.848 2.047a.75.75 0 0 0 .98.98l2.047-.848a2.75 2.75 0 0 0 .892-.596l4.261-4.262a1.75 1.75 0 0 0 0-2.474Z" />
+                                                            <path d="M4.75 3.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h6.5c.69 0 1.25-.56 1.25-1.25V9A.75.75 0 0 1 14 9v2.25A2.75 2.75 0 0 1 11.25 14h-6.5A2.75 2.75 0 0 1 2 11.25v-6.5A2.75 2.75 0 0 1 4.75 2H7a.75.75 0 0 1 0 1.5H4.75Z" />
+                                                          </svg>
+                                                    </button>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="sm:col-span-5 ">
+                                        <div class="sm:col-span-5">
                                             <label for="fullname" class="input-label" x-text="__('fullname')"></label>
                                             <div class="mt-2">
                                             <input type="text" :class="forms.getError('name')"  x-model="forms.field.name" id="fullname" class="input">
@@ -59,7 +74,7 @@
                                 <button type="button"  @click="cancelCreate" class="button-optional" x-text="__('cancel')"></button>
                                 <button type="submit" class="button-primary">
                                     <div x-cloak x-show="load.add" class="loading loading-sm loading-bars"></div>
-                                    <p  x-text="__('save')"></p>
+                                    <p  x-text="__(action)"></p>
                                 </button>
                             </div>
                         </form>
@@ -71,7 +86,7 @@
         </div>
 
         <nav class="flex gap-3">
-            <a href="#" class="button-primary" @click.prevent="createAdmin">
+            <a href="#" class="button-primary" @click.prevent="actionUser('save')">
                 
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5 text-gray-500">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -107,7 +122,7 @@
                 <!--User-->
                 <div x-cloak x-show="!load.get && users?.data.length" class="bg-white p-6">
                     <template x-for="(user,index) in users?.data" :key="index">
-                        <button class="flex flex-col my-2 w-full hover:cursor-pointer hover:shadow-sm rounded border-b px-2  border-gray-200 ">
+                        <button @click="actionUser('update',user)" class="flex flex-col my-2 w-full hover:cursor-pointer hover:shadow-sm rounded border-b px-2  border-gray-200 ">
                         <div class="flex justify-between items-center">
                             <div class="flex py-4 gap-2 ">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-700">
@@ -170,21 +185,19 @@
     document.addEventListener('alpine:init',()=>{
         Alpine.data('administrator',()=>({
             init(){   
-                // dialog.toggle() 
-                 this.indexUser()
+                this.indexUser()
             },
             load:Loader(['get','add']),
             userQuery:{
                 search:'',
                 currentPage:1
             },
+            isEditUsername:false,
             users:null,
-            dialogContent:'',
+            userId:null,
+            action:'',
+            dialogContent:'updateAdmin',
             forms:FormRequest(['username','name']),
-            createAdmin(){
-                dialog.toggle()
-                this.dialogContent='createAdmin'
-            },
             indexUser(){
                 this.load.toggle('get')
 
@@ -217,47 +230,124 @@
                 this.userQuery.search = ''
                 this.indexUser()
             },
-            addUser(el){
+            addUser(){
+
                 const schema = Joi.object({
                     username:Joi.string().required().min(3).max(100).alphaDash().label(__('username')),
                     name:Joi.string().required().min(2).max(50).fullName().label(__('fullname')) 
-                })                
+                })           
                 
                 const {error,value} = schema.validate(this.forms.field,{abortEarly:false})
 
-                if(error){ return this.forms.check(error.details)}
+               if(error) return this.forms.check(error.details)
 
                 let form = this.forms.done(value);
 
                 this.load.toggle('add')
+                
+                api.post('/api/super/admin',form)
+                .then(Res.statusCode(201,()=>{
 
-                api.useResponse(
-                        Res.statusCode(201,()=>{
-                            
-                            this.cancelCreate()
-                            
-                            notification('',__('created_success',{name:'Admin'}))
-                            
-                        }),
-                        Res.errorValidation((error)=>{         
-                            
-                            this.forms.checkResponse(error.errors)
-                            
-                            notification('',__('created_failed'),'warning')
-                        })
-                    )
-                    .post('/api/super/admin',form)
-                    .finally(()=>{
+                    this.cancelCreate()
+                    
+                    notification('',__('created_success',{name:'Admin'}))
+
+                    this.indexUser()
+                }))
+                .catch(Res.errorValidation((error)=>{
+                    this.forms.checkResponse(error.errors)
+                    
+                    notification('',__('action_failed'),'warning')        
+                }))
+                .finally(()=>{
                         
-                        this.load.toggle('add')
-                    }
-                )                  
+                    this.load.toggle('add')
+
+                })
+            },
+            updateUser(){
+
+                const schema = Joi.object({
+                    username:Joi.string().optional().min(3).max(100).alphaDash().label(__('username')),
+                    name:Joi.string().required().min(2).max(50).fullName().label(__('fullname')) 
+                })  
+                
+                let form = {
+                    'username':this.forms.field.username,
+                    'name':this.forms.field.name
+                }
+                
+                if(!this.isEditUsername)
+                {
+                    delete form.username
+                }
+                
+                const {error,value} = schema.validate(form,{abortEarly:false})
+
+                if(error) return this.forms.check(error.details)
+
+                let formClean = this.forms.done(value);
+
+                this.load.toggle('add')
+
+                api.patch(`/api/super/admin/${this.userId}`,form)
+                .then( Res.statusCode(204,()=>{
+                    
+                    this.cancelCreate()
+                    
+                    notification('',__('created_success',{name:'Admin'}))
+                    
+                    this.indexUser()
+                    
+                }))
+                .catch( Res.errorValidation((error)=>{         
+                    
+                    this.forms.checkResponse(error.errors)
+                    
+                    notification('',__('action_failed'),'warning')
+                }))
+                .finally(()=>{
+                    
+                    this.load.toggle('add')
+                })
             },
             cancelCreate(){
+                this.isEditUsername = false
+                this.userId = null
                 this.forms.reset()
                 this.$refs.userAdmin.reset()
                 dialog.toggle()
             },
+            actionUser(mode,data='')
+            {
+                let available = {
+                    'save':'createAdmin',
+                    'update':'updateAdmin'
+                }                
+
+                if(available.hasOwnProperty(mode))
+                {
+                    if(data!='')
+                    {
+                       this.userId = data.id
+                       this.forms.field.name = data.name 
+                       this.forms.field.username = data.username 
+                    }
+
+                    dialog.toggle()
+                    this.action = mode
+                    this.dialogContent=available[mode]
+                }   
+            },
+            formAction(){
+                let available = {
+                    'save':'addUser',
+                    'update':'updateUser'
+                }
+                
+                available.hasOwnProperty(this.action) && this[available[this.action]]()
+                
+            }
         }))
     })
 </script>

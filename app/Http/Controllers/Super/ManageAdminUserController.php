@@ -38,5 +38,13 @@ class ManageAdminUserController extends SuperController
        }
 
     }
+    
+    public function update(User $admin,AdminRequest $request)
+    {
+        if($admin->hasRole('admin') && $admin->update($request->validated()))
+        {
+            return response()->noContent();            
+        }
+    }
 
 }

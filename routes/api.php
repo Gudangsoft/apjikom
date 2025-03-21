@@ -24,7 +24,7 @@ Route::prefix('super')->name('super.')->group(function(){
 
     Route::middleware(['auth:sanctum','superuser'])->group(function(){
         
-        Route::apiResource('admin',ManageAdminUserController::class);
+        Route::apiResource('admin',ManageAdminUserController::class)->only(['index','store','update']);
 
         Route::apiResource('permission-role/{group}/{role}',ByRoleController::class)->only(['store']);
 
@@ -50,3 +50,7 @@ Route::get('unauthenticated',function(){
     return response(['message'=>__('auth.failed')],401);
 
 })->name('unauthenticated');
+
+Route::put('sample',function(){
+    dd(request()->all());
+});

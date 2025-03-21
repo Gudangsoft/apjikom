@@ -9,7 +9,11 @@ window.axios.defaults.withXSRFToken = true;
 class AxiosWrapper {
     
     constructor(){
-        const instance = axios.create()
+        const instance = axios.create({
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
         
         instance.defaults.headers.common['X-Requested-With']='XMLHttpRequest';
         instance.defaults.withCredentials = true;
@@ -41,7 +45,7 @@ class AxiosWrapper {
         return this;
     }
     
-    request(method, url, data, config = {}) {
+    request(method, url, data, config = {}) {        
         return this.instance[method](url, data ?? config)
             .catch(this.defaultErrorHandler)
             .finally(() => this._removeInterceptor());

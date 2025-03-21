@@ -22,9 +22,13 @@ class AdminRequest extends FormRequest
      */
     public function rules(): array
     {
+
         return [
             'name'=>['required','min:3','max:100',new FullName],
-            'username'=>'required|min:2|max:50|unique:users|alpha_dash:ascii'
+            'username'=>[
+                    $this->isMethod('post') ? 'required' : 'sometimes',
+                    'min:2','max:50','unique:users','alpha_dash:ascii'
+            ]
         ];
     }
 }
