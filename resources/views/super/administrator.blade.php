@@ -492,32 +492,11 @@
                         this.dialogs.content=available[mode]
                     }   
                 },
-                {
-                    let available = {
-                        'save':'createAdmin',
-                        'update':'updateAdmin'
-                    }                
-                    
-                    if(available.hasOwnProperty(mode))
-                    {
-                        if(data!='')
-                        {
-                            this.userEdit.id = data.id
-                            this.forms.field.name = data.name 
-                            this.forms.field.username = data.username 
-                        }
-                        
-                        dialog.toggle()
-                        this.dialogs.inAction = mode
-                        this.dialogs.content=available[mode]
-                    }   
-                },
             formAction(){
                 let available = {
                     'save':'addUser',
                     'update':'updateUser'
                 }
-                available.hasOwnProperty(this.dialogs.inAction) && this[available[this.dialogs.inAction]]()
                 available.hasOwnProperty(this.dialogs.inAction) && this[available[this.dialogs.inAction]]()
             }
         }))
