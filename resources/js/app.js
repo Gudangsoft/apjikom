@@ -3,7 +3,7 @@ import.meta.glob([
     '../images/**',
   ]);
 import Alpine from 'alpinejs';
-import Joi  from "joi";
+import Joi from "joi";
 import i18next from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
@@ -37,7 +37,7 @@ i18next.use(LanguageDetector).init({
         "string.fullName":"The {{field}} only letter and space allowed.",
         "created_success":"Data {{name}} has been successfully added to the database.",
         "action_failed":"An error occurred while saving data. Please try again.",
-        "nav_show":"Showing {{start}} to {{to}} of {{of}} results.",
+        "nav_show":"Showing {{from}} to {{to}} of {{total}} results.",
         "previous":"Previous",
         "next":"Next",
         "search":"Search",
@@ -60,12 +60,12 @@ i18next.use(LanguageDetector).init({
         "fullname":"Nama Lengkap",
         "profile":{
           "_":"Profil",
-          "desc":"{{action}} akun administrator"
+          "desc":"{{action}} akun Administrator"
         },
         "validation_error":"Periksa isian anda kembali",
-        "string.alphaDash":"{{field}} hanya boleh huruf, angka, dash(-), dan underscore(_) ",
-        "string.fullName":"Data {{field}} hanya huruf dan spasi yang diperbolehkan",
-        "created_success":"Data {{name}} berhasil ditambahkan ke database",
+        "string.alphaDash":"{{field}} hanya boleh huruf, angka, dash(-), dan underscore(_).",
+        "string.fullName":"Data {{field}} hanya huruf dan spasi yang diperbolehkan.",
+        "created_success":"Data {{name}} berhasil ditambahkan ke database.",
         "action_failed":"Terjadi kesalahan saat menyimpan data. Silakan coba lagi.",
         "nav_show":"Menampilkan {{from}} hingga {{to}} dari {{total}} hasil.",
         "previous":"Sebelumnya",
