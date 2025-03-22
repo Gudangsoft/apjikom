@@ -43,6 +43,7 @@ class ManageAdminUserController extends SuperController
     {
         if($admin->hasRole('admin') && $admin->update($request->validated()))
         {
+            sleep(2);
             return response()->noContent();            
         }
     }
