@@ -3,9 +3,12 @@ import.meta.glob([
     '../images/**',
   ]);
 import Alpine from 'alpinejs';
-import Joi from "joi";
 import i18next from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
+import {z,setErrorMap,ZodIssueCode} from 'zod';
+import _o from 'lodash/object';
+
+window._o = _o
 
 /** TRANSLATIONS */
 
@@ -13,6 +16,7 @@ i18next.use(LanguageDetector).init({
   detection:{
     order:['htmlTag']
   },
+  debug:false,
   fallbackLng:['en','id'],
   supportedLngs:['en','id'],
   resources:{
@@ -26,23 +30,32 @@ i18next.use(LanguageDetector).init({
         "update":"Update",
         "delete":"Delete",
         "cancel":"Cancel",
-        "username":"Username",
-        "fullname":"Full Name",
-        "profile":{
+        form:{
+          field:{
+            "username":"Username",
+            "name":"Full Name",
+          },
+          "empty":"Opps!! data not found",
+          "search":"Search",
+          "clear":"Clear",
+        },
+        pagination:{
+          "previous":"Previous",
+          "next":"Next",
+          "nav_show":"Showing {{from}} to {{to}} of {{total}} results.",
+        },
+        profile:{
           "_":"Profile",
           "desc":"{{action}} Administrator account"
         },
+        zod:{
+          "invalid_type_received_undefined":"required.",
+          "alphaDash":"field must only contain letters, numbers, dashes, and underscores.",
+          "fullName":"only letter and space allowed.",
+        },
         "validation_error":"Check your submitted data again!",
-        "string.alphaDash":"{{field}} field must only contain letters, numbers, dashes, and underscores.",
-        "string.fullName":"The {{field}} only letter and space allowed.",
         "created_success":"Data {{name}} has been successfully added to the database.",
         "action_failed":"An error occurred while saving data. Please try again.",
-        "nav_show":"Showing {{from}} to {{to}} of {{total}} results.",
-        "previous":"Previous",
-        "next":"Next",
-        "search":"Search",
-        "clear":"Clear",
-        "empty":"Opps!! data not found"
       }
     },
     id:{
@@ -56,23 +69,42 @@ i18next.use(LanguageDetector).init({
         "update":"Perbarui",
         "delete":"Hapus",
         "cancel":"Batal",
-        "username":"Username",
-        "fullname":"Nama Lengkap",
-        "profile":{
+        form:{
+          field:{
+            "username":"Username",
+            "name":"Nama Lengkap",
+          },
+          "empty":"Opps!! Data tidak ditemukan",
+          "search":"Cari",
+          "clear":"Bersihkan",
+        },
+        pagination:{
+          "previous":"Sebelumnya",
+          "next":"Selanjutnya",
+          "nav_show":"Menampilkan {{from}} hingga {{to}} dari {{total}} hasil.",
+        },
+        profile:{
           "_":"Profil",
           "desc":"{{action}} akun Administrator"
         },
+        zod:{
+          "invalid_type_received_undefined":"tidak boleh kosong.",
+          "too_small":{
+            "string":{
+              "not_inclusive":"minimal {{minimum}} karakter."
+            }
+          },
+          "too_big":{
+            "string":{
+              "not_inclusive":"tidak boleh lebih dari {{maximum}} karakter."
+            }
+          },
+          "alphaDash":"hanya boleh huruf, angka, dash(-), dan underscore(_).",
+          "fullName":"Data hanya huruf dan spasi yang diperbolehkan.",
+        },
         "validation_error":"Periksa isian anda kembali",
-        "string.alphaDash":"{{field}} hanya boleh huruf, angka, dash(-), dan underscore(_).",
-        "string.fullName":"Data {{field}} hanya huruf dan spasi yang diperbolehkan.",
         "created_success":"Data {{name}} berhasil ditambahkan ke database.",
         "action_failed":"Terjadi kesalahan saat menyimpan data. Silakan coba lagi.",
-        "nav_show":"Menampilkan {{from}} hingga {{to}} dari {{total}} hasil.",
-        "previous":"Sebelumnya",
-        "next":"Selanjutnya",
-        "search":"Cari",
-        "clear":"Bersihkan",
-        "empty":"Opps!! Data tidak ditemukan"
       }
     }
   }
@@ -82,47 +114,47 @@ window.__ = (word,option={})=>i18next.t(word,option)
 
 /** FORM VALIDATION */
 
-let customJoi = Joi.defaults((schema)=>{  
-
-  if(i18next.language!="en"){
-
-    return schema.messages({
-      "string.empty":__('string.empty',{field:"{{#label}}"})
-    })
-  }
-
-  return schema
+setErrorMap((issue, ctx) => {
   
-})
-
-customJoi = customJoi.extend((joi)=>({
-  type:"string",
-  base:joi.string(),
-  messages:{
-    "string.alphaDash":__('string.alphaDash',{field:"{{#label}}"}),
-    "string.fullName":__('string.fullName',{field:"{{#label}}"})
-  },
-  rules:{
-    alphaDash:{
-      validate(value,helpers){
-        if(!/^[A-Za-z0-9_-]+$/.test(value)){
-          return helpers.error("string.alphaDash")
-        }
-        return value
-      }
-    },
-    fullName:{
-      validate(value,helpers){
-        if(!/^(?! )[A-Za-z ]+(?<! )$/.test(value)){
-          return helpers.error("string.fullName")
-        }
-        return value
-      }
+  let fieldName = {
+    defaultValue:ctx.defaultError
+  }   
+  
+  if(issue.code == ZodIssueCode.invalid_type && issue.received =='undefined')
+    {                
+    return {message:__('zod.invalid_type_received_undefined',{...fieldName})}   
+  }
+  
+  if(i18next.language=='id')
+    {
+    
+    if(issue.code == ZodIssueCode.too_small && !!issue.inclusive)
+      {
+      return {message:__('zod.too_small.string.not_inclusive',{...fieldName,minimum:issue.minimum})}
+    }
+    
+    if(issue.code==ZodIssueCode.too_big && !!issue.inclusive)
+      {
+      return {message:__('zod.too_big.string.not_inclusive',{...fieldName,maximum:issue.maximum})}
+      
     }
   }
-}))
+  
+  return {message:ctx.defaultError}
+  
+});
 
-window.Joi = customJoi
+window.z = z
+window.cz = {
+  alphaDash:{
+    check:(val)=>/^[A-Za-z0-9_-]+$/.test(val),
+    error:() => ({message:__('zod.alphaDash')}
+  )},
+  fullName:{
+    check:(val)=>/^(?! )[A-Za-z ]+(?<! )$/.test(val),
+    error:()=>({message:__('zod.fullName')})
+  }
+}
 
 /** FORM REQUEST */
 
@@ -130,54 +162,48 @@ class FormsRequest{
   constructor(properties){
       this.field ={}
 
-      properties.forEach((prop)=>{
-          this.field[prop]=''
-      })
+      this.formRef=null
+
+      properties.forEach((prop)=>this.field[prop]='')
+
       this.errorForm = null;
   }
-  getError(err){
-      return this.errorForm!=null && (err in this.errorForm) ? 'errorForm' : ''
+  bind(form)
+  {
+    this.formRef = form
   }
   check(err){
-      let e = {}
 
-      err.forEach(el=>{
-          e[el.context.key]=el.message
-      })
+    this.formRef!==null && (this._reset_input_error(),this._inputs().map(el=>!_o.keys(err).includes(el.id)||el.setAttribute('data-error',true)))
 
-      this.errorForm = e
+    this.errorForm = _o.mapKeys(err,(v,k,o)=>o[0]=__(`form.field.${k}`))
+        
   }
-  checkResponse(err){
-    let e = {}
-
-    for(let key of Object.keys(err)){
-      e[key]=err[key][0]
+  _inputs(){
+    if(this.formRef!=null)
+    {
+      return _o.keys(this.field).map(id=>this.formRef.querySelector(`#${id}`))
     }
-    this.errorForm = e
-
-    
+  }
+  _reset_input_error(){
+    if(typeof this._inputs() == 'undefined')return
+    this._inputs().map(el=>el.removeAttribute('data-error'))
   }
   reset(){
-    this.errorForm = null
-    for(let key of Object.keys(this.field)){
-      this.field[key] = ''
-    }
+    this._reset_input_error()
+    this.errorForm=null
+    _o.keys(this.field).map(k=>this.field[k]='')
   }
   done(value){
-    this.errorForm = null
+    this._reset_input_error()
+    this.errorForm=null
     let form = new FormData;
-
-    for(let key of Object.keys(value))
-    {
-      form.append(key,value[key])
-    }
-
+    _o.keys(value).forEach(k=>form.append(k,value[k]))
     return form
   }
 }
 
 window.FormRequest = (args)=>new FormsRequest(args)
-
 
 /** LOADER */
 

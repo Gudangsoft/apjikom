@@ -33,7 +33,7 @@
                                 <div class="mt-6 grid  grid-cols-1  gap-6 sm:grid-cols-5">
                                     
                                     <div class="sm:col-span-5">
-                                        <label for="username" class="input-label" x-text="__('username')"></label>
+                                        <label for="username" class="input-label" x-text="__('form.field.username')"></label>
                                         <div class="mt-2 flex flex-col">
                                             <div class="flex rounded w-full">
                                                 <p class="rounded-l-md flex justify-center items-center text-gray-600 w-10 bg-gray-500/20 outline-1 outline-gray-300 -outline-offset-1">
@@ -41,7 +41,7 @@
                                                         <path fill-rule="evenodd" d="M5.404 14.596A6.5 6.5 0 1 1 16.5 10a1.25 1.25 0 0 1-2.5 0 4 4 0 1 0-.571 2.06A2.75 2.75 0 0 0 18 10a8 8 0 1 0-2.343 5.657.75.75 0 0 0-1.06-1.06 6.5 6.5 0 0 1-9.193 0ZM10 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" clip-rule="evenodd" />
                                                     </svg>
                                                 </p>
-                                                <input type="text" :disabled="dialogs.inAction=='update' && !userEdit.isEditUsername" :class="forms.getError('username')" x-model="forms.field.username" id="username" class="input rounded-l-none!">
+                                                <input type="text" :disabled="dialogs.inAction=='update' && !userEdit.isEditUsername" x-model="forms.field.username" id="username" class="input rounded-l-none!">
                                             </div>
                                             <div x-show="dialogs.inAction=='update'  && !userEdit.isEditUsername" class="flex justify-end">
                                                 <button @click.prevent="userEdit.isEditUsername=!userEdit.isEditUsername" class="button-optional mt-1 p-1 text-gray-500">
@@ -54,9 +54,9 @@
                                         </div>
                                     </div>
                                     <div class="sm:col-span-5">
-                                        <label for="fullname" class="input-label" x-text="__('fullname')"></label>
+                                        <label for="name" class="input-label" x-text="__('form.field.name')"></label>
                                         <div class="mt-2">
-                                            <input type="text" :class="forms.getError('name')"  x-model="forms.field.name" id="fullname" class="input">
+                                            <input type="text" x-model="forms.field.name" id="name" class="input">
                                         </div>
                                     </div>
                                 </div>
@@ -115,12 +115,12 @@
                 <div x-cloak x-show="users?.data.length || userQuery.search" class="bg-gray-100/20 rounded-t-lg p-2">
                     <div class="flex gap-3">
                         <input type="text" x-model="userQuery.search" class="input max-w-64">
-                        <button x-show="userQuery.search" @click="clear" class="button-optional" x-text="__('clear')"></button>
+                        <button x-show="userQuery.search" @click="clear" class="button-optional" x-text="__('form.clear')"></button>
                         <button @click.prevent="search" class="button-primary gap-x-2">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 text-gray-600">
                                 <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
                               </svg>
-                            <p  x-text="__('search')"></p>
+                            <p  x-text="__('form.search')"></p>
                         </button>
                     </div>
                 </div>
@@ -155,7 +155,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-500">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m6 4.125 2.25 2.25m0 0 2.25 2.25M12 13.875l2.25-2.25M12 13.875l-2.25 2.25M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
                     </svg>
-                    <h1 class="text-gray-700 font-normal text-sm md:font-semibold" x-text="__('empty')"></h1>
+                    <h1 class="text-gray-700 font-normal text-sm md:font-semibold" x-text="__('form.empty')"></h1>
                 </div>
 
                 <!--Footer-->
@@ -168,11 +168,11 @@
                                 
                                 <nav class="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-3 sm:px-6" aria-label="Pagination">
                                     <div class="hidden sm:block">
-                                        <p class="text-sm text-gray-700" x-text="__('nav_show',{from:users?.from,to:users?.to,total:users?.total})"></p>
+                                        <p class="text-sm text-gray-700" x-text="__('pagination.nav_show',{from:users?.from,to:users?.to,total:users?.total})"></p>
                                     </div>
                                     <div class="flex flex-1 justify-between sm:justify-end">
-                                        <a href="#" x-show="users?.current_page!==1" @click.prevent="prev" class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('previous')"></a>
-                                        <a href="#" x-show="users?.current_page<users?.last_page" @click.prevent="next" class="relative ml-3 inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('next')"></a>
+                                        <a href="#" x-show="users?.current_page!==1" @click.prevent="prev" class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.previous')"></a>
+                                        <a href="#" x-show="users?.current_page<users?.last_page" @click.prevent="next" class="relative ml-3 inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.next')"></a>
                                     </div>
                                 </nav>
                                                             
@@ -244,17 +244,22 @@
                 .finally(()=>(fromInit) ? this.load.toggle('init') : this.load.toggle('get'))
             },
             addUser(){
+                                
+                const schema = z.object({
+                    username:z.string().min(3).max(100).refine(..._o.values(cz.alphaDash)),
+                    name:z.string().min(2).max(50).refine(..._o.values(cz.fullName))
+                }).strict();
 
-                const schema = Joi.object({
-                    username:Joi.string().required().min(3).max(100).alphaDash().label(__('username')),
-                    name:Joi.string().required().min(2).max(50).fullName().label(__('fullname')) 
-                })           
-                
-                const {error,value} = schema.validate(this.forms.field,{abortEarly:false})
+                this.forms.bind(this.$refs.userAdmin)
 
-               if(error) return this.forms.check(error.details)
+                const result = schema.safeParse(this.forms.field)
 
-                let form = this.forms.done(value);
+                if(!result.success)
+                {                                       
+                    return this.forms.check(result.error.flatten().fieldErrors)
+                }              
+
+                let form = this.forms.done(result.data)                
 
                 this.load.toggle('modal')
                 
@@ -268,7 +273,8 @@
                     this.indexUser()
                 }))
                 .catch(Res.errorValidation((error)=>{
-                    this.forms.checkResponse(error.errors)
+
+                    this.forms.errorForm = error.errors
                     
                     notification('',__('action_failed'),'warning')        
                 }))
@@ -280,10 +286,10 @@
             },
             updateUser(){
 
-                const schema = Joi.object({
-                    username:Joi.string().optional().min(3).max(100).alphaDash().label(__('username')),
-                    name:Joi.string().required().min(2).max(50).fullName().label(__('fullname')) 
-                })  
+                const schema = z.object({
+                    username:z.string().min(3).max(100).refine(..._o.values(cz.alphaDash)).optional(),
+                    name:z.string().min(2).max(50).refine(..._o.values(cz.fullName))
+                }).strict();
                 
                 let form = {
                     'username':this.forms.field.username,
@@ -294,12 +300,17 @@
                 {
                     delete form.username
                 }
+
+                this.forms.bind(this.$refs.userAdmin)
+
+                const result = schema.safeParse(form)                
+
+                if(!result.success)
+                {                                       
+                    return this.forms.check(result.error.flatten().fieldErrors)
+                }
                 
-                const {error,value} = schema.validate(form,{abortEarly:false})
-
-                if(error) return this.forms.check(error.details)
-
-                let formClean = this.forms.done(value);
+                let formClean = this.forms.done(result.data);
 
                 this.load.toggle('modal')
 
@@ -315,7 +326,7 @@
                 }))
                 .catch( Res.errorValidation((error)=>{         
                     
-                    this.forms.checkResponse(error.errors)
+                    this.forms.errorForm=error.errors
                     
                     notification('',__('action_failed'),'warning')
                 }))
