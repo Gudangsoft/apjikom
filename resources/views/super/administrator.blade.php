@@ -33,7 +33,7 @@
                                 <div class="mt-6 grid  grid-cols-1  gap-6 sm:grid-cols-5">
                                     
                                     <div class="sm:col-span-5">
-                                        <label for="username" class="input-label" x-text="__('form.field.username')"></label>
+                                        <label for="username" class="input-label" x-text="__('form.field.username')+' *'"></label>
                                         <div class="mt-2 flex flex-col">
                                             <div class="flex rounded w-full">
                                                 <p class="rounded-l-md flex justify-center items-center text-gray-600 w-10 bg-gray-500/20 outline-1 outline-gray-300 -outline-offset-1">
@@ -54,7 +54,7 @@
                                         </div>
                                     </div>
                                     <div class="sm:col-span-5">
-                                        <label for="name" class="input-label" x-text="__('form.field.name')"></label>
+                                        <label for="name" class="input-label" x-text="__('form.field.name')+' *'"></label>
                                         <div class="mt-2">
                                             <input type="text" x-model="forms.field.name" id="name" class="input">
                                         </div>
