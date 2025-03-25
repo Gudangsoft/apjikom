@@ -72,7 +72,7 @@
                         <!--Navigation-->
                         <div class="flex items-center justify-end gap-x-6 px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg">
                             <button type="button"  @click="cancelCreate" class="button-optional" x-text="__('cancel')"></button>
-                            <button type="submit" class="button-primary">
+                            <button type="submit" :disabled="dialogs.inAction=='update' && getChanged" class="button-primary">
                                 <div x-cloak x-show="load.modal" class="loading loading-sm loading-bars"></div>
                                 <p  x-text="__(dialogs.inAction)"></p>
                             </button>
@@ -192,17 +192,22 @@
     document.addEventListener('alpine:init',()=>{
         Alpine.data('administrator',()=>({
             init(){   
+                this.initVar()
                 this.indexUser(true)
+            },
+            initVar(){
+                this.userEdit = {
+                    id:null,
+                    original:null,
+                    isEditUsername:false
+                }
             },
             userQuery:{
                 search:'',
                 currentPage:1
             },
             users:null,
-            userEdit:{
-                id:null,
-                isEditUsername:false
-            },
+            userEdit:{},
             dialogs:{
                 content:'',
                 inAction:'',
@@ -244,13 +249,13 @@
                 .finally(()=>(fromInit) ? this.load.toggle('init') : this.load.toggle('get'))
             },
             addUser(){
+
+                this.forms.bind(this.$refs.userAdmin)
                                 
                 const schema = z.object({
                     username:z.string().min(3).max(100).refine(..._o.values(cz.alphaDash)),
                     name:z.string().min(2).max(50).refine(..._o.values(cz.fullName))
                 }).strict();
-
-                this.forms.bind(this.$refs.userAdmin)
 
                 const result = schema.safeParse(this.forms.field)
 
@@ -274,17 +279,23 @@
                 }))
                 .catch(Res.errorValidation((error)=>{
 
-                    this.forms.errorForm = error.errors
+                    this.forms.checkResponse(error.errors)
                     
                     notification('',__('action_failed'),'warning')        
                 }))
-                .finally(()=>{
-                        
-                    this.load.toggle('modal')
+                .finally(()=>this.load.toggle('modal'))
+            },
+            getChanged()
+            {
+                let form = this.forms.field
 
-                })
+                let old = _o.pick(this.userEdit.original,_o.keys(form))
+
+                return JSON.stringify(old)==JSON.stringify(form)
             },
             updateUser(){
+
+                this.forms.bind(this.$refs.userAdmin)
 
                 const schema = z.object({
                     username:z.string().min(3).max(100).refine(..._o.values(cz.alphaDash)).optional(),
@@ -301,20 +312,18 @@
                     delete form.username
                 }
 
-                this.forms.bind(this.$refs.userAdmin)
-
                 const result = schema.safeParse(form)                
 
                 if(!result.success)
                 {                                       
                     return this.forms.check(result.error.flatten().fieldErrors)
                 }
-                
-                let formClean = this.forms.done(result.data);
 
+                let formClean = this.forms.done(result.data);
+                
                 this.load.toggle('modal')
 
-                api.patch(`/api/super/admin/${this.userEdit.id}`,form)
+                api.patch(`/api/super/admin/${this.userEdit.id}`,formClean)
                 .then( Res.statusCode(204,()=>{
                     
                     this.cancelCreate() 
@@ -326,15 +335,14 @@
                 }))
                 .catch( Res.errorValidation((error)=>{         
                     
-                    this.forms.errorForm=error.errors
+                    this.forms.checkResponse(error.errors)
                     
                     notification('',__('action_failed'),'warning')
                 }))
                 .finally(()=>this.load.toggle('modal'))
             },
             cancelCreate(){
-                this.userEdit.isEditUsername = false
-                this.userEdit.id= null
+                this.initVar()
                 this.forms.reset()
                 this.$refs.userAdmin.reset()
                 dialog.toggle()
@@ -348,11 +356,11 @@
                     
                     if(available.hasOwnProperty(mode))
                     {
-                        if(data!='')
+                        if(mode=='update' && data!='')
                         {
                             this.userEdit.id = data.id
-                            this.forms.field.name = data.name 
-                            this.forms.field.username = data.username 
+                            this.userEdit.original = _o.pick(data,['username','name'])
+                            this.forms.field = _o.pick(data,['username','name'])
                         }
                         
                         dialog.toggle()

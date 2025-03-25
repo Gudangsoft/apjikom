@@ -156,6 +156,14 @@ window.cz = {
   }
 }
 
+/** Actionable for group */
+
+const Actionable = (actions,key)=>key!==undefined && key.length
+    ? key.forEach(el=>_o.keys(actions).includes(el) && actions[el]()) 
+    : _o.keys(actions).forEach(el=>actions[el]())
+
+window.Actionable = Actionable
+
 /** FORM REQUEST */
 
 class FormsRequest{
@@ -179,6 +187,10 @@ class FormsRequest{
     this.errorForm = _o.mapKeys(err,(v,k,o)=>o[0]=__(`form.field.${k}`))
         
   }
+  checkResponse(err)
+  {    
+    this.errorForm = _o.mapKeys(err,(v,k)=>__(`form.field.${k}`))
+  }
   _inputs(){
     if(this.formRef!=null)
     {
@@ -189,14 +201,18 @@ class FormsRequest{
     if(typeof this._inputs() == 'undefined')return
     this._inputs().map(el=>el.removeAttribute('data-error'))
   }
-  reset(){
-    this._reset_input_error()
-    this.errorForm=null
-    _o.keys(this.field).map(k=>this.field[k]='')
+  reset(key){
+    const actions = {
+      resetInput:()=>this._reset_input_error(),
+      resetError:()=>this.errorForm=null,
+      resetProp:()=>_o.keys(this.field).map(k=>this.field[k]='')
+    }
+    
+    Actionable(actions,key)
+
   }
   done(value){
-    this._reset_input_error()
-    this.errorForm=null
+    this.reset(['resetInput','resetError'])
     let form = new FormData;
     _o.keys(value).forEach(k=>form.append(k,value[k]))
     return form
@@ -209,9 +225,7 @@ window.FormRequest = (args)=>new FormsRequest(args)
 
 class LoadingControl{
   constructor(loading){
-      loading.forEach(el=>{
-          this[el]=false
-      })
+      loading.forEach(el=>this[el]=false)
   }
   toggle(name){
       this[name]=!this[name]

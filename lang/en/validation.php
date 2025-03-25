@@ -191,7 +191,10 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'username'=>'Username',
+        'name'=>'Fullname'
+    ],
     'type_permission'=>':attribute permission is not valid',
     'json_format_permission'=>'json :attribute is not valid',
     'error_create_permission_constraint'=>'Data is already exists',

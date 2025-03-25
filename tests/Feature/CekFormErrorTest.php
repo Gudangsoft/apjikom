@@ -29,4 +29,13 @@ class CekFormErrorTest extends TestCase
 
         $this->assertFalse($validator->passes());
     }
+
+    public function test_error_attribute_form_translation_indonesia()
+    {
+        $this->artisan('app:startup');
+        
+        $this->as_superuser();
+
+        $this->postJson(route('super.admin.store'),[])->assertSee('Nama Lengkap');
+    }
 }
