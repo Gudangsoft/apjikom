@@ -253,8 +253,8 @@
                 this.forms.bind(this.$refs.userAdmin)
                                 
                 const schema = z.object({
-                    username:z.string().min(3).max(100).refine(..._o.values(cz.alphaDash)),
-                    name:z.string().min(2).max(50).refine(..._o.values(cz.fullName))
+                    username:z.string().min(2).max(50).refine(..._o.values(cz.alphaDash)),
+                    name:z.string().min(3).max(100).refine(..._o.values(cz.fullName))
                 }).strict();
 
                 const result = schema.safeParse(this.forms.field)
@@ -298,8 +298,8 @@
                 this.forms.bind(this.$refs.userAdmin)
 
                 const schema = z.object({
-                    username:z.string().min(3).max(100).refine(..._o.values(cz.alphaDash)).optional(),
-                    name:z.string().min(2).max(50).refine(..._o.values(cz.fullName))
+                    username:z.string().min(2).max(50).refine(..._o.values(cz.alphaDash)).optional(),
+                    name:z.string().min(3).max(100).refine(..._o.values(cz.fullName))
                 }).strict();
                 
                 let form = {
