@@ -5,9 +5,9 @@
     <div class="flex items-center justify-center">
         <div class="bg-white rounded-lg outline-1 outline-gray-200 px-3 py-1 flex gap-4">
             <!--Role-->
-            <div x-data="{open:false}" @click.outside="open=false" class="relative z-11">
+            <div x-data="{open:false}" @click.outside="open=false" class="relative">
                 <button @click="open=!open" :class="config.type=='role' && 'bg-gray-100'" class="font-semibold text-gray-600 rounded-lg hover:bg-gray-100 hover:cursor-pointer p-1 px-2">Roles</button>
-                <ul x-cloak x-show="open" class="absolute -left-3 shadow bg-white w-32 my-2 p-2 flex flex-col gap-2 rounded-lg outline-1 outline-gray-200">
+                <ul x-cloak x-show="open" class="absolute -left-3 z-9 shadow bg-white w-32 my-2 p-2 flex flex-col gap-2 rounded-lg outline-1 outline-gray-200">
                     <template x-for="roleUser in roles" :key="roleUser.id">
                         <li @click="makeBy('role',roleUser.name,roleUser.id),open=false" class="hover:bg-gray-100 rounded p-2 text-sm hover:cursor-pointer" x-text="humanize(roleUser.name)"></li>
                     </template>
@@ -15,9 +15,9 @@
             </div>
 
             <!--User-->
-            <div x-data="{open:false}" @click.outside="open=false" class="relative z-11">
+            <div x-data="{open:false}" @click.outside="open=false" class="relative">
                 <button  :class="config.type=='user' && 'bg-gray-100'" @click="open=!open" class="font-semibold text-gray-600 rounded-lg hover:bg-gray-100 hover:cursor-pointer p-1 px-2">Users</button>
-                <ul x-cloak x-show="open" class="absolute -left-3 shadow bg-white w-32 my-2 p-2 flex flex-col gap-2 rounded-lg outline-1 outline-gray-200">
+                <ul x-cloak x-show="open" class="absolute -left-3 z-9 shadow bg-white w-32 my-2 p-2 flex flex-col gap-2 rounded-lg outline-1 outline-gray-200">
                     <template x-for="roleUser in roles" :key="roleUser.id">
                         <li @click="makeBy('user',roleUser.name),open=false" class="hover:bg-gray-100 rounded p-2 text-sm hover:cursor-pointer" x-text="humanize(roleUser.name)"></li>
                     </template>
@@ -25,9 +25,9 @@
             </div>
 
             <!--Ban-->
-            <div x-data="{open:false}" @click.outside="open=false" class="relative z-11">
+            <div x-data="{open:false}" @click.outside="open=false" class="relative">
                 <button :class="config.type=='restrict' && 'bg-red-50'" @click="open=!open" class="font-semibold text-red-400 rounded-lg hover:bg-red-50 hover:cursor-pointer p-1 px-2">Restrict</button>
-                <ul x-cloak x-show="open" class="absolute -left-3 shadow bg-white w-32 my-2 p-2 flex flex-col gap-2 rounded-lg outline-1 outline-gray-200">
+                <ul x-cloak x-show="open" class="absolute -left-3 z-9 shadow bg-white w-32 my-2 p-2 flex flex-col gap-2 rounded-lg outline-1 outline-gray-200">
                     <template x-for="roleUser in roles" :key="roleUser.id">
                         <li @click="makeBy('restrict',roleUser.name),open=false" class="hover:bg-gray-100 rounded p-2 text-sm hover:cursor-pointer" x-text="humanize(roleUser.name)"></li>
                     </template>
@@ -36,7 +36,7 @@
         </div>
     </div>
 
-    <div>
+    <div >
 
         <!--list users-->
         <div x-cloak x-show="picking && (config.type=='user' || config.type=='restrict')" :class="users==null && 'outline-none!'"  class="my-4 outline-1 outline-gray-300 rounded-lg">
@@ -143,7 +143,7 @@
                 </div>
 
                 <!--Empty-state-->
-                <div x-cloak x-show="!load.get && !users?.data.length" class="w-full bg-white p-[10%] py-[40%] md:p-[20%] flex justify-center gap-3">
+                <div x-cloak x-show="!load.get && !users?.data.length" class="w-full rounded-lg bg-white p-[10%] py-[40%] md:p-[20%] flex justify-center gap-3">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-500">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m6 4.125 2.25 2.25m0 0 2.25 2.25M12 13.875l2.25-2.25M12 13.875l-2.25 2.25M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
                     </svg>
