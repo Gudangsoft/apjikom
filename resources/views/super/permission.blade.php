@@ -1,0 +1,462 @@
+<x-themes.basic.dashboard :menu="$menu">
+
+<div x-data="permission">
+    <!--Main navigation-->
+    <div class="flex items-center justify-center">
+        <div class="bg-white rounded-lg outline-1 outline-gray-200 px-3 py-1 flex gap-4">
+            <!--Role-->
+            <div x-data="{open:false}" @click.outside="open=false" class="relative z-11">
+                <button @click="open=!open" :class="config.type=='role' && 'bg-gray-100'" class="font-semibold text-gray-600 rounded-lg hover:bg-gray-100 hover:cursor-pointer p-1 px-2">Roles</button>
+                <ul x-cloak x-show="open" class="absolute -left-3 shadow bg-white w-32 my-2 p-2 flex flex-col gap-2 rounded-lg outline-1 outline-gray-200">
+                    <template x-for="roleUser in roles" :key="roleUser.id">
+                        <li @click="makeBy('role',roleUser.name,roleUser.id),open=false" class="hover:bg-gray-100 rounded p-2 text-sm hover:cursor-pointer" x-text="humanize(roleUser.name)"></li>
+                    </template>
+                </ul>
+            </div>
+
+            <!--User-->
+            <div x-data="{open:false}" @click.outside="open=false" class="relative z-11">
+                <button  :class="config.type=='user' && 'bg-gray-100'" @click="open=!open" class="font-semibold text-gray-600 rounded-lg hover:bg-gray-100 hover:cursor-pointer p-1 px-2">Users</button>
+                <ul x-cloak x-show="open" class="absolute -left-3 shadow bg-white w-32 my-2 p-2 flex flex-col gap-2 rounded-lg outline-1 outline-gray-200">
+                    <template x-for="roleUser in roles" :key="roleUser.id">
+                        <li @click="makeBy('user',roleUser.name),open=false" class="hover:bg-gray-100 rounded p-2 text-sm hover:cursor-pointer" x-text="humanize(roleUser.name)"></li>
+                    </template>
+                </ul>
+            </div>
+
+            <!--Ban-->
+            <div x-data="{open:false}" @click.outside="open=false" class="relative z-11">
+                <button :class="config.type=='restrict' && 'bg-red-50'" @click="open=!open" class="font-semibold text-red-400 rounded-lg hover:bg-red-50 hover:cursor-pointer p-1 px-2">Restrict</button>
+                <ul x-cloak x-show="open" class="absolute -left-3 shadow bg-white w-32 my-2 p-2 flex flex-col gap-2 rounded-lg outline-1 outline-gray-200">
+                    <template x-for="roleUser in roles" :key="roleUser.id">
+                        <li @click="makeBy('restrict',roleUser.name),open=false" class="hover:bg-gray-100 rounded p-2 text-sm hover:cursor-pointer" x-text="humanize(roleUser.name)"></li>
+                    </template>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div>
+
+        <!--list users-->
+        <div x-cloak x-show="picking && (config.type=='user' || config.type=='restrict')" :class="users==null && 'outline-none!'"  class="my-4 outline-1 outline-gray-300 rounded-lg">
+
+            <div class="relative">
+
+                <!--Loading-get-->
+
+                <div x-cloak x-show="load.get">
+                    <x-themes.basic.loading-content></x-themes.basic.loading-content>
+                </div>
+
+                <!--Header-->
+                <div x-cloak x-show="users?.data.length || userQuery.search"  class="bg-gray-100/20 rounded-t-lg p-2 flex flex-col gap-3 sm:flex-row sm:justify-between">
+                    <div class="flex gap-3 order-2 md:order-1">
+                        <input type="text" x-model="userQuery.search" class="input max-w-64">
+                        <button x-show="userQuery.search" @click="clear" class="button-optional" x-text="__('form.clear')"></button>
+                        <button @click.prevent="search" class="button-primary gap-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 text-gray-600">
+                                <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
+                              </svg>
+                            <p  x-text="__('form.search')"></p>
+                        </button>
+                    </div>
+                    <div class="order-1 sm:order-2">
+                        <button @click="cancelPick" class="button-accent-red w-full">Cancel</button>
+                    </div>
+                </div>
+
+                <!--User-->
+                <div x-cloak x-show="users?.data.length" class="bg-white p-6">
+
+                    <!--View mode-->
+                    <div class="flex items-center bg-white justify-between outline-1 outline-gray-300 rounded my-3 py-2 px-1">
+                        <h2 class="px-3 text-gray-600 font-semibold" x-text="humanize(config.name)"></h2>
+                        <div class="flex items-center justify-end gap-x-1">
+                            <p class="text-gray-500 text-sm">View</p>
+                            <div class="flex gap-x-2">
+                                <button @click="switchMode('list')" :class="dataView.mode=='list' && 'text-gray-500  bg-gray-200'" class="text-gray-400 rounded p-1 hover:cursor-pointer hover:bg-gray-200 hover:text-gray-500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z" />
+                                    </svg>
+                                    
+                                </button>
+                                <div class="w-px h-6 bg-gray-300"></div>
+                                <button @click="switchMode('grid')" :class="dataView.mode=='grid' && 'text-gray-500  bg-gray-200'" class="text-gray-400 rounded p-1 hover:cursor-pointer hover:bg-gray-200 hover:text-gray-500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+                                    </svg>
+                                    
+                                </button>
+                            </div>
+                            <div class="mx-3 text-gray-600">
+                                <span x-text="userQuery.perPage"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!--List-->
+                    <div  x-show="dataView.mode=='list'" >
+                        <template x-for="(user,index) in users?.data" :key="index">
+                            <button @click="pickThis(user)" class="flex flex-col my-2 w-full hover:cursor-pointer hover:shadow-sm rounded border-b px-2  border-gray-200 ">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex py-4 gap-2  w-[90%] md:flex-1">
+                                        <svg class="size-6 text-gray-700 min-w-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        </svg>
+                                        
+                                        <div class="flex flex-col items-start">
+                                            <p class="font-bold text-gray-800 h-6 text-start line-clamp-1" x-text="user.name"></p>
+                                            <p class="text-gray-600 text-sm" x-text="truncate(getIdentifier(user),25)"></p>
+                                        </div>
+                                    </div>
+                                    <div class="w-[10%] flex-grow md:flex-1 md:flex md:justify-end">
+                                        <div class="circle"></div>
+                                    </div>
+                                </div>
+                            </button>
+                        </template>
+                    </div>
+
+                    <!--Grid-->
+                    <div x-show="dataView.mode=='grid'"  class="grid grid-cols-1 md:grid-cols-4 md:gap-2">
+                        <template x-for="(user,index) in users?.data" :key="index">
+                            <button @click="pickThis(user)" class="flex flex-col my-2 py-2 w-full hover:cursor-pointer hover:shadow-sm rounded border border-gray-200 ">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center w-[90%] ">
+                                        <svg class="size-6 text-gray-700 min-w-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" >
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        </svg>
+                                        
+                                        <div class="flex flex-col flex-wrap items-start w-full">
+                                            <p class="font-bold  text-gray-800 h-6 text-start line-clamp-1" x-text="user.name"></p>
+                                            <p class="text-gray-600  text-sm " x-text="truncate(getIdentifier(user),25)"></p>
+                                        </div>
+                                    </div>
+                                    <div class="w-[10%] flex-grow ">
+                                        <div class="circle"></div>
+                                    </div>
+                                </div>
+                            </button>
+                        </template>
+                    </div>
+
+                </div>
+
+                <!--Empty-state-->
+                <div x-cloak x-show="!load.get && !users?.data.length" class="w-full bg-white p-[10%] py-[40%] md:p-[20%] flex justify-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-500">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m6 4.125 2.25 2.25m0 0 2.25 2.25M12 13.875l2.25-2.25M12 13.875l-2.25 2.25M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+                    </svg>
+                    <h1 class="text-gray-700 font-normal text-sm md:font-semibold" x-text="__('form.empty')"></h1>
+                </div>
+
+                <!--Footer-->
+                <div x-cloak x-show="users?.data.length">
+
+                    <!--Pagination-->
+                    <div class="bg-gray-100">
+                        <div class="mx-auto max-w-none">
+                            <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
+                                
+                                <nav class="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-3 sm:px-6" aria-label="Pagination">
+                                    <div class="hidden sm:block">
+                                        <p class="text-sm text-gray-700" x-text="__('pagination.nav_show',{from:users?.from,to:users?.to,total:users?.total})"></p>
+                                    </div>
+                                    <div class="flex flex-1 justify-between sm:justify-end">
+                                        <a href="#" x-show="users?.current_page!==1" @click.prevent="prev" class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.previous')"></a>
+                                        <a href="#" x-show="users?.current_page<users?.last_page" @click.prevent="next" class="relative ml-3 inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.next')"></a>
+                                    </div>
+                                </nav>
+                                                            
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    
+    <!--Configuration-->
+    <div x-cloak x-show="config.groupId && config.typeId" class="bg-white rounded-lg outline-1 outline-gray-300">
+
+        <!--Header-->
+        <div class=" p-4 mt-5">
+            <p class="font-semibold text-gray-800">Konfigurasi <span class="bg-indigo-100 mx-2 text-indigo-900 text-sm rounded px-2 py-1" x-text="`${humanize(config.type)} ${humanize(config.name)} ${humanize(config.nameUser)}`"></span></p>
+            
+        </div>
+        
+        <!--List Permission-->
+        <div class="grid p-4 mt-0 my-5 gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 my-4">
+            <template x-for="(actions, group) in permissions" :key="group">
+                <div class="outline-1 outline-gray-200 rounded">
+                    <div class="flex items-center justify-between bg-gray-100 p-2">
+                        <h2 class="" x-text="humanize(group.charAt(0).toUpperCase() + group.slice(1))"></h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 text-gray-600">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM6.75 9.25a.75.75 0 0 0 0 1.5h4.59l-2.1 1.95a.75.75 0 0 0 1.02 1.1l3.5-3.25a.75.75 0 0 0 0-1.1l-3.5-3.25a.75.75 0 1 0-1.02 1.1l2.1 1.95H6.75Z" clip-rule="evenodd" />
+                        </svg>
+                        
+                    </div>
+                    <ul class="m-4 flex flex-col gap-2">
+                        <!-- Loop through actions -->
+                        <template x-for="action in actions" :key="_o.values(action)[0]">
+                            <li class="flex gap-3 items-center ">
+                                <input :id="_o.values(action)[0]" type="checkbox" x-model="config.selected" :value="_o.values(action)[0]">
+                                <label class="hover:cursor-pointer" :for="_o.values(action)[0]">
+                                    <span class="text-sm text-gray-700" x-text="humanize(_o.keys(action)[0])"></span>
+                                </label>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+        
+        <!--Action-->
+        <div class="flex gap-5 p-4 my-4 border-t border-gray-200 justify-end bg-gray-100 p-0">
+            <button @click="cancel" class="button-optional">Cancel</button>
+            <button @click="apply" class="button-primary">Apply</button>
+        </div>
+        
+    </div>
+
+    </div>
+
+</div>
+
+</x-themes.basic.dashboard>
+
+<script>
+    document.addEventListener('alpine:init',()=>{
+        Alpine.data('permission',()=>({
+            init(){
+                this.initVar()
+                this.fetchGroup()
+                this.fetchRole()
+                this.fetchPermission()
+
+                this.$watch('configured',value=>{
+                    if(value.length){
+                        this.config.selected = value
+                    }
+                })
+
+                this.$watch('dataView.limit',value=>{
+                    this.userQuery.perPage = value
+                    this.userQuery.currentPage=1
+                    this.pickUser()
+                })
+            },
+            initVar(key){
+
+                const actions = {
+                    config:()=>{
+                        this.config={
+                            groupId:'',
+                            type:'', //role || user || restrict
+                            typeId:'',
+                            name:'',//admin or peserta
+                            selected:[],
+                            nameUser:'',
+                    }
+                    },
+                    configuredEmpty:()=>this.configured=[],
+                    emptyQuery:()=>{
+                        this.userQuery={
+                            search:'',
+                            currentPage:1,
+                            perPage:10
+                        }
+                    },
+                    emptyUser:()=>this.users=null,
+                    picking:()=>this.picking=false
+                }
+
+                Actionable(actions,key)
+
+            },
+            load:Loader(['get']),
+            userQuery:{},
+            config:{},
+            dataView:{
+                limit:10,
+                mode:'list'
+            },
+            makeBy(type,name,typeId){
+                let available = ['role','user','restrict']
+
+                if(!available.includes(type) || !this.groups.length || !this.roles.length)return
+                this.initVar()
+                this.config.type = type
+                this.config.groupId = this.groups.filter(e=>_o.values(e)?.includes(type))?.[0]?.id ?? ''
+                if(type=='role')
+                {
+                    this.fetchConfig(this.config.groupId,typeId);
+                    this.config.typeId = typeId
+                    this.config.name = name
+                }
+                if(type=='user' || type=='restrict')
+                {
+                    this.config.name = name
+
+                    this.pickUser()
+                    
+                }       
+                                
+            },
+            cancel(){
+                this.initVar()
+            },
+            permissions:[],
+            roles:[],
+            groups:[],
+            configured:[],
+            users:null,
+            apply(){
+
+                let endpoint = `/api/super/permission-${this.config.type}/${this.config.groupId}/${this.config.typeId}`
+
+                if(!this.config.selected.length)return                
+
+                let form = new FormData;
+
+                form.append('value',JSON.stringify(this.config.selected));                
+
+                api.post(endpoint,form)
+                .then(Res.statusCode(201,()=>{
+                    notification('',__('created_success',{name:__('permission')}))
+                }))
+                .finally(()=>this.initVar())
+                
+            }, 
+            fetchRole(){
+                api.get('/api/super/role').then(Res.statusCode(200,res=>this.roles=res.data.data))
+            },
+            fetchConfig(groupId,typeId){
+                api.get(`/api/super/permission/${groupId}/${typeId}`).then(Res.statusCode(200,res=>this.configured=JSON.parse(res.data.data)))
+            },
+            fetchGroup(){
+                api.get('/api/super/group').then(Res.statusCode(200,res=>this.groups=res.data.data))
+            },
+            fetchPermission(){
+                api.get('/api/super/permission')
+                .then(Res.statusCode(200,res=>this.permissions = this.formatedForm(res.data.data)))
+            },
+            formatedForm(data){
+                return data.reduce((acc, perm) => {
+                        const [group, action] = perm.split("@");
+                        
+                        if (!acc[group]) {
+                            acc[group] = [];
+                        }
+                        
+                        acc[group].push({ [action]: perm });
+                        
+                        return acc;
+                    }, {});
+            },
+            humanize(key)
+            {
+                return key
+                .replace(/([a-z])([A-Z])/g, "$1 $2")
+                .replace(/^./, str => str.toUpperCase()); 
+            },
+            prev(){
+                this.userQuery.currentPage--
+                this.pickUser()
+            },
+            next(){
+                this.userQuery.currentPage++
+                this.pickUser()
+            },
+            search(){
+                this.userQuery.currentPage=1
+                this.pickUser()
+            },
+            clear()
+            {
+                this.userQuery.search = ''
+                this.initVar(['emptyUser'])
+                this.pickUser()
+            },
+            getIdentifier(user)
+            {                
+                return this.config.name == 'admin' ? '@'+user.username : user.email
+            },
+            switchMode(mode)
+            {
+                let available = {
+                    'list':{limit:10,mode:'list'},
+                    'grid':{limit:20,mode:'grid'}
+                }
+
+                this.dataView = _o.keys(available).includes(mode) && available[mode] 
+
+            },
+            async pickUser()
+            {
+                if(this.config.name == '') return;
+
+                this.config.name=='admin' && await this.fetchAdmin()
+
+                this.config.name=='peserta' && await this.fetchPeserta()
+
+                this.picking = true
+                
+            },
+            pickThis(user)
+            {
+                this.initVar(['emptyUser','emptyQuery','picking'])
+
+                this.config.typeId = user.id
+
+                this.config.nameUser = user.name
+
+                this.fetchConfig(this.config.groupId,user.id);
+
+            },
+            cancelPick()
+            {
+               this.initVar()
+            },
+            fetchAdmin()
+            {
+                let params = new URLSearchParams()
+
+                params.append('page',this.userQuery.currentPage)
+
+                params.append('per_page',this.userQuery.perPage)
+
+                if(this.userQuery.search!=='')
+                {
+                    params.append('search',this.userQuery.search)
+                }
+
+                this.load.toggle('get')
+                
+                api.useResponse(Res.statusCode(200,(res)=>this.users = res.data))
+                .get(`/api/super/admin?${params}`)
+                .finally(()=>this.load.toggle('get'))
+            },  
+            fetchPeserta()
+            {
+                let params = new URLSearchParams()
+
+                params.append('page',this.userQuery.currentPage)
+
+                this.load.toggle('get')
+
+                if(this.userQuery.search!=='')
+                {
+                    params.append('search',this.userQuery.search)
+                }
+                
+                api.useResponse(Res.statusCode(200,(res)=>this.users = res.data))
+                .get(`/api/peserta?${params}`)
+                .finally(()=>this.load.toggle('get'))
+            }, 
+        }))
+    })
+</script>

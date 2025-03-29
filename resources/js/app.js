@@ -56,6 +56,7 @@ i18next.use(LanguageDetector).init({
         "validation_error":"Check your submitted data again!",
         "created_success":"Data {{name}} has been successfully added to the database.",
         "action_failed":"An error occurred while saving data. Please try again.",
+        "permission":"Permission"
       }
     },
     id:{
@@ -105,6 +106,7 @@ i18next.use(LanguageDetector).init({
         "validation_error":"Periksa isian anda kembali",
         "created_success":"Data {{name}} berhasil ditambahkan ke database.",
         "action_failed":"Terjadi kesalahan saat menyimpan data. Silakan coba lagi.",
+        "permission":"Perizinan"
       }
     }
   }
@@ -233,6 +235,13 @@ class LoadingControl{
 }
 
 window.Loader = (loader)=>new LoadingControl(loader)
+
+/** UTILITY */
+
+window.truncate = (text,length)=>{  
+  if(text==undefined)return '';
+  return text.length > length ? text.substring(0, length) + '...' : text;
+}
 
 /** ALPINE */
 

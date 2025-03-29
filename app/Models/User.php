@@ -38,6 +38,8 @@ class User extends Authenticatable implements ActionablePermission
     protected $hidden = [
         'password',
         'remember_token',
+        'created_at',
+        'updated_at',
     ];
 
     /**

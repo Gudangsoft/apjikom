@@ -30,7 +30,7 @@ class JsonFormatPermission implements ValidationRule
 
         }
 
-        $this->result = json_encode($result);
+        $this->result = json_encode(array_values($result));
 
     }
 

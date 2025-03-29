@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Peserta;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -56,7 +57,7 @@ class SuperUserTest extends TestCase
 
         $this->as_superuser();
 
-        $this->get(route('super.admin.index'))->assertJsonCount(15,'data');
+        $this->get(route('super.admin.index'))->assertJsonCount(10,'data');
     }
 
     public function test_superuser_bisa_update_data_admin()
@@ -93,6 +94,29 @@ class SuperUserTest extends TestCase
         $this->patchJson(route('super.admin.update',$db->id),$admin)->assertStatus(204);
 
         $this->assertDatabaseHas('users',$admin);        
+    }
+
+    public function test_superuser_list_data_role()
+    {
+        $this->as_superuser();
+
+        $this->getJson(route('super.role.index'))->assertJsonCount(2,'data');
+    }
+
+    public function test_superuser_list_data_group_permission()
+    {
+        $this->as_superuser();
+
+        $this->getJson(route('super.group.index'))->assertJsonCount(2,'data');
+    }
+
+    public function test_superuser_bisa_list_peserta_untuk_permission()
+    {
+        $this->as_superuser();
+
+        Peserta::factory(5)->rolePeserta()->create();
+
+        $this->getJson(route('peserta.index'))->assertJsonCount(5,'data');
     }
 
 }

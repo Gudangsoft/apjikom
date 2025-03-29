@@ -3,19 +3,30 @@
 use App\Http\Controllers\Admin\ManageAdminPesertaController;
 use App\Http\Controllers\Admin\ManageSeminarController;
 use App\Http\Controllers\Auth\AuthManagerController;
+use App\Http\Controllers\Share\PesertaController;
+use App\Http\Controllers\Super\GroupPermissionController;
 use App\Http\Controllers\Super\ManageAdminUserController;
+use App\Http\Controllers\Super\ManagePermissionController;
+use App\Http\Controllers\Super\Permission\ByPesertaController;
 use App\Http\Controllers\Super\Permission\ByRoleController;
 use App\Http\Controllers\Super\Permission\ByUserController;
+use App\Http\Controllers\Super\RoleController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+// Route::get('/user', function (Request $request) {
+//     return $request->user();
+// })->middleware('auth:sanctum');
 
 Route::prefix('token')->name('token.')->group(function(){
 
     Route::post('user',[AuthManagerController::class,'createUserToken'])->name('user');
+
+});
+
+Route::middleware(['auth:sanctum'])->group(function(){
+
+    Route::apiResource('peserta',PesertaController::class)->only('index');
 
 });
 
@@ -26,9 +37,26 @@ Route::prefix('super')->name('super.')->group(function(){
         
         Route::apiResource('admin',ManageAdminUserController::class)->only(['index','store','update']);
 
+        Route::get('permission',[ManagePermissionController::class,'index'])->name('permission.index');
+
+        Route::get('permission/{group}/{type}',[ManagePermissionController::class,'show'])
+            ->name('permission.show')
+            ->whereUlid('id')
+            ->whereUlid('type');
+
+        Route::apiResource('role',RoleController::class)->only('index');
+
+        Route::apiResource('group',GroupPermissionController::class)->only('index');
+
         Route::apiResource('permission-role/{group}/{role}',ByRoleController::class)->only(['store']);
 
-        Route::apiResource('permission-user/{group}/{user}',ByUserController::class)->only(['store']);
+        Route::post('permission-user/{group}/{user}',[ByUserController::class,'store'])->name('permission.user');
+        
+        Route::post('permission-peserta/{group}/{peserta}',[ByPesertaController::class,'store'])->name('permission.peserta');
+
+        Route::post('restrict-user/{group}/{user}',[ByUserController::class,'destroy'])->name('restrict.user');
+
+        Route::post('restrict-peserta/{group}/{peserta}',[ByPesertaController::class,'destroy'])->name('restrict.peserta');
 
     });
 

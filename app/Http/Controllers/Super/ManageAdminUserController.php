@@ -26,7 +26,13 @@ class ManageAdminUserController extends SuperController
                 ->orWhere('name','like','%'.$request->search.'%');
         }
 
-        return $query->where('role_id',$adminRole)->latest()->paginate();
+        $limit = request('per_page',10);
+
+        $limit = filter_var($limit, FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1, 'max_range' => 100]
+        ]) ?: 10;
+
+        return $query->where('role_id',$adminRole)->latest()->paginate($limit);
 
     }
 

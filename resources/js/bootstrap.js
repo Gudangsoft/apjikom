@@ -27,6 +27,13 @@ class AxiosWrapper {
                 notification('',error.response.data.message,'alert')
                 return "Unauthorized"
             } 
+
+            if(error.response?.status == 422)
+            {
+                notification('',error.response.data.message,'alert')
+                
+                return "Failed"
+            }
             
             if(error.response?.status < 500){
 

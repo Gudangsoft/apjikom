@@ -323,6 +323,13 @@
                 
                 this.load.toggle('modal')
 
+                api.useResponse((res)=>res,Res.errorValidation((error)=>{         
+                    
+                    this.forms.checkResponse(error.errors)
+                    
+                    notification('',__('action_failed'),'warning')
+                }))
+
                 api.patch(`/api/super/admin/${this.userEdit.id}`,formClean)
                 .then( Res.statusCode(204,()=>{
                     
@@ -332,12 +339,6 @@
                     
                     this.indexUser()
                     
-                }))
-                .catch( Res.errorValidation((error)=>{         
-                    
-                    this.forms.checkResponse(error.errors)
-                    
-                    notification('',__('action_failed'),'warning')
                 }))
                 .finally(()=>this.load.toggle('modal'))
             },

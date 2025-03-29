@@ -6,6 +6,8 @@ use App\Http\Requests\AdminRequest;
 use App\Rules\FullName;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
@@ -35,6 +37,8 @@ class CekFormErrorTest extends TestCase
         $this->artisan('app:startup');
         
         $this->as_superuser();
+
+        App::setLocale('id');
 
         $this->postJson(route('super.admin.store'),[])->assertSee('Nama Lengkap');
     }

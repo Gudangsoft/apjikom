@@ -32,24 +32,6 @@ class PermissionRequest extends FormRequest
         ];
     }
 
-    protected function prepareForValidation()
-    {
-        if($this->route()->getName() === 'super.{role}.store')
-        {
-            $found =  ActionPermission::where([
-                'group_permission_id'=>$this->group->id,
-                'permission_type'=>$this->role->id
-            ])->exists();
-
-            if($found)
-            {
-                throw ValidationException::withMessages([
-                    'permission'=>__('validation.error_create_permission_constraint')
-                ]);
-            }
-        }
-    }
-
     public function validatedWithChanges()
     {
         $validated =  $this->validated(); 

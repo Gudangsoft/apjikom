@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('web_configuration', function (Blueprint $table) {
-            $table->id();
+            $table->ulid('id')->primary();
             $table->string('key');
             $table->text('value');
             $table->timestamps();

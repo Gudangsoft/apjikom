@@ -9,6 +9,7 @@ use App\Http\Controllers\Peserta\LoginController as PesertaLoginController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\LoginController as SuperLoginController;
 use App\Http\Controllers\Super\ManageAdminUserController;
+use App\Http\Controllers\Super\ManagePermissionController;
 
 Route::get('/',[HomepageController::class,'index'])->name('home');
 
@@ -27,6 +28,8 @@ Route::prefix('super')->name('super.')->group(function(){
         Route::get('dashboard',[SuperDashboardController::class,'index'])->name('dashboard');
 
         Route::get('administrator',[ManageAdminUserController::class,'create'])->name('administrator');
+
+        Route::get('permission',[ManagePermissionController::class,'create'])->name('permission');
     });
         
 });

@@ -12,13 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('action_permission', function (Blueprint $table) {
-            $table->id();
+            $table->ulid('id')->primary();
+            $table->boolean('grant')->default(true);
             $table->foreignUlid('group_permission_id');
             $table->foreignUlid('permission_type');
             $table->text('value');
             $table->timestamps();
 
-            $table->unique(['group_permission_id','permission_type']);
+            $table->unique(['group_permission_id','permission_type','grant']);
         });
     }
 
