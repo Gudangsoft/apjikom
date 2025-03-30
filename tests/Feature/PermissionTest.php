@@ -256,4 +256,27 @@ class PermissionTest extends TestCase
 
         $this->assertDatabaseCount('action_permission',1);
     }
+
+    public function test_bug_restrict_saat_sudah_ada_permission_user()
+    {
+        $this->generateData();
+
+        $groupRole = (new GroupPermission())->groupPermissionId('user');
+
+        $adminRole = User::factory()->roleAdmin()->create();
+
+        $data = [
+            'value'=>json_encode(['a'])
+        ];
+
+        /** buat byUser */
+
+        $this->postJson(route('super.permission.user',[$groupRole,$adminRole->id]),$data)->assertCreated();
+
+        /** restrict byUser */
+        
+        $this->postJson(route('super.restrict.user',[$groupRole,$adminRole->id]),$data)->assertCreated();
+
+        dd(ActionPermission::all()->toArray());
+    }
 }

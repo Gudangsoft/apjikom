@@ -6,7 +6,7 @@
         <div class="bg-white rounded-lg outline-1 outline-gray-200 px-3 py-1 flex gap-4">
             <!--Role-->
             <div x-data="{open:false}" @click.outside="open=false" class="relative">
-                <button @click="open=!open" :class="config.type=='role' && 'bg-gray-100'" class="font-semibold text-gray-600 rounded-lg hover:bg-gray-100 hover:cursor-pointer p-1 px-2">Roles</button>
+                <button @click="open=!open" :class="config.action=='role' && 'bg-gray-100'" class="font-semibold text-gray-600 rounded-lg hover:bg-gray-100 hover:cursor-pointer p-1 px-2">Roles</button>
                 <ul x-cloak x-show="open" class="absolute -left-3 z-9 shadow bg-white w-32 my-2 p-2 flex flex-col gap-2 rounded-lg outline-1 outline-gray-200">
                     <template x-for="roleUser in roles" :key="roleUser.id">
                         <li @click="makeBy('role',roleUser.name,roleUser.id),open=false" class="hover:bg-gray-100 rounded p-2 text-sm hover:cursor-pointer" x-text="humanize(roleUser.name)"></li>
@@ -16,7 +16,7 @@
 
             <!--User-->
             <div x-data="{open:false}" @click.outside="open=false" class="relative">
-                <button  :class="config.type=='user' && 'bg-gray-100'" @click="open=!open" class="font-semibold text-gray-600 rounded-lg hover:bg-gray-100 hover:cursor-pointer p-1 px-2">Users</button>
+                <button  :class="config.action=='user' && 'bg-gray-100'" @click="open=!open" class="font-semibold text-gray-600 rounded-lg hover:bg-gray-100 hover:cursor-pointer p-1 px-2">Users</button>
                 <ul x-cloak x-show="open" class="absolute -left-3 z-9 shadow bg-white w-32 my-2 p-2 flex flex-col gap-2 rounded-lg outline-1 outline-gray-200">
                     <template x-for="roleUser in roles" :key="roleUser.id">
                         <li @click="makeBy('user',roleUser.name),open=false" class="hover:bg-gray-100 rounded p-2 text-sm hover:cursor-pointer" x-text="humanize(roleUser.name)"></li>
@@ -26,7 +26,7 @@
 
             <!--Ban-->
             <div x-data="{open:false}" @click.outside="open=false" class="relative">
-                <button :class="config.type=='restrict' && 'bg-red-50'" @click="open=!open" class="font-semibold text-red-400 rounded-lg hover:bg-red-50 hover:cursor-pointer p-1 px-2">Restrict</button>
+                <button :class="config.action=='restrict' && 'bg-red-50'" @click="open=!open" class="font-semibold text-red-400 rounded-lg hover:bg-red-50 hover:cursor-pointer p-1 px-2">Restrict</button>
                 <ul x-cloak x-show="open" class="absolute -left-3 z-9 shadow bg-white w-32 my-2 p-2 flex flex-col gap-2 rounded-lg outline-1 outline-gray-200">
                     <template x-for="roleUser in roles" :key="roleUser.id">
                         <li @click="makeBy('restrict',roleUser.name),open=false" class="hover:bg-gray-100 rounded p-2 text-sm hover:cursor-pointer" x-text="humanize(roleUser.name)"></li>
@@ -180,12 +180,14 @@
     </div>
     
     <!--Configuration-->
-    <div x-cloak x-show="config.groupId && config.typeId" class="bg-white rounded-lg outline-1 outline-gray-300">
+    <div x-cloak x-show="config.groupId && config.typeId" :class="dangerZone() && 'outline-red-600'" class="bg-white rounded-lg outline-1">
 
         <!--Header-->
         <div class=" p-4 mt-5">
-            <p class="font-semibold text-gray-800">Konfigurasi <span class="bg-indigo-100 mx-2 text-indigo-900 text-sm rounded px-2 py-1" x-text="`${humanize(config.type)} ${humanize(config.name)} ${humanize(config.nameUser)}`"></span></p>
-            
+            <p class="font-semibold text-gray-800">
+                <span :class="dangerZone() && 'text-red-600'" x-text="dangerZone() ?__('restriction'):__('configuration')"></span> 
+                <span :class="dangerZone() && 'bg-red-50 text-red-700'"  class="bg-indigo-100 mx-2 text-indigo-900 text-sm rounded px-2 py-1" x-text="`${humanize(config.type)} - ${humanize(config.name)} ${humanize(config.nameUser)}`"></span>
+            </p>  
         </div>
         
         <!--List Permission-->
@@ -231,7 +233,8 @@
 <script>
     document.addEventListener('alpine:init',()=>{
         Alpine.data('permission',()=>({
-            init(){
+            init()
+            {
                 this.initVar()
                 this.fetchGroup()
                 this.fetchRole()
@@ -249,15 +252,17 @@
                     this.pickUser()
                 })
             },
-            initVar(key){
+            initVar(key)
+            {
 
                 const actions = {
                     config:()=>{
                         this.config={
-                            groupId:'',
-                            type:'', //role || user || restrict
-                            typeId:'',
+                            action:'',//role | user | restrict
+                            type:'', //role | user 
                             name:'',//admin or peserta
+                            groupId:'',
+                            typeId:'',
                             selected:[],
                             nameUser:'',
                     }
@@ -277,123 +282,51 @@
                 Actionable(actions,key)
 
             },
-            load:Loader(['get']),
+            permissions:[],
+            roles:[],
+            groups:[],
+            configured:[],
+            users:null,
             userQuery:{},
             config:{},
             dataView:{
                 limit:10,
                 mode:'list'
             },
-            makeBy(type,name,typeId){
+            load:Loader(['get']),
+            makeBy(type,name,typeId)
+            {
+                
                 let available = ['role','user','restrict']
 
                 if(!available.includes(type) || !this.groups.length || !this.roles.length)return
+                
                 this.initVar()
-                this.config.type = type
-                this.config.groupId = this.groups.filter(e=>_o.values(e)?.includes(type))?.[0]?.id ?? ''
+
+                /** set action */
+
+                this.config.action = type
+
+                /** Set type */
+
+                this.config.type = type == 'role' ? 'role' : 'user';
+
+                /**set groupId */
+                
+                this.config.groupId = this.groups.filter(e=>_o.values(e)?.includes(this.config.type))?.[0]?.id ?? ''
+
                 if(type=='role')
                 {
                     this.fetchConfig(this.config.groupId,typeId);
                     this.config.typeId = typeId
                     this.config.name = name
                 }
+
                 if(type=='user' || type=='restrict')
                 {
                     this.config.name = name
-
                     this.pickUser()
-                    
-                }       
-                                
-            },
-            cancel(){
-                this.initVar()
-            },
-            permissions:[],
-            roles:[],
-            groups:[],
-            configured:[],
-            users:null,
-            apply(){
-
-                let endpoint = `/api/super/permission-${this.config.type}/${this.config.groupId}/${this.config.typeId}`
-
-                if(!this.config.selected.length)return                
-
-                let form = new FormData;
-
-                form.append('value',JSON.stringify(this.config.selected));                
-
-                api.post(endpoint,form)
-                .then(Res.statusCode(201,()=>{
-                    notification('',__('created_success',{name:__('permission')}))
-                }))
-                .finally(()=>this.initVar())
-                
-            }, 
-            fetchRole(){
-                api.get('/api/super/role').then(Res.statusCode(200,res=>this.roles=res.data.data))
-            },
-            fetchConfig(groupId,typeId){
-                api.get(`/api/super/permission/${groupId}/${typeId}`).then(Res.statusCode(200,res=>this.configured=JSON.parse(res.data.data)))
-            },
-            fetchGroup(){
-                api.get('/api/super/group').then(Res.statusCode(200,res=>this.groups=res.data.data))
-            },
-            fetchPermission(){
-                api.get('/api/super/permission')
-                .then(Res.statusCode(200,res=>this.permissions = this.formatedForm(res.data.data)))
-            },
-            formatedForm(data){
-                return data.reduce((acc, perm) => {
-                        const [group, action] = perm.split("@");
-                        
-                        if (!acc[group]) {
-                            acc[group] = [];
-                        }
-                        
-                        acc[group].push({ [action]: perm });
-                        
-                        return acc;
-                    }, {});
-            },
-            humanize(key)
-            {
-                return key
-                .replace(/([a-z])([A-Z])/g, "$1 $2")
-                .replace(/^./, str => str.toUpperCase()); 
-            },
-            prev(){
-                this.userQuery.currentPage--
-                this.pickUser()
-            },
-            next(){
-                this.userQuery.currentPage++
-                this.pickUser()
-            },
-            search(){
-                this.userQuery.currentPage=1
-                this.pickUser()
-            },
-            clear()
-            {
-                this.userQuery.search = ''
-                this.initVar(['emptyUser'])
-                this.pickUser()
-            },
-            getIdentifier(user)
-            {                
-                return this.config.name == 'admin' ? '@'+user.username : user.email
-            },
-            switchMode(mode)
-            {
-                let available = {
-                    'list':{limit:10,mode:'list'},
-                    'grid':{limit:20,mode:'grid'}
-                }
-
-                this.dataView = _o.keys(available).includes(mode) && available[mode] 
-
+                }         
             },
             async pickUser()
             {
@@ -420,6 +353,101 @@
             cancelPick()
             {
                this.initVar()
+            },
+            cancel()
+            {
+                this.initVar()
+            },
+            apply()
+            {
+                /** Assembly endpoint */
+
+                let endpoint = `/api/super/`
+
+                let route = {
+                    'role':`permission-role/${this.config.groupId}/${this.config.typeId}`,
+                    'user':{
+                        'admin':`permission-user/${this.config.groupId}/${this.config.typeId}`,
+                        'peserta':`permission-peserta/${this.config.groupId}/${this.config.typeId}`
+                    },
+                    'restrict':{
+                        'admin':`restrict-user/${this.config.groupId}/${this.config.typeId}`,
+                        'peserta':`restrict-peserta/${this.config.groupId}/${this.config.typeId}`
+                    }
+                };
+
+                endpoint += route[this.config.action]?.[this.config.name] ?? route[this.config.action] ?? '';
+
+                if(!this.config.selected.length)return                
+
+                let form = new FormData;
+
+                form.append('value',JSON.stringify(this.config.selected));                
+
+                api.post(endpoint,form)
+                .then(Res.statusCode(201,()=>{
+                    notification('',__('created_success',{name:__('permission')}))
+                }))
+                .finally(()=>this.initVar())
+                
+            }, 
+            formatedForm(data)
+            {
+                return data.reduce((acc, perm) => {
+                        const [group, action] = perm.split("@");
+                        
+                        if (!acc[group]) {
+                            acc[group] = [];
+                        }
+                        
+                        acc[group].push({ [action]: perm });
+                        
+                        return acc;
+                    }, {});
+            },
+            dangerZone(){
+                return this.config.action == 'restrict'
+            },
+            humanize(key)
+            {
+                return key
+                .replace(/([a-z])([A-Z])/g, "$1 $2")
+                .replace(/^./, str => str.toUpperCase()); 
+            },
+            prev()
+            {
+                this.userQuery.currentPage--
+                this.pickUser()
+            },
+            next()
+            {
+                this.userQuery.currentPage++
+                this.pickUser()
+            },
+            search()
+            {
+                this.userQuery.currentPage=1
+                this.pickUser()
+            },
+            clear()
+            {
+                this.userQuery.search = ''
+                this.initVar(['emptyUser'])
+                this.pickUser()
+            },
+            getIdentifier(user)
+            {                
+                return this.config.name == 'admin' ? '@'+user.username : user.email
+            },
+            switchMode(mode)
+            {
+                let available = {
+                    'list':{limit:10,mode:'list'},
+                    'grid':{limit:20,mode:'grid'}
+                }
+
+                this.dataView = _o.keys(available).includes(mode) && available[mode] 
+
             },
             fetchAdmin()
             {
@@ -457,6 +485,30 @@
                 .get(`/api/peserta?${params}`)
                 .finally(()=>this.load.toggle('get'))
             }, 
+            fetchRole()
+            {
+                api.get('/api/super/role').then(Res.statusCode(200,res=>this.roles=res.data.data))
+            },
+            fetchConfig(groupId,typeId)
+            {
+                let endpoint = `/api/super/permission/${groupId}/${typeId}`
+
+                if(this.config.action == 'restrict')
+                {
+                    endpoint+='?deny'
+                }                
+
+                api.get(endpoint).then(Res.statusCode(200,res=>this.configured=JSON.parse(res.data.data)))
+            },
+            fetchGroup()
+            {
+                api.get('/api/super/group').then(Res.statusCode(200,res=>this.groups=res.data.data))
+            },
+            fetchPermission()
+            {
+                api.get('/api/super/permission')
+                .then(Res.statusCode(200,res=>this.permissions = this.formatedForm(res.data.data)))
+            }
         }))
     })
 </script>

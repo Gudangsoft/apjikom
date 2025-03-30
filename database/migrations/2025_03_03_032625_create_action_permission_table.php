@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('value');
             $table->timestamps();
 
-            $table->unique(['group_permission_id','permission_type','grant']);
+            $table->unique(['group_permission_id','permission_type','grant'],'unique_permission');
         });
     }
 

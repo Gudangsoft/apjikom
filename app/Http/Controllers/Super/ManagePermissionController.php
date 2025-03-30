@@ -15,7 +15,7 @@ class ManagePermissionController extends SuperController
 
     public function index()
     {
-        $sample = ['admin@add','admin@create','admin@delete','user@list','user@delete','admin@index'];
+        // $sample = ['admin@add','admin@create','admin@delete','user@list','user@delete','admin@index'];
 
         $real = Action::list();
 
@@ -24,10 +24,17 @@ class ManagePermissionController extends SuperController
 
     public function show($group,$type)
     {
-        $permission = ActionPermission::where('group_permission_id',$group)
-                            ->where('permission_type',$type)
-                            ->first();
+        $permission = ActionPermission::query()
+                            ->where('group_permission_id',$group)
+                            ->where('permission_type',$type);
 
-        return $permission ? response()->json(['data'=>$permission['value']]) : response()->noContent(204);
+        if(request()->has('deny'))
+        {
+            $permission->where('grant',false);
+        }
+
+        $result = $permission->first();
+
+        return $result ? response()->json(['data'=>$result['value']]) : response()->noContent(204);
     }
 }
