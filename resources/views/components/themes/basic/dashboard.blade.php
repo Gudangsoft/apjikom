@@ -109,7 +109,7 @@
             </div>
             
             <main>
-                <div class="xl:pl-72 bg-gray-100">
+                <div class="lg:pl-72 bg-gray-100">
                     <div class="p-2">
                         <div data-content="placeholder" message="Main area">
                             <div class="relative p-2 min-h-[672px] overflow-hidden">

@@ -191,6 +191,9 @@
 <script>
     document.addEventListener('alpine:init',()=>{
         Alpine.data('administrator',()=>({
+            routes:{
+                "super.admin":"/api/super/admin"
+            },
             init(){   
                 this.initVar()
                 this.indexUser(true)
@@ -245,7 +248,7 @@
                 }
                 
                 api.useResponse(Res.statusCode(200,(res)=>this.users = res.data))
-                .get(`/api/super/admin?${params}`)
+                .get(`${this.routes['super.admin']}?${params}`)
                 .finally(()=>(fromInit) ? this.load.toggle('init') : this.load.toggle('get'))
             },
             addUser(){
@@ -268,7 +271,7 @@
 
                 this.load.toggle('modal')
                 
-                api.post('/api/super/admin',form)
+                api.post(this.routes['super.admin'],form)
                 .then(Res.statusCode(201,()=>{
 
                     this.cancelCreate()
@@ -330,7 +333,7 @@
                     notification('',__('action_failed'),'warning')
                 }))
 
-                api.patch(`/api/super/admin/${this.userEdit.id}`,formClean)
+                api.patch(`${this.routes['super.admin']}/${this.userEdit.id}`,formClean)
                 .then( Res.statusCode(204,()=>{
                     
                     this.cancelCreate() 

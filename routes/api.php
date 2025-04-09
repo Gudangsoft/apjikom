@@ -70,7 +70,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
     
     Route::middleware(['auth:sanctum','admin'])->group(function(){
 
-        Route::apiResource('seminar',ManageSeminarController::class);
+        // Route::apiResource('seminar',ManageSeminarController::class);
 
         Route::apiResource('peserta',ManageAdminPesertaController::class)->only(['store']);
 
@@ -82,7 +82,3 @@ Route::get('unauthenticated',function(){
     return response(['message'=>__('auth.failed')],401);
 
 })->name('unauthenticated');
-
-Route::put('sample',function(){
-    dd(request()->all());
-});

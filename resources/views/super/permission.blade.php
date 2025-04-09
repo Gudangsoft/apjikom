@@ -321,6 +321,15 @@
 <script>
     document.addEventListener('alpine:init',()=>{
         Alpine.data('permission',()=>({
+            routes:{
+                "super.admin":"/api/super/admin",
+                "super.role":"/api/super/role",
+                "super.permission":"/api/super/permission",
+                "super.permission.all":"/api/super/permission-lists",
+                "super.permission.reset":"/api/super/permission-reset",
+                "super.group":"/api/super/group",
+                "peserta":"/api/peserta"
+            },
             async init()
             {
                 this.initial=true
@@ -395,71 +404,63 @@
                 return config
             },
             detailPermission(permission)
-            {                
-                let result = {}    
+            {                  
+
+                const { group_permission_id, permission_type } = permission;                
+
+                const conditions = [
+                    {
+                        check:permission.permission_role && permission.grant,
+                        action: 'role',
+                        type: 'role',
+                        name: 'role',
+                        nameUser:permission.permission_role?.name
+                    },
+                    {
+                        check:permission.permission_user && permission.grant,
+                        action: 'user',
+                        type: 'user',
+                        name: 'admin',
+                        nameUser:permission.permission_user?.name
+                    },
+                    {
+                        check:permission.permission_peserta && permission.grant,
+                        action: 'user',
+                        type: 'peserta',
+                        name: 'peserta',
+                        nameUser:permission.permission_peserta?.name
+                    },
+                    {
+                        check:permission.permission_user && !permission.grant,
+                        action: 'restrict',
+                        type: 'user',
+                        name: 'admin',
+                        nameUser:permission.permission_user?.name
+                    },
+                    {
+                        check:permission.permission_peserta && !permission.grant,
+                        action: 'restrict',
+                        type: 'peserta',
+                        name: 'peserta',
+                        nameUser:permission.permission_peserta?.name
+                    }
+                ]
                                 
-                if(permission.permission_role && permission.grant)
-                {                    
-                    result =this.setConfig(
-                        'role',
-                        'role',
-                        'role',
-                        permission.group_permission_id,
-                        permission.permission_type,
-                        this.humanize(permission.permission_role.name)
-                    )
-                }
+                    for(let c of conditions)
+                    {
+                        if(c.check){                            
+                            return this.setConfig(
+                                c.action,
+                                c.type,
+                                c.name,
+                                group_permission_id,
+                                permission_type,
+                                this.humanize(c.nameUser)
+                            )
+                        }
+                    }
 
-                if(permission.permission_user && permission.grant)
-                {
-                    
-                    result=this.setConfig(
-                        'user',
-                        'user',
-                        'admin',
-                        permission.group_permission_id,
-                        permission.permission_type,
-                        this.humanize(permission.permission_user.name)
-                    )
-                }
-
-                if(permission.permission_peserta && permission.grant)
-                {
-                    result =this.setConfig(
-                        'user',
-                        'peserta',
-                        'peserta',
-                        permission.group_permission_id,
-                        permission.permission_type,
-                        this.humanize(permission.permission_peserta.name)
-                    )
-                }
-
-                if(permission.permission_user && !permission.grant)
-                {
-                    result = this.setConfig(
-                        'restrict',
-                        'user',
-                        'admin',
-                        permission.group_permission_id,
-                        permission.permission_type,
-                        this.humanize(permission.permission_user.name)
-                    )
-                }
-
-                if(permission.permission_peserta && !permission.grant)
-                {
-                    result = this.setConfig(
-                        'restrict',
-                        'peserta',
-                        'peserta',
-                        permission.group_permission_id,
-                        permission.permission_type,
-                        this.humanize(permission.permission_peserta.name)
-                    )
-                }
-                
-                return result
+                    return {}
                 
             },
             initial:true,
@@ -540,10 +541,7 @@
                 
                 this.cancel()
 
-                this.showLists = false
-
-                // console.log(permission);
-                
+                this.showLists = false                
 
                 /** set action */
 
@@ -709,7 +707,7 @@
                 this.load.toggle('get')
                 
                 api.useResponse(Res.statusCode(200,(res)=>this.users = res.data))
-                .get(`/api/super/admin?${params}`)
+                .get(`${this.routes['super.admin']}?${params}`)
                 .finally(()=>this.load.toggle('get'))
             },  
             fetchPeserta()
@@ -726,16 +724,16 @@
                 }
                 
                 api.useResponse(Res.statusCode(200,(res)=>this.users = res.data))
-                .get(`/api/peserta?${params}`)
+                .get(`${this.routes['peserta']}?${params}`)
                 .finally(()=>this.load.toggle('get'))
             }, 
             fetchRole()
             {
-                api.get('/api/super/role').then(Res.statusCode(200,res=>this.roles=res.data.data))
+                api.get(this.routes['super.role']).then(Res.statusCode(200,res=>this.roles=res.data.data))
             },
             fetchConfig(groupId,typeId)
             {
-                let endpoint = `/api/super/permission/${groupId}/${typeId}`
+                let endpoint = `${this.routes['super.permission']}/${groupId}/${typeId}`
 
                 if(this.config.action == 'restrict')
                 {
@@ -752,11 +750,11 @@
             },
             fetchGroup()
             {
-                api.get('/api/super/group').then(Res.statusCode(200,res=>this.groups=res.data.data))
+                api.get(this.routes['super.group']).then(Res.statusCode(200,res=>this.groups=res.data.data))
             },
             fetchPermission()
             {
-                api.get('/api/super/permission')
+                api.get(this.routes['super.permission'])
                 .then(Res.statusCode(200,res=>this.permissions = this.formatedForm(res.data.data)))
             },
             fetchSavedPermission(init=true)
@@ -765,7 +763,7 @@
                     this.savedPermissionQuery.currentPage=1
                 }
 
-                let url = '/api/super/permission-lists'
+                let url = this.routes['super.permission.all']
 
                 let action  = new URLSearchParams()
 
@@ -794,7 +792,7 @@
             resetPermission()
             {
                 let id = this.resetId
-                api.delete(`/api/super/permission-reset/${id}`)
+                api.delete(`${this.routes['super.permission.reset']}/${id}`)
                 .then(Res.statusCode(204,()=>{
                    notification('',__('deleted_success'))
                    this.initVar()

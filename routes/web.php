@@ -19,7 +19,7 @@ Route::prefix('super')->name('super.')->group(function(){
 
         return redirect(route('super.dashboard'));
 
-    });
+    })->name('root');
 
     Route::resource('login',SuperLoginController::class)->only(['index','store']);
     
@@ -40,7 +40,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         return redirect(route('admin.dashboard'));
 
-    });
+    })->name('root');
 
     Route::resource('login',LoginController::class)->only(['index','store']);
 
@@ -61,8 +61,3 @@ Route::post('logout',[LogoutController::class,'store'])->name('logout');
 
 Route::resource('login',PesertaLoginController::class)->only(['index','store']);
 
-Route::get('sample',function(){
-
-    return view('samples.index');
-
-});

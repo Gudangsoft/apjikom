@@ -24,7 +24,7 @@ class ManagePermissionController extends SuperController
         if($query=='roles')
         {
             $data = $model->where('group_permission_id','=',$group->groupPermissionId('role'))
-            ->latest()
+                ->latest()
                 ->paginate($limit);
             
             return response()->json(compact('data'));
@@ -73,11 +73,10 @@ class ManagePermissionController extends SuperController
 
     public function index()
     {
-        // $sample = ['admin@add','admin@create','admin@delete','user@list','user@delete','admin@index'];
 
-        $real = Action::list();
+        $action = Action::list();
 
-        return response()->json(["data"=>$real]);
+        return response()->json(["data"=>$action]);
     }
 
     public function show($group,$type)
@@ -90,7 +89,7 @@ class ManagePermissionController extends SuperController
 
         $result = $permission->first()?->makeVisible(['id']);
 
-        return $result ? response()->json(['data'=>['value'=>$result['value'],'id'=>$result['id']]]) : response()->noContent(204);
+        return $result ? response()->json(['data'=>['value'=>$result['value'],'id'=>$result['id']]]) : response()->noContent();
     }
 
     public function destroy(ActionPermission $permission)
