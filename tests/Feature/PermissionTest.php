@@ -99,6 +99,43 @@ class PermissionTest extends TestCase
         $this->as_superuser();
     }
 
+    public function test_filter_list_action_permission()
+    {
+        $this->generateData();
+
+        $roleGroup = (new GroupPermission())->typePermission('role');
+
+        $userGroup = (new GroupPermission())->typePermission('user');
+        
+        $adminRole = User::factory()->roleAdmin()->create();
+
+        $pesertaRole = Peserta::factory()->rolePeserta()->create();
+
+        $permission =new ActionPermission();
+
+        $data = json_encode(['a']);
+
+        $permission->createPermission($roleGroup,$adminRole,$data);
+
+        $permission->createPermission($userGroup,$adminRole,$data);
+
+        $permission->createPermission($userGroup,$adminRole,$data,false);
+
+        $permission->createPermission($userGroup,$pesertaRole,$data);
+
+        $permission->createPermission($userGroup,$pesertaRole,$data,false);
+
+        $this->getJson(route('super.permission.all'))->assertJsonCount(5,'data.data');
+
+        $this->getJson(route('super.permission.all').'?action=')->assertJsonCount(5,'data.data');
+
+        $this->getJson(route('super.permission.all').'?action=roles')->assertJsonCount(1,'data.data');
+
+        $this->getJson(route('super.permission.all').'?action=users')->assertJsonCount(2,'data.data');
+
+        $this->getJson(route('super.permission.all').'?action=restrict')->assertJsonCount(2,'data.data');
+    }
+
     public function test_membuat_restrict_byUser_dari_endpoint()
     {
         $this->generateData();
@@ -277,6 +314,35 @@ class PermissionTest extends TestCase
         
         $this->postJson(route('super.restrict.user',[$groupRole,$adminRole->id]),$data)->assertCreated();
 
-        dd(ActionPermission::all()->toArray());
+        $this->assertDatabaseCount('action_permission',2);
+    }
+
+    public function test_reset_permission()
+    {
+        $this->generateData();
+
+        $jsonData = json_encode(['a',['b'=>'f'],'c']);
+
+        $data = [
+            'value'=>$jsonData
+        ];
+
+        $groupRole = (New GroupPermission())->typePermission('role');
+
+        $adminRole = (new Role())->typeRole('admin')->getId();
+
+        /** permission byRole */
+
+        $this->postJson(route('super.{role}.store',[$groupRole,$adminRole]),$data)->assertCreated();
+
+        $this->assertDatabaseHas('action_permission',['value'=>json_encode(['a','c'])]);
+
+        $permission= ActionPermission::first();
+
+        /** Delete permission */
+
+        $this->deleteJson(route('super.permission.destroy',[Str::ulid()]))->assertStatus(404);
+
+        $this->deleteJson(route('super.permission.destroy',[$permission->id]))->assertStatus(204);
     }
 }

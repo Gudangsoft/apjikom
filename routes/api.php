@@ -37,7 +37,11 @@ Route::prefix('super')->name('super.')->group(function(){
         
         Route::apiResource('admin',ManageAdminUserController::class)->only(['index','store','update']);
 
+        Route::get('permission-lists',[ManagePermissionController::class,'all'])->name('permission.all');
+
         Route::get('permission',[ManagePermissionController::class,'index'])->name('permission.index');
+
+        Route::delete('permission-reset/{permission}',[ManagePermissionController::class,'destroy'])->name('permission.destroy');
 
         Route::get('permission/{group}/{type}',[ManagePermissionController::class,'show'])
             ->name('permission.show')

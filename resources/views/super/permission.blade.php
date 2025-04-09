@@ -13,7 +13,7 @@
                     </template>
                 </ul>
             </div>
-
+            
             <!--User-->
             <div x-data="{open:false}" @click.outside="open=false" class="relative">
                 <button  :class="config.action=='user' && 'bg-gray-100'" @click="open=!open" class="font-semibold text-gray-600 rounded-lg hover:bg-gray-100 hover:cursor-pointer p-1 px-2">Users</button>
@@ -23,7 +23,7 @@
                     </template>
                 </ul>
             </div>
-
+            
             <!--Ban-->
             <div x-data="{open:false}" @click.outside="open=false" class="relative">
                 <button :class="config.action=='restrict' && 'bg-red-50'" @click="open=!open" class="font-semibold text-red-400 rounded-lg hover:bg-red-50 hover:cursor-pointer p-1 px-2">Restrict</button>
@@ -35,20 +35,101 @@
             </div>
         </div>
     </div>
-
+    
+    <!--List Permission-->
+    <div x-cloak x-show="showLists">
+        
+        <!--Loading-savedPermission-init-->
+        
+        <div x-cloak x-show="load.savedPermission && initial">
+            <x-themes.basic.loading-page></x-themes.basic.loading-page>
+        </div>
+        
+        <!--Content-->
+        <div x-cloak x-show="!initial" class="p-4 my-6 rounded bg-white outline-1 outline-gray-300 relative">
+            
+            <!--Loading-savedPermission-->
+            
+            <div x-cloak x-show="load.savedPermission && !initial">
+                <x-themes.basic.loading-content></x-themes.basic.loading-content>
+            </div>
+            
+            <!--Filter navigation-->
+            <div class="flex items-end justify-end">
+                <select @change="fetchSavedPermission" x-model="actionFilter" class="text-gray-600 hover:cursor-pointer text-sm border-gray-200 rounded mb-3">
+                    <option>All</option>
+                    <option>Roles</option>
+                    <option>Users</option>
+                    <option>Restrict</option>
+                </select>
+            </div>
+            
+            <!--List-->
+            <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-6 gap-2 my-4">
+                <template x-for="permission in savedPermission?.data">
+                    <div :class="detailPermission(permission)['action']=='restrict' && 'outline-red-300'" class="outline-1 outline-gray-300 rounded"> 
+                        <button @click="shortcutTo(detailPermission(permission))" class="hover:cursor-pointer p-2 w-full">
+                            <div class="flex gap-2">
+                                <p :class="detailPermission(permission)['action']=='restrict' && 'text-red-400'" class="font-semibold text-gray-600" x-text="humanize(detailPermission(permission)['action'])"></p>
+                                <span x-cloak x-show="detailPermission(permission)['type']!='role'">
+                                    <p class="text-sm bg-indigo-100 text-indigo-900 rounded-full px-2" x-text="detailPermission(permission)['type']=='user' ? 'admin' : detailPermission(permission)['type']"></p>
+                                </span>
+                            </div>
+                            <p class="text-gray-800 py-2 text-start truncate" x-text="detailPermission(permission)['nameUser']"></p>
+                        </button>
+                    </div> 
+                </template>
+            </div>
+            
+            <!--Empty-state-->
+            <div x-cloak x-show="!load.savedPermission && !savedPermission?.data.length" class="w-full rounded-lg bg-white p-[10%] py-[40%] md:p-[20%] flex justify-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-500">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m6 4.125 2.25 2.25m0 0 2.25 2.25M12 13.875l2.25-2.25M12 13.875l-2.25 2.25M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+                </svg>
+                <h1 class="text-gray-700 font-normal text-sm md:font-semibold" x-text="__('form.empty')"></h1>
+            </div>
+            
+            <!--Footer-->
+            <div x-cloak x-show="savedPermission?.data.length">
+                
+                <!--Pagination-list-->
+                <div class="bg-gray-100">
+                    <div class="mx-auto max-w-none">
+                        <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
+                            
+                            <nav class="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-3 sm:px-6" aria-label="Pagination">
+                                <div class="hidden sm:block">
+                                    <p class="text-sm text-gray-700" x-text="__('pagination.nav_show',{from:savedPermission?.from,to:savedPermission?.to,total:savedPermission?.total})"></p>
+                                </div>
+                                <div class="flex flex-1 justify-between sm:justify-end">
+                                    <a href="#" x-show="savedPermission?.current_page!==1" @click.prevent="prev('savedPermission')" class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.previous')"></a>
+                                    <a href="#" x-show="savedPermission?.current_page<savedPermission?.last_page" @click.prevent="next('savedPermission')" class="relative ml-3 inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.next')"></a>
+                                </div>
+                            </nav>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+        
+    </div>
+    
+    <!--list users-->
     <div >
-
-        <!--list users-->
+        
         <div x-cloak x-show="picking && (config.type=='user' || config.type=='restrict')" :class="users==null && 'outline-none!'"  class="my-4 outline-1 outline-gray-300 rounded-lg">
-
+            
             <div class="relative">
-
+                
                 <!--Loading-get-->
-
+                
                 <div x-cloak x-show="load.get">
                     <x-themes.basic.loading-content></x-themes.basic.loading-content>
                 </div>
-
+                
                 <!--Header-->
                 <div x-cloak x-show="users?.data.length || userQuery.search"  class="bg-gray-100/20 rounded-t-lg p-2 flex flex-col gap-3 sm:flex-row sm:justify-between">
                     <div class="flex gap-3 order-2 md:order-1">
@@ -57,7 +138,7 @@
                         <button @click.prevent="search" class="button-primary gap-x-2">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 text-gray-600">
                                 <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
-                              </svg>
+                            </svg>
                             <p  x-text="__('form.search')"></p>
                         </button>
                     </div>
@@ -65,10 +146,10 @@
                         <button @click="cancelPick" class="button-accent-red w-full">Cancel</button>
                     </div>
                 </div>
-
+                
                 <!--User-->
                 <div x-cloak x-show="users?.data.length" class="bg-white p-6">
-
+                    
                     <!--View mode-->
                     <div class="flex items-center bg-white justify-between outline-1 outline-gray-300 rounded my-3 py-2 px-1">
                         <h2 class="px-3 text-gray-600 font-semibold" x-text="humanize(config.name)"></h2>
@@ -116,7 +197,7 @@
                             </button>
                         </template>
                     </div>
-
+                    
                     <!--Grid-->
                     <div x-show="dataView.mode=='grid'"  class="grid grid-cols-1 md:grid-cols-4 md:gap-2">
                         <template x-for="(user,index) in users?.data" :key="index">
@@ -139,9 +220,9 @@
                             </button>
                         </template>
                     </div>
-
+                    
                 </div>
-
+                
                 <!--Empty-state-->
                 <div x-cloak x-show="!load.get && !users?.data.length" class="w-full rounded-lg bg-white p-[10%] py-[40%] md:p-[20%] flex justify-center gap-3">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-500">
@@ -149,11 +230,11 @@
                     </svg>
                     <h1 class="text-gray-700 font-normal text-sm md:font-semibold" x-text="__('form.empty')"></h1>
                 </div>
-
+                
                 <!--Footer-->
                 <div x-cloak x-show="users?.data.length">
-
-                    <!--Pagination-->
+                    
+                    <!--Pagination-user-->
                     <div class="bg-gray-100">
                         <div class="mx-auto max-w-none">
                             <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
@@ -163,31 +244,40 @@
                                         <p class="text-sm text-gray-700" x-text="__('pagination.nav_show',{from:users?.from,to:users?.to,total:users?.total})"></p>
                                     </div>
                                     <div class="flex flex-1 justify-between sm:justify-end">
-                                        <a href="#" x-show="users?.current_page!==1" @click.prevent="prev" class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.previous')"></a>
-                                        <a href="#" x-show="users?.current_page<users?.last_page" @click.prevent="next" class="relative ml-3 inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.next')"></a>
+                                        <a href="#" x-show="users?.current_page!==1" @click.prevent="prev('user')" class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.previous')"></a>
+                                        <a href="#" x-show="users?.current_page<users?.last_page" @click.prevent="next('user')" class="relative ml-3 inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.next')"></a>
                                     </div>
                                 </nav>
-                                                            
+                                
                             </div>
                         </div>
                     </div>
-
+                    
                 </div>
             </div>
-
+            
         </div>
-
+        
     </div>
     
     <!--Configuration-->
-    <div x-cloak x-show="config.groupId && config.typeId" :class="dangerZone() && 'outline-red-600'" class="bg-white rounded-lg outline-1">
-
+    <div x-cloak x-show="config.groupId && config.typeId" :class="dangerZone() && 'outline-red-600'" class="bg-white rounded-lg outline-gray-300 outline-1 relative">
+        
+        <!--Loading-configuration-->
+        
+        <div x-cloak x-show="load.configuration">
+            <x-themes.basic.loading-content></x-themes.basic.loading-content>
+        </div>
+        
         <!--Header-->
-        <div class=" p-4 mt-5">
+        <div class="flex flex-col md:flex-row justify-between p-4 mt-5">
             <p class="font-semibold text-gray-800">
                 <span :class="dangerZone() && 'text-red-600'" x-text="dangerZone() ?__('restriction'):__('configuration')"></span> 
-                <span :class="dangerZone() && 'bg-red-50 text-red-700'"  class="bg-indigo-100 mx-2 text-indigo-900 text-sm rounded px-2 py-1" x-text="`${humanize(config.type)} - ${humanize(config.name)} ${humanize(config.nameUser)}`"></span>
+                <span :class="dangerZone() && 'bg-red-50 text-red-700'"  class="bg-indigo-100 mx-2 text-indigo-900 text-sm rounded px-2 py-1" x-text="`${humanize(config.name)} - ${humanize(config.nameUser)}`"></span>
             </p>  
+            <div x-cloak x-show="resetId" class="my-2 flex justify-end">
+                <button @click="resetPermission" class="button-accent-red">Reset</button>
+            </div>
         </div>
         
         <!--List Permission-->
@@ -223,9 +313,7 @@
         </div>
         
     </div>
-
-    </div>
-
+    
 </div>
 
 </x-themes.basic.dashboard>
@@ -233,13 +321,15 @@
 <script>
     document.addEventListener('alpine:init',()=>{
         Alpine.data('permission',()=>({
-            init()
+            async init()
             {
+                this.initial=true
                 this.initVar()
+                await this.fetchSavedPermission()
                 this.fetchGroup()
                 this.fetchRole()
-                this.fetchPermission()
-
+                this.fetchPermission()                
+                
                 this.$watch('configured',value=>{
                     if(value.length){
                         this.config.selected = value
@@ -268,6 +358,7 @@
                     }
                     },
                     configuredEmpty:()=>this.configured=[],
+                    resetId:()=>this.resetId=null,
                     emptyQuery:()=>{
                         this.userQuery={
                             search:'',
@@ -276,12 +367,102 @@
                         }
                     },
                     emptyUser:()=>this.users=null,
-                    picking:()=>this.picking=false
+                    picking:()=>this.picking=false,
+                    emptyLists:()=>this.savedPermission = null,
+                    emptyQueryLists:()=>{
+                        this.savedPermissionQuery = {
+                            currentPage:1,
+                            perPage:20
+                        }
+                    },
+                    showListing:()=>this.showLists=true
                 }
 
                 Actionable(actions,key)
 
             },
+            setConfig(action,type,name,groupId,typeId,nameUser)
+            {
+                let config = {}
+
+                config['action']=action
+                config['type']=type
+                config['name']=name
+                config['groupId']=groupId
+                config['typeId']=typeId
+                config['nameUser']=nameUser
+
+                return config
+            },
+            detailPermission(permission)
+            {                
+                let result = {}    
+                                
+                if(permission.permission_role && permission.grant)
+                {                    
+                    result =this.setConfig(
+                        'role',
+                        'role',
+                        'role',
+                        permission.group_permission_id,
+                        permission.permission_type,
+                        this.humanize(permission.permission_role.name)
+                    )
+                }
+
+                if(permission.permission_user && permission.grant)
+                {
+                    
+                    result=this.setConfig(
+                        'user',
+                        'user',
+                        'admin',
+                        permission.group_permission_id,
+                        permission.permission_type,
+                        this.humanize(permission.permission_user.name)
+                    )
+                }
+
+                if(permission.permission_peserta && permission.grant)
+                {
+                    result =this.setConfig(
+                        'user',
+                        'peserta',
+                        'peserta',
+                        permission.group_permission_id,
+                        permission.permission_type,
+                        this.humanize(permission.permission_peserta.name)
+                    )
+                }
+
+                if(permission.permission_user && !permission.grant)
+                {
+                    result = this.setConfig(
+                        'restrict',
+                        'user',
+                        'admin',
+                        permission.group_permission_id,
+                        permission.permission_type,
+                        this.humanize(permission.permission_user.name)
+                    )
+                }
+
+                if(permission.permission_peserta && !permission.grant)
+                {
+                    result = this.setConfig(
+                        'restrict',
+                        'peserta',
+                        'peserta',
+                        permission.group_permission_id,
+                        permission.permission_type,
+                        this.humanize(permission.permission_peserta.name)
+                    )
+                }
+                
+                return result
+                
+            },
+            initial:true,
             permissions:[],
             roles:[],
             groups:[],
@@ -289,19 +470,22 @@
             users:null,
             userQuery:{},
             config:{},
+            savedPermission:null,
+            actionFilter:'All',
             dataView:{
                 limit:10,
                 mode:'list'
             },
-            load:Loader(['get']),
+            load:Loader(['get','savedPermission','configuration']),
             makeBy(type,name,typeId)
             {
-                
                 let available = ['role','user','restrict']
 
                 if(!available.includes(type) || !this.groups.length || !this.roles.length)return
                 
-                this.initVar()
+                this.cancel()
+
+                this.showLists = false
 
                 /** set action */
 
@@ -319,7 +503,8 @@
                 {
                     this.fetchConfig(this.config.groupId,typeId);
                     this.config.typeId = typeId
-                    this.config.name = name
+                    this.config.name = 'role'
+                    this.config.nameUser = name
                 }
 
                 if(type=='user' || type=='restrict')
@@ -350,16 +535,53 @@
                 this.fetchConfig(this.config.groupId,user.id);
 
             },
+            shortcutTo(permission)
+            {
+                
+                this.cancel()
+
+                this.showLists = false
+
+                // console.log(permission);
+                
+
+                /** set action */
+
+                this.config.action = permission.action
+
+                /** Set type */
+
+                this.config.type = permission.type
+
+                /**set groupId */
+                
+                this.config.groupId = permission.groupId
+
+                /**set typeId */
+                
+                this.config.typeId = permission.typeId
+
+                /** Set name */
+
+                this.config.name = permission.name
+
+                /** Set nameUser */
+
+                this.config.nameUser = permission.nameUser                
+
+                this.fetchConfig(permission.groupId,permission.typeId)
+                
+            },
             cancelPick()
             {
-               this.initVar()
+                this.cancel()
             },
             cancel()
             {
-                this.initVar()
+                this.initVar(['config','configuredEmpty','resetId','emptyQuery','emptyUser','picking','showListing'])
             },
             apply()
-            {
+            {                
                 /** Assembly endpoint */
 
                 let endpoint = `/api/super/`
@@ -387,6 +609,7 @@
                 api.post(endpoint,form)
                 .then(Res.statusCode(201,()=>{
                     notification('',__('created_success',{name:__('permission')}))
+                    this.fetchSavedPermission()
                 }))
                 .finally(()=>this.initVar())
                 
@@ -405,7 +628,8 @@
                         return acc;
                     }, {});
             },
-            dangerZone(){
+            dangerZone()
+            {
                 return this.config.action == 'restrict'
             },
             humanize(key)
@@ -414,15 +638,35 @@
                 .replace(/([a-z])([A-Z])/g, "$1 $2")
                 .replace(/^./, str => str.toUpperCase()); 
             },
-            prev()
+            prev(target)
             {
-                this.userQuery.currentPage--
-                this.pickUser()
+                if(target == 'savedPermission')
+                {
+                    this.savedPermissionQuery.currentPage--
+                    this.fetchSavedPermission(false)
+                }
+
+                if(target=='user')
+                {
+                    this.userQuery.currentPage--
+                    this.pickUser()
+                }
             },
-            next()
+            next(target)
             {
-                this.userQuery.currentPage++
-                this.pickUser()
+                if(target == 'savedPermission')
+                {
+                    this.savedPermissionQuery.currentPage++
+                    this.fetchSavedPermission(false)
+                }
+
+
+                if(target=='user')
+                {
+
+                    this.userQuery.currentPage++
+                    this.pickUser()
+                }
             },
             search()
             {
@@ -496,9 +740,15 @@
                 if(this.config.action == 'restrict')
                 {
                     endpoint+='?deny'
-                }                
+                }   
+                
+                this.load.toggle('configuration')
 
-                api.get(endpoint).then(Res.statusCode(200,res=>this.configured=JSON.parse(res.data.data)))
+                api.get(endpoint).then(Res.statusCode(200,res=>{
+                    this.configured=JSON.parse(res.data.data.value)
+                    this.resetId = res.data.data.id
+                }))
+                .finally(()=>this.load.toggle('configuration'))
             },
             fetchGroup()
             {
@@ -508,6 +758,48 @@
             {
                 api.get('/api/super/permission')
                 .then(Res.statusCode(200,res=>this.permissions = this.formatedForm(res.data.data)))
+            },
+            fetchSavedPermission(init=true)
+            {
+                if(init){
+                    this.savedPermissionQuery.currentPage=1
+                }
+
+                let url = '/api/super/permission-lists'
+
+                let action  = new URLSearchParams()
+
+                action.append('page',this.savedPermissionQuery.currentPage)
+
+                action.append('per_page',this.savedPermissionQuery.perPage)
+
+                if(this.actionFilter!=='All')
+                {
+                   action.append('action',this.actionFilter.toLocaleLowerCase()) 
+                }
+
+                let queryString = action.toString();
+
+                let finalUrl = queryString ? `${url}?${queryString}` : url;
+
+                this.load.toggle('savedPermission')
+
+                api.get(finalUrl)
+                .then(Res.statusCode(200,res=>this.savedPermission = res.data.data))
+                .finally(()=>{
+                    this.load.toggle('savedPermission')
+                    this.initial = false;
+                })
+            },
+            resetPermission()
+            {
+                let id = this.resetId
+                api.delete(`/api/super/permission-reset/${id}`)
+                .then(Res.statusCode(204,()=>{
+                   notification('',__('deleted_success'))
+                   this.initVar()
+                   this.fetchSavedPermission()
+                }))
             }
         }))
     })

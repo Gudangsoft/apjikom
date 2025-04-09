@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Utils\ActionablePermission;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class ActionPermission extends Model
 {
@@ -40,5 +41,24 @@ class ActionPermission extends Model
         return $this->where('grant',false);
     }
 
+    public function group()
+    {
+        return $this->belongsTo(GroupPermission::class,'group_permission_id');
+    }
+
+    public function permissionUser()
+    {
+        return $this->belongsTo(User::class,'permission_type');
+    }
+
+    public function permissionRole()
+    {
+        return $this->belongsTo(Role::class,'permission_type');
+    }
+    
+    public function permissionPeserta()
+    {
+        return $this->belongsTo(Peserta::class,'permission_type');
+    }
 
 }
