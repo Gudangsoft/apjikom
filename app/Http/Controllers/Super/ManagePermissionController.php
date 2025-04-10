@@ -3,67 +3,33 @@
 namespace App\Http\Controllers\Super;
 
 use App\Facades\Action;
-use App\Models\ActionPermission;
-use App\Models\GroupPermission;
+use App\Models\ActionPermission;;
 use Illuminate\Http\Request;
 
 class ManagePermissionController extends SuperController
 {
-    public function all(Request $request,GroupPermission $group)
+    public function all(Request $request)
     {
-        $query = $this->foundQuery($request);
-
-        $model = ActionPermission::with(['permissionRole:id,name','permissionUser:id,name','permissionPeserta:id,name']);
-
-        $limit = request('per_page',10);
-
-        $limit = filter_var($limit, FILTER_VALIDATE_INT, [
-            'options' => ['min_range' => 1, 'max_range' => 100]
-        ]) ?: 10;
-
-        if($query=='roles')
-        {
-            $data = $model->where('group_permission_id','=',$group->groupPermissionId('role'))
-                ->latest()
-                ->paginate($limit);
-            
-            return response()->json(compact('data'));
-        }
-
-        if($query=='users')
-        {
-            $data = $model->where('grant','!=',false)
-                ->where('group_permission_id','=',$group->groupPermissionId('user'))
-                ->latest()
-                ->paginate($limit);
-
-                return response()->json(compact('data'));
-
-        }
-
-        if($query=='restrict')
-        {
-            $data = $model->where('grant','!=',true)
-            ->where('group_permission_id','=',$group->groupPermissionId('user'))
-            ->latest()
-            ->paginate($limit);
-
-            return response()->json(compact('data'));
-        }
-
-        $data = $model->latest()->paginate($limit);
-
-        return response()->json(compact('data'));
-
-    }
-
-    protected function foundQuery(Request $request): ?string
-    {
-
-        $found = $request->query('action');
+        $validActions = ['roles', 'users', 'restrict'];
         
-        return ($found && in_array($found,['roles','users','restrict'])) ? $found : null;
-
+        $action = $request->query('action');
+        
+        $data = ActionPermission::with([
+                'permissionRole:id,name',
+                'permissionUser:id,name',
+                'permissionPeserta:id,name',
+            ])
+            ->when(in_array($action, $validActions), function ($query) use ($action) {
+                return match($action) {
+                    'roles' => $query->rolePermission(),
+                    'users' => $query->userPermission(),
+                    'restrict' => $query->restrictPermission(),
+                };
+            })
+            ->latest()
+            ->paginate($request->limitPage());
+        
+        return response()->json(compact('data'));        
     }
 
     public function create()
@@ -73,23 +39,20 @@ class ManagePermissionController extends SuperController
 
     public function index()
     {
-
-        $action = Action::list();
-
-        return response()->json(["data"=>$action]);
+        return response()->json(["data"=>Action::list()]);
     }
 
     public function show($group,$type)
     {
         $permission = ActionPermission::query()
-                            ->where('group_permission_id',$group)
-                            ->where('permission_type',$type);
-
-        $permission->where('grant',!request()->has('deny'));
+                        ->where('group_permission_id',$group)
+                        ->where('permission_type',$type)
+                        ->where('grant',!request()->has('deny'));
 
         $result = $permission->first()?->makeVisible(['id']);
 
-        return $result ? response()->json(['data'=>['value'=>$result['value'],'id'=>$result['id']]]) : response()->noContent();
+        return $result ? response()->json(['data'=>['value'=>$result['value'],'id'=>$result['id']]]) 
+                        : response()->noContent();
     }
 
     public function destroy(ActionPermission $permission)

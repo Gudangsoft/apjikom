@@ -7,6 +7,7 @@ use App\Utils\LoginRedirector;
 use App\Utils\MenuBuilder;
 use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
@@ -41,6 +42,16 @@ class AppServiceProvider extends ServiceProvider
 
             return LoginRedirector::to();
             
+        });
+
+        Request::macro('limitPage',function(){
+            $limit = request('per_page',10);
+
+            $limit = filter_var($limit, FILTER_VALIDATE_INT, [
+                'options' => ['min_range' => 1, 'max_range' => 1000]
+            ]) ?: 10;
+
+            return $limit;
         });
     }
 }

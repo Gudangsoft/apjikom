@@ -57,27 +57,27 @@
             <!--Filter navigation-->
             <div class="flex items-end justify-end">
                 <select @change="fetchSavedPermission" x-model="actionFilter" class="text-gray-600 hover:cursor-pointer text-sm border-gray-200 rounded mb-3">
-                    <option>All</option>
-                    <option>Roles</option>
-                    <option>Users</option>
-                    <option>Restrict</option>
+                    <option value="all" x-text="__('all')"></option>
+                    <option value="roles">Roles</option>
+                    <option value="users">Users</option>
+                    <option value="restrict">Restrict</option>
                 </select>
             </div>
             
             <!--List-->
             <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-6 gap-2 my-4">
-                <template x-for="permission in savedPermission?.data">
-                    <div :class="detailPermission(permission)['action']=='restrict' && 'outline-red-300'" class="outline-1 outline-gray-300 rounded"> 
-                        <button @click="shortcutTo(detailPermission(permission))" class="hover:cursor-pointer p-2 w-full">
+                <template x-for="permission in readablePermission">
+                    <div :class="permission['action']=='restrict' && 'outline-red-300'" class="outline-1 outline-gray-300 rounded">
+                        <button @click="shortcutTo(permission)" class="hover:cursor-pointer p-2 w-full">
                             <div class="flex gap-2">
-                                <p :class="detailPermission(permission)['action']=='restrict' && 'text-red-400'" class="font-semibold text-gray-600" x-text="humanize(detailPermission(permission)['action'])"></p>
-                                <span x-cloak x-show="detailPermission(permission)['type']!='role'">
-                                    <p class="text-sm bg-indigo-100 text-indigo-900 rounded-full px-2" x-text="detailPermission(permission)['type']=='user' ? 'admin' : detailPermission(permission)['type']"></p>
+                                <p :class="permission['action']=='restrict' && 'text-red-400'" class="font-semibold text-gray-600" x-text="humanize(permission['action'])"></p>
+                                <span x-cloak x-show="permission['type']!='role'">
+                                    <p class="text-sm bg-indigo-100 text-indigo-900 rounded-full px-2" x-text="permission['name']"></p>
                                 </span>
                             </div>
-                            <p class="text-gray-800 py-2 text-start truncate" x-text="detailPermission(permission)['nameUser']"></p>
+                            <p class="text-gray-800 py-2 text-start truncate" x-text="permission['nameUser']"></p>
                         </button>
-                    </div> 
+                    </div>
                 </template>
             </div>
             
@@ -377,7 +377,10 @@
                     },
                     emptyUser:()=>this.users=null,
                     picking:()=>this.picking=false,
-                    emptyLists:()=>this.savedPermission = null,
+                    emptyLists:()=>{
+                        this.savedPermission = null
+                        this.readablePermission= []
+                    },
                     emptyQueryLists:()=>{
                         this.savedPermissionQuery = {
                             currentPage:1,
@@ -403,66 +406,51 @@
 
                 return config
             },
-            detailPermission(permission)
-            {                  
+            util:{
+                action(permission){
+                    if (!permission.grant) return 'restrict';
+                    if (permission.permission_role) return 'role';
+                    return 'user'
+                },
+                type(permission){
+                    return permission.permission_role ? 'role' : 'user';
+                },
+                name(permission){
+                    if(permission.permission_role) return 'role';
+                    if(permission.permission_user) return 'admin';
+                    if(permission.permission_peserta) return 'peserta';
+                },
+                nameUser(permission)
+                {
+                    let available = ['permission_role','permission_user','permission_peserta']
 
-                const { group_permission_id, permission_type } = permission;                
-
-                const conditions = [
+                    for(let x of available)
                     {
-                        check:permission.permission_role && permission.grant,
-                        action: 'role',
-                        type: 'role',
-                        name: 'role',
-                        nameUser:permission.permission_role?.name
-                    },
-                    {
-                        check:permission.permission_user && permission.grant,
-                        action: 'user',
-                        type: 'user',
-                        name: 'admin',
-                        nameUser:permission.permission_user?.name
-                    },
-                    {
-                        check:permission.permission_peserta && permission.grant,
-                        action: 'user',
-                        type: 'peserta',
-                        name: 'peserta',
-                        nameUser:permission.permission_peserta?.name
-                    },
-                    {
-                        check:permission.permission_user && !permission.grant,
-                        action: 'restrict',
-                        type: 'user',
-                        name: 'admin',
-                        nameUser:permission.permission_user?.name
-                    },
-                    {
-                        check:permission.permission_peserta && !permission.grant,
-                        action: 'restrict',
-                        type: 'peserta',
-                        name: 'peserta',
-                        nameUser:permission.permission_peserta?.name
+                        if(permission[x]){return permission[x]['name']}                 
                     }
-                ]
-                                
-                    for(let c of conditions)
-                    {
-                        if(c.check){                            
-                            return this.setConfig(
-                                c.action,
-                                c.type,
-                                c.name,
-                                group_permission_id,
-                                permission_type,
-                                this.humanize(c.nameUser)
-                            )
-                        }
-                    }
-
-                    return {}
-                
+                }
             },
+            makeReadablePermision(permission)
+            {
+                let result =[]
+
+                if(permission.length)
+                {
+                    for(data of permission)
+                    {
+                       result.push(this.setConfig(
+                        this.util.action(data),
+                        this.util.type(data),
+                        this.util.name(data),
+                        data.group_permission_id,
+                        data.permission_type,
+                        this.humanize(this.util.nameUser(data))
+                       ))
+                    }    
+                }
+
+                this.readablePermission = result
+            },  
             initial:true,
             permissions:[],
             roles:[],
@@ -472,7 +460,8 @@
             userQuery:{},
             config:{},
             savedPermission:null,
-            actionFilter:'All',
+            readablePermission:[],
+            actionFilter:'all',
             dataView:{
                 limit:10,
                 mode:'list'
@@ -579,7 +568,7 @@
                 this.initVar(['config','configuredEmpty','resetId','emptyQuery','emptyUser','picking','showListing'])
             },
             apply()
-            {                
+            { 
                 /** Assembly endpoint */
 
                 let endpoint = `/api/super/`
@@ -771,7 +760,7 @@
 
                 action.append('per_page',this.savedPermissionQuery.perPage)
 
-                if(this.actionFilter!=='All')
+                if(this.actionFilter!=='all')
                 {
                    action.append('action',this.actionFilter.toLocaleLowerCase()) 
                 }
@@ -783,7 +772,11 @@
                 this.load.toggle('savedPermission')
 
                 api.get(finalUrl)
-                .then(Res.statusCode(200,res=>this.savedPermission = res.data.data))
+                .then(Res.statusCode(200,res=>{
+                    this.savedPermission = res.data.data
+                    this.makeReadablePermision(res.data.data.data)
+                    
+                }))
                 .finally(()=>{
                     this.load.toggle('savedPermission')
                     this.initial = false;

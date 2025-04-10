@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Utils\ActionablePermission;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class ActionPermission extends Model
 {
@@ -36,11 +35,6 @@ class ActionPermission extends Model
 
     }
 
-    public function restrictUser()
-    {
-        return $this->where('grant',false);
-    }
-
     public function group()
     {
         return $this->belongsTo(GroupPermission::class,'group_permission_id');
@@ -59,6 +53,30 @@ class ActionPermission extends Model
     public function permissionPeserta()
     {
         return $this->belongsTo(Peserta::class,'permission_type');
+    }
+
+    public function scopeRolePermission($query)
+    {
+        $groupId = (new GroupPermission())->groupPermissionId('role');
+
+        return $query->where('group_permission_id',$groupId);
+    }
+
+    public function scopeUserPermission($query)
+    {
+        $groupId = (new GroupPermission())->groupPermissionId('user');
+
+        return $query->where('grant',true)
+                ->where('group_permission_id',$groupId);
+    }
+
+    public function scopeRestrictPermission($query)
+    {
+        $groupId = (new GroupPermission())->groupPermissionId('user');
+
+        return $query->where('grant',false)
+                ->where('group_permission_id',$groupId);
+        
     }
 
 }

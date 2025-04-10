@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Super;
 
 use App\Http\Requests\AdminRequest;
 use App\Http\Requests\SearchRequest;
-use App\Models\Role;
 use App\Models\User;
 
 class ManageAdminUserController extends SuperController
@@ -14,26 +13,14 @@ class ManageAdminUserController extends SuperController
         return view('super.administrator')->with('menu',$this->menu());
     }
     
-    public function index(SearchRequest $request)
+    public function index(SearchRequest $request,User $user)
     {
-        $adminRole = (new Role())->roleId('admin');
-
-        $query = User::query();
-
-        if($request->search)
-        {
-            $query->where('username','like','%'.$request->search.'%')
-                ->orWhere('name','like','%'.$request->search.'%');
-        }
-
-        $limit = request('per_page',10);
-
-        $limit = filter_var($limit, FILTER_VALIDATE_INT, [
-            'options' => ['min_range' => 1, 'max_range' => 100]
-        ]) ?: 10;
-
-        return $query->where('role_id',$adminRole)->latest()->paginate($limit);
-
+        $data = $user->query()
+            ->roleAdmin()
+            ->when($request->filled('search'),fn($q)=>$q->search($request->search))
+            ->latest()
+            ->paginate($request->limitPage());
+        return response()->json($data);
     }
 
     public function store(AdminRequest $request,User $user)
@@ -42,7 +29,6 @@ class ManageAdminUserController extends SuperController
        {
            return response()->noContent(201);
        }
-
     }
     
     public function update(User $admin,AdminRequest $request)

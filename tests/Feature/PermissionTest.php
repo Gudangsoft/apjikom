@@ -82,7 +82,7 @@ class PermissionTest extends TestCase
 
         $this->assertDatabaseCount('action_permission',3);
 
-        $this->assertCount(1,$permission->restrictUser()->get());
+        $this->assertCount(1,$permission->restrictPermission()->get());
 
     }
 
@@ -158,7 +158,7 @@ class PermissionTest extends TestCase
 
         $this->postJson(route('super.restrict.peserta',[$group,$peserta->id]),$data)->assertCreated();
 
-        $this->assertCount(2,(new ActionPermission)->restrictUser()->get());
+        $this->assertCount(2,(new ActionPermission)->restrictPermission()->get());
 
     }
 

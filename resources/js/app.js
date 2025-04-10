@@ -30,6 +30,7 @@ i18next.use(LanguageDetector).init({
         "update":"Update",
         "delete":"Delete",
         "cancel":"Cancel",
+        "all":"All",
         form:{
           field:{
             "username":"Username",
@@ -73,6 +74,7 @@ i18next.use(LanguageDetector).init({
         "update":"Perbarui",
         "delete":"Hapus",
         "cancel":"Batal",
+        "all":"Semua",
         form:{
           field:{
             "username":"Username",

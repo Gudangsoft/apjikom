@@ -71,7 +71,6 @@ class User extends Authenticatable implements ActionablePermission
 
     public function createdDefaultAdmin(AdminRequest $request): User
     {
-
         $data = $request->validated();
 
         $data['role_id']=(new Role)->roleId('admin');
@@ -84,5 +83,18 @@ class User extends Authenticatable implements ActionablePermission
     public function getId()
     {
         return $this->id;
+    }
+
+    public function scopeRoleAdmin($query)
+    {
+        $adminId = (new Role())->roleId('admin');
+
+        return $query->where('role_id',$adminId);
+    }
+
+    public function scopeSearch($query,$key)
+    {
+        return $query->where('username','like','%'.$key.'%')
+                ->orWhere('name','like','%'.$key.'%');
     }
 }
