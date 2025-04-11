@@ -35,6 +35,14 @@ class AuthManagerController extends Controller
 
     }
 
+    public function admin(LoginUserRequest $request)
+    {
+        if(Auth::attempt($request->validated()))
+        {
+            return $request->user();
+        }
+    }
+
     public function logout(Request $request)
     {
         Auth::logout();

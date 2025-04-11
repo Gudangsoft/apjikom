@@ -2,19 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Auth\AuthManagerController;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 
 class LogoutController extends Controller
 {
-    public function store(Request $request)
+    public function store(Request $request,AuthManagerController $auth)
     {
-        Auth::logout();
-
-        $request->session()->invalidate();
-
-        $request->session()->regenerateToken();
+        $auth->logout($request);
 
         return redirect()->back();
 

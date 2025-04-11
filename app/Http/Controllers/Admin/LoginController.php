@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginUserRequest;
 use Illuminate\Http\Request;
@@ -19,19 +20,18 @@ class LoginController extends Controller
         return view('admin.login.index',['action'=>route('admin.login.store')]);
     }
 
-    public function store(LoginUserRequest $request)
+    public function store(LoginUserRequest $request,AuthManagerController $auth)
     {
-        if (Auth::attempt($request->validated())) {
-
+        if ($auth->admin($request)) 
+        {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('admin.dashboard'));
+            return redirect(route('admin.dashboard'));
         }
 
-        return back()->withErrors(
+        $error = ['message' => __('auth.failed')];
 
-            ['alert' => __('auth.failed')]
+        return back()->withErrors($error)->onlyInput('username');
 
-        )->onlyInput('username');
     }
 }

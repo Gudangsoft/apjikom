@@ -15,9 +15,14 @@ class AksesAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if($request->user()->hasRole('superuser'))
+        {
+            return $next($request);
+        }
+
         if(!$request->user()->hasRole('admin')){
 
-            abort(403);
+            abort(404);
             
         }
 

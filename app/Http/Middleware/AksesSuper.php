@@ -18,7 +18,7 @@ class AksesSuper
     {
         if(!$request->user()->hasRole('superuser')){
 
-            abort('403');
+            abort('404');
         }
 
         return $next($request);
