@@ -25,31 +25,35 @@ class AxiosWrapper {
             if(error.response?.status == 401)
             {
                 notification('',error.response.data.message,'alert')
-                return "Unauthorized"
             } 
 
             if(error.response?.status == 422)
             {
+
                 notification('',error.response.data.message,'alert')
                 
-                return "Failed"
+                return Promise.reject(error.response)      
+            }
+
+            if(error.response?.status == 429)
+            {   
+                let retry_after = ''
+
+                if(error.response?.data.retry_after)
+                {
+                    retry_after = error.response?.data.retry_after
+                }  
+
+                notification('Info',__('form.too_many_request')+' '+retry_after,'warning')  
+                
+                return       
             }
             
             if(error.response?.status < 500){
-
+                
                 return Promise.reject(error)      
             }
-
         }
-    }
-    useResponse(response,error){
-
-        this.tempInterceptorId = this.instance.interceptors.response.use(
-            response || ((res)=>res),
-            error || ((error)=>Promise.reject(error))
-        );
-        
-        return this;
     }
     
     request(method, url, data, config = {}) {        
@@ -74,7 +78,6 @@ class AxiosWrapper {
             this.tempInterceptorId = undefined;
         }
     }
-
 }
 
 const api = new AxiosWrapper();
@@ -89,12 +92,11 @@ const response = {
         return response
       },
     errorValidation:(callback)=>(error)=> {
-        
+
         if(error.status==422 && typeof callback == 'function')
         {
-            callback(error.response.data)
+            callback(error.data)
         }
-        return error
     }
 }
 

@@ -1,15 +1,13 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Auth;
 
-use App\Http\Requests\AdminRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
 
-class AuthenticationTest extends TestCase
+class TokenUserTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -17,7 +15,7 @@ class AuthenticationTest extends TestCase
     {
         parent::setUp();
 
-        $this->artisan('app:startup');
+        $this->seed();
     }
 
     public function test_login_user_dengan_api()
@@ -39,4 +37,5 @@ class AuthenticationTest extends TestCase
         $this->postJson(route('token.user',$doesntExist))->assertStatus(401);
 
     }
+
 }

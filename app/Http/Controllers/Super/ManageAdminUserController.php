@@ -6,7 +6,7 @@ use App\Http\Requests\AdminRequest;
 use App\Http\Requests\SearchRequest;
 use App\Models\User;
 
-class ManageAdminUserController extends SuperController
+class ManageAdminUserController extends SuperRoot
 {
     public function create()
     {

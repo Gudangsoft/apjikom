@@ -17,7 +17,7 @@ class LoginController extends Controller
             return redirect(route('admin.dashboard'));
         }
 
-        return view('admin.login.index',['action'=>route('admin.login.store')]);
+        return view('admin.login',['action'=>route('admin.login.store')]);
     }
 
     public function store(LoginUserRequest $request,AuthManagerController $auth)

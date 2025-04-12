@@ -695,8 +695,8 @@
 
                 this.load.toggle('get')
                 
-                api.useResponse(Res.statusCode(200,(res)=>this.users = res.data))
-                .get(`${this.routes['super.admin']}?${params}`)
+                api.get(`${this.routes['super.admin']}?${params}`)
+                .then(Res.statusCode(200,(res)=>this.users=res.data))
                 .finally(()=>this.load.toggle('get'))
             },  
             fetchPeserta()
@@ -712,8 +712,8 @@
                     params.append('search',this.userQuery.search)
                 }
                 
-                api.useResponse(Res.statusCode(200,(res)=>this.users = res.data))
-                .get(`${this.routes['peserta']}?${params}`)
+                api.get(`${this.routes['peserta']}?${params}`)
+                .then(Res.statusCode(200,(res)=>this.users=res.data))
                 .finally(()=>this.load.toggle('get'))
             }, 
             fetchRole()

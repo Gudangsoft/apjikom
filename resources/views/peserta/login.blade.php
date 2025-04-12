@@ -8,13 +8,14 @@
                     <h2 class="mt-8 text-2xl/9 font-bold tracking-tight text-gray-900">Masuk ke sistem dengan Akun</h2>
                     <p class="mt-2 text-sm/6 text-gray-500">
                         Tidak punya akun ?
-                        <a href="#" class="font-semibold text-indigo-600 hover:text-indigo-500">Daftar Sekarang</a>
+                        <a href="{{route('peserta.register')}}" class="font-semibold text-indigo-600 hover:text-indigo-500">Daftar Sekarang</a>
                     </p>
                 </div>
                 
                 <div class="mt-10">
                     <div>
-                        <form action="#" method="POST" class="space-y-6">
+                        <form action="{{route('peserta.login.store')}}" method="POST" class="space-y-6">
+                            @csrf
                             <div>
                                 <label for="email" class="block text-sm/6 font-medium text-gray-900">Email</label>
                                 <div class="mt-2">

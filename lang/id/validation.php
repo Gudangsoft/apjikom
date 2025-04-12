@@ -173,4 +173,6 @@ return [
     'json_format_permission'=>'json :attribute tidak valid',
     'error_create_permission_constraint'=>'Data sudah tersedia',
     'full_name'=>'Data :attribute hanya huruf dan spasi yang diperbolehkan',
+    'captcha'=>'Captcha tidak valid',
+    'too_many_request'=>'Terlalu banyak permintaan, coba lagi dengan jeda waktu'
 ];

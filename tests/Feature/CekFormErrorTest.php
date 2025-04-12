@@ -2,12 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Http\Requests\AdminRequest;
+use App\Models\User;
 use App\Rules\FullName;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
@@ -17,7 +16,7 @@ class CekFormErrorTest extends TestCase
 
     public function test_login_superuser_dengan_username_sembarangan(): void
     {
-        $this->artisan('app:startup');
+        $this->seed();
 
         $this->post(route('super.login.store'),[
             "username"=>"super",
@@ -34,7 +33,9 @@ class CekFormErrorTest extends TestCase
 
     public function test_error_attribute_form_translation_indonesia()
     {
-        $this->artisan('app:startup');
+        $this->seed();
+
+        User::factory()->super()->create();
         
         $this->as_superuser();
 

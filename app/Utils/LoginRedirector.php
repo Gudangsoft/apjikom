@@ -32,6 +32,6 @@ class LoginRedirector{
 
         }
 
-        return route('login.index');
+        return route('peserta.login.index');
     }
 }

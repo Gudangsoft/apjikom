@@ -17,7 +17,7 @@ class LoginController extends Controller
             return redirect(route('super.dashboard'));
         }
 
-        return view('super.login.index',['action'=>route('super.login.store')]);
+        return view('super.login',['action'=>route('super.login.store')]);
     }
 
     public function store(LoginUserRequest $request,AuthManagerController $auth)

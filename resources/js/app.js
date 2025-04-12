@@ -31,19 +31,30 @@ i18next.use(LanguageDetector).init({
         "delete":"Delete",
         "cancel":"Cancel",
         "all":"All",
+        "repeat":"Repeat",
         form:{
           field:{
             "username":"Username",
             "name":"Full Name",
+            "email":"Email",
+            "password":"Password",
+            "captcha":"Captcha",
+            "password_confirmation":"Password Confirmation"
           },
           "empty":"Opps!! data not found",
           "search":"Search",
           "clear":"Clear",
+          "too_many_request":"Too many request, please try again later",
+          "sign_in":"Sign in"
         },
         pagination:{
           "previous":"Previous",
           "next":"Next",
           "nav_show":"Showing {{from}} to {{to}} of {{total}} results.",
+        },
+        register:{
+          "title":"Create your account now!",
+          "subtitle":"Already has account ?"
         },
         profile:{
           "_":"Profile",
@@ -60,7 +71,9 @@ i18next.use(LanguageDetector).init({
         "action_failed":"An error occurred while saving data. Please try again.",
         "permission":"Permission",
         "configuration":"Configuration",
-        "restriction":"Restriction"
+        "restriction":"Restriction",
+        "account_created":"Account successfully created !",
+        "account_greeting":"Now you can sign in with your account"
       }
     },
     id:{
@@ -75,19 +88,30 @@ i18next.use(LanguageDetector).init({
         "delete":"Hapus",
         "cancel":"Batal",
         "all":"Semua",
+        "repeat":"Ulangi",
         form:{
           field:{
             "username":"Username",
             "name":"Nama Lengkap",
+            "email":"Email",
+            "password":"Password",
+            "captcha":"Captcha",
+            "password_confirmation":"Ulangi password",
           },
           "empty":"Opps!! Data tidak ditemukan",
           "search":"Cari",
           "clear":"Bersihkan",
+          "too_many_request":"Terlalu banyak permintaan, coba lagi dengan jeda waktu",
+          "sign_in":"Daftar"
         },
         pagination:{
           "previous":"Sebelumnya",
           "next":"Selanjutnya",
           "nav_show":"Menampilkan {{from}} hingga {{to}} dari {{total}} hasil.",
+        },
+        register:{
+          "title":"Buat akun anda sekarang!",
+          "subtitle":"Sudah punya akun ?"
         },
         profile:{
           "_":"Profil",
@@ -114,7 +138,9 @@ i18next.use(LanguageDetector).init({
         "action_failed":"Terjadi kesalahan saat menyimpan data. Silakan coba lagi.",
         "permission":"Perizinan",
         "configuration":"Konfigurasi",
-        "restriction":"Penangguhan"
+        "restriction":"Penangguhan",
+        "account_created":"Akun berhasil dibuat",
+        "account_greeting":"Silahkan login dengan akun anda sekarang"
       }
     }
   }

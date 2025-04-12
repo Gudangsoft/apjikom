@@ -29,7 +29,7 @@ class HomepageController extends Controller
             $dropdown->simpleMenu('#','Daftar')
             ->simpleMenu('#','Anggota');
         })
-        ->simpleMenu(route('login.index'),'Login')
+        ->simpleMenu(route('peserta.login.index'),'Login')
         ->getList();
         
         return view('welcome',compact('menu'));

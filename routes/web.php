@@ -5,11 +5,14 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\HomepageController;
 use App\Http\Controllers\LogoutController;
+use App\Http\Controllers\Peserta\DashboardController as PesertaDashboardController;
 use App\Http\Controllers\Peserta\LoginController as PesertaLoginController;
+use App\Http\Controllers\Peserta\RegisterController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\LoginController as SuperLoginController;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManagePermissionController;
+use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
 Route::get('/',[HomepageController::class,'index'])->name('home');
 
@@ -51,7 +54,16 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
 });
 
-Route::prefix('peserta')->name('peserta')->middleware('peserta')->group(function(){
+Route::name('peserta.')->group(function(){
+
+    Route::get('register',[RegisterController::class,'index'])->name('register');
+    
+    Route::resource('login',PesertaLoginController::class)->only(['index','store']);
+
+    Route::middleware(['auth:peserta','peserta'])->group(function(){
+
+        Route::get('dashboard',[PesertaDashboardController::class,'index'])->name('dashboard');
+    });
 
 });
 
@@ -59,5 +71,8 @@ Route::prefix('peserta')->name('peserta')->middleware('peserta')->group(function
 
 Route::post('logout',[LogoutController::class,'store'])->name('logout');
 
-Route::resource('login',PesertaLoginController::class)->only(['index','store']);
+Route::post('/register',[RegisteredUserController::class,'store'])
+    ->middleware(['guest:'.config('fortify.guard'),'throttle:register'])
+    ->name('register.store');
+
 

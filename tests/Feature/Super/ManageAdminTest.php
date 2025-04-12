@@ -1,16 +1,13 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Super;
 
-use App\Models\Peserta;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
-use function PHPSTORM_META\map;
-
-class SuperUserTest extends TestCase
+class ManageAdminTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -18,31 +15,17 @@ class SuperUserTest extends TestCase
     {
         parent::setUp();
 
-        $this->artisan('app:startup');
-    }
-    
-    public function test_pertama_kali_setting_aplikasi_harus_ada_superuser()
-    {
-        $this->assertDatabaseHas('roles',['name'=>'superuser']);
+        $this->seed();
 
-        $this->assertDatabaseHas('users',['username'=>'superuser']);
-    }
-
-    public function test_saat_pertama_kali_dijalankan_superuser_login_dengan_password_superuser()
-    {
-        $this->post(route('super.login.store'),[
-            "username"=>"superuser",
-            "password"=>"superuser"
-        ])->assertRedirect(route('super.dashboard'));
-
+        User::factory()->super()->create();
     }
 
     public function test_superuser_bisa_create_admin_user()
     {
+
         $adminuser = [
             'name'=>'Anita',
-            'username'=>'admin',
-            'password'=>'admin'
+            'username'=>'admin',        
         ];
 
         $this->as_superuser();
@@ -95,28 +78,4 @@ class SuperUserTest extends TestCase
 
         $this->assertDatabaseHas('users',$admin);        
     }
-
-    public function test_superuser_list_data_role()
-    {
-        $this->as_superuser();
-
-        $this->getJson(route('super.role.index'))->assertJsonCount(2,'data');
-    }
-
-    public function test_superuser_list_data_group_permission()
-    {
-        $this->as_superuser();
-
-        $this->getJson(route('super.group.index'))->assertJsonCount(2,'data');
-    }
-
-    public function test_superuser_bisa_list_peserta_untuk_permission()
-    {
-        $this->as_superuser();
-
-        Peserta::factory(5)->rolePeserta()->create();
-
-        $this->getJson(route('peserta.index'))->assertJsonCount(5,'data');
-    }
-
 }

@@ -6,7 +6,7 @@ use App\Facades\Action;
 use App\Models\ActionPermission;;
 use Illuminate\Http\Request;
 
-class ManagePermissionController extends SuperController
+class ManagePermissionController extends SuperRoot
 {
     public function all(Request $request)
     {

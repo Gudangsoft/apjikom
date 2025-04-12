@@ -4,10 +4,12 @@ use App\Http\Middleware\AksesAdmin;
 use App\Http\Middleware\AksesPeserta;
 use App\Http\Middleware\AksesSuper;
 use App\Utils\LoginRedirector;
+use Carbon\Carbon;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -27,12 +29,23 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions) {
 
+        $exceptions->render(function(ThrottleRequestsException $e,Request $request){
+
+            $retry = $e->getHeaders()['Retry-After'];
+            
+            if($request->wantsJson()){
+                return response()->json([
+                    'message' => __('validation.too_many_request'),
+                    'retry_after' => $retry ? Carbon::now()->addSeconds($retry)->diffForHumans() : null,
+                ], 429);
+            }
+        });
+        
         $exceptions->render(function(AuthenticationException $e,Request $request){
             
             if($request->expectsJson()){
 
                 return response(['message'=>__('auth.failed')],401);
-
             }
         });
     })->create();

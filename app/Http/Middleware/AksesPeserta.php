@@ -16,8 +16,9 @@ class AksesPeserta
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(!$request->user()->hasRole('peserta')){
-            return throw new Exception('not authorize',100);
+        if(!$request->user('peserta')->hasRole('peserta')){
+
+            abort(403);
         }
 
         return $next($request);

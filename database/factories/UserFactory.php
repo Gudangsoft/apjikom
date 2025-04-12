@@ -47,4 +47,14 @@ class UserFactory extends Factory
             'role_id'=>(new Role)->roleId('admin')
         ]);
     }
+
+    public function super()
+    {
+        return $this->state(fn($attributes)=>[
+            "name"=>"Superuser",
+            "username"=>"superuser",
+            'role_id'=>(new Role)->roleId('superuser'),
+            "password"=>Hash::make('superuser')
+        ]);
+    }
 }

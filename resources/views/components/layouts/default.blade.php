@@ -9,5 +9,11 @@
 </head>
 <body>
     {{ $slot }}
+
+    <!--Notifications-->
+    <x-themes.basic.notification></x-themes.basic.notification>
+    
+    <!--Modal-->
+    <x-themes.basic.dialog></x-themes.basic.dialog>
 </body>
 </html>

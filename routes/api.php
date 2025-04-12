@@ -82,3 +82,17 @@ Route::get('unauthenticated',function(){
     return response(['message'=>__('auth.failed')],401);
 
 })->name('unauthenticated');
+
+Route::get('sample',function(){
+
+    return response()->json([
+        'message'=>'error 2 or more',
+        'errors'=>[
+            'email'=>['email error'],
+            'captcha'=>['captcha not valid']
+        ]
+        ],422);
+
+    // return response()->noContent(429);
+
+});

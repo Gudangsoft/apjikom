@@ -247,8 +247,8 @@
                     params.append('search',this.userQuery.search)
                 }
                 
-                api.useResponse(Res.statusCode(200,(res)=>this.users = res.data))
-                .get(`${this.routes['super.admin']}?${params}`)
+                api.get(`${this.routes['super.admin']}?${params}`)
+                .then(Res.statusCode(200,(res)=>this.users=res.data))
                 .finally(()=>(fromInit) ? this.load.toggle('init') : this.load.toggle('get'))
             },
             addUser(){
@@ -280,12 +280,7 @@
 
                     this.indexUser()
                 }))
-                .catch(Res.errorValidation((error)=>{
-
-                    this.forms.checkResponse(error.errors)
-                    
-                    notification('',__('action_failed'),'warning')        
-                }))
+                .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
                 .finally(()=>this.load.toggle('modal'))
             },
             getChanged()
@@ -326,13 +321,6 @@
                 
                 this.load.toggle('modal')
 
-                api.useResponse((res)=>res,Res.errorValidation((error)=>{         
-                    
-                    this.forms.checkResponse(error.errors)
-                    
-                    notification('',__('action_failed'),'warning')
-                }))
-
                 api.patch(`${this.routes['super.admin']}/${this.userEdit.id}`,formClean)
                 .then( Res.statusCode(204,()=>{
                     
@@ -343,6 +331,7 @@
                     this.indexUser()
                     
                 }))
+                .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
                 .finally(()=>this.load.toggle('modal'))
             },
             cancelCreate(){

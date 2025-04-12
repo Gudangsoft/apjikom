@@ -6,7 +6,7 @@ use App\Facades\Menu;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class SuperController extends Controller
+class SuperRoot extends Controller
 {
     public function menu()
     {

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\LoginPesertaRequest;
 use App\Http\Requests\LoginUserRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -41,6 +42,15 @@ class AuthManagerController extends Controller
         {
             return $request->user();
         }
+    }
+
+    public function peserta(LoginPesertaRequest $request)
+    {
+        if(Auth::guard('peserta')->attempt($request->validated()))
+        {
+            return $request->user('peserta');
+        }
+        
     }
 
     public function logout(Request $request)
