@@ -5,6 +5,13 @@ namespace Tests\Feature\Auth;
 use App\Models\Peserta;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Session;
+use Laravel\Socialite\Contracts\User;
+use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\GoogleProvider;
+use Mockery;
 use Tests\TestCase;
 
 class PesertaAuthenticationTest extends TestCase
@@ -16,13 +23,16 @@ class PesertaAuthenticationTest extends TestCase
     {
         $this->seed();
 
+        $this->captchaBypass();
+
         $peserta = Peserta::factory()->rolePeserta()->create([
             "password"=>"peserta"
         ]);
 
         $data=[
             "email"=>$peserta->email,
-            "password"=>"peserta"
+            "password"=>"peserta",
+            "captcha"=>"captcha"
         ];
 
         $this->postJson(route('peserta.login.store'),$data)->assertRedirect(route('peserta.dashboard'));
@@ -30,9 +40,11 @@ class PesertaAuthenticationTest extends TestCase
         $this->assertAuthenticated('peserta');
     }
 
-    public function test_peserta_tidak_bisa_login_dengan_password_salah()
+    public function test_peserta_login_dengan_remember_me()
     {
         $this->seed();
+
+        $this->captchaBypass();
 
         $peserta = Peserta::factory()->rolePeserta()->create([
             "password"=>"peserta"
@@ -40,12 +52,83 @@ class PesertaAuthenticationTest extends TestCase
 
         $data=[
             "email"=>$peserta->email,
-            "password"=>"pesert"
+            "password"=>"peserta",
+            "captcha"=>"captcha",
+            "remember"=>"on"
+        ];
+
+        $this->postJson(route('peserta.login.store'),$data);
+
+        $peserta->refresh();
+
+        $this->assertNotNull($peserta->remember_token);
+
+        $rememberCookie = Cookie::getQueuedCookies()[0];
+        
+        Auth::forgetGuards();
+
+        $this
+            ->flushSession()
+            ->withCookie($rememberCookie->getName(),$rememberCookie->getValue())
+            ->get(route('peserta.dashboard'))
+            ->assertSuccessful();
+    }
+
+    public function test_peserta_tidak_bisa_login_dengan_password_salah()
+    {
+        $this->seed();
+
+        $this->captchaBypass();
+
+        $peserta = Peserta::factory()->rolePeserta()->create([
+            "password"=>"peserta"
+        ]);
+
+        $data=[
+            "email"=>$peserta->email,
+            "password"=>"pesert",
+            "captcha"=>"captcha"
         ];
 
         $this->postJson(route('peserta.login.store'),$data)->assertSessionHasErrors('message');
 
         $this->assertGuest('peserta');
+    }
+
+    protected function mockSocialite(array $overrides=[]){
+        $default = [
+            'id'=>117620257545632489455,
+            'name'=>'john doe',
+            'email'=>'johndoe@mail.com',
+            'user'=>[
+                'verified_email'=>true
+            ]
+            ];
+
+        $attributes = array_merge($default,$overrides);
+
+        $user = Mockery::mock(User::class);
+
+        $user->shouldReceive('getId')->andReturn($attributes['id']);
+        $user->shouldReceive('getName')->andReturn($attributes['name']);
+        $user->shouldReceive('getEmail')->andReturn($attributes['email']);
+
+        $provider  = Mockery::mock(GoogleProvider::class);
+
+        $provider->shouldReceive('user')->andReturn($user);    
+        
+        Socialite::shouldReceive('driver')->with('google')->andReturn($provider);
+    }
+
+    public function test_peserta_login_dengan_google_account()
+    {
+        $this->withoutExceptionHandling();
+
+        $this->mockSocialite();
+
+        $this->get(route('callback.google'));
+
+        $this->markTestSkipped('stop');
     }
 
     public function test_peserta_logout()

@@ -7,12 +7,14 @@ use App\Http\Controllers\HomepageController;
 use App\Http\Controllers\LogoutController;
 use App\Http\Controllers\Peserta\DashboardController as PesertaDashboardController;
 use App\Http\Controllers\Peserta\LoginController as PesertaLoginController;
+use App\Http\Controllers\Peserta\LoginGoogleController;
 use App\Http\Controllers\Peserta\RegisterController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\LoginController as SuperLoginController;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManagePermissionController;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
+use Laravel\Socialite\Facades\Socialite;
 
 Route::get('/',[HomepageController::class,'index'])->name('home');
 
@@ -74,5 +76,11 @@ Route::post('logout',[LogoutController::class,'store'])->name('logout');
 Route::post('/register',[RegisteredUserController::class,'store'])
     ->middleware(['guest:'.config('fortify.guard'),'throttle:register'])
     ->name('register.store');
+
+Route::get('/login/google',[LoginGoogleController::class,'index'])->name('register.google');
+
+Route::get('/auth/google/callback',[LoginGoogleController::class,'store'])->name('callback.google');
+
+Route::post('/google-one-tap-login',[LoginGoogleController::class,'oneTap'])->name('one_tap.goole');
 
 

@@ -8,6 +8,8 @@
     @vite('resources/js/app.js')
 </head>
 <body>
+<script src="https://accounts.google.com/gsi/client" async></script>
+
     {{ $slot }}
 
     <!--Notifications-->

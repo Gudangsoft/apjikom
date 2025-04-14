@@ -22,8 +22,10 @@ class LoginPesertaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email'=>'required|max:255',
-            'password'=>'required|max:255'
+            'email'=>'required|email|max:255',
+            'password'=>'required|max:255',
+            'captcha'=>['required','max:255','captcha'],
+            'remember'=>['sometimes','accepted']
         ];
     }
 }

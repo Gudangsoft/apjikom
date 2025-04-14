@@ -45,7 +45,8 @@ i18next.use(LanguageDetector).init({
           "search":"Search",
           "clear":"Clear",
           "too_many_request":"Too many request, please try again later",
-          "sign_in":"Sign in"
+          "sign_in":"Sign in",
+          "sign_out":"Sign Out"
         },
         pagination:{
           "previous":"Previous",
@@ -54,7 +55,19 @@ i18next.use(LanguageDetector).init({
         },
         register:{
           "title":"Create your account now!",
-          "subtitle":"Already has account ?"
+          "subtitle":"Already has account ?",
+          "option":"Or continue with",
+          "disclaimer":"Use your Google account",
+          "disclaimer_desc":"Quick and easy no need to verify email or create a new password."
+        },
+        login:{
+          "title":"Sign in using account",
+          "subtitle":"Dont have account ? ",
+          "option":"Or continue using",
+          "register_now":"Register Now",
+          "remember_me":"Remember me",
+          "forgot_password":"Forgot password?",
+          "info":"If you have got any trouble, please call Administrator "
         },
         profile:{
           "_":"Profile",
@@ -102,7 +115,8 @@ i18next.use(LanguageDetector).init({
           "search":"Cari",
           "clear":"Bersihkan",
           "too_many_request":"Terlalu banyak permintaan, coba lagi dengan jeda waktu",
-          "sign_in":"Daftar"
+          "sign_in":"Daftar",
+          "sign_out":"Keluar"
         },
         pagination:{
           "previous":"Sebelumnya",
@@ -111,7 +125,19 @@ i18next.use(LanguageDetector).init({
         },
         register:{
           "title":"Buat akun anda sekarang!",
-          "subtitle":"Sudah punya akun ?"
+          "subtitle":"Sudah punya akun ?",
+          "option":"Atau buat akun dengan",
+          "disclaimer":" Gunakan akun Google",
+          "disclaimer_desc":"Mudah dan cepat tidak perlu verifikasi email atau membuat kata sandi baru."
+        },
+        login:{
+          "title":"Masuk ke sistem dengan Akun",
+          "subtitle":"Tidak punya akun ? ",
+          "option":"Atau masuk dengan",
+          "register_now":"Daftar Sekarang",
+          "remember_me":"Ingat saya",
+          "forgot_password":"Lupa password?",
+          "info":"Jika terkendala dengan akun anda, segera hubungi Administrator "
         },
         profile:{
           "_":"Profil",
@@ -252,6 +278,11 @@ class FormsRequest{
     let form = new FormData;
     _o.keys(value).forEach(k=>form.append(k,value[k]))
     return form
+  }
+  cleanField()
+  {
+    return _o.pickBy(this.field,e=>e!='');
+    
   }
 }
 

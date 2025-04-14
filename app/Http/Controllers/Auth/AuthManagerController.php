@@ -31,6 +31,10 @@ class AuthManagerController extends Controller
 
         if(Auth::attempt($request->validated()) && $request->user()->hasRole('superuser'))
         {
+            Auth::setRememberDuration(43200); // A month
+
+            Auth::login($request->user(),true);
+            
             return $request->user();
         }
 
@@ -38,7 +42,9 @@ class AuthManagerController extends Controller
 
     public function admin(LoginUserRequest $request)
     {
-        if(Auth::attempt($request->validated()))
+        Auth::setRememberDuration(43200); // A month
+
+        if(Auth::attempt($request->validated(),true))
         {
             return $request->user();
         }
@@ -46,7 +52,16 @@ class AuthManagerController extends Controller
 
     public function peserta(LoginPesertaRequest $request)
     {
-        if(Auth::guard('peserta')->attempt($request->validated()))
+        $auth = [
+            'email'=>$request->validated('email'),
+            'password'=>$request->validated('password')
+        ];
+
+        $remember = boolval($request->validated('remember',false));
+
+        Auth::setRememberDuration(43200); // A month
+
+        if(Auth::guard('peserta')->attempt($auth,$remember))
         {
             return $request->user('peserta');
         }
@@ -55,7 +70,16 @@ class AuthManagerController extends Controller
 
     public function logout(Request $request)
     {
-        Auth::logout();
+
+        if(Auth::guard('peserta')->check())
+        {
+            Auth::guard('peserta')->logout();
+        }
+
+        if(Auth::check())
+        {
+            Auth::logout();
+        }
 
         $request->session()->invalidate();
 

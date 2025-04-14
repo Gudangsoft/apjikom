@@ -2,6 +2,16 @@
     
     <div class="bg-white">
 
+    <!--Google-->
+
+    @guest
+
+    <div x-data="oneTapLogin">
+
+    </div>
+
+    @endguest
+
         <!--Header-->
         <header x-data="{ open: false }" @keydown.window.escape="open = false" class="absolute inset-x-0 top-0 z-50">
 
@@ -78,3 +88,26 @@
     </div>
 
 </x-layouts.default>
+
+<script>
+    document.addEventListener('alpine:init',()=>{
+        Alpine.data('oneTapLogin',()=>({
+            init(){
+                window.google?.accounts.id.initialize({
+                    client_id: '267022758127-d8m2v4vr3nj8737q3618chka0chjarp6.apps.googleusercontent.com',
+                    callback: this.handleCredentialResponse,
+                });
+                
+                window.google?.accounts.id.prompt();
+            },
+            async handleCredentialResponse(response)
+            {
+                let form = new FormData;
+
+                form.append('credential',response.credential)
+
+                api.post('/google-one-tap-login',form)
+            }
+        }))
+    })
+</script>

@@ -30,7 +30,7 @@ class LoginController extends Controller
             return redirect(route('peserta.dashboard'));
         }
 
-        $error = ['message' => __('auth.failed')];
+        $error = ['message' => __('auth.failed_login')];
 
         return back()->withErrors($error);
     }

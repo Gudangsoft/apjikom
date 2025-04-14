@@ -16,5 +16,6 @@ return [
     'failed' => 'Gagal autentifikasi, silahkan coba lagi',
     'password' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'failed_login'=>'Autentikasi gagal. Periksa email dan kata sandi Anda, lalu coba kembali.'
 
 ];
