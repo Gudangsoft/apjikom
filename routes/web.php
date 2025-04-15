@@ -17,7 +17,7 @@ use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
 Route::get('/',[HomepageController::class,'create'])->name('home');
 
-Route::prefix('super')->name('super.')->group(function(){
+Route::prefix(env('SUPER_PREFIX','super'))->name('super.')->group(function(){
 
     Route::get('/',function(){
 
@@ -40,7 +40,7 @@ Route::prefix('super')->name('super.')->group(function(){
         
 });
 
-Route::prefix('admin')->name('admin.')->group(function(){
+Route::prefix(env('ADMIN_PREFIX','admin'))->name('admin.')->group(function(){
 
     Route::get('/',function(){
 

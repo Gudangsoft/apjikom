@@ -18,7 +18,7 @@
                     <h2 class="mt-8 text-2xl/9 font-bold tracking-tight text-gray-900" x-text="__('register.title')"></h2>
                     <p class="mt-2 text-sm/6 text-gray-500">
                         <span x-text="__('register.subtitle')"></span>
-                        <a href="{{route('peserta.login.index')}}" class="font-semibold text-indigo-600 hover:text-indigo-500">Login</a>
+                        <a href="{{route('peserta.login.create')}}" class="font-semibold text-indigo-600 hover:text-indigo-500">Login</a>
                     </p>
                 </div>
                 
@@ -142,8 +142,8 @@
     document.addEventListener('alpine:init',()=>{
         Alpine.data('register',()=>({
             routes:{
-                "register":"{{route('peserta.register.store')}}",
-                "login":"{{route('peserta.register.index')}}"
+                "peserta.register.store":"/register",
+                "peserta.login.create":"/login"
             },
             forms:FormRequest(['name','email','password','password_confirmation']),
             defaultRegister:false,
@@ -196,11 +196,11 @@
 
                 this.load.toggle('register')
 
-                api.post(this.routes['register'],form)
+                api.post(this.routes['peserta.register.store'],form)
                 .then(Res.statusCode(201,()=>{
                     notification(__('account_created'),__('account_greeting'))
                     setTimeout(() => {
-                        window.location.replace(this.routes['login'])
+                        window.location.replace(this.routes['peserta.login.create'])
                     }, 1000);
                 }))
                 .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))

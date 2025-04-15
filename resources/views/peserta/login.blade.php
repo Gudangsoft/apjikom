@@ -10,7 +10,7 @@
                     <h2 class="mt-8 text-2xl/9 font-bold tracking-tight text-gray-900" x-text="__('login.title')"></h2>
                     <p class="mt-2 text-sm/6 text-gray-500">
                         <span x-text="__('login.subtitle')"></span>
-                        <a href="{{route('peserta.register.index')}}" class="font-semibold text-indigo-600 hover:text-indigo-500" x-text="__('login.register_now')"></a>
+                        <a href="{{route('peserta.register.create')}}" class="font-semibold text-indigo-600 hover:text-indigo-500" x-text="__('login.register_now')"></a>
                     </p>
                 </div>
 
