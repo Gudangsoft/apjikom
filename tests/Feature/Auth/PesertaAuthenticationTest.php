@@ -97,21 +97,21 @@ class PesertaAuthenticationTest extends TestCase
 
     protected function mockSocialite(array $overrides=[]){
         $default = [
-            'id'=>117620257545632489455,
+            'sub'=>"117620257545632489455",
             'name'=>'john doe',
             'email'=>'johndoe@mail.com',
-            'user'=>[
-                'verified_email'=>true
-            ]
-            ];
+            'email_verified'=>true
+        ];
 
         $attributes = array_merge($default,$overrides);
 
         $user = Mockery::mock(User::class);
 
-        $user->shouldReceive('getId')->andReturn($attributes['id']);
+        $user->shouldReceive('getId')->andReturn($attributes['sub']);
         $user->shouldReceive('getName')->andReturn($attributes['name']);
         $user->shouldReceive('getEmail')->andReturn($attributes['email']);
+
+        $user->user = $attributes;
 
         $provider  = Mockery::mock(GoogleProvider::class);
 
@@ -120,15 +120,45 @@ class PesertaAuthenticationTest extends TestCase
         Socialite::shouldReceive('driver')->with('google')->andReturn($provider);
     }
 
-    public function test_peserta_login_dengan_google_account()
+    public function test_peserta_login_dengan_google_account_yang_belum_ada_akunnya()
     {
-        $this->withoutExceptionHandling();
-
+        $this->seed();
+    
         $this->mockSocialite();
 
-        $this->get(route('callback.google'));
+        $this->get(route('google.callback'))
+            ->assertRedirect(route('peserta.dashboard'))
+            ->assertSessionHas('newUser',true);
+    }
 
-        $this->markTestSkipped('stop');
+    public function test_peserta_login_dengan_google_account_yang_sudah_ada_google_accountnya()
+    {
+        $googleId = "1";
+
+        $peserta = Peserta::factory()->rolePeserta()->create([
+            'google_id'=>$googleId
+        ]);
+
+        $this->mockSocialite([
+            'email'=>$peserta['email'],
+            'sub'=>$googleId
+        ]);
+
+        $this->get(route('google.callback'));
+
+
+    }
+
+    public function test_peserta_login_dengan_google_account_yang_sudah_ada_akun_sebelumnya()
+    {
+        $peserta = Peserta::factory()->rolePeserta()->create();
+
+        $this->mockSocialite([
+            'email'=>$peserta['email'],
+        ]);
+
+        $this->get(route('google.callback'));
+
     }
 
     public function test_peserta_logout()

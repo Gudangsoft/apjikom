@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class HomepageController extends Controller
 {
-    public function index()
+    public function create()
     {
         $menu = Menu::createMenu()
         ->simpleMenu(route('home'),'Home')
@@ -29,7 +29,7 @@ class HomepageController extends Controller
             $dropdown->simpleMenu('#','Daftar')
             ->simpleMenu('#','Anggota');
         })
-        ->simpleMenu(route('peserta.login.index'),'Login')
+        ->simpleMenu(route('peserta.login.create'),'Login')
         ->getList();
         
         return view('welcome',compact('menu'));

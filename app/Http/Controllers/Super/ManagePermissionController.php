@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Super;
 
-use App\Facades\Action;
 use App\Models\ActionPermission;;
 use Illuminate\Http\Request;
 
 class ManagePermissionController extends SuperRoot
 {
-    public function all(Request $request)
+    public function index(Request $request)
     {
         $validActions = ['roles', 'users', 'restrict'];
         
@@ -35,11 +34,6 @@ class ManagePermissionController extends SuperRoot
     public function create()
     {
         return view('super.permission')->with('menu',$this->menu());
-    }
-
-    public function index()
-    {
-        return response()->json(["data"=>Action::list()]);
     }
 
     public function show($group,$type)

@@ -24,7 +24,7 @@ class ManagePesertaTest extends TestCase
             'email'=>'johndoe@mail.com'
         ];
 
-        $this->postJson(route('admin.peserta.store'),$peserta)->assertCreated();
+        $this->postJson(route('admin.pesertas.store'),$peserta)->assertCreated();
 
         $this->assertDatabaseHas('peserta',$peserta);
     }

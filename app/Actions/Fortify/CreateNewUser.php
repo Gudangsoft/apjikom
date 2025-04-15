@@ -3,9 +3,7 @@
 namespace App\Actions\Fortify;
 
 use App\Models\Peserta;
-use App\Models\Role;
 use App\Rules\FullName;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
@@ -35,11 +33,7 @@ class CreateNewUser implements CreatesNewUsers
             'captcha'=>['required','captcha']
         ])->validate();
 
-        return Peserta::create([
-            'name' => $input['name'],
-            'email' => $input['email'],
-            'role_id'=>(new Role())->roleId('peserta'),
-            'password' => Hash::make($input['password']),
-        ]);
+        return (new Peserta())->createPeserta($input['name'],$input['email'],$input['password']);
+
     }
 }

@@ -43,6 +43,10 @@ return [
         'peserta'=>[
             'driver'=>'session',
             'provider'=>'peserta',
+        ],
+        'sanctum_peserta'=>[
+            'driver'=>'sanctum',
+            'provider'=>'peserta'
         ]
     ],
 

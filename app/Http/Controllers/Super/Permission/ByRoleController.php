@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 
 class ByRoleController extends Controller
 {
-    public function store(
+    public function __invoke(
         GroupPermission $group,
         Role $role,
         PermissionRequest $permission,

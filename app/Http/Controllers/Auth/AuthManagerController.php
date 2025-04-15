@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginPesertaRequest;
 use App\Http\Requests\LoginUserRequest;
+use App\Models\Peserta;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,6 +25,23 @@ class AuthManagerController extends Controller
 
         return response()->json(['message'=>$user->createToken('web_'.$user->username)->plainTextToken],201);
 
+    }
+
+    public function createPesertaToken(Request $request)
+    {
+        $validated = $request->validate([
+            'email'=>'required|email|max:255',
+            'password'=>'required|max:255',
+        ]);
+
+        $user = Peserta::where('email',$validated['email'])->first();
+
+        if(!$user || !Hash::check($validated['password'],$user->password))
+        {
+            return response()->noContent(401);
+        }
+
+        return response()->json(['message'=>$user->createToken('web_'.$user->email)->plainTextToken],201);
     }
 
     public function super(LoginUserRequest $request)

@@ -55,7 +55,7 @@ class ManagePermissionTest extends TestCase
 
         /** permission byRole */
 
-        $this->postJson(route('super.{role}.store',[$groupRole,$adminRole]),$data)->assertCreated();
+        $this->postJson(route('super.permission-role',[$groupRole,$adminRole]),$data)->assertCreated();
 
         $this->assertDatabaseHas('action_permission',['value'=>json_encode(['a','c'])]);
 
@@ -65,13 +65,13 @@ class ManagePermissionTest extends TestCase
             'value'=>json_encode([])
         ];
 
-        $this->postJson(route('super.{role}.store',[$groupRole,$adminRole]),$emptyArray)->assertStatus(422);
+        $this->postJson(route('super.permission-role',[$groupRole,$adminRole]),$emptyArray)->assertStatus(422);
 
         /** Invalid role */
 
         $acak = Str::ulid();
 
-        $this->postJson(route('super.{role}.store',[$groupRole,$acak]),$data)->assertNotFound();
+        $this->postJson(route('super.permission-role',[$groupRole,$acak]),$data)->assertNotFound();
 
     }
 
@@ -89,7 +89,7 @@ class ManagePermissionTest extends TestCase
             'value'=>json_encode(['a'])
         ];
 
-        $this->postJson(route('super.{role}.store',[$groupRole,$adminRole]),$data)->assertCreated();
+        $this->postJson(route('super.permission-role',[$groupRole,$adminRole]),$data)->assertCreated();
 
         $this->assertDatabaseHas('action_permission',['value'=>$data]);
 
@@ -99,7 +99,7 @@ class ManagePermissionTest extends TestCase
             'value'=>json_encode(['c'])
         ];
 
-        $this->postJson(route('super.{role}.store',[$groupRole,$adminRole]),$newData)->assertCreated();
+        $this->postJson(route('super.permission-role',[$groupRole,$adminRole]),$newData)->assertCreated();
 
         $this->assertDatabaseHas('action_permission',['value'=>$newData]);
 
@@ -120,11 +120,11 @@ class ManagePermissionTest extends TestCase
 
         /** buat byUser */
 
-        $this->postJson(route('super.permission.user',[$groupRole,$adminRole->id]),$data)->assertCreated();
+        $this->postJson(route('super.permission-user',[$groupRole,$adminRole->id]),$data)->assertCreated();
 
         /** restrict byUser */
         
-        $this->postJson(route('super.restrict.user',[$groupRole,$adminRole->id]),$data)->assertCreated();
+        $this->postJson(route('super.permission-restrict-user',[$groupRole,$adminRole->id]),$data)->assertCreated();
 
         $this->assertDatabaseCount('action_permission',2);
     }
@@ -145,7 +145,7 @@ class ManagePermissionTest extends TestCase
 
         /** permission byRole */
 
-        $this->postJson(route('super.{role}.store',[$groupRole,$adminRole]),$data)->assertCreated();
+        $this->postJson(route('super.permission-role',[$groupRole,$adminRole]),$data)->assertCreated();
 
         $this->assertDatabaseHas('action_permission',['value'=>json_encode(['a','c'])]);
 
@@ -168,7 +168,7 @@ class ManagePermissionTest extends TestCase
 
         $data = ['a'];
 
-        $this->postJson(route('super.{role}.store',[$groupRole,$adminRole]),['value'=>json_encode($data)])->assertCreated();
+        $this->postJson(route('super.permission-role',[$groupRole,$adminRole]),['value'=>json_encode($data)])->assertCreated();
 
         $this->assertDatabaseHas('action_permission',['value'=>json_encode($data)]);
 
@@ -190,7 +190,7 @@ class ManagePermissionTest extends TestCase
 
         $availableList = Action::list();
 
-        $this->getJson(route('super.permission.index'))->assertJson(["data"=>$availableList]);
+        $this->getJson(route('super.permission-actions'))->assertJson(["data"=>$availableList]);
     }
 
     public function test_membuat_permission_byUser_dari_endpoint()
@@ -209,15 +209,15 @@ class ManagePermissionTest extends TestCase
 
         /** Buat berdasarkan user admin */
         
-        $this->postJson(route('super.permission.user',[$group,$admin->id]),$data)->assertCreated();
+        $this->postJson(route('super.permission-user',[$group,$admin->id]),$data)->assertCreated();
         
         /** Buat berdasarkan user peserta */
 
-        $this->postJson(route('super.permission.peserta',[$group,$peserta->id]),$data)->assertCreated();
+        $this->postJson(route('super.permission-peserta',[$group,$peserta->id]),$data)->assertCreated();
 
         /** Kebalik dari user admin tapi pake peserta */
 
-        $this->postJson(route('super.permission.user',[$group,$peserta->id]),$data)->assertNotFound();
+        $this->postJson(route('super.permission-user',[$group,$peserta->id]),$data)->assertNotFound();
         
     }
 
@@ -237,11 +237,11 @@ class ManagePermissionTest extends TestCase
 
         /** Buat berdasarkan user admin */
 
-        $this->postJson(route('super.restrict.user',[$group,$admin->id]),$data)->assertCreated();
+        $this->postJson(route('super.permission-restrict-user',[$group,$admin->id]),$data)->assertCreated();
 
         /** Buat berdasarkan user peserta */
 
-        $this->postJson(route('super.restrict.peserta',[$group,$peserta->id]),$data)->assertCreated();
+        $this->postJson(route('super.permission-restrict-peserta',[$group,$peserta->id]),$data)->assertCreated();
 
         $this->assertCount(2,(new ActionPermission)->restrictPermission()->get());
 
@@ -273,29 +273,29 @@ class ManagePermissionTest extends TestCase
 
         $permission->createPermission($userGroup,$pesertaRole,$data,false);
 
-        $this->getJson(route('super.permission.all'))->assertJsonCount(5,'data.data');
+        $this->getJson(route('super.permissions.index'))->assertJsonCount(5,'data.data');
 
-        $this->getJson(route('super.permission.all').'?action=')->assertJsonCount(5,'data.data');
+        $this->getJson(route('super.permissions.index').'?action=')->assertJsonCount(5,'data.data');
 
-        $this->getJson(route('super.permission.all').'?action=roles')->assertJsonCount(1,'data.data');
+        $this->getJson(route('super.permissions.index').'?action=roles')->assertJsonCount(1,'data.data');
 
-        $this->getJson(route('super.permission.all').'?action=users')->assertJsonCount(2,'data.data');
+        $this->getJson(route('super.permissions.index').'?action=users')->assertJsonCount(2,'data.data');
 
-        $this->getJson(route('super.permission.all').'?action=restrict')->assertJsonCount(2,'data.data'); 
+        $this->getJson(route('super.permissions.index').'?action=restrict')->assertJsonCount(2,'data.data'); 
     }
 
     public function test_superuser_list_data_role()
     {
         $this->as_superuser();
 
-        $this->getJson(route('super.role.index'))->assertJsonCount(2,'data');
+        $this->getJson(route('super.roles.index'))->assertJsonCount(2,'data');
     }
 
     public function test_superuser_list_data_group_permission()
     {
         $this->as_superuser();
 
-        $this->getJson(route('super.group.index'))->assertJsonCount(2,'data');
+        $this->getJson(route('super.groups.index'))->assertJsonCount(2,'data');
     }
 
     public function test_superuser_bisa_list_peserta_untuk_permission()
@@ -304,6 +304,6 @@ class ManagePermissionTest extends TestCase
 
         Peserta::factory(5)->rolePeserta()->create();
 
-        $this->getJson(route('peserta.index'))->assertJsonCount(5,'data');
+        $this->getJson(route('super.pesertas.index'))->assertJsonCount(5,'data');
     }
 }

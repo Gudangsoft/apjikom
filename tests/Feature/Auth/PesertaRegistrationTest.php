@@ -30,7 +30,7 @@ class PesertaRegistrationTest extends TestCase
             "captcha"=>"captcha"
         ];
 
-        $this->postJson(route('register.store'),$data)->assertCreated();
+        $this->postJson(route('peserta.register.store'),$data)->assertCreated();
 
         $this->assertAuthenticated();
 
@@ -56,19 +56,19 @@ class PesertaRegistrationTest extends TestCase
         });
         
         foreach ($data->take(5) as $index => $payload) {
-            $this->postJson(route('register.store'), $payload);
+            $this->postJson(route('peserta.register.store'), $payload);
             Auth::logout();
         }
         
-        $this->postJson(route('register.store'),$data[5])->assertStatus(429);
+        $this->postJson(route('peserta.register.store'),$data[5])->assertStatus(429);
         
         $this->travel(30)->minutes();
         
-        $this->postJson(route('register.store'),$data[5])->assertStatus(429);
+        $this->postJson(route('peserta.register.store'),$data[5])->assertStatus(429);
 
         $this->travel(1)->hours();
 
-        $this->postJson(route('register.store'),$data[5])->assertCreated();
+        $this->postJson(route('peserta.register.store'),$data[5])->assertCreated();
 
     }
 }

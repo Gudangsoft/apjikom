@@ -11,6 +11,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
+use Laravel\Socialite\Two\InvalidStateException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -28,6 +29,17 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
     })
     ->withExceptions(function (Exceptions $exceptions) {
+
+        $exceptions->render(function(InvalidStateException $e,Request $request){
+
+            if($request->expectsJson()){
+
+                return response(['message'=>__('auth.failed')],401);
+            }
+
+            return redirect(route('peserta.login.index'));
+
+        });
 
         $exceptions->render(function(ThrottleRequestsException $e,Request $request){
 

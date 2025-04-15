@@ -1,6 +1,47 @@
 @use('Illuminate\Support\Facades\Vite')
 <x-layouts.default-dashboard>
     <div class="bg-white">
+
+        @if(session()->has('newUser'))
+
+        <!--Dialog-->
+        <div x-data="changed_name">
+           
+            <template x-teleport="#dialog-content">
+                <div x-show="true" class="relative bg-white rounded-lg w-80">
+            
+                    <form >
+                        <div class="p-5">
+                            <div>
+                                
+                                <!--Header-->
+                                <div class="flex gap-2 items-center py-2 border-b border-gray-200">
+                                    <div>
+                                        <h2 class="text-base/7 font-semibold text-gray-600" x-text="__('form.field.name')"></h2>
+                                    </div>
+                                </div>
+
+                                <input type="text" class="input" value="{{auth()->user()->name}}">
+
+                            </div>
+                        </div>
+
+
+                        <!--Navigation-->
+                        <div class="flex items-center justify-end gap-x-6 px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg">
+                            <button type="submit"  class="button-primary">
+                                <p  x-text="__('save')"></p>
+                            </button>
+                        </div>
+                        
+                    </form>
+
+                </div>
+            </template>
+           
+        </div>
+
+        @endif
         
         <div x-data="menu_controller" @keydown.window.escape="open = false">
             
@@ -131,6 +172,18 @@
 
 <script>
   document.addEventListener('alpine:init',()=>{
+    Alpine.data('changed_name',()=>({
+        init(){
+            dialog.toggle()
+        },
+        dialogs:{
+            content:'',
+        },
+        showDialog(){
+            this.dialogs.content='createAdmin'
+            dialog.toggle()
+        }
+    }))
     Alpine.data('menu_controller',()=>({
           open:false
     }))

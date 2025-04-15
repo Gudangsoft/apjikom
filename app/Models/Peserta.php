@@ -22,7 +22,8 @@ class Peserta extends User implements ActionablePermission,MustVerifyEmail,Shoul
         'name',
         'email',
         'role_id',
-        'password'
+        'password',
+        'google_id'
     ];
 
     protected $hidden = [
@@ -53,5 +54,46 @@ class Peserta extends User implements ActionablePermission,MustVerifyEmail,Shoul
     public function hasRole(string $role)
     {
         return $this->role?->name == $role;
+    }
+
+    public function createPeserta($name,$email,$password):Peserta
+    {
+        return $this->create([
+            'name'=>$name,
+            'email'=>$email,
+            'role_id'=>(new Role())->roleId('peserta'),
+            'password'=>$password
+        ]);
+    }
+
+    public function updateGoogleId(string $googleId)
+    {
+        $this->update(['google_id'=>$googleId]);
+
+        return $this;
+    }
+
+    public function verified()
+    {
+        $this->forceFill([
+            'email_verified_at'=>now()
+        ]);
+
+        $this->save();
+
+        return $this;
+    }
+
+    public function scopeRolePeserta($query)
+    {
+        $adminId = (new Role())->roleId('peserta');
+
+        return $query->where('role_id',$adminId);
+    }
+
+    public function scopeSearch($query,$key)
+    {
+        return $query->where('email','like','%'.$key.'%')
+                    ->orWhere('name','like','%'.$key.'%');
     }
 }

@@ -115,7 +115,7 @@ i18next.use(LanguageDetector).init({
           "search":"Cari",
           "clear":"Bersihkan",
           "too_many_request":"Terlalu banyak permintaan, coba lagi dengan jeda waktu",
-          "sign_in":"Daftar",
+          "sign_in":"Masuk",
           "sign_out":"Keluar"
         },
         pagination:{

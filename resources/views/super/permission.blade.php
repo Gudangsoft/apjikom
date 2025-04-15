@@ -322,13 +322,19 @@
     document.addEventListener('alpine:init',()=>{
         Alpine.data('permission',()=>({
             routes:{
-                "super.admin":"/api/super/admin",
-                "super.role":"/api/super/role",
-                "super.permission":"/api/super/permission",
-                "super.permission.all":"/api/super/permission-lists",
-                "super.permission.reset":"/api/super/permission-reset",
-                "super.group":"/api/super/group",
-                "peserta":"/api/peserta"
+                "super.admins":"/api/super/admins",
+                "super.roles":"/api/super/roles",
+                "super.groups":"/api/super/groups",
+                "super.pesertas":"/api/super/pesertas",
+                "super.permissions":"/api/super/permissions",
+                "super.permission-actions":"/api/super/permission-actions",
+                "super.permission.show":"/api/super/permission-show",
+                "super.permission.destroy":"/api/super/permission-reset",
+                "super.permission-role":"/api/super/permission-role",
+                "super.permission-user":"/api/super/permission-user",
+                "super.permission-peserta":"/api/super/permission-peserta",
+                "super.permission-restrict-user":"/api/super/permission-restrict-user",
+                "super.permission-restrict-peserta":"/api/super/permission-restrict-peserta"
             },
             async init()
             {
@@ -571,17 +577,17 @@
             { 
                 /** Assembly endpoint */
 
-                let endpoint = `/api/super/`
+                let endpoint = ''
 
                 let route = {
-                    'role':`permission-role/${this.config.groupId}/${this.config.typeId}`,
+                    'role':`${this.routes['super.permission-role']}/${this.config.groupId}/${this.config.typeId}`,
                     'user':{
-                        'admin':`permission-user/${this.config.groupId}/${this.config.typeId}`,
-                        'peserta':`permission-peserta/${this.config.groupId}/${this.config.typeId}`
+                        'admin':`${this.routes['super.permission-user']}/${this.config.groupId}/${this.config.typeId}`,
+                        'peserta':`${this.routes['super.permission-peserta']}/${this.config.groupId}/${this.config.typeId}`
                     },
                     'restrict':{
-                        'admin':`restrict-user/${this.config.groupId}/${this.config.typeId}`,
-                        'peserta':`restrict-peserta/${this.config.groupId}/${this.config.typeId}`
+                        'admin':`${this.routes['super.permission-restrict-user']}/${this.config.groupId}/${this.config.typeId}`,
+                        'peserta':`${this.routes['super.permission-restrict-peserta']}/${this.config.groupId}/${this.config.typeId}`
                     }
                 };
 
@@ -695,7 +701,7 @@
 
                 this.load.toggle('get')
                 
-                api.get(`${this.routes['super.admin']}?${params}`)
+                api.get(`${this.routes['super.admins']}?${params}`)
                 .then(Res.statusCode(200,(res)=>this.users=res.data))
                 .finally(()=>this.load.toggle('get'))
             },  
@@ -712,17 +718,17 @@
                     params.append('search',this.userQuery.search)
                 }
                 
-                api.get(`${this.routes['peserta']}?${params}`)
+                api.get(`${this.routes['super.pesertas']}?${params}`)
                 .then(Res.statusCode(200,(res)=>this.users=res.data))
                 .finally(()=>this.load.toggle('get'))
             }, 
             fetchRole()
             {
-                api.get(this.routes['super.role']).then(Res.statusCode(200,res=>this.roles=res.data.data))
+                api.get(this.routes['super.roles']).then(Res.statusCode(200,res=>this.roles=res.data.data))
             },
             fetchConfig(groupId,typeId)
             {
-                let endpoint = `${this.routes['super.permission']}/${groupId}/${typeId}`
+                let endpoint = `${this.routes['super.permission.show']}/${groupId}/${typeId}`
 
                 if(this.config.action == 'restrict')
                 {
@@ -739,11 +745,11 @@
             },
             fetchGroup()
             {
-                api.get(this.routes['super.group']).then(Res.statusCode(200,res=>this.groups=res.data.data))
+                api.get(this.routes['super.groups']).then(Res.statusCode(200,res=>this.groups=res.data.data))
             },
             fetchPermission()
             {
-                api.get(this.routes['super.permission'])
+                api.get(this.routes['super.permission-actions'])
                 .then(Res.statusCode(200,res=>this.permissions = this.formatedForm(res.data.data)))
             },
             fetchSavedPermission(init=true)
@@ -752,7 +758,7 @@
                     this.savedPermissionQuery.currentPage=1
                 }
 
-                let url = this.routes['super.permission.all']
+                let url = this.routes['super.permissions']
 
                 let action  = new URLSearchParams()
 
@@ -785,7 +791,7 @@
             resetPermission()
             {
                 let id = this.resetId
-                api.delete(`${this.routes['super.permission.reset']}/${id}`)
+                api.delete(`${this.routes['super.permission.destroy']}/${id}`)
                 .then(Res.statusCode(204,()=>{
                    notification('',__('deleted_success'))
                    this.initVar()

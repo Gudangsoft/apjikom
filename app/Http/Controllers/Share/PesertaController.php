@@ -5,23 +5,19 @@ namespace App\Http\Controllers\Share;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SearchRequest;
 use App\Models\Peserta;
-use App\Models\Role;
 use Illuminate\Http\Request;
 
 class PesertaController extends Controller
 {
     public function index(SearchRequest $request)
     {
-        $pesertaRole = (new Role())->roleId('peserta');
+        $data = Peserta::query()
+                ->rolePeserta()
+                ->when($request->filled('search'),fn($q)=>$q->search($request->search))
+                ->latest()
+                ->paginate($request->limitPage());
 
-        $query = Peserta::query();
+        return response()->json($data);
 
-        if($request->search)
-        {
-            $query->where('email','like','%'.$request->search.'%')
-                ->orWhere('name','like','%'.$request->search.'%');
-        }
-
-        return $query->where('role_id',$pesertaRole)->latest()->paginate();
     }
 }

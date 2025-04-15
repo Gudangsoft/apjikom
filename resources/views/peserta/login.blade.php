@@ -10,7 +10,7 @@
                     <h2 class="mt-8 text-2xl/9 font-bold tracking-tight text-gray-900" x-text="__('login.title')"></h2>
                     <p class="mt-2 text-sm/6 text-gray-500">
                         <span x-text="__('login.subtitle')"></span>
-                        <a href="{{route('peserta.register')}}" class="font-semibold text-indigo-600 hover:text-indigo-500" x-text="__('login.register_now')"></a>
+                        <a href="{{route('peserta.register.index')}}" class="font-semibold text-indigo-600 hover:text-indigo-500" x-text="__('login.register_now')"></a>
                     </p>
                 </div>
 
@@ -18,7 +18,7 @@
                 <div>
                     <div class="mt-10">            
                         <div class="mt-6 grid grid-cols-1 gap-4">
-                            <a href="{{route('register.google')}}" class="flex w-full items-center justify-center gap-3 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs outline-1 outline-gray-300 hover:bg-gray-50 focus-visible:outline-none">
+                            <a href="{{route('google.register')}}" class="flex w-full items-center justify-center gap-3 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-xs outline-1 outline-gray-300 hover:bg-gray-50 focus-visible:outline-none">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M12.0003 4.75C13.7703 4.75 15.3553 5.36002 16.6053 6.54998L20.0303 3.125C17.9502 1.19 15.2353 0 12.0003 0C7.31028 0 3.25527 2.69 1.28027 6.60998L5.27028 9.70498C6.21525 6.86002 8.87028 4.75 12.0003 4.75Z" fill="#EA4335"></path>
                                     <path d="M23.49 12.275C23.49 11.49 23.415 10.73 23.3 10H12V14.51H18.47C18.18 15.99 17.34 17.25 16.08 18.1L19.945 21.1C22.2 19.01 23.49 15.92 23.49 12.275Z" fill="#4285F4"></path>
@@ -81,7 +81,7 @@
                                 </div>
                             </div>
 
-                            <div class="flex">
+                            <div class="flex flex-col md:flex-row gap-3">
                                 <div class="flex flex-grow gap-2">
                                     <img class="outline-1 outline-gray-300 rounded" x-ref="captchaImage" src="{{ Captcha::src('math');}}" alt="captcha"> 
                                     <button @click.prevent="reloadCaptcha" class="hover:cursor-pointer">

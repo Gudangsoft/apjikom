@@ -41,6 +41,6 @@ class CekFormErrorTest extends TestCase
 
         App::setLocale('id');
 
-        $this->postJson(route('super.admin.store'),[])->assertSee('Nama Lengkap');
+        $this->postJson(route('super.admins.store'),[])->assertSee('Nama Lengkap');
     }
 }

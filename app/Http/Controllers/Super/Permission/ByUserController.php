@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 
 class ByUserController extends Controller
 {
-    public function store(
+    public function __invoke(
         GroupPermission $group,
         User $user,
         PermissionRequest $permission,
@@ -19,19 +19,6 @@ class ByUserController extends Controller
     )
     {
         if($actionPermission->createPermission($group,$user,$permission->validatedWithChanges()))
-        {
-            return response()->noContent(201);
-        }
-    }
-
-    public function destroy(
-        GroupPermission $group,
-        User $user,
-        PermissionRequest $permission,
-        ActionPermission $actionPermission
-    )
-    {
-        if($actionPermission->createPermission($group,$user,$permission->validatedWithChanges(),false))
         {
             return response()->noContent(201);
         }

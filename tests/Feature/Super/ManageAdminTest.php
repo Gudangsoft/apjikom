@@ -30,7 +30,7 @@ class ManageAdminTest extends TestCase
 
         $this->as_superuser();
         
-        $this->postJson(route('super.admin.store'),$adminuser)->assertCreated();
+        $this->postJson(route('super.admins.store'),$adminuser)->assertCreated();
 
     }
 
@@ -40,7 +40,7 @@ class ManageAdminTest extends TestCase
 
         $this->as_superuser();
 
-        $this->get(route('super.admin.index'))->assertJsonCount(10,'data');
+        $this->get(route('super.admins.index'))->assertJsonCount(10,'data');
     }
 
     public function test_superuser_bisa_update_data_admin()
@@ -56,7 +56,7 @@ class ManageAdminTest extends TestCase
 
         $this->as_superuser();
 
-        $this->patchJson(route('super.admin.update',$db->id),$admin)->assertStatus(204);
+        $this->patchJson(route('super.admins.update',$db->id),$admin)->assertStatus(204);
 
         $this->assertDatabaseHas('users',$admin);
     }
@@ -74,7 +74,7 @@ class ManageAdminTest extends TestCase
 
         $this->as_superuser();
 
-        $this->patchJson(route('super.admin.update',$db->id),$admin)->assertStatus(204);
+        $this->patchJson(route('super.admins.update',$db->id),$admin)->assertStatus(204);
 
         $this->assertDatabaseHas('users',$admin);        
     }

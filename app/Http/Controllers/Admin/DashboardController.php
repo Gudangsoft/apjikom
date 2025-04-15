@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 class DashboardController extends AdminRoot
 {
-    public function index()
+    public function create()
     {
     return view('admin.dashboard')->with('menu',$this->menu());
     }

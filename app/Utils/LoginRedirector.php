@@ -11,8 +11,8 @@ class LoginRedirector{
         $tujuan = $request->segment(1);
 
         $map = [
-            'super'=>'super.login.index',
-            'admin'=>'admin.login.index',
+            'super'=>'super.login.create',
+            'admin'=>'admin.login.create',
         ];
 
         if(array_key_exists($tujuan,$map)){
@@ -32,6 +32,6 @@ class LoginRedirector{
 
         }
 
-        return route('peserta.login.index');
+        return route('peserta.login.create');
     }
 }
