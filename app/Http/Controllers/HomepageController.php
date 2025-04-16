@@ -9,7 +9,7 @@ class HomepageController extends Controller
 {
     public function create()
     {
-        $menuCreator = Menu::createMenu()
+        $menu = Menu::createMenu()
         ->simpleMenu(route('home'),'Home')
         ->simpleDropdownMenu('Berita',function($dropdown){
             $dropdown->simpleMenu('#','Artikel')
@@ -28,14 +28,8 @@ class HomepageController extends Controller
         ->simpleDropdownMenu('Member',function($dropdown){
             $dropdown->simpleMenu('#','Daftar')
             ->simpleMenu('#','Anggota');
-        });
-
-        if(!auth('peserta')->check())
-        {
-            $menuCreator->simpleMenu(route('peserta.login.create'),'Login');
-        }
-
-        $menu = $menuCreator->getList();
+        })
+        ->getList();
         
         return view('welcome',compact('menu'));
     }
