@@ -24,6 +24,8 @@ class AdminAuthenticationTest extends TestCase
 
     public function test_admin_login()
     {
+        $this->withoutExceptionHandling();
+
         $admin = $this->userAdmin();
 
         $this->post(route('admin.login.store'),$admin)->assertRedirect(route('admin.dashboard'));

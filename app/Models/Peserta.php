@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class Peserta extends User implements ActionablePermission,MustVerifyEmail,ShouldQueue
 {
@@ -56,6 +57,11 @@ class Peserta extends User implements ActionablePermission,MustVerifyEmail,Shoul
         return $this->role?->name == $role;
     }
 
+    public function hasGoogleAccount() : bool
+    {
+        return boolval($this->google_id);
+    }
+
     public function createPeserta($name,$email,$password):Peserta
     {
         return $this->create([
@@ -84,6 +90,13 @@ class Peserta extends User implements ActionablePermission,MustVerifyEmail,Shoul
         return $this;
     }
 
+    public function updateName($name)
+    {
+        $this->update(['name'=>$name]);
+
+        return $this;
+    }
+
     public function scopeRolePeserta($query)
     {
         $adminId = (new Role())->roleId('peserta');
@@ -95,5 +108,15 @@ class Peserta extends User implements ActionablePermission,MustVerifyEmail,Shoul
     {
         return $query->where('email','like','%'.$key.'%')
                     ->orWhere('name','like','%'.$key.'%');
+    }
+    
+    public function scopeVerifiedPeserta($query)
+    {
+        return $query->whereNotNull('email_verified_at');
+    }
+
+    public function getFullNameAttribute()
+    {
+        return Str::limit(Str::headline($this->name),20);
     }
 }

@@ -8,6 +8,6 @@ class DashboardController extends AdminRoot
 {
     public function create()
     {
-    return view('admin.dashboard')->with('menu',$this->menu());
+        return view('admin.dashboard')->with('menu',$this->menu());
     }
 }

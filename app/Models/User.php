@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Support\Str;
+
 
 class User extends Authenticatable implements ActionablePermission
 {
@@ -96,5 +98,10 @@ class User extends Authenticatable implements ActionablePermission
     {
         return $query->where('username','like','%'.$key.'%')
                 ->orWhere('name','like','%'.$key.'%');
+    }
+
+    public function getFullNameAttribute()
+    {
+        return Str::limit(Str::headline($this->name),20);
     }
 }

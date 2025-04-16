@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class AksesPeserta
@@ -16,11 +17,12 @@ class AksesPeserta
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(!$request->user('peserta')->hasRole('peserta')){
+        if($request->user('peserta')?->hasRole('peserta')){
 
-            abort(403);
+            return $next($request);
         }
 
-        return $next($request);
+        abort(404);
+
     }
 }

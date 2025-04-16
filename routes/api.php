@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ManageAdminPesertaController;
 use App\Http\Controllers\Admin\ManageSeminarController;
 use App\Http\Controllers\Auth\AuthManagerController;
+use App\Http\Controllers\Peserta\UpdateNameController;
 use App\Http\Controllers\Share\PesertaController;
 use App\Http\Controllers\Super\GroupPermissionController;
 use App\Http\Controllers\Super\ManageAdminUserController;
@@ -26,11 +27,9 @@ Route::prefix('token')->name('token.')->group(function(){
 
 Route::prefix('v1')->name('peserta.')->group(function(){
 
-    Route::middleware(['auth:sanctum_peserta'])->group(function(){
+    Route::middleware(['auth:sanctum','peserta'])->group(function(){
 
-        Route::get('user/update-name',function(){
-            return response()->noContent();
-        })->name('update-name');
+        Route::post('user/update-name',UpdateNameController::class)->name('update-name');
 
     });
 

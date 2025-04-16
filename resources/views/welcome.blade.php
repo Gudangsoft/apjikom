@@ -4,11 +4,9 @@
 
     <!--Google-->
 
-    @guest
+    @guest('peserta')
 
-    <div x-data="oneTapLogin">
-
-    </div>
+    <div x-data="oneTapLogin"></div>
 
     @endguest
 
@@ -16,28 +14,46 @@
         <header x-data="{ open: false }" @keydown.window.escape="open = false" class="absolute inset-x-0 top-0 z-50">
 
 
+            <!--Desktop-->
             <div class="bg-white fixed right-0 left-0 top-0">
 
                 <div class="p-4 ">
                     <nav class="flex items-center justify-between lg:justify-start" aria-label="Global">
+
                         <a href="#" class="-m-1.5 p-1.5">
                             <span class="sr-only">iset</span>
                             <img alt="Your Company" class="h-8 w-auto" src="{{asset('assets/logo.jpg')}}">
                         </a>
+
                         <button type="button" class="-m-2.5 rounded-md p-2.5 text-gray-700 lg:hidden" @click="open = true">
                             <span class="sr-only">Open main menu</span>
                             <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
                             </svg>
                         </button>
-                        <x-themes.basic.menu-desktop :menu="$menu"></x-themes.basic.menu-desktop>
+
+                        <div class="w-full justify-between hidden lg:flex">
+
+                            <x-themes.basic.menu-desktop :menu="$menu"></x-themes.basic.menu-desktop>
+                            
+                            @auth('peserta')
+                            <a href="{{route('peserta.dashboard')}}" class="flex items-center gap-x-2">
+                            <img class="size-8 rounded-full bg-gray-50" src="{{asset('/assets/avatar.png')}}" alt="">
+                                <p class="text-gray-600">{{auth('peserta')->user()->fullName}}</p>
+                            </a>
+                            @endauth
+                        </div>
+
                     </nav>
                 </div>
             </div>
 
+            <!--Mobile-->
             <div x-cloak x-description="Mobile menu, show/hide based on menu open state." class="lg:hidden" x-ref="dialog" x-show="open" aria-modal="true">
-                <div x-description="Background backdrop, show/hide based on slide-over state." class="fixed inset-0 z-50"></div>
+                <div x-description="Background backdrop, show/hide based on slide-over state." class="fixed bg-gray-500/30 inset-0 z-50"></div>
+
                 <div class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10" @click.away="open = false">
+
                     <div class="flex items-center justify-between">
                         <a href="#" class="-m-1.5 p-1.5">
                             <span class="sr-only">iset</span>
@@ -50,10 +66,21 @@
                             </svg>
                         </button>
                     </div>
+                    
                     <div class="mt-6 flow-root">
                        <x-themes.basic.menu-mobile :menu="$menu"></x-themes.basic.menu-mobile>
+                       <div class="my-4">
+                        @auth('peserta')
+                        <a href="{{route('peserta.dashboard')}}" class="flex items-center gap-x-2">
+                            <img class="size-8 rounded-full bg-gray-50" src="{{asset('/assets/avatar.png')}}" alt="">
+                            <p class="text-gray-600">{{auth('peserta')->user()->fullName}}</p>
+                        </a>
+                        @endauth
                     </div>
+                    </div>
+
                 </div>
+
             </div>
 
         </header>
@@ -92,21 +119,28 @@
 <script>
     document.addEventListener('alpine:init',()=>{
         Alpine.data('oneTapLogin',()=>({
+            routes:{
+                "google.one-tap":"/google-one-tap-login"
+            },
             init(){
                 window.google?.accounts.id.initialize({
                     client_id: '267022758127-d8m2v4vr3nj8737q3618chka0chjarp6.apps.googleusercontent.com',
-                    callback: this.handleCredentialResponse,
+                    callback: (response) => this.handleCredentialResponse(response),
                 });
                 
                 window.google?.accounts.id.prompt();
+                
             },
             async handleCredentialResponse(response)
             {
                 let form = new FormData;
 
                 form.append('credential',response.credential)
-
-                api.post('/google-one-tap-login',form)
+                
+                api.post(this.routes['google.one-tap'],form)
+                .catch(Res.statusCode(302,(f)=>{                    
+                    window.location.href = f.response.data.message
+                }))
             }
         }))
     })

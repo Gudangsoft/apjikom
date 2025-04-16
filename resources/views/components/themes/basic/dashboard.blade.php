@@ -1,4 +1,3 @@
-@use('Illuminate\Support\Facades\Vite')
 <x-layouts.default-dashboard>
     <div class="bg-white">
 
@@ -8,11 +7,20 @@
         <div x-data="changed_name">
            
             <template x-teleport="#dialog-content">
-                <div x-show="true" class="relative bg-white rounded-lg w-80">
+                <div x-show="true" class="relative bg-white rounded-lg w-80 relative">
+
+                    <!--Loading-get-->
+
+                    <div x-cloak x-show="load.changedName">
+                        <x-themes.basic.loading-content></x-themes.basic.loading-content>
+                    </div>
             
-                    <form >
+                    <form x-ref="changedNameForm">
+
                         <div class="p-5">
                             <div>
+                                
+
                                 
                                 <!--Header-->
                                 <div class="flex gap-2 items-center py-2 border-b border-gray-200">
@@ -21,15 +29,20 @@
                                     </div>
                                 </div>
 
-                                <input type="text" class="input" value="{{auth()->user()->name}}">
+                                <input type="text" x-model="forms.field.name" id="name" class="input">
 
                             </div>
-                        </div>
 
+                            <!--Alert-->
+                            <div x-cloak x-show="forms.errorForm">
+                                <x-themes.basic.alert-form></x-themes.basic.alert-form>
+                            </div>
+
+                        </div>
 
                         <!--Navigation-->
                         <div class="flex items-center justify-end gap-x-6 px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg">
-                            <button type="submit"  class="button-primary">
+                            <button @click.prevent="updateName" type="submit"  class="button-primary">
                                 <p  x-text="__('save')"></p>
                             </button>
                         </div>
@@ -92,15 +105,17 @@
                 <!-- Sidebar component, swap this element with another sidebar if you like -->
                 <div class="flex grow flex-col gap-y-2 overflow-y-auto border-r border-gray-200 bg-white px-6">
                     <div class="flex h-16 shrink-0  items-center">
-                        <img class="h-8 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                        <a href="/">
+                            <img class="h-8 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                        </a>
                     </div>
                     <nav class="flex flex-1 flex-col">
                         <ul role="list" class="flex flex-1 flex-col gap-y-7">
                             <li class="flex items-center">
                                 <a href="#" class="flex items-center gap-x-4 flex-grow py-3 text-sm/6 font-semibold text-gray-900 hover:underline">
-                                    <img class="size-8 rounded-full bg-gray-50" src="{{Vite::asset('resources/images/avatar.png')}}" alt="">
+                                    <img class="size-8 rounded-full bg-gray-50" src="{{asset('/assets/avatar.png')}}" alt="">
                                     <span class="sr-only">Your profile</span>
-                                    <span aria-hidden="true">{{auth()->user()->name}}</span>
+                                    <span aria-hidden="true">{{auth()->user()->fullName}}</span>
                                 </a>
                                 <div class="my-3">
                                     <form action="{{route('logout')}}" method="post">
@@ -124,20 +139,25 @@
             </div>
             
             <!--Menu-bar for mobile-->
-            <div class="sticky top-0 z-9 flex items-center gap-x-6 bg-white px-4 py-4 shadow-xs sm:px-6 lg:hidden">
+            <div class="sticky top-0 z-9 flex items-center justify-between gap-x-6 bg-white px-4 py-4 shadow-xs sm:px-6 lg:hidden">
+
                 <button type="button" class="-m-2.5 p-2.5 text-gray-700 lg:hidden hover:cursor-pointer" @click="open = true">
                     <span class="sr-only">Open sidebar</span>
                     <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
                     </svg>
                 </button>
-                <div class="flex-1 text-sm/6 font-semibold text-gray-900">Dashboard</div>
+
+                <a href="/">
+                    <img class="h-8 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                </a>                    
+                
                 <div x-data="menu_components" x-init="init()" @keydown.escape.stop="open = false; focusButton()" @click.away="onClickAway($event)" class="relative ml-3">
                     <div>
                       <button type="button" class="relative flex rounded-full bg-white text-sm " id="user-menu-button" x-ref="button" @click="onButtonClick()" @keyup.space.prevent="onButtonEnter()" @keydown.enter.prevent="onButtonEnter()" aria-expanded="false" aria-haspopup="true" x-bind:aria-expanded="open.toString()" @keydown.arrow-up.prevent="onArrowUp()" @keydown.arrow-down.prevent="onArrowDown()">
                         <span class="absolute -inset-1.5"></span>
                         <span class="sr-only">Open user menu</span>
-                        <img class="size-8 rounded-full" src="{{Vite::asset('resources/images/avatar.png')}}" alt="">
+                        <img class="size-8 rounded-full" src="{{asset('/assets/avatar.png')}}" alt="">
                       </button>
                     </div>
                     
@@ -146,13 +166,14 @@
                         <div>
                             <form action="{{route('logout')}}" method="post">
                                 @csrf
-                                <button type="submit" x-text="__('form.sign_out')" class="block px-4 py-2 text-sm text-gray-700" :class="{ 'bg-gray-100 outline-hidden': activeIndex === 2 }" role="menuitem" tabindex="-1" id="user-menu-item-2" @mouseenter="onMouseEnter($event)" @mousemove="onMouseMove($event, 2)" @mouseleave="onMouseLeave($event)" @click="open = false; focusButton()"></button>
+                                <button type="submit" x-text="__('form.sign_out')"  class="block px-4 py-2 text-sm text-gray-700 hover:cursor-pointer" :class="{ 'bg-gray-100 outline-hidden': activeIndex === 2 }" role="menuitem" tabindex="-1" id="user-menu-item-2" @mouseenter="onMouseEnter($event)" @mousemove="onMouseMove($event, 2)" @mouseleave="onMouseLeave($event)" @click="open = false; focusButton()"></button>
                             </form>
                         </div>
                       </div>
                     
                   </div>
-            </div>
+            
+                </div>
             
             <main>
                 <div class="lg:pl-72 bg-gray-100">
@@ -173,15 +194,45 @@
 <script>
   document.addEventListener('alpine:init',()=>{
     Alpine.data('changed_name',()=>({
+        routes:{
+            "peserta.update-name":"/api/v1/user/update-name"
+        },
         init(){
             dialog.toggle()
+            this.forms.field.name = '{{auth()->user()->name}}'
         },
-        dialogs:{
-            content:'',
-        },
-        showDialog(){
-            this.dialogs.content='createAdmin'
-            dialog.toggle()
+        forms:FormRequest(['name']),
+        load:Loader(['changedName']),
+        updateName(){
+
+            this.forms.bind(this.$refs.changedNameForm)
+
+            const schema = z.object({
+                    name:z.string().min(3).max(100).refine(..._o.values(cz.fullName))
+                }).strict();
+
+            const result = schema.safeParse(this.forms.field)
+
+            if(!result.success)
+            {                                       
+                return this.forms.check(result.error.flatten().fieldErrors)
+            }              
+
+            let form = this.forms.done(result.data) 
+            
+            this.load.toggle('changedName')
+            
+            api.post(this.routes['peserta.update-name'],form)
+            .then(Res.statusCode(201,()=>{
+                                
+                notification('',__('account_updated'))
+
+                window.location.reload()
+                
+            }))
+            .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
+            .finally(()=>this.load.toggle('changedName'))
+
         }
     }))
     Alpine.data('menu_controller',()=>({

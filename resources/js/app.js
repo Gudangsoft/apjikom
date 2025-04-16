@@ -46,7 +46,8 @@ i18next.use(LanguageDetector).init({
           "clear":"Clear",
           "too_many_request":"Too many request, please try again later",
           "sign_in":"Sign in",
-          "sign_out":"Sign Out"
+          "sign_out":"Sign Out",
+          "register":"Register",
         },
         pagination:{
           "previous":"Previous",
@@ -86,7 +87,8 @@ i18next.use(LanguageDetector).init({
         "configuration":"Configuration",
         "restriction":"Restriction",
         "account_created":"Account successfully created !",
-        "account_greeting":"Now you can sign in with your account"
+        "account_greeting":"Now you can sign in with your account",
+        "account_updated":"Account successfully updated !"
       }
     },
     id:{
@@ -116,7 +118,8 @@ i18next.use(LanguageDetector).init({
           "clear":"Bersihkan",
           "too_many_request":"Terlalu banyak permintaan, coba lagi dengan jeda waktu",
           "sign_in":"Masuk",
-          "sign_out":"Keluar"
+          "sign_out":"Keluar",
+          "register":"Registrasi"
         },
         pagination:{
           "previous":"Sebelumnya",
@@ -166,7 +169,8 @@ i18next.use(LanguageDetector).init({
         "configuration":"Konfigurasi",
         "restriction":"Penangguhan",
         "account_created":"Akun berhasil dibuat",
-        "account_greeting":"Silahkan login dengan akun anda sekarang"
+        "account_greeting":"Silahkan login dengan akun anda sekarang",
+        "account_updated":"Akun berhasil diperbarui !"
       }
     }
   }

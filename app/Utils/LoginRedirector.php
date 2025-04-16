@@ -11,8 +11,8 @@ class LoginRedirector{
         $tujuan = $request->segment(1);
 
         $map = [
-            env('SUPER_PREFIX','super')=>'super.login.create',
-            env('ADMIN_PREFIX','admin')=>'admin.login.create',
+            config('app.prefix.super')=>'super.login.create',
+            config('app.prefix.admin')=>'admin.login.create',
         ];
 
         if(array_key_exists($tujuan,$map)){

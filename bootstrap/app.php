@@ -37,7 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 return response(['message'=>__('auth.failed')],401);
             }
 
-            return redirect(route('peserta.login.index'));
+            return redirect(route('peserta.login.create'));
 
         });
 

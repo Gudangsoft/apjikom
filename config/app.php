@@ -124,6 +124,18 @@ return [
     ],
     'aliases'=>[
         'Action'=>App\Facades\Action::class
-    ]
+    ],
+
+    /**
+     * 
+     * CUSTOMIZE CONFIGURATION
+     * 
+     * 
+     */
+
+     'prefix'=>[
+        'super'=>env('PREFIX_SUPER','super'),
+        'admin'=>env('PREFIX_ADMIN','admin')
+     ]
 
 ];

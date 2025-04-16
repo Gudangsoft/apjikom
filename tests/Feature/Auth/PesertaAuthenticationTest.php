@@ -3,15 +3,16 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\Peserta;
+use Google\Auth\AccessToken;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Facades\Session;
 use Laravel\Socialite\Contracts\User;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\GoogleProvider;
 use Mockery;
+use Mockery\MockInterface;
 use Tests\TestCase;
 
 class PesertaAuthenticationTest extends TestCase
@@ -120,8 +121,10 @@ class PesertaAuthenticationTest extends TestCase
         Socialite::shouldReceive('driver')->with('google')->andReturn($provider);
     }
 
+
     public function test_peserta_login_dengan_google_account_yang_belum_ada_akunnya()
     {
+        
         $this->seed();
     
         $this->mockSocialite();
@@ -129,6 +132,10 @@ class PesertaAuthenticationTest extends TestCase
         $this->get(route('google.callback'))
             ->assertRedirect(route('peserta.dashboard'))
             ->assertSessionHas('newUser',true);
+
+        $this->assertTrue(auth('peserta')->user()->hasVerifiedEmail());
+
+        $this->assertAuthenticated('peserta');
     }
 
     public function test_peserta_login_dengan_google_account_yang_sudah_ada_google_accountnya()
@@ -144,8 +151,9 @@ class PesertaAuthenticationTest extends TestCase
             'sub'=>$googleId
         ]);
 
-        $this->get(route('google.callback'));
+        $this->get(route('google.callback'))->assertRedirect(route('peserta.dashboard'));
 
+        $this->assertAuthenticatedAs($peserta,'peserta');
 
     }
 
@@ -157,8 +165,45 @@ class PesertaAuthenticationTest extends TestCase
             'email'=>$peserta['email'],
         ]);
 
-        $this->get(route('google.callback'));
+        $this->assertFalse($peserta->hasVerifiedEmail());
 
+        $this->get(route('google.callback'))->assertRedirect(route('peserta.dashboard'));
+
+        $this->assertTrue(auth('peserta')->user()->hasVerifiedEmail());
+
+    }
+
+    public function test_peserta_login_dengan_oneTap()
+    {
+        $this->markTestSkipped('AccessToken harus diubah manual');
+
+        $user =[
+            "sub" => "117620257545632481944",
+            "name" => "john doe",
+            "given_name" => "john",
+            "family_name" => "doe",
+            "picture" => "https://lh3.googleusercontent.com/a/ACg8ocJv3txHq7mBG-=s96-c",
+            "email" => "johndoe@gmail.com",
+            "email_verified" => true,
+            "id" => "117620257545632481944",
+            "verified_email" => true,
+            "link" => null,
+        ];
+
+        $credential = [
+            'credential'=>'123'
+        ];
+
+        $this->mock(AccessToken::class, function (MockInterface $mock) use ($user) {
+            $mock->shouldReceive('verify')
+                ->andReturn($user);
+        });
+
+        $this->postJson(route('google.one-tap'),$credential);
+
+        $this->assertAuthenticated('peserta');
+
+        $this->assertTrue(auth('peserta')->user()->hasVerifiedEmail());
     }
 
     public function test_peserta_logout()
@@ -170,5 +215,10 @@ class PesertaAuthenticationTest extends TestCase
         $this->postJson(route('logout'));
 
         $this->assertGuest('peserta');
+    }
+
+    public function test_login_google_gagal_invalidState()
+    {   
+        $this->get(route('google.callback'))->assertRedirect(route('peserta.login.create'));
     }
 }

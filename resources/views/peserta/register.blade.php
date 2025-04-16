@@ -100,7 +100,7 @@
                                 </div>
                                 <div>
                                     <div>
-                                        <input type="text" x-model="captcha" placeholder="Captcha" class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6">                       
+                                        <input type="text" x-model="captcha" placeholder="Captcha" class="input">                       
                                     </div>
                                 </div>
                             </div>
@@ -111,7 +111,7 @@
                             </div>
                             
                             <div>
-                                <button @click.prevent="registerUser" :disabled="captcha==''" class="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 hover:cursor-pointer" x-text="__('form.sign_in')"></button>
+                                <button @click.prevent="registerUser" :disabled="captcha==''" class="button-accent-indigo w-full" x-text="__('form.register')"></button>
                             </div>
                         </form>
                     </div>

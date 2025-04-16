@@ -6,10 +6,8 @@ use Illuminate\Http\Request;
 
 class DashboardController extends PesertaRoot
 {
-    public function create(Request $request)
+    public function create()
     {
-        $request->session()->put('newUser',true);
-    
-        return view('peserta.dashboard')->with('menu',$this->menu());
+            return view('peserta.dashboard')->with('menu',$this->menu());
     }
 }

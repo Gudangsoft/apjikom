@@ -16,12 +16,12 @@ class AksesSuper
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(!$request->user()->hasRole('superuser')){
+        if($request->user()?->hasRole('superuser')){
 
-            abort('404');
+            return $next($request);
         }
-
-        return $next($request);
+        
+        abort('404');
     }
 
 }
