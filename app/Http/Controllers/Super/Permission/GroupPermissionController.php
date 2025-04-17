@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Super;
+namespace App\Http\Controllers\Super\Permission;
 
 use App\Http\Controllers\Controller;
 use App\Models\GroupPermission;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Peserta;
+namespace App\Http\Controllers\Peserta\Auth;
 
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Controller;
@@ -17,7 +17,7 @@ class LoginController extends Controller
             return redirect(route('peserta.dashboard'));
         }
 
-        return view('peserta.login');
+        return view('peserta.auth.login');
     }
 
     public function store(LoginPesertaRequest $request,AuthManagerController $auth)

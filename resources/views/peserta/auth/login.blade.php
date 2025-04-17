@@ -77,7 +77,7 @@
                                 </div>
                                 
                                 <div class="text-sm/6">
-                                    <a href="#" class="font-semibold text-indigo-600 hover:text-indigo-500" x-text="__('login.forgot_password')"></a>
+                                    <a href="{{route('password.request')}}" class="font-semibold text-indigo-600 hover:text-indigo-500" x-text="__('login.forgot_password')"></a>
                                 </div>
                             </div>
 

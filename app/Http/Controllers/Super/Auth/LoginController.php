@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Super;
+namespace App\Http\Controllers\Super\Auth;
 
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Controller;
@@ -17,7 +17,7 @@ class LoginController extends Controller
             return redirect(route('super.dashboard'));
         }
 
-        return view('super.login',['action'=>route('super.login.store')]);
+        return view('super.auth.login',['action'=>route('super.login.store')]);
     }
 
     public function store(LoginUserRequest $request,AuthManagerController $auth)

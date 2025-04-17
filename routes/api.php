@@ -5,16 +5,16 @@ use App\Http\Controllers\Admin\ManageSeminarController;
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Peserta\UpdateNameController;
 use App\Http\Controllers\Share\PesertaController;
-use App\Http\Controllers\Super\GroupPermissionController;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManagePermissionController;
 use App\Http\Controllers\Super\Permission\ActionController;
+use App\Http\Controllers\Super\Permission\GroupPermissionController;
 use App\Http\Controllers\Super\Permission\ByPesertaController;
 use App\Http\Controllers\Super\Permission\ByRoleController;
 use App\Http\Controllers\Super\Permission\ByUserController;
 use App\Http\Controllers\Super\Permission\RestrictPesertaController;
 use App\Http\Controllers\Super\Permission\RestrictUserController;
-use App\Http\Controllers\Super\RoleController;
+use App\Http\Controllers\Super\Permission\RoleController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('token')->name('token.')->group(function(){

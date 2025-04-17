@@ -2,15 +2,16 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\LoginController as AdminLoginController;
+use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
 use App\Http\Controllers\HomepageController;
 use App\Http\Controllers\LogoutController;
+use App\Http\Controllers\Peserta\Auth\ForgotPasswordController;
 use App\Http\Controllers\Peserta\DashboardController as PesertaDashboardController;
-use App\Http\Controllers\Peserta\LoginController as PesertaLoginController;
-use App\Http\Controllers\Peserta\LoginGoogleController;
-use App\Http\Controllers\Peserta\RegisterController;
+use App\Http\Controllers\Peserta\Auth\LoginController as PesertaLoginController;
+use App\Http\Controllers\Peserta\Auth\LoginGoogleController;
+use App\Http\Controllers\Peserta\Auth\RegisterController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
-use App\Http\Controllers\Super\LoginController as SuperLoginController;
+use App\Http\Controllers\Super\Auth\LoginController as SuperLoginController;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManagePermissionController;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
@@ -62,6 +63,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
 Route::name('peserta.')->group(function(){
 
     Route::get('register',[RegisterController::class,'create'])->name('register.create');
+
+    Route::get('forgot-password',ForgotPasswordController::class)->name('forgot-password');
 
     Route::post('register',[RegisteredUserController::class,'store'])
         ->middleware(['guest:'.config('fortify.guard'),'throttle:register'])

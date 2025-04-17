@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Peserta;
+namespace App\Http\Controllers\Peserta\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Peserta;

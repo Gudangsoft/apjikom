@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Peserta;
+namespace App\Http\Controllers\Peserta\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -15,7 +15,7 @@ class RegisterController extends Controller
             return redirect(route('peserta.dashboard'));
         }
 
-        return view('peserta.register');
+        return view('peserta.auth.register');
     }
 
 }

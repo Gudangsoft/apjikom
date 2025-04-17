@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Admin\Auth;
 
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Controller;
@@ -17,7 +17,7 @@ class LoginController extends Controller
             return redirect(route('admin.dashboard'));
         }
 
-        return view('admin.login',['action'=>route('admin.login.store')]);
+        return view('admin.auth.login',['action'=>route('admin.login.store')]);
     }
 
     public function store(LoginUserRequest $request,AuthManagerController $auth)
