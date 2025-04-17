@@ -1,5 +1,5 @@
 <x-layouts.default>
-    
+
     <div x-data="login" class="flex min-h-screen">
         <div class="flex flex-1 flex-col justify-center px-4 py-2  sm:px-6 lg:flex-none lg:px-20 xl:px-24">
             <div class="mx-auto w-full max-w-sm lg:w-96">
@@ -77,7 +77,7 @@
                                 </div>
                                 
                                 <div class="text-sm/6">
-                                    <a href="{{route('password.request')}}" class="font-semibold text-indigo-600 hover:text-indigo-500" x-text="__('login.forgot_password')"></a>
+                                    <a href="{{route('peserta.forgot-password')}}" class="font-semibold text-indigo-600 hover:text-indigo-500" x-text="__('login.forgot_password')"></a>
                                 </div>
                             </div>
 

@@ -10,6 +10,7 @@ use App\Http\Controllers\Peserta\DashboardController as PesertaDashboardControll
 use App\Http\Controllers\Peserta\Auth\LoginController as PesertaLoginController;
 use App\Http\Controllers\Peserta\Auth\LoginGoogleController;
 use App\Http\Controllers\Peserta\Auth\RegisterController;
+use App\Http\Controllers\Peserta\Auth\ResetPasswordController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\Auth\LoginController as SuperLoginController;
 use App\Http\Controllers\Super\ManageAdminUserController;
@@ -84,6 +85,10 @@ Route::name('peserta.')->group(function(){
 /** PUBLIC AREA */
 
 Route::post('logout',[LogoutController::class,'store'])->name('logout');
+
+Route::get('password-reset',ResetPasswordController::class)
+        ->middleware(['guest:'.config('fortify.guard')])
+        ->name('password.reset');
 
 Route::name('google.')->group(function(){
 

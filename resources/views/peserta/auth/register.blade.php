@@ -48,7 +48,7 @@
                             <div class="relative flex justify-center text-sm/6 font-medium">
                                 <span class="bg-white px-6 text-gray-900">
                                     <span x-text="__('register.option')"></span>
-                                    <button class="hover:cursor-pointer" @click="defaultRegister=!defaultRegister">Email</button>
+                                    <button class="hover:cursor-pointer underline" @click="defaultRegister=!defaultRegister">Email</button>
                                 </span>
                             </div>
                         </div>
@@ -201,7 +201,7 @@
                     notification(__('account_created'),__('account_greeting'))
                     setTimeout(() => {
                         window.location.replace(this.routes['peserta.login.create'])
-                    }, 1000);
+                    }, 500);
                 }))
                 .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
                 .finally(()=>{

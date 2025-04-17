@@ -32,6 +32,7 @@ i18next.use(LanguageDetector).init({
         "cancel":"Cancel",
         "all":"All",
         "repeat":"Repeat",
+        "sent":"Send it",
         form:{
           field:{
             "username":"Username",
@@ -74,6 +75,15 @@ i18next.use(LanguageDetector).init({
           "_":"Profile",
           "desc":"{{action}} Administrator account"
         },
+        forgot_password:{
+          "title":"Forgot your Password !",
+          "subtitle":"Enter the email associated with your account we'll send you password reset instruction"
+        },
+        reset_password:{
+          "title":"Reset your Password !",
+          "subtitle":"Use your strong Password for authentication",
+          "reset":"Reset password",
+        },
         zod:{
           "invalid_type_received_undefined":"required.",
           "alphaDash":"field must only contain letters, numbers, dashes, and underscores.",
@@ -88,7 +98,8 @@ i18next.use(LanguageDetector).init({
         "restriction":"Restriction",
         "account_created":"Account successfully created !",
         "account_greeting":"Now you can sign in with your account",
-        "account_updated":"Account successfully updated !"
+        "account_updated":"Account successfully updated !",
+        "return_to":"Return to"
       }
     },
     id:{
@@ -104,6 +115,7 @@ i18next.use(LanguageDetector).init({
         "cancel":"Batal",
         "all":"Semua",
         "repeat":"Ulangi",
+        "sent":"Kirim",
         form:{
           field:{
             "username":"Username",
@@ -146,6 +158,14 @@ i18next.use(LanguageDetector).init({
           "_":"Profil",
           "desc":"{{action}} akun Administrator"
         },
+        forgot_password:{
+          "title":"Lupa password Anda !",
+          "subtitle":"Masukan email yang terkait dengan akun anda, kami akan kirimkan instruksi link reset password",
+        },
+        reset_password:{
+          "title":"Atur ulang Password !",
+          "subtitle":"Gunakan karakter unik untuk Password anda",
+          "reset":"Ubah password",        },
         zod:{
           "invalid_type_received_undefined":"tidak boleh kosong.",
           "too_small":{
@@ -170,7 +190,8 @@ i18next.use(LanguageDetector).init({
         "restriction":"Penangguhan",
         "account_created":"Akun berhasil dibuat",
         "account_greeting":"Silahkan login dengan akun anda sekarang",
-        "account_updated":"Akun berhasil diperbarui !"
+        "account_updated":"Akun berhasil diperbarui !",
+        "return_to":"Kembali ke"
       }
     }
   }

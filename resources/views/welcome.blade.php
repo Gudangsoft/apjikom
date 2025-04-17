@@ -20,7 +20,7 @@
                 <div class="p-4 ">
                     <nav class="flex items-center justify-between lg:justify-start" aria-label="Global">
 
-                        <a href="#" class="-m-1.5 p-1.5">
+                        <a href="/" class="-m-1.5 p-1.5">
                             <span class="sr-only">iset</span>
                             <img alt="Your Company" class="h-8 w-auto" src="{{asset('assets/logo.jpg')}}">
                         </a>
