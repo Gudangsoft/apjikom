@@ -6,6 +6,8 @@ use App\Models\Peserta;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
@@ -47,5 +49,51 @@ class PesertaResetPasswordTest extends TestCase
 
             return true;
         });
+    }
+
+    public function test_peserta_bisa_logout_saat_minta_reset_password_posisi_sign_in()
+    {
+        $this->seed();
+
+        $peserta = Peserta::factory()->rolePeserta()->create();
+
+        $data = [
+            'email'=>$peserta->email,
+            'token'=>'12345'
+        ];
+
+        DB::table('password_reset_tokens')->insert([
+            'email'=>$data['email'],
+            'token'=>Hash::make($data['token'])
+        ]);
+
+        $this->actingAs($peserta,'peserta');
+
+        $this->get(route('password.reset')."?token=".$data['token']);
+
+        $this->assertGuest('peserta');
+
+    }
+
+    public function test_peserta_minta_reset_password_posisi_sign_in_salah_token()
+    {
+        $this->seed();
+
+        $peserta = Peserta::factory()->rolePeserta()->create();
+
+        $data = [
+            'email'=>$peserta->email,
+            'token'=>'12345'
+        ];
+
+        DB::table('password_reset_tokens')->insert([
+            'email'=>$data['email'],
+            'token'=>Hash::make($data['token'])
+        ]);
+
+        $this->actingAs($peserta,'peserta');
+
+        $this->get(route('password.reset')."?token=")->assertRedirect(route('peserta.dashboard'));
+
     }
 }

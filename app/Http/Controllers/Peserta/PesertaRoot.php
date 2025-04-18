@@ -11,7 +11,7 @@ class PesertaRoot extends Controller
     public function menu()
     {
         return Menu::createMenu()
-        ->iconMenu(asset('assets/home.svg'),'#','Home')
+        ->iconMenu(asset('assets/home.svg'),route('peserta.dashboard'),'Home')
         ->getList();
     }
 }

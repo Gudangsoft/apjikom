@@ -119,4 +119,9 @@ class Peserta extends User implements ActionablePermission,MustVerifyEmail,Shoul
     {
         return Str::limit(Str::headline($this->name),20);
     }
+
+    public function getProfilePathAttribute()
+    {
+        return route('peserta.profiles');
+    }
 }

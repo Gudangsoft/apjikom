@@ -109,11 +109,11 @@
                     return this.forms.check(result.error.flatten().fieldErrors)
                 }   
 
-                this.data.password = this.forms.field.password
-                this.data.password_confirmation = this.forms.field.password_confirmation
+                this.data.password = result.data.password
+                this.data.password_confirmation = result.data.password_confirmation
                 
                 let form = this.forms.done(this.data);
-
+                
                 this.load.toggle('resetPassword')
 
                 api.post(this.routes['password.update'],form)

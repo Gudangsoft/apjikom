@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\Auth\ResetPasswordController;
 use App\Http\Controllers\Admin\ManageAdminPesertaController;
 use App\Http\Controllers\Admin\ManageSeminarController;
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Peserta\UpdateNameController;
 use App\Http\Controllers\Share\PesertaController;
+use App\Http\Controllers\Super\Auth\ResetPasswordController as SuperResetPasswordController;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManagePermissionController;
 use App\Http\Controllers\Super\Permission\ActionController;
@@ -16,6 +18,7 @@ use App\Http\Controllers\Super\Permission\RestrictPesertaController;
 use App\Http\Controllers\Super\Permission\RestrictUserController;
 use App\Http\Controllers\Super\Permission\RoleController;
 use Illuminate\Support\Facades\Route;
+use Laravel\Fortify\Http\Controllers\PasswordResetLinkController;
 
 Route::prefix('token')->name('token.')->group(function(){
 
@@ -30,6 +33,8 @@ Route::prefix('v1')->name('peserta.')->group(function(){
     Route::middleware(['auth:sanctum','peserta'])->group(function(){
 
         Route::post('user/update-name',UpdateNameController::class)->name('update-name');
+
+        Route::post('user/reset-password',[PasswordResetLinkController::class,'store'])->name('reset-password');
 
     });
 
@@ -68,6 +73,8 @@ Route::prefix('super')->name('super.')->group(function(){
 
         Route::post('permission-restrict-peserta/{group}/{peserta}',RestrictPesertaController::class)->name('permission-restrict-peserta');
 
+        Route::post('reset-password',SuperResetPasswordController::class)->name('reset-password');
+
     });
 
 });
@@ -79,6 +86,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
         // Route::apiResource('seminar',ManageSeminarController::class);
 
         Route::apiResource('pesertas',ManageAdminPesertaController::class)->only(['store']);
+
+        Route::post('reset-password',ResetPasswordController::class)->name('reset-password');
 
     });
 });

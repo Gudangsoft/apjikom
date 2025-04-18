@@ -4,8 +4,10 @@ namespace Tests\Feature\Peserta;
 
 use App\Models\Peserta;
 use App\Models\User;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class UpdateProfileTest extends TestCase
@@ -44,6 +46,21 @@ class UpdateProfileTest extends TestCase
         ];
 
         $this->postJson(route('peserta.update-name'),$data)->assertNotFound();
+    }
+
+    public function test_peserta_bisa_update_password()
+    {
+        Notification::fake();
+
+        $this->seed();
+
+        $peserta = Peserta::factory()->rolePeserta()->create();
+
+        $this->actingAs($peserta,'peserta');
+
+        $this->postJson(route('peserta.reset-password',['email'=>$peserta->email]));
+
+        Notification::assertSentTo($peserta,ResetPassword::class);
 
     }
 }

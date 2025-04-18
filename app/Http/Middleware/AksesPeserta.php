@@ -17,7 +17,10 @@ class AksesPeserta
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if($request->user('peserta')?->hasRole('peserta')){
+        if($request->user('peserta')?->hasRole('peserta'))
+        {
+
+            Auth::shouldUse('peserta');
 
             return $next($request);
         }

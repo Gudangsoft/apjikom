@@ -25,6 +25,9 @@ Peserta
 ====
 
 - #1 ~~saat gagal autentifikasi, laravel sistem otomatis redirect ke route login~~
+- #2 saat pake dua akun aplikasi,pastikan guard sesuai dengan konfigurasi
+     - sanctum ['web','peserta']
+     - fortify 'peserta'
 
 Notes
 =====

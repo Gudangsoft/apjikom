@@ -33,6 +33,11 @@ i18next.use(LanguageDetector).init({
         "all":"All",
         "repeat":"Repeat",
         "sent":"Send it",
+        "type":{
+          "success":"Success",
+          "alert":"Alert",
+          "warning":"Warning"
+        },
         form:{
           field:{
             "username":"Username",
@@ -84,6 +89,10 @@ i18next.use(LanguageDetector).init({
           "subtitle":"Use your strong Password for authentication",
           "reset":"Reset password",
         },
+        verify_email:{
+          "notification":"Please verify your email address or",
+          "link":"Send again"
+        },
         zod:{
           "invalid_type_received_undefined":"required.",
           "alphaDash":"field must only contain letters, numbers, dashes, and underscores.",
@@ -99,7 +108,9 @@ i18next.use(LanguageDetector).init({
         "account_created":"Account successfully created !",
         "account_greeting":"Now you can sign in with your account",
         "account_updated":"Account successfully updated !",
-        "return_to":"Return to"
+        "return_to":"Return to",
+        "email_sended":"Email was sended",
+        "check_email":"Please check your email, we send you link for verify"
       }
     },
     id:{
@@ -116,6 +127,11 @@ i18next.use(LanguageDetector).init({
         "all":"Semua",
         "repeat":"Ulangi",
         "sent":"Kirim",
+        "type":{
+          "success":"Sukses",
+          "alert":"Terjadi kesalahan",
+          "warning":"Perhatian !"
+        },
         form:{
           field:{
             "username":"Username",
@@ -165,7 +181,12 @@ i18next.use(LanguageDetector).init({
         reset_password:{
           "title":"Atur ulang Password !",
           "subtitle":"Gunakan karakter unik untuk Password anda",
-          "reset":"Ubah password",        },
+          "reset":"Ubah password",        
+        },
+        verify_email:{
+          "notification":"Silahkan verifikasi email anda atau",
+          "link":"Kirim ulang"
+        },
         zod:{
           "invalid_type_received_undefined":"tidak boleh kosong.",
           "too_small":{
@@ -191,7 +212,9 @@ i18next.use(LanguageDetector).init({
         "account_created":"Akun berhasil dibuat",
         "account_greeting":"Silahkan login dengan akun anda sekarang",
         "account_updated":"Akun berhasil diperbarui !",
-        "return_to":"Kembali ke"
+        "return_to":"Kembali ke",
+        "email_sended":"Email sudah terkirim",
+        "check_email":"Silahkan cek email untuk verifikasi akun anda"
       }
     }
   }
@@ -281,7 +304,7 @@ class FormsRequest{
   _inputs(){
     if(this.formRef!=null)
     {
-      return _o.keys(this.field).map(id=>this.formRef.querySelector(`#${id}`))
+        return _o.keys(this.field).map(id=>this.formRef.querySelector(`#${id}`))
     }
   }
   _reset_input_error(){

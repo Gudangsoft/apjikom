@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Str;
 
@@ -103,5 +104,15 @@ class User extends Authenticatable implements ActionablePermission
     public function getFullNameAttribute()
     {
         return Str::limit(Str::headline($this->name),20);
+    }
+
+    public function getProfilePathAttribute()
+    {
+        if($this->hasRole('superuser'))
+        {
+            return route('super.profiles');
+        }
+
+        return route('admin.profiles');
     }
 }

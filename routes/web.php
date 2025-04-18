@@ -11,6 +11,9 @@ use App\Http\Controllers\Peserta\Auth\LoginController as PesertaLoginController;
 use App\Http\Controllers\Peserta\Auth\LoginGoogleController;
 use App\Http\Controllers\Peserta\Auth\RegisterController;
 use App\Http\Controllers\Peserta\Auth\ResetPasswordController;
+use App\Http\Controllers\Peserta\ManageProfileController as PesertaManageProfileController;
+use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileController;
+use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\Auth\LoginController as SuperLoginController;
 use App\Http\Controllers\Super\ManageAdminUserController;
@@ -38,6 +41,8 @@ Route::prefix('super')->name('super.')->group(function(){
         Route::get('administrator',[ManageAdminUserController::class,'create'])->name('administrator');
 
         Route::get('permission',[ManagePermissionController::class,'create'])->name('permission');
+
+        Route::get('profiles',[SuperManageProfileController::class,'create'])->name('profiles');
     });
         
 });
@@ -57,6 +62,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
     Route::middleware(['auth','admin'])->group(function(){
 
         Route::get('dashboard',[DashboardController::class,'create'])->name('dashboard');
+
+        Route::get('profiles',[AdminManageProfileController::class,'create'])->name('profiles');
     });
 
 });
@@ -78,6 +85,8 @@ Route::name('peserta.')->group(function(){
     Route::middleware(['auth:peserta','peserta'])->group(function(){
 
         Route::get('dashboard',[PesertaDashboardController::class,'create'])->name('dashboard');
+
+        Route::get('profiles',[PesertaManageProfileController::class,'create'])->name('profiles');
     });
 
 });
@@ -87,7 +96,6 @@ Route::name('peserta.')->group(function(){
 Route::post('logout',[LogoutController::class,'store'])->name('logout');
 
 Route::get('password-reset',ResetPasswordController::class)
-        ->middleware(['guest:'.config('fortify.guard')])
         ->name('password.reset');
 
 Route::name('google.')->group(function(){

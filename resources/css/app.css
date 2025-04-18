@@ -99,6 +99,10 @@
     width: calc(var(--size-selector, 0.25rem) * 8);
   }
 
+  .main-content{
+    @apply my-4 outline-gray-300 rounded-lg
+  }
+
   .button-primary {
     @apply inline-flex items-center rounded-md bg-white shadow-sm border-1 border-gray-300 gap-x-1 text-sm font-semibold px-3 py-2.5 text-gray-800 hover:shadow-md hover:cursor-pointer focus:outline-1 disabled:cursor-auto  disabled:bg-gray-200/50 disabled:shadow-none disabled:text-gray-600
   }
@@ -108,11 +112,11 @@
   }
 
   .button-secondary{
-    @apply  ring-1  ring-gray-500 rounded px-2 py-1 text-sm font-semibold hover:cursor-pointer hover:ring-2 active:ring-2
+    @apply shadow-md outline-1  outline-gray-500 rounded px-2 py-1 text-sm font-semibold hover:cursor-pointer hover:ring-2 active:ring-2 disabled:text-gray-400 disabled:outline-gray-400 disabled:ring-0  disabled:pointer-events-none
   }
 
   .button-accent-red {
-    @apply rounded-md shadow-sm bg-red-300  gap-x-1 text-sm font-semibold px-3 py-2.5 text-white hover:shadow-md hover:cursor-pointer focus:outline-1 disabled:cursor-auto  disabled:bg-red-200/50 disabled:shadow-none disabled:text-red-600
+    @apply rounded-md shadow-sm bg-red-300  gap-x-1 text-sm font-semibold px-3 py-2.5 text-white hover:shadow-md hover:cursor-pointer focus:outline-1 disabled:cursor-auto  disabled:bg-red-200/50 disabled:shadow-none disabled:text-red-600 
 
   }
 

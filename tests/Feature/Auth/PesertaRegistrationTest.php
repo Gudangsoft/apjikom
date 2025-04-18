@@ -6,7 +6,6 @@ use App\Models\Peserta;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
@@ -32,7 +31,7 @@ class PesertaRegistrationTest extends TestCase
 
         $this->postJson(route('peserta.register.store'),$data)->assertCreated();
 
-        $this->assertAuthenticated();
+        $this->assertAuthenticated(config('fortify.guard'));
 
     }
 
@@ -57,7 +56,7 @@ class PesertaRegistrationTest extends TestCase
         
         foreach ($data->take(5) as $index => $payload) {
             $this->postJson(route('peserta.register.store'), $payload);
-            Auth::logout();
+            Auth::guard(config('fortify.guard'))->logout();
         }
         
         $this->postJson(route('peserta.register.store'),$data[5])->assertStatus(429);

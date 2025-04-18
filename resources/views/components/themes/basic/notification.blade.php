@@ -30,7 +30,7 @@
                     
                     <!--message-->
                     <div class="ml-3 w-0 flex-1 pt-0.5">
-                        <p class="text-sm font-medium text-gray-900" x-text="$store.notification.title"></p>
+                        <p class="text-sm font-medium text-gray-900" x-text="$store.notification.title||__('type.'+$store.notification.type)"></p>
                         <p class="mt-1 text-sm text-gray-500" x-text="$store.notification.message"></p>
                     </div>
                     
