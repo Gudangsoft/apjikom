@@ -210,7 +210,7 @@ i18next.use(LanguageDetector).init({
         "configuration":"Konfigurasi",
         "restriction":"Penangguhan",
         "account_created":"Akun berhasil dibuat",
-        "account_greeting":"Silahkan login dengan akun anda sekarang",
+        "account_greeting":"Sekarang anda bisa login dengan akun anda",
         "account_updated":"Akun berhasil diperbarui !",
         "return_to":"Kembali ke",
         "email_sended":"Email sudah terkirim",
