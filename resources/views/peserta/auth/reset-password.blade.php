@@ -45,8 +45,8 @@
                     
                 </div>
 
-                <div x-cloak x-show="data.email!=='' && data.token!==''" >
-                    <button class="button-accent-indigo w-full" @click.prevent="resetNow" x-text="__('reset_password.reset')"></button>
+                <div x-cloak x-show="hiddenToken" >
+                    <button :disabled="!forms.filled" class="button-accent-indigo w-full" @click.prevent="resetNow" x-text="__('reset_password.reset')"></button>
                 </div>
             </form>
         </section>
@@ -64,6 +64,8 @@
             init()
             {
                 this.initVar()
+
+                this.$watch('forms.field',e=>this.forms.filled = this.forms.fullFilled(e))
             },
             initVar()
             {
@@ -76,57 +78,46 @@
             },
             forms:FormRequest(['password','password_confirmation']),
             load:Loader(['resetPassword']),
+            hiddenToken()
+            {
+                return this.data.email!='' && this.data.token!=''
+            },
             resetNow(){
 
                 this.forms.bind(this.$refs.resetPasswordForm);
 
-                const passwordSchema = z
-                        .string()
-                        .min(8, 'Password must be at least 8 characters')
-                        .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
-                        .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
-                        .regex(/[0-9]/, 'Password must contain at least one number')
-                        .regex(/[^a-zA-Z0-9]/, 'Password must contain at least one symbol');
-
                 const schema = z.object({
-                    password:passwordSchema,
+                    password:savedSchema.passwordSchema,
                     password_confirmation:z.string()
                 })
                 .strict()
-                .superRefine((data, ctx) => {
-                    if (data.password !== data.password_confirmation) {
-                        ctx.addIssue({
-                            path: ['password_confirmation'],
-                            code: z.ZodIssueCode.custom,
-                            message: 'Passwords do not match',
-                        });
-                    }}); 
+                .superRefine(savedSchema.passwordConfirmationSchema); 
 
-                const result = schema.safeParse(this.forms.field)  
-                
-                if(!result.success)
-                {                                                           
-                    return this.forms.check(result.error.flatten().fieldErrors)
-                }   
+                this.forms.bindSchema(schema)
 
-                this.data.password = result.data.password
-                this.data.password_confirmation = result.data.password_confirmation
-                
-                let form = this.forms.done(this.data);
-                
-                this.load.toggle('resetPassword')
-
-                api.post(this.routes['password.update'],form)
-                .then(Res.statusCode(200,(e)=>{
-                    notification('',e.data.message)
-                    setTimeout(() => {
-                        window.location.replace(this.routes['peserta.login.create'])
-                    }, 500);
-                }))
-                .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
-                .finally(()=>{
-                    this.load.toggle('resetPassword')
-                })
+                this.forms.execute({formatted:false})
+                    .then(data=>{
+                        
+                        this.data.password = data.password
+                        this.data.password_confirmation = data.password_confirmation
+                        
+                        let form = this.forms.done(this.data);
+                        
+                        this.load.toggle('resetPassword')
+                        
+                        api.post(this.routes['password.update'],form)
+                        .then(Res.statusCode(200,(e)=>{
+                            notification('',e.data.message)
+                            setTimeout(() => {
+                                window.location.replace(this.routes['peserta.login.create'])
+                            }, 500);
+                        }))
+                        .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
+                        .finally(()=>{
+                            this.load.toggle('resetPassword')
+                        })
+                        
+                    })
             }
         }))
     })

@@ -91,31 +91,28 @@
                 this.forms.bind(this.$refs.updateNameForm)
                 
                 const schema = z.object({
-                    name:z.string().min(3).max(100).refine(..._o.values(cz.fullName))
+                    name:savedSchema.nameSchema
                 }).strict();
+
+                this.forms.bindSchema(schema);
+
+                this.forms.execute()
+                .then(data=>{
+
+                    this.load.toggle('updateName')
+
+                    api.post(this.routes['peserta.update-name'],data)
+                    .then(Res.statusCode(201,()=>{
+                        
+                        notification('',__('account_updated'))
+                        
+                        window.location.reload()
+                        
+                    }))
+                    .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
+                    .finally(()=>this.load.toggle('updateName'))
                 
-                const result = schema.safeParse(this.forms.field)
-                
-                if(!result.success)
-                {                                       
-                    return this.forms.check(result.error.flatten().fieldErrors)
-                }              
-                
-                let form = this.forms.done(result.data) 
-                
-                this.load.toggle('updateName')
-                
-                api.post(this.routes['peserta.update-name'],form)
-                .then(Res.statusCode(201,()=>{
-                    
-                    notification('',__('account_updated'))
-                    
-                    window.location.reload()
-                    
-                }))
-                .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
-                .finally(()=>this.load.toggle('updateName'))
-                
+                })
             },
             resetPassword(){
                 let form =new FormData;

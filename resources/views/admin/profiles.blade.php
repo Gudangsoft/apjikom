@@ -4,7 +4,7 @@
         <!--Dialog-->
         <div>
             
-            <template x-teleport="#dialog-content">
+            <template x-teleport="#dialog-content" >
                 <div x-show="dialogs.content=='resetPassword'" class="relative bg-white rounded-lg w-80 relative">
                     
                     <!--Loading-get-->
@@ -100,40 +100,21 @@
             {
                 this.forms.bind(this.$refs.resetPasswordForm);
                 
-                const passwordSchema = z
-                .string()
-                .min(8, 'Password must be at least 8 characters')
-                .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
-                .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
-                .regex(/[0-9]/, 'Password must contain at least one number')
-                .regex(/[^a-zA-Z0-9]/, 'Password must contain at least one symbol');
-                
                 const schema = z.object({
-                    password:passwordSchema,
+                    password:savedSchema.passwordSchema,
                     password_confirmation:z.string()
                 })
                 .strict()
-                .superRefine((data, ctx) => {
-                    if (data.password !== data.password_confirmation) {
-                        ctx.addIssue({
-                            path: ['password_confirmation'],
-                            code: z.ZodIssueCode.custom,
-                            message: 'Passwords do not match',
-                        });
-                    }}); 
+                .superRefine(savedSchema.passwordConfirmationSchema); 
                     
-                    const result = schema.safeParse(this.forms.cleanField())                      
-                    
-                    if(!result.success)
-                    {                                                                                   
-                        return this.forms.check(result.error.flatten().fieldErrors)
-                    } 
+                this.forms.bindSchema(schema);
 
-                    let form = this.forms.done(result.data) 
-                    
+                this.forms.execute()
+                .then(data=>{
+
                     this.load.toggle('resetPassword')
                     
-                    api.post(this.routes['admin.reset-password'],form)
+                    api.post(this.routes['admin.reset-password'],data)
                     .then(Res.statusCode(204,()=>{
                         
                         notification('',__('account_updated'))
@@ -143,6 +124,7 @@
                     }))
                     .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
                     .finally(()=>this.load.toggle('resetPassword'))
+                })              
                 
             }
             

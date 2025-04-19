@@ -32,6 +32,7 @@ class LoginController extends Controller
 
         $error = ['message' => __('auth.failed_login')];
 
-        return back()->withErrors($error);
+        return back()->withErrors($error)
+                    ->withInput(['email'=>$request->email]);
     }
 }

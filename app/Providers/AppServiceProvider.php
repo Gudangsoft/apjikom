@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Actions\Helper\ActionFinder;
 use App\Utils\LoginRedirector;
 use App\Utils\MenuBuilder;
+use App\Utils\NoticeBuilder;
 use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
@@ -24,6 +25,10 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton('menu',function(Application $app){
             return new MenuBuilder;
+        });
+
+        $this->app->singleton('noticer',function(Application $app){
+            return new NoticeBuilder;
         });
     }
 

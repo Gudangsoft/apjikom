@@ -79,12 +79,14 @@
                                 <label for="password" class="block text-sm/6 font-medium text-gray-900">Password</label>
                                 <div class="mt-2">
                                     <input type="password" x-model="forms.field.password" id="password" class="input">
+                                    <x-themes.basic.password-realtime-validation></x-themes.basic.password-realtime-validation>
                                 </div>
                             </div>
                             <div>
                                 <label for="password_confirmation" class="block text-sm/6 font-medium text-gray-900" x-text="__('repeat')+' Password'"></label>
                                 <div class="mt-2">
-                                    <input type="password" x-model="forms.field.password_confirmation" id="password_confirmation"  class="input">
+                                    <input type="password" x-model="forms.field.password_confirmation" id="password_confirmation"  class="input">                                    
+                                    <x-themes.basic.password-realtime-validation></x-themes.basic.password-realtime-validation>
                                 </div>
                             </div>
                             
@@ -100,7 +102,7 @@
                                 </div>
                                 <div>
                                     <div>
-                                        <input type="text" x-model="captcha" placeholder="Captcha" class="input">                       
+                                        <input type="text" x-model="forms.field.captcha" id="captcha" placeholder="Captcha" class="input">                       
                                     </div>
                                 </div>
                             </div>
@@ -111,7 +113,7 @@
                             </div>
                             
                             <div>
-                                <button @click.prevent="registerUser" :disabled="captcha==''" class="button-accent-indigo w-full" x-text="__('form.register')"></button>
+                                <button @click.prevent="registerUser" :disabled="!forms.filled" class="button-accent-indigo w-full" x-text="__('form.register')"></button>
                             </div>
                         </form>
                     </div>
@@ -143,11 +145,14 @@
         Alpine.data('register',()=>({
             routes:{
                 "peserta.register.store":"/register",
-                "peserta.login.create":"/login"
+                "peserta.dashboard":"/dashboard"
             },
-            forms:FormRequest(['name','email','password','password_confirmation']),
+            init()
+            {
+                this.$watch('forms.field',e=>this.forms.filled=this.forms.fullFilled(e))
+            },
+            forms:FormRequest(['name','email','password','password_confirmation','captcha']),
             defaultRegister:false,
-            captcha:'',
             load:Loader(['register']),
             reloadCaptcha()
             {
@@ -157,59 +162,38 @@
             {
                 this.forms.bind(this.$refs.register)
 
-                const passwordSchema = z
-                        .string()
-                        .min(8, 'Password must be at least 8 characters')
-                        .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
-                        .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
-                        .regex(/[0-9]/, 'Password must contain at least one number')
-                        .regex(/[^a-zA-Z0-9]/, 'Password must contain at least one symbol');
-
                 const schema = z.object({
-                    name:z.string().min(3).max(100).refine(..._o.values(cz.fullName)),
-                    email:z.string().max(255).email(),
-                    password:passwordSchema,
-                    password_confirmation:z.string()
+                    name:savedSchema.nameSchema,
+                    email:savedSchema.emailSchema,
+                    password:savedSchema.passwordSchema,
+                    password_confirmation:z.string(),
+                    captcha:savedSchema.captchaSchema
                 })
                 .strict()
-                .superRefine((data, ctx) => {
-                    if (data.password !== data.password_confirmation) {
-                        ctx.addIssue({
-                            path: ['password_confirmation'],
-                            code: z.ZodIssueCode.custom,
-                            message: 'Passwords do not match',
-                        });
-                    }});               
-
-                const result = schema.safeParse(this.forms.field)                
-
-                if(!result.success)
-                {                                                           
-                    return this.forms.check(result.error.flatten().fieldErrors)
-                }      
-
-                let cleanData = {...result.data,
-                    "captcha":this.captcha
-                }
-                                
-                let form = this.forms.done(cleanData) 
-
-                this.load.toggle('register')
-
-                api.post(this.routes['peserta.register.store'],form)
-                .then(Res.statusCode(201,()=>{
-                    notification(__('account_created'),__('account_greeting'))
-                    setTimeout(() => {
-                        window.location.replace(this.routes['peserta.login.create'])
-                    }, 500);
-                }))
-                .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
-                .finally(()=>{
-                    this.reloadCaptcha()
-                    this.load.toggle('register')
-                })
-
+                .superRefine(savedSchema.passwordConfirmationSchema)
                 
+                this.forms.bindSchema(schema)                
+
+                this.forms.execute()
+                .then(data=>{
+                    
+                    this.load.toggle('register')
+
+                    api.post(this.routes['peserta.register.store'],data)
+                    .then(Res.statusCode(201,()=>{
+                        notification(__('account_created'),__('account_greeting'))
+                        setTimeout(() => {
+                            window.location.replace(this.routes['peserta.dashboard'])
+                        }, 500);
+                    }))
+                    .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
+                    .finally(()=>{
+                        this.reloadCaptcha()
+                        this.load.toggle('register')
+                    })
+                    
+                })
+                               
             }
         }))
     })

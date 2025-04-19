@@ -177,8 +177,9 @@
             
             <main>
                 <div class="lg:pl-72 bg-gray-100">
-                    <div class="p-2">
+                    <div>
                         <div data-content="placeholder" message="Main area">
+                            <x-themes.basic.noticer.viewer></x-themes.basic.noticer.viewer>
                             <div class="relative p-2 min-h-[672px] overflow-hidden">
                                 {{$slot}}
                             </div>

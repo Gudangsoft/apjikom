@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\App;
+
 return [
 
     /*
@@ -123,7 +125,8 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
     'aliases'=>[
-        'Action'=>App\Facades\Action::class
+        'Action'=>\App\Facades\Action::class,
+        'Noticer'=>\App\Facades\Noticer::class,
     ],
 
     /**

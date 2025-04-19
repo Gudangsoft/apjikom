@@ -3,7 +3,6 @@
 use App\Http\Middleware\AksesAdmin;
 use App\Http\Middleware\AksesPeserta;
 use App\Http\Middleware\AksesSuper;
-use App\Utils\LoginRedirector;
 use Carbon\Carbon;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;

@@ -100,8 +100,11 @@
 
                             <!--Error-validation-->
                             <div>   
+
+                                <div x-cloak x-show="!forms.errorForm">
+                                    <x-themes.basic.validation-error></x-themes.basic.validation-error>
+                                </div>
                                 
-                                <x-themes.basic.validation-error></x-themes.basic.validation-error>
 
                                 <!--Alert-->
                                 <div x-cloak x-show="forms.errorForm">
@@ -111,7 +114,7 @@
                             </div>
 
                             <div>
-                                <button :disabled="forms.field.captcha ==''" @click.prevent="login" class="button-accent-indigo w-full">Login</button>
+                                <button :disabled="!forms.filled" @click.prevent="login" class="button-accent-indigo w-full">Login</button>
                             </div>
                         </form>
                     </div>
@@ -141,30 +144,30 @@
     document.addEventListener('alpine:init',()=>{
         Alpine.data('login',()=>({
             initVar(){
-
+                this.forms.field.email = "{{old('email')}}"
             },
             forms:FormRequest(['email','password','captcha']),
             init(){
+
               this.initVar()  
+
+              this.$watch('forms.field',e=>this.forms.filled = this.forms.fullFilled(e))
+              
             },
             login(){
 
                 this.forms.bind(this.$refs.loginPeserta)
 
                 const schema = z.object({
-                    email:z.string().email().max(255),
-                    password:z.string().min(1).max(255),
-                    captcha:z.string().min(1).max(100)
+                    email:savedSchema.emailSchema,
+                    password:z.string().max(255),
+                    captcha:savedSchema.captchaSchema
                 }).strict();
 
-                const result = schema.safeParse(this.forms.cleanField())
+                this.forms.bindSchema(schema);
 
-                if(!result.success)
-                {                                       
-                    return this.forms.check(result.error.flatten().fieldErrors)
-                } 
-
-                this.$refs.loginPeserta.submit()
+                this.forms.execute()
+                .then(()=>this.$refs.loginPeserta.submit())
                 
             },
             reloadCaptcha()

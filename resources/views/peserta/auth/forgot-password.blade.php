@@ -16,7 +16,7 @@
         </header>
 
         <section class="flex flex-col gap-4 mt-4"> 
-            <form action="/forgot-password" method="post" class="flex flex-col gap-1">
+            <form x-ref="forgotPasswordForm" action="/forgot-password" method="post" class="flex flex-col gap-1">
                 {{csrf_field()}}
                 <div>
                     <label for="email" class="block text-sm/6 font-medium text-gray-900" x-text="__('form.field.email')"></label>
@@ -27,8 +27,11 @@
                 
                 <!--Error-validation-->
                 <div>   
-                    
-                    <x-themes.basic.validation-error></x-themes.basic.validation-error>
+
+
+                    <div x-cloak x-show="!forms.errorForm">
+                        <x-themes.basic.validation-error></x-themes.basic.validation-error>
+                    </div>
                     
                     <!--Alert-->
                     <div x-cloak x-show="forms.errorForm">
@@ -38,7 +41,7 @@
                 </div>
 
                 <div>
-                    <button class="button-accent-indigo w-full" x-text="__('sent')"></button>
+                    <button @click.prevent="send" :disabled="forms.field.email==''" class="button-accent-indigo w-full" x-text="__('sent')"></button>
                 </div>
             </form>
 
@@ -55,7 +58,20 @@
 <script>
     document.addEventListener('alpine:init',()=>{
         Alpine.data('forgotPassword',()=>({
-            forms:FormRequest(['email'])
+            forms:FormRequest(['email']),
+            send()
+            {
+                this.forms.bind(this.$refs.forgotPasswordForm)
+
+                const schema = z.object({
+                    email:savedSchema.emailSchema
+                }).strict();
+
+                this.forms.bindSchema(schema)
+
+                this.forms.execute()
+                .then(()=>this.$refs.forgotPasswordForm.submit())
+            }
         }))
     })
 </script>

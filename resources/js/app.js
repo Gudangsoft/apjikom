@@ -47,6 +47,14 @@ i18next.use(LanguageDetector).init({
             "captcha":"Captcha",
             "password_confirmation":"Password Confirmation"
           },
+          password:{
+            "lowercase":"Must include a lowercase letter",
+            "uppercase":"Must include an uppercase letter",
+            "number": "Must include a number",
+            "symbol": "Must include a symbol",
+            "length": "At least 8 characters",
+            "short": "Password must be at least 8 characters and include uppercase, lowercase, number, and symbol",
+          },
           "empty":"Opps!! data not found",
           "search":"Search",
           "clear":"Clear",
@@ -97,6 +105,7 @@ i18next.use(LanguageDetector).init({
           "invalid_type_received_undefined":"required.",
           "alphaDash":"field must only contain letters, numbers, dashes, and underscores.",
           "fullName":"only letter and space allowed.",
+          "password_confirmation":"Pasword do not macth"
         },
         "validation_error":"Check your submitted data again!",
         "created_success":"Data {{name}} has been successfully added to the database.",
@@ -140,6 +149,14 @@ i18next.use(LanguageDetector).init({
             "password":"Password",
             "captcha":"Captcha",
             "password_confirmation":"Ulangi password",
+          },
+          password:{
+            "lowercase": "Harus mengandung huruf kecil",
+            "uppercase": "Harus mengandung huruf besar",
+            "number": "Harus mengandung angka",
+            "symbol": "Harus mengandung simbol",
+            "length": "Minimal 8 karakter",
+            "short":"Password harus minimal 8 karakter dan mengandung huruf besar, huruf kecil, angka, dan simbol."
           },
           "empty":"Opps!! Data tidak ditemukan",
           "search":"Cari",
@@ -188,7 +205,11 @@ i18next.use(LanguageDetector).init({
           "link":"Kirim ulang"
         },
         zod:{
+          "password_confirmation":"Pasword tidak sama, silahkan coba lagi",
           "invalid_type_received_undefined":"tidak boleh kosong.",
+          "invalid_string":{
+            "email":"Format {{validation}} tidak valid"
+          },
           "too_small":{
             "string":{
               "not_inclusive":"minimal {{minimum}} karakter."
@@ -234,6 +255,11 @@ setErrorMap((issue, ctx) => {
     {                
     return {message:__('zod.invalid_type_received_undefined',{...fieldName})}   
   }
+
+  if(issue.code == ZodIssueCode.custom && issue.path=='password_confirmation')
+  {
+    return {message:__('zod.password_confirmation')}
+  }
   
   if(i18next.language=='id')
     {
@@ -248,6 +274,12 @@ setErrorMap((issue, ctx) => {
       return {message:__('zod.too_big.string.not_inclusive',{...fieldName,maximum:issue.maximum})}
       
     }
+    
+    if(issue.code == ZodIssueCode.invalid_string && issue.validation == 'email')
+      {
+      return {message:__('zod.invalid_string.email',{validation:issue.validation})}
+    }
+
   }
   
   return {message:ctx.defaultError}
@@ -263,8 +295,37 @@ window.cz = {
   fullName:{
     check:(val)=>/^(?! )[A-Za-z ]+(?<! )$/.test(val),
     error:()=>({message:__('zod.fullName')})
-  }
+  },
+  passwordRequirement:{
+    "lowercase":/[a-z]/,
+    "uppercase":/[A-Z]/,
+    "number":/[0-9]/,
+    "symbol":/[^a-zA-Z0-9]/,
+    "length": (val) => val.length >= 8,
+  },
 }
+
+window.savedSchema  = {
+  nameSchema:z.string().max(100).refine(..._o.values(cz.fullName)),
+  captchaSchema:z.string().max(5),
+  emailSchema:z.string().email().max(255),
+  passwordSchema: z.string()
+  .refine((val) => {                            
+    return _o.entries(cz.passwordRequirement).every(([key, rule]) => {
+      return typeof rule === 'function' ? rule(val) : rule.test(val)
+    })
+  }, {
+    message:
+    __('form.password.short'),
+  }),
+  passwordConfirmationSchema:((data, ctx) => {
+    if (data.password !== data.password_confirmation) {
+      ctx.addIssue({
+        path: ['password_confirmation'],
+        code: z.ZodIssueCode.custom,
+      });
+    }})
+  }
 
 /** Actionable for group */
 
@@ -278,17 +339,35 @@ window.Actionable = Actionable
 
 class FormsRequest{
   constructor(properties){
-      this.field ={}
 
-      this.formRef=null
+      this.field ={};
+
+      this.formRef=null;
+
+      this.schema=null;
 
       properties.forEach((prop)=>this.field[prop]='')
+
+      this.filled = false
+
+      this.fullFilled=(value)=>{        
+          return !!!_o.values(value).filter(f=>f=='').length          
+      }
+
+      this.defaultOption={
+        formatted:true,
+        showError:false
+      }
 
       this.errorForm = null;
   }
   bind(form)
   {
     this.formRef = form
+  }
+  bindSchema(schema)
+  {
+    this.schema = schema
   }
   check(err){
 
@@ -300,6 +379,23 @@ class FormsRequest{
   checkResponse(err)
   {    
     this.errorForm = _o.mapKeys(err,(v,k)=>__(`form.field.${k}`))
+  }
+  execute(options)
+  {
+    const optionUsage = options==undefined ? this.defaultOption 
+              : _o.mapValues(this.defaultOption,(val,key)=>key in options ? options[key] : val)
+
+    return new Promise((res,rej)=>{
+
+      let result = this.schema.safeParse(this.cleanField())
+      
+      if(result.success)return optionUsage.formatted ? res(this.done(result.data)) 
+        : res(result.data)   
+      
+      this.check(result.error.flatten().fieldErrors)
+
+      if(optionUsage.showError) return rej(result.error.flatten().fieldErrors)    
+    })
   }
   _inputs(){
     if(this.formRef!=null)
@@ -320,6 +416,10 @@ class FormsRequest{
     
     Actionable(actions,key)
 
+  }
+  showError()
+  {
+    this.showErrors = true
   }
   done(value){
     this.reset(['resetInput','resetError'])
