@@ -81,6 +81,52 @@
                 </div>
             </template>
 
+            <!--Reset-password-->
+            <template x-teleport="#dialog-content">
+                <div x-show="dialogs.content=='resetPassword'" class="relative bg-white rounded-lg w-80">
+                    <!--Lock-form-->
+                    <div x-cloak x-show="load.resetPassword" class="absolute inset-0 items-center justify-center flex z-11 bg-gray-400/20"></div>
+                    <!--Form-->
+                    <form x-ref="resetPasswordForm">
+
+                        <div class="p-5">
+                            <!--Header-->
+                            <div class="flex gap-2 items-center py-2 border-b border-gray-200">
+                                <div>
+                                    <h2 class="text-base/7 font-semibold text-gray-600" x-text="__('reset_password.reset')"></h2>
+                                    <p class="text-gray-600" x-text="Str.capitalize(userReset.name)"></p>
+                                </div>
+                            </div>
+
+                            <!--Form-control-->
+                            <div class="mt-6 grid  grid-cols-1  gap-6 sm:grid-cols-5">
+                                <div class="sm:col-span-5">
+                                    <label for="password" class="input-label" x-text="__('form.field.password')+' *'"></label>
+                                    <div class="mt-2">
+                                        <input type="text" x-model="resetForms.field.password" id="password" class="input">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Alert-->
+                            <div x-cloak x-show="resetForms.errorForm">
+                                <x-themes.basic.alert-form :form="'resetForms.errorForm'"></x-themes.basic.alert-form>
+                            </div>
+
+                        </div>
+
+                        <!--Navigation-->
+                        <div class="flex items-center justify-end gap-x-6 px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg">
+                            <button type="button"  @click="dialog.toggle()" class="button-optional" x-text="__('cancel')"></button>
+                            <button type="submit" @click.prevent="updatePassword" :disabled="!resetForms.filled" class="button-primary">
+                                <div x-cloak x-show="load.resetPassword" class="loading loading-sm loading-bars"></div>
+                                <p  x-text="__('update')"></p>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </template>
+
         </div>
 
         <!--Main Navigation-->
@@ -129,15 +175,20 @@
                 <div x-cloak x-show="users?.data.length" class="bg-white p-6">
                     <template x-for="(user,index) in users?.data" :key="index">
                         <button @click="actionUser('update',user)" class="flex flex-col my-2 w-full hover:cursor-pointer hover:shadow-sm rounded border-b px-2  border-gray-200 ">
-                            <div class="flex justify-between items-center">
-                                <div class="flex py-4 gap-2 ">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-700">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                    </svg>
-                                    
-                                    <div class="flex flex-col items-start">
-                                        <p class="font-bold text-gray-800" x-text="user.name"></p>
-                                        <p class="text-gray-600 text-sm" x-text="'@'+user.username"></p>
+                            <div class="flex justify-between w-full items-center">
+                                <div class="flex flex-col py-4 gap-2 ">
+                                    <div class="flex">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-700">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        </svg>
+                                        
+                                        <div class="flex flex-col items-start">
+                                            <p class="font-bold text-gray-800" x-text="user.name"></p>
+                                            <p class="text-gray-600 text-sm" x-text="'@'+user.username"></p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <a class="button-secondary" href="#" @click.prevent.stop="actionReset(user)" x-text="__('reset_password.reset')"></a>
                                     </div>
                                 </div>
                                 <div class="text-gray-500">
@@ -192,18 +243,36 @@
     document.addEventListener('alpine:init',()=>{
         Alpine.data('administrator',()=>({
             routes:{
-                "super.admins":"/api/super/admins"
+                "super.admins":"/api/super/admins",
+                "super.reset-password-user":"/api/super/reset-password-user"
             },
             init(){   
                 this.initVar()
                 this.indexUser(true)
+                this.$watch('resetForms.field',e=>this.resetForms.filled=this.resetForms.fullFilled(e))
             },
-            initVar(){
-                this.userEdit = {
-                    id:null,
-                    original:null,
-                    isEditUsername:false
+            initVar(key){
+
+                const actions = {
+                    emptyUserEdit:()=>{
+                        this.userEdit = {
+                            id:null,
+                            original:null,
+                            isEditUsername:false
+                        }
+                    },
+                    emptyUserReset:()=>{
+                        this.userReset={}
+                    },
+                    emptyDialog:()=>{
+                        this.dialogs={
+                            content:'',
+                            inAction:''
+                        }
+                    }
                 }
+
+                Actionable(actions,key)
             },
             userQuery:{
                 search:'',
@@ -211,12 +280,11 @@
             },
             users:null,
             userEdit:{},
-            dialogs:{
-                content:'',
-                inAction:'',
-            },
-            load:Loader(['get','modal','init']),
+            userReset:{},
+            dialogs:{},
+            load:Loader(['get','modal','init','resetPassword']),
             forms:FormRequest(['username','name']),
+            resetForms:FormRequest(['password']),
             prev(){
                 this.userQuery.currentPage--
                 this.indexUser()
@@ -256,32 +324,30 @@
                 this.forms.bind(this.$refs.userAdmin)
                                 
                 const schema = z.object({
-                    username:z.string().min(2).max(50).refine(..._o.values(cz.alphaDash)),
-                    name:z.string().min(3).max(100).refine(..._o.values(cz.fullName))
+                    username:savedSchema.usernameSchema,
+                    name:savedSchema.nameSchema
                 }).strict();
 
-                const result = schema.safeParse(this.forms.field)
+                this.forms.bindSchema(schema)
 
-                if(!result.success)
-                {                                       
-                    return this.forms.check(result.error.flatten().fieldErrors)
-                }              
-
-                let form = this.forms.done(result.data)                
-
-                this.load.toggle('modal')
-                
-                api.post(this.routes['super.admins'],form)
-                .then(Res.statusCode(201,()=>{
-
-                    this.cancelCreate()
+                this.forms.execute()
+                .then(data=>{
                     
-                    notification('',__('created_success',{name:'Admin'}))
+                    this.load.toggle('modal')
+                    
+                    api.post(this.routes['super.admins'],data)
+                    .then(Res.statusCode(201,()=>{
+                        
+                        this.cancelCreate()
+                        
+                        notification('',__('created_success',{name:'Admin'}))
+                        
+                        this.indexUser()
+                    }))
+                    .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
+                    .finally(()=>this.load.toggle('modal'))
 
-                    this.indexUser()
-                }))
-                .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
-                .finally(()=>this.load.toggle('modal'))
+                })
             },
             getChanged()
             {
@@ -297,7 +363,7 @@
 
                 const schema = z.object({
                     username:z.string().min(2).max(50).refine(..._o.values(cz.alphaDash)).optional(),
-                    name:z.string().min(3).max(100).refine(..._o.values(cz.fullName))
+                    name:savedSchema.nameSchema
                 }).strict();
                 
                 let form = {
@@ -335,9 +401,8 @@
                 .finally(()=>this.load.toggle('modal'))
             },
             cancelCreate(){
-                this.initVar()
+                this.initVar(['emptyUserEdit','emptyDialog'])
                 this.forms.reset()
-                this.$refs.userAdmin.reset()
                 dialog.toggle()
             },
             actionUser(mode,data='')
@@ -361,6 +426,44 @@
                         this.dialogs.content=available[mode]
                     }   
                 },
+            actionReset(user)
+            {
+                this.dialogs.content='resetPassword'
+                this.userReset = user
+                dialog.toggle()
+            },
+            updatePassword()
+            {
+                this.resetForms.bind(this.$refs.resetPasswordForm)
+
+                const schema = z.object({
+                    password:z.string().min(5)
+                }).strict();
+
+                this.resetForms.bindSchema(schema);
+
+                this.resetForms.execute({formatted:false})
+                .then(data=>{
+
+                    let form = new FormData;
+
+                    form.append('user',this.userReset.id)
+                    form.append('password',data.password)
+
+                    this.load.toggle('resetPassword')
+                   
+                    api.post(this.routes['super.reset-password-user'],form)
+                    .then(Res.statusCode(204,()=>{
+                        notification('',__('account_updated'))
+                        this.resetForms.reset()
+                        this.userReset= {}
+                        dialog.toggle()
+                    }))
+                    .catch(Res.errorValidation((error)=>this.resetForms.checkResponse(error.errors)))
+                    .finally(this.load.toggle('resetPassword'))
+                    
+                })
+            },
             formAction(){
                 let available = {
                     'save':'addUser',

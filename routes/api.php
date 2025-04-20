@@ -17,6 +17,7 @@ use App\Http\Controllers\Super\Permission\ByUserController;
 use App\Http\Controllers\Super\Permission\RestrictPesertaController;
 use App\Http\Controllers\Super\Permission\RestrictUserController;
 use App\Http\Controllers\Super\Permission\RoleController;
+use App\Http\Controllers\Super\ResetPasswordAdminController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\PasswordResetLinkController;
 
@@ -74,6 +75,8 @@ Route::prefix('super')->name('super.')->group(function(){
         Route::post('permission-restrict-peserta/{group}/{peserta}',RestrictPesertaController::class)->name('permission-restrict-peserta');
 
         Route::post('reset-password',SuperResetPasswordController::class)->name('reset-password');
+
+        Route::post('reset-password-user',ResetPasswordAdminController::class)->name('reset-password-user');
 
     });
 

@@ -53,8 +53,8 @@
                         
                         <!--Navigation-->
                         <div class="flex items-center justify-end gap-x-6 px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg">
-                            <button class="button-optional" @click.prevent="dialog.toggle()" x-text="__('cancel')"></button>
-                            <button @click.prevent="resetPassword" type="submit"  class="button-primary">
+                            <button class="button-optional" @click.prevent="forms.reset();dialog.toggle()" x-text="__('cancel')"></button>
+                            <button :disabled="!forms.filled" @click.prevent="resetPassword" type="submit"  class="button-primary">
                                 <p  x-text="__('save')"></p>
                             </button>
                         </div>
@@ -86,6 +86,7 @@
                 "admin.reset-password":"/api/super/reset-password",
             },
             init(){
+                this.$watch('forms.field',e=>this.forms.filled=this.forms.fullFilled(e))
             },
             dialogs:{
                 content:'resetPassword',
@@ -100,40 +101,21 @@
             {
                 this.forms.bind(this.$refs.resetPasswordForm);
                 
-                const passwordSchema = z
-                .string()
-                .min(8, 'Password must be at least 8 characters')
-                .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
-                .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
-                .regex(/[0-9]/, 'Password must contain at least one number')
-                .regex(/[^a-zA-Z0-9]/, 'Password must contain at least one symbol');
-                
                 const schema = z.object({
-                    password:passwordSchema,
+                    password:savedSchema.passwordSchema,
                     password_confirmation:z.string()
                 })
                 .strict()
-                .superRefine((data, ctx) => {
-                    if (data.password !== data.password_confirmation) {
-                        ctx.addIssue({
-                            path: ['password_confirmation'],
-                            code: z.ZodIssueCode.custom,
-                            message: 'Passwords do not match',
-                        });
-                    }}); 
-                    
-                    const result = schema.safeParse(this.forms.cleanField())                      
-                    
-                    if(!result.success)
-                    {                                                                                   
-                        return this.forms.check(result.error.flatten().fieldErrors)
-                    } 
+                .superRefine(savedSchema.passwordConfirmationSchema); 
 
-                    let form = this.forms.done(result.data) 
+                this.forms.bindSchema(schema)
+
+                this.forms.execute()
+                .then(data=>{
                     
                     this.load.toggle('resetPassword')
                     
-                    api.post(this.routes['admin.reset-password'],form)
+                    api.post(this.routes['admin.reset-password'],data)
                     .then(Res.statusCode(204,()=>{
                         
                         notification('',__('account_updated'))
@@ -143,7 +125,9 @@
                     }))
                     .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
                     .finally(()=>this.load.toggle('resetPassword'))
-                
+
+                })
+                        
             }
             
         }))

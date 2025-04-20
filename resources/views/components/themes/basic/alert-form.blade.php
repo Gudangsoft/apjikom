@@ -8,7 +8,7 @@
         
     </div>
     <ul class="px-4">
-        <template x-for="(v,k) in forms.errorForm" :key="k">
+        <template x-for="(v,k) in {{$form??'forms.errorForm'}}" :key="k">
             <li class="text-xs text-red-800 my-2 list-disc" >
                 <p class="text-red-600" x-text="k"></p>
                 <p x-text="v[0]"></p>

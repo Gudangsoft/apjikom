@@ -5,6 +5,7 @@ namespace Tests\Feature\Super;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class ManageAdminTest extends TestCase
@@ -77,5 +78,23 @@ class ManageAdminTest extends TestCase
         $this->patchJson(route('super.admins.update',$db->id),$admin)->assertStatus(204);
 
         $this->assertDatabaseHas('users',$admin);        
+    }
+
+    public function test_superuser_bisa_reset_pasword_admin()
+    {
+        $admin = User::factory()->roleAdmin()->create();
+
+        $data = [
+            'user'=>$admin->id,
+            'password'=>'administrator'
+        ];
+
+        $this->as_superuser();
+        
+        $this->postJson(route('super.reset-password-user'),$data)->assertStatus(204);
+
+        $admin->refresh();
+
+        $this->assertTrue(Hash::check($data['password'],$admin->password));
     }
 }

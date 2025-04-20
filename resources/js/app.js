@@ -306,6 +306,7 @@ window.cz = {
 }
 
 window.savedSchema  = {
+  usernameSchema:z.string().min(2).max(50).refine(..._o.values(cz.alphaDash)),
   nameSchema:z.string().max(100).refine(..._o.values(cz.fullName)),
   captchaSchema:z.string().max(5),
   emailSchema:z.string().email().max(255),
@@ -326,6 +327,14 @@ window.savedSchema  = {
       });
     }})
   }
+
+/** String function */
+
+window.Str = {
+    capitalize:(e)=>{
+      return e?.replace(/\b\w/g, char => char.toUpperCase());
+    }
+}
 
 /** Actionable for group */
 
