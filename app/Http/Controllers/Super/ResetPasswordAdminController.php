@@ -25,6 +25,12 @@ class ResetPasswordAdminController extends Controller
             'password' => Hash::make($data['password']),
         ]);
 
+        $user->logoutAllSession();
+
+        $user->setRememberToken(null);
+
+        $user->save();
+
         return response()->noContent($updated ? 204 : 200);
     }
 }

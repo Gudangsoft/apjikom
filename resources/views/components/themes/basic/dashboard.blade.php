@@ -115,7 +115,7 @@
                                 <a href="{{auth()->user()->profilePath}}" class="flex items-center gap-x-4 flex-grow py-3 text-sm/6 font-semibold text-gray-900 hover:underline">
                                     <img class="size-8 rounded-full bg-gray-50" src="{{asset('/assets/avatar.png')}}" alt="">
                                     <span class="sr-only">Your profile</span>
-                                    <span aria-hidden="true">{{auth()->user()->fullName}}</span>
+                                    <span aria-hidden="true" x-text="Str.limit('{{auth()->user()->fullName}}',20)"></span>
                                 </a>
                                 <div class="my-3">
                                     <form action="{{route('logout')}}" method="post">

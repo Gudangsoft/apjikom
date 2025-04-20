@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Str;
 
@@ -103,7 +104,7 @@ class User extends Authenticatable implements ActionablePermission
 
     public function getFullNameAttribute()
     {
-        return Str::limit(Str::headline($this->name),20);
+        return Str::headline($this->name);
     }
 
     public function getProfilePathAttribute()
@@ -114,5 +115,14 @@ class User extends Authenticatable implements ActionablePermission
         }
 
         return route('admin.profiles');
+    }
+
+    public function logoutAllSession()
+    {
+        $this->tokens()->delete();
+
+        DB::table('sessions')->where('user_id',$this->id)->delete();
+
+        return $this;
     }
 }

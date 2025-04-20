@@ -333,6 +333,24 @@ window.savedSchema  = {
 window.Str = {
     capitalize:(e)=>{
       return e?.replace(/\b\w/g, char => char.toUpperCase());
+    },
+    truncate:(text,length)=>{
+      if(text==undefined)return '';
+      return text.length > length ? text.substring(0, length) + '...' : text;
+    },
+    limit:(str,maxLength)=>{
+
+      const words = str.split(' ');
+      let result = '';
+    
+      for (const word of words) {
+        if ((result + word).length > maxLength) {
+          return result.trim() + ' ...';
+        }
+        result += word + ' ';
+      }
+    
+      return result.trim(); 
     }
 }
 

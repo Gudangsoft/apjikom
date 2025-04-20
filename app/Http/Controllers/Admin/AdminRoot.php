@@ -11,7 +11,7 @@ class AdminRoot extends Controller
     public function menu()
     {
         return Menu::createMenu()
-        ->iconMenu(asset('assets/home.svg'),'#','Home')
+        ->iconMenu(asset('assets/home.svg'),route('admin.dashboard'),'Home')
         ->iconDropdownMenu(asset('assets/seminar.svg'),'Seminar & Prosiding',function($dropdown){
             $dropdown->simpleMenu('#','Sempro jadwal')
             ->simpleMenu('#','Sempro list')

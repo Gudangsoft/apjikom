@@ -72,7 +72,7 @@
                         <!--Navigation-->
                         <div class="flex items-center justify-end gap-x-6 px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg">
                             <button type="button"  @click="cancelCreate" class="button-optional" x-text="__('cancel')"></button>
-                            <button type="submit" :disabled="dialogs.inAction=='update' && getChanged" class="button-primary">
+                            <button type="submit" :disabled="dialogs.inAction=='update' && getChanged || !forms.filled" class="button-primary">
                                 <div x-cloak x-show="load.modal" class="loading loading-sm loading-bars"></div>
                                 <p  x-text="__(dialogs.inAction)"></p>
                             </button>
@@ -176,14 +176,14 @@
                     <template x-for="(user,index) in users?.data" :key="index">
                         <button @click="actionUser('update',user)" class="flex flex-col my-2 w-full hover:cursor-pointer hover:shadow-sm rounded border-b px-2  border-gray-200 ">
                             <div class="flex justify-between w-full items-center">
-                                <div class="flex flex-col py-4 gap-2 ">
+                                <div class="flex flex-col items-start py-4 gap-2 ">
                                     <div class="flex">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-700">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 w-10 text-gray-700 ">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                         </svg>
                                         
                                         <div class="flex flex-col items-start">
-                                            <p class="font-bold text-gray-800" x-text="user.name"></p>
+                                            <p class="font-bold text-gray-800 text-start" x-text="Str.limit(user.name,25)"></p>
                                             <p class="text-gray-600 text-sm" x-text="'@'+user.username"></p>
                                         </div>
                                     </div>
@@ -250,6 +250,7 @@
                 this.initVar()
                 this.indexUser(true)
                 this.$watch('resetForms.field',e=>this.resetForms.filled=this.resetForms.fullFilled(e))
+                this.$watch('forms.field',e=>this.forms.filled = this.forms.fullFilled(e))
             },
             initVar(key){
 

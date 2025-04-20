@@ -75,7 +75,7 @@
                                     <p class="text-sm bg-indigo-100 text-indigo-900 rounded-full px-2" x-text="permission['name']"></p>
                                 </span>
                             </div>
-                            <p class="text-gray-800 py-2 text-start truncate" x-text="permission['nameUser']"></p>
+                            <p class="text-gray-800 py-2 text-start" x-text="Str.limit(permission['nameUser'],15)"></p>
                         </button>
                     </div>
                 </template>
@@ -179,15 +179,15 @@
                     <div  x-show="dataView.mode=='list'" >
                         <template x-for="(user,index) in users?.data" :key="index">
                             <button @click="pickThis(user)" class="flex flex-col my-2 w-full hover:cursor-pointer hover:shadow-sm rounded border-b px-2  border-gray-200 ">
-                                <div class="flex justify-between items-center">
+                                <div class="flex justify-between w-full items-center">
                                     <div class="flex py-4 gap-2  w-[90%] md:flex-1">
                                         <svg class="size-6 text-gray-700 min-w-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                         </svg>
                                         
                                         <div class="flex flex-col items-start">
-                                            <p class="font-bold text-gray-800 h-6 text-start line-clamp-1" x-text="user.name"></p>
-                                            <p class="text-gray-600 text-sm" x-text="truncate(getIdentifier(user),25)"></p>
+                                            <p class="font-bold text-gray-800 h-6 text-start" x-text="Str.limit(user.name,15)"></p>
+                                            <p class="text-gray-600 text-sm" x-text="Str.truncate(getIdentifier(user),25)"></p>
                                         </div>
                                     </div>
                                     <div class="w-[10%] flex-grow md:flex-1 md:flex md:justify-end">
@@ -202,15 +202,15 @@
                     <div x-show="dataView.mode=='grid'"  class="grid grid-cols-1 md:grid-cols-4 md:gap-2">
                         <template x-for="(user,index) in users?.data" :key="index">
                             <button @click="pickThis(user)" class="flex flex-col my-2 py-2 w-full hover:cursor-pointer hover:shadow-sm rounded border border-gray-200 ">
-                                <div class="flex justify-between items-center">
+                                <div class="flex justify-between w-full items-center">
                                     <div class="flex items-center w-[90%] ">
                                         <svg class="size-6 text-gray-700 min-w-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" >
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                         </svg>
                                         
                                         <div class="flex flex-col flex-wrap items-start w-full">
-                                            <p class="font-bold  text-gray-800 h-6 text-start line-clamp-1" x-text="user.name"></p>
-                                            <p class="text-gray-600  text-sm " x-text="truncate(getIdentifier(user),25)"></p>
+                                            <p class="font-bold  text-gray-800 h-6 text-start line-clamp-1" x-text="Str.limit(user.name,15)"></p>
+                                            <p class="text-gray-600  text-sm " x-text="Str.truncate(getIdentifier(user),25)"></p>
                                         </div>
                                     </div>
                                     <div class="w-[10%] flex-grow ">

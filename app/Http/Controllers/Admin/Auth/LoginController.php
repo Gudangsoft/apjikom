@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Auth;
 
+use App\Facades\Action;
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginUserRequest;
