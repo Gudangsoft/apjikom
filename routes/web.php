@@ -13,6 +13,8 @@ use App\Http\Controllers\Peserta\Auth\RegisterController;
 use App\Http\Controllers\Peserta\Auth\ResetPasswordController;
 use App\Http\Controllers\Peserta\ManageProfileController as PesertaManageProfileController;
 use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileController;
+use App\Http\Controllers\Admin\ManageSeminarController;
+use App\Http\Controllers\Peserta\ManageSeminarController as PesertaManageSeminarController;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\Auth\LoginController as SuperLoginController;
@@ -64,6 +66,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::get('dashboard',[DashboardController::class,'create'])->name('dashboard');
 
         Route::get('profiles',[AdminManageProfileController::class,'create'])->name('profiles');
+
+        Route::get('seminars',[ManageSeminarController::class,'create'])->name('seminars');
     });
 
 });
@@ -87,6 +91,8 @@ Route::name('peserta.')->group(function(){
         Route::get('dashboard',[PesertaDashboardController::class,'create'])->name('dashboard');
 
         Route::get('profiles',[PesertaManageProfileController::class,'create'])->name('profiles');
+
+        Route::get('seminars',[PesertaManageSeminarController::class,'create'])->name('seminars');
     });
 
 });
