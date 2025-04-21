@@ -5,16 +5,16 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
 use App\Http\Controllers\HomepageController;
 use App\Http\Controllers\LogoutController;
-use App\Http\Controllers\Peserta\Auth\ForgotPasswordController;
-use App\Http\Controllers\Peserta\DashboardController as PesertaDashboardController;
-use App\Http\Controllers\Peserta\Auth\LoginController as PesertaLoginController;
-use App\Http\Controllers\Peserta\Auth\LoginGoogleController;
-use App\Http\Controllers\Peserta\Auth\RegisterController;
-use App\Http\Controllers\Peserta\Auth\ResetPasswordController;
-use App\Http\Controllers\Peserta\ManageProfileController as PesertaManageProfileController;
+use App\Http\Controllers\Account\Auth\ForgotPasswordController;
+use App\Http\Controllers\Account\DashboardController as AccountDashboardController;
+use App\Http\Controllers\Account\Auth\LoginController as AccountLoginController;
+use App\Http\Controllers\Account\Auth\LoginGoogleController;
+use App\Http\Controllers\Account\Auth\RegisterController;
+use App\Http\Controllers\Account\Auth\ResetPasswordController;
+use App\Http\Controllers\Account\ManageProfileController as AccountManageProfileController;
 use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileController;
 use App\Http\Controllers\Admin\ManageSeminarController;
-use App\Http\Controllers\Peserta\ManageSeminarController as PesertaManageSeminarController;
+use App\Http\Controllers\Account\ManageSeminarController as AccountManageSeminarController;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\Auth\LoginController as SuperLoginController;
@@ -61,7 +61,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
     Route::post('login',[AdminLoginController::class,'store'])->name('login.store');
 
-    Route::middleware(['auth','admin'])->group(function(){
+    Route::middleware(['auth','administrator'])->group(function(){
 
         Route::get('dashboard',[DashboardController::class,'create'])->name('dashboard');
 
@@ -72,7 +72,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
 });
 
-Route::name('peserta.')->group(function(){
+Route::name('account.')->group(function(){
 
     Route::get('register',[RegisterController::class,'create'])->name('register.create');
 
@@ -82,17 +82,17 @@ Route::name('peserta.')->group(function(){
         ->middleware(['guest:'.config('fortify.guard'),'throttle:register'])
         ->name('register.store');
     
-    Route::get('login',[PesertaLoginController::class,'create'])->name('login.create');
+    Route::get('login',[AccountLoginController::class,'create'])->name('login.create');
 
-    Route::post('login',[PesertaLoginController::class,'store'])->name('login.store');
+    Route::post('login',[AccountLoginController::class,'store'])->name('login.store');
 
-    Route::middleware(['auth:peserta','peserta'])->group(function(){
+    Route::middleware(['auth:account','account'])->group(function(){
 
-        Route::get('dashboard',[PesertaDashboardController::class,'create'])->name('dashboard');
+        Route::get('dashboard',[AccountDashboardController::class,'create'])->name('dashboard');
 
-        Route::get('profiles',[PesertaManageProfileController::class,'create'])->name('profiles');
+        Route::get('profiles',[AccountManageProfileController::class,'create'])->name('profiles');
 
-        Route::get('seminars',[PesertaManageSeminarController::class,'create'])->name('seminars');
+        Route::get('seminars',[AccountManageSeminarController::class,'create'])->name('seminars');
     });
 
 });

@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\LoginPesertaRequest;
+use App\Http\Requests\LoginAccountRequest;
 use App\Http\Requests\LoginUserRequest;
-use App\Models\Peserta;
+use App\Models\Account;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -27,14 +27,14 @@ class AuthManagerController extends Controller
 
     }
 
-    public function createPesertaToken(Request $request)
+    public function createAccountToken(Request $request)
     {
         $validated = $request->validate([
             'email'=>'required|email|max:255',
             'password'=>'required|max:255',
         ]);
 
-        $user = Peserta::where('email',$validated['email'])->first();
+        $user = Account::where('email',$validated['email'])->first();
 
         if(!$user || !Hash::check($validated['password'],$user->password))
         {
@@ -68,7 +68,7 @@ class AuthManagerController extends Controller
         }
     }
 
-    public function peserta(LoginPesertaRequest $request)
+    public function account(LoginAccountRequest $request)
     {
         $auth = [
             'email'=>$request->validated('email'),
@@ -79,9 +79,9 @@ class AuthManagerController extends Controller
 
         Auth::setRememberDuration(43200); // A month
 
-        if(Auth::guard('peserta')->attempt($auth,$remember))
+        if(Auth::guard('account')->attempt($auth,$remember))
         {
-            return $request->user('peserta');
+            return $request->user('account');
         }
         
     }
@@ -89,9 +89,9 @@ class AuthManagerController extends Controller
     public function logout(Request $request)
     {
 
-        if(Auth::guard('peserta')->check())
+        if(Auth::guard('account')->check())
         {
-            Auth::guard('peserta')->logout();
+            Auth::guard('account')->logout();
         }
 
         if(Auth::check())

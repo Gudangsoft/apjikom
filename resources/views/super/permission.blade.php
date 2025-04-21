@@ -325,16 +325,16 @@
                 "super.admins":"/api/super/admins",
                 "super.roles":"/api/super/roles",
                 "super.groups":"/api/super/groups",
-                "super.pesertas":"/api/super/pesertas",
+                "super.accounts":"/api/super/accounts",
                 "super.permissions":"/api/super/permissions",
                 "super.permission-actions":"/api/super/permission-actions",
                 "super.permission.show":"/api/super/permission-show",
                 "super.permission.destroy":"/api/super/permission-reset",
                 "super.permission-role":"/api/super/permission-role",
                 "super.permission-user":"/api/super/permission-user",
-                "super.permission-peserta":"/api/super/permission-peserta",
+                "super.permission-account":"/api/super/permission-account",
                 "super.permission-restrict-user":"/api/super/permission-restrict-user",
-                "super.permission-restrict-peserta":"/api/super/permission-restrict-peserta"
+                "super.permission-restrict-account":"/api/super/permission-restrict-account"
             },
             async init()
             {
@@ -365,7 +365,7 @@
                         this.config={
                             action:'',//role | user | restrict
                             type:'', //role | user 
-                            name:'',//admin or peserta
+                            name:'',//administrator or account
                             groupId:'',
                             typeId:'',
                             selected:[],
@@ -423,12 +423,12 @@
                 },
                 name(permission){
                     if(permission.permission_role) return 'role';
-                    if(permission.permission_user) return 'admin';
-                    if(permission.permission_peserta) return 'peserta';
+                    if(permission.permission_user) return 'administrator';
+                    if(permission.permission_account) return 'account';
                 },
                 nameUser(permission)
                 {
-                    let available = ['permission_role','permission_user','permission_peserta']
+                    let available = ['permission_role','permission_user','permission_account']
 
                     for(let x of available)
                     {
@@ -512,10 +512,10 @@
             async pickUser()
             {
                 if(this.config.name == '') return;
+                
+                this.config.name=='administrator' && await this.fetchAdmin()
 
-                this.config.name=='admin' && await this.fetchAdmin()
-
-                this.config.name=='peserta' && await this.fetchPeserta()
+                this.config.name=='account' && await this.fetchAccount()
 
                 this.picking = true
                 
@@ -582,12 +582,12 @@
                 let route = {
                     'role':`${this.routes['super.permission-role']}/${this.config.groupId}/${this.config.typeId}`,
                     'user':{
-                        'admin':`${this.routes['super.permission-user']}/${this.config.groupId}/${this.config.typeId}`,
-                        'peserta':`${this.routes['super.permission-peserta']}/${this.config.groupId}/${this.config.typeId}`
+                        'administrator':`${this.routes['super.permission-user']}/${this.config.groupId}/${this.config.typeId}`,
+                        'account':`${this.routes['super.permission-account']}/${this.config.groupId}/${this.config.typeId}`
                     },
                     'restrict':{
-                        'admin':`${this.routes['super.permission-restrict-user']}/${this.config.groupId}/${this.config.typeId}`,
-                        'peserta':`${this.routes['super.permission-restrict-peserta']}/${this.config.groupId}/${this.config.typeId}`
+                        'administrator':`${this.routes['super.permission-restrict-user']}/${this.config.groupId}/${this.config.typeId}`,
+                        'account':`${this.routes['super.permission-restrict-account']}/${this.config.groupId}/${this.config.typeId}`
                     }
                 };
 
@@ -674,7 +674,7 @@
             },
             getIdentifier(user)
             {                
-                return this.config.name == 'admin' ? '@'+user.username : user.email
+                return this.config.name == 'administrator' ? '@'+user.username : user.email
             },
             switchMode(mode)
             {
@@ -705,7 +705,7 @@
                 .then(Res.statusCode(200,(res)=>this.users=res.data))
                 .finally(()=>this.load.toggle('get'))
             },  
-            fetchPeserta()
+            fetchAccount()
             {
                 let params = new URLSearchParams()
 
@@ -718,7 +718,7 @@
                     params.append('search',this.userQuery.search)
                 }
                 
-                api.get(`${this.routes['super.pesertas']}?${params}`)
+                api.get(`${this.routes['super.accounts']}?${params}`)
                 .then(Res.statusCode(200,(res)=>this.users=res.data))
                 .finally(()=>this.load.toggle('get'))
             }, 

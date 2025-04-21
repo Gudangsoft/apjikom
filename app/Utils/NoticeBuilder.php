@@ -22,9 +22,9 @@ class NoticeBuilder{
         return request()->session()->get('notice.message');
     }
 
-    public function pesertaNotVerified()
+    public function accountNotVerified()
     {
-        if(request()->user()->hasRole('peserta'))
+        if(request()->user()->hasRole('account'))
         {
             return !request()->user()->hasVerifiedEmail();
         }

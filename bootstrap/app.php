@@ -1,8 +1,8 @@
 <?php
 
-use App\Http\Middleware\AksesAdmin;
-use App\Http\Middleware\AksesPeserta;
-use App\Http\Middleware\AksesSuper;
+use App\Http\Middleware\AccessAccount;
+use App\Http\Middleware\AccessAdministrator;
+use App\Http\Middleware\AccessSuperuser;
 use Carbon\Carbon;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
@@ -21,9 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
-            'admin'=>AksesAdmin::class,
-            'superuser'=>AksesSuper::class,
-            'peserta'=>AksesPeserta::class
+            'administrator'=>AccessAdministrator::class,
+            'superuser'=>AccessSuperuser::class,
+            'account'=>AccessAccount::class
         ]);
         $middleware->statefulApi();
     })
@@ -36,7 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 return response(['message'=>__('auth.failed')],401);
             }
 
-            return redirect(route('peserta.login.create'));
+            return redirect(route('account.login.create'));
 
         });
 

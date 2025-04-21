@@ -32,6 +32,6 @@ class LoginRedirector{
 
         }
 
-        return route('peserta.login.create');
+        return route('account.login.create');
     }
 }

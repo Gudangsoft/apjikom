@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Http\Controllers\Account;
+
+use App\Facades\Menu;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+class AccountRoot extends Controller
+{
+    public function menu()
+    {
+        return Menu::createMenu()
+        ->iconMenu(asset('assets/home.svg'),route('account.dashboard'),'Home')
+        ->iconMenu(asset('assets/home.svg'),route('account.seminars'),'Seminar')
+        ->getList();
+    }
+}

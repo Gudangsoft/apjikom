@@ -44,7 +44,7 @@ class UserFactory extends Factory
 
     public function roleAdmin(){
         return $this->state(fn($attributes)=>[
-            'role_id'=>(new Role)->roleId('admin')
+            'role_id'=>(new Role)->roleId('administrator')
         ]);
     }
 

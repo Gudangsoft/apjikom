@@ -77,7 +77,7 @@ class User extends Authenticatable implements ActionablePermission
     {
         $data = $request->validated();
 
-        $data['role_id']=(new Role)->roleId('admin');
+        $data['role_id']=(new Role)->roleId('administrator');
 
         $data['password']='admin';
 
@@ -91,7 +91,7 @@ class User extends Authenticatable implements ActionablePermission
 
     public function scopeRoleAdmin($query)
     {
-        $adminId = (new Role())->roleId('admin');
+        $adminId = (new Role())->roleId('administrator');
 
         return $query->where('role_id',$adminId);
     }

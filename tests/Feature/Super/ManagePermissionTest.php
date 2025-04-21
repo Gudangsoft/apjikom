@@ -3,9 +3,9 @@
 namespace Tests\Feature\Super;
 
 use App\Facades\Action;
+use App\Models\Account;
 use App\Models\ActionPermission;
 use App\Models\GroupPermission;
-use App\Models\Peserta;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -51,7 +51,7 @@ class ManagePermissionTest extends TestCase
 
         $groupRole = (New GroupPermission())->typePermission('role');
 
-        $adminRole = (new Role())->typeRole('admin')->getId();
+        $adminRole = (new Role())->typeRole('administrator')->getId();
 
         /** permission byRole */
 
@@ -81,7 +81,7 @@ class ManagePermissionTest extends TestCase
 
         $groupRole= (New GroupPermission())->typePermission('role');
 
-        $adminRole = (new Role())->typeRole('admin')->getId();
+        $adminRole = (new Role())->typeRole('administrator')->getId();
 
         /** buat baru */
 
@@ -141,7 +141,7 @@ class ManagePermissionTest extends TestCase
 
         $groupRole = (New GroupPermission())->typePermission('role');
 
-        $adminRole = (new Role())->typeRole('admin')->getId();
+        $adminRole = (new Role())->typeRole('administrator')->getId();
 
         /** permission byRole */
 
@@ -164,7 +164,7 @@ class ManagePermissionTest extends TestCase
 
         $groupRole = (New GroupPermission())->typePermission('role')->id;
 
-        $adminRole = (new Role())->typeRole('admin')->getId();
+        $adminRole = (new Role())->typeRole('administrator')->getId();
 
         $data = ['a'];
 
@@ -199,7 +199,7 @@ class ManagePermissionTest extends TestCase
 
         $admin = User::factory()->roleAdmin()->create();
 
-        $peserta = Peserta::factory()->rolePeserta()->create();
+        $account = Account::factory()->roleAccount()->create();
 
         $group = (new GroupPermission())->groupPermissionId('user');
 
@@ -213,11 +213,11 @@ class ManagePermissionTest extends TestCase
         
         /** Buat berdasarkan user peserta */
 
-        $this->postJson(route('super.permission-peserta',[$group,$peserta->id]),$data)->assertCreated();
+        $this->postJson(route('super.permission-account',[$group,$account->id]),$data)->assertCreated();
 
         /** Kebalik dari user admin tapi pake peserta */
 
-        $this->postJson(route('super.permission-user',[$group,$peserta->id]),$data)->assertNotFound();
+        $this->postJson(route('super.permission-user',[$group,$account->id]),$data)->assertNotFound();
         
     }
 
@@ -227,7 +227,7 @@ class ManagePermissionTest extends TestCase
 
         $admin = User::factory()->roleAdmin()->create();
 
-        $peserta = Peserta::factory()->rolePeserta()->create();
+        $account = Account::factory()->roleAccount()->create();
 
         $group = (new GroupPermission())->groupPermissionId('user');
 
@@ -241,7 +241,7 @@ class ManagePermissionTest extends TestCase
 
         /** Buat berdasarkan user peserta */
 
-        $this->postJson(route('super.permission-restrict-peserta',[$group,$peserta->id]),$data)->assertCreated();
+        $this->postJson(route('super.permission-restrict-account',[$group,$account->id]),$data)->assertCreated();
 
         $this->assertCount(2,(new ActionPermission)->restrictPermission()->get());
 
@@ -257,7 +257,7 @@ class ManagePermissionTest extends TestCase
         
         $adminRole = User::factory()->roleAdmin()->create();
 
-        $pesertaRole = Peserta::factory()->rolePeserta()->create();
+        $accountRole = Account::factory()->roleAccount()->create();
 
         $permission =new ActionPermission();
 
@@ -269,9 +269,9 @@ class ManagePermissionTest extends TestCase
 
         $permission->createPermission($userGroup,$adminRole,$data,false);
 
-        $permission->createPermission($userGroup,$pesertaRole,$data);
+        $permission->createPermission($userGroup,$accountRole,$data);
 
-        $permission->createPermission($userGroup,$pesertaRole,$data,false);
+        $permission->createPermission($userGroup,$accountRole,$data,false);
 
         $this->getJson(route('super.permissions.index'))->assertJsonCount(5,'data.data');
 
@@ -298,12 +298,12 @@ class ManagePermissionTest extends TestCase
         $this->getJson(route('super.groups.index'))->assertJsonCount(2,'data');
     }
 
-    public function test_superuser_bisa_list_peserta_untuk_permission()
+    public function test_superuser_bisa_list_akun_untuk_permission()
     {
         $this->as_superuser();
 
-        Peserta::factory(5)->rolePeserta()->create();
+        Account::factory(5)->roleAccount()->create();
 
-        $this->getJson(route('super.pesertas.index'))->assertJsonCount(5,'data');
+        $this->getJson(route('super.accounts.index'))->assertJsonCount(5,'data');
     }
 }

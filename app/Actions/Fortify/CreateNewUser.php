@@ -2,7 +2,7 @@
 
 namespace App\Actions\Fortify;
 
-use App\Models\Peserta;
+use App\Models\Account;
 use App\Rules\FullName;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -17,7 +17,7 @@ class CreateNewUser implements CreatesNewUsers
      *
      * @param  array<string, string>  $input
      */
-    public function create(array $input): Peserta
+    public function create(array $input): Account
     {
 
         Validator::make($input, [
@@ -27,13 +27,13 @@ class CreateNewUser implements CreatesNewUsers
                 'string',
                 'email',
                 'max:255',
-                Rule::unique(Peserta::class),
+                Rule::unique(Account::class),
             ],
             'password' => $this->passwordRules(),
             'captcha'=>['required','captcha']
         ])->validate();
 
-        return (new Peserta())->createPeserta($input['name'],$input['email'],$input['password']);
+        return (new Account())->createAccount($input['name'],$input['email'],$input['password']);
 
     }
 }

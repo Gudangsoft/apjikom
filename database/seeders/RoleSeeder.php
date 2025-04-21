@@ -24,10 +24,10 @@ class RoleSeeder extends Seeder
             'name'=>'superuser'
         ]);
         Role::create([
-            'name'=>'admin'
+            'name'=>'administrator'
         ]);
         Role::create([
-            'name'=>'peserta'
+            'name'=>'account'
         ]);
     }
 }

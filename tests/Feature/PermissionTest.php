@@ -42,7 +42,7 @@ class PermissionTest extends TestCase
 
         $byRestrict = $groupPermission->typePermission('user');
         
-        $roleAdmin = (new Role())->typeRole('admin');
+        $roleAdmin = (new Role())->typeRole('administrator');
 
         $adminOne = User::factory()->roleAdmin()->create([
             'name'=>'Administrator',

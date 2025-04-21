@@ -1,20 +1,18 @@
 <?php
 
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
-use App\Http\Controllers\Admin\ManageAdminPesertaController;
-use App\Http\Controllers\Admin\ManageSeminarController;
 use App\Http\Controllers\Auth\AuthManagerController;
-use App\Http\Controllers\Peserta\UpdateNameController;
-use App\Http\Controllers\Share\PesertaController;
+use App\Http\Controllers\Account\UpdateNameController;
+use App\Http\Controllers\Share\AccountController;
 use App\Http\Controllers\Super\Auth\ResetPasswordController as SuperResetPasswordController;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManagePermissionController;
 use App\Http\Controllers\Super\Permission\ActionController;
 use App\Http\Controllers\Super\Permission\GroupPermissionController;
-use App\Http\Controllers\Super\Permission\ByPesertaController;
+use App\Http\Controllers\Super\Permission\ByAccountController;
 use App\Http\Controllers\Super\Permission\ByRoleController;
 use App\Http\Controllers\Super\Permission\ByUserController;
-use App\Http\Controllers\Super\Permission\RestrictPesertaController;
+use App\Http\Controllers\Super\Permission\RestrictAccountController;
 use App\Http\Controllers\Super\Permission\RestrictUserController;
 use App\Http\Controllers\Super\Permission\RoleController;
 use App\Http\Controllers\Super\ResetPasswordAdminController;
@@ -25,17 +23,20 @@ Route::prefix('token')->name('token.')->group(function(){
 
     Route::post('user',[AuthManagerController::class,'createUserToken'])->name('user');
 
-    Route::post('peserta',[AuthManagerController::class,'createPesertaToken'])->name('peserta');
+    Route::post('account',[AuthManagerController::class,'createAccountToken'])->name('account');
 
 });
 
-Route::prefix('v1')->name('peserta.')->group(function(){
+Route::prefix('v1')->group(function(){
 
-    Route::middleware(['auth:sanctum','peserta'])->group(function(){
+    Route::middleware(['auth:sanctum','account'])->group(function(){
 
-        Route::post('user/update-name',UpdateNameController::class)->name('update-name');
-
-        Route::post('user/reset-password',[PasswordResetLinkController::class,'store'])->name('reset-password');
+        Route::prefix('account')->name('account.')->group(function(){
+            
+            Route::post('update-name',UpdateNameController::class)->name('update-name');
+            
+            Route::post('reset-password',[PasswordResetLinkController::class,'store'])->name('reset-password');
+        });
 
     });
 
@@ -45,7 +46,7 @@ Route::prefix('super')->name('super.')->group(function(){
 
     Route::middleware(['auth:sanctum','superuser'])->group(function(){
 
-        Route::apiResource('pesertas',PesertaController::class)->only('index');
+        Route::apiResource('accounts',AccountController::class)->only('index');
         
         Route::apiResource('admins',ManageAdminUserController::class)->only(['index','store','update']);
 
@@ -68,11 +69,11 @@ Route::prefix('super')->name('super.')->group(function(){
 
         Route::post('permission-user/{group}/{user}',ByUserController::class)->name('permission-user');
         
-        Route::post('permission-peserta/{group}/{peserta}',ByPesertaController::class)->name('permission-peserta');
+        Route::post('permission-account/{group}/{account}',ByAccountController::class)->name('permission-account');
 
         Route::post('permission-restrict-user/{group}/{user}',RestrictUserController::class)->name('permission-restrict-user');
 
-        Route::post('permission-restrict-peserta/{group}/{peserta}',RestrictPesertaController::class)->name('permission-restrict-peserta');
+        Route::post('permission-restrict-account/{group}/{account}',RestrictAccountController::class)->name('permission-restrict-account');
 
         Route::post('reset-password',SuperResetPasswordController::class)->name('reset-password');
 
@@ -84,11 +85,7 @@ Route::prefix('super')->name('super.')->group(function(){
 
 Route::prefix('admin')->name('admin.')->group(function(){
     
-    Route::middleware(['auth:sanctum','admin'])->group(function(){
-
-        // Route::apiResource('seminar',ManageSeminarController::class);
-
-        Route::apiResource('pesertas',ManageAdminPesertaController::class)->only(['store']);
+    Route::middleware(['auth:sanctum','administrator'])->group(function(){
 
         Route::post('reset-password',ResetPasswordController::class)->name('reset-password');
 

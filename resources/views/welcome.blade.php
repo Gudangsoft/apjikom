@@ -4,7 +4,7 @@
 
     <!--Google-->
 
-    @guest('peserta')
+    @guest('account')
 
     <div x-data="oneTapLogin"></div>
 
@@ -36,18 +36,18 @@
 
                             <x-themes.basic.menu-desktop :menu="$menu"></x-themes.basic.menu-desktop>
 
-                            @guest('peserta')
-                            <a href="{{route('peserta.login.create')}}" class="button-accent-indigo" x-text="__('form.sign_in')"></a>
+                            @guest('account')
+                            <a href="{{route('account.login.create')}}" class="button-accent-indigo" x-text="__('form.sign_in')"></a>
                             @endguest
                             
-                            @auth('peserta')
+                            @auth('account')
                             <div class=" relative " >
                                 <a href="#" @click.prevent="open=!open" class="flex items-center gap-x-2">
                                     <img class="size-8 rounded-full bg-gray-50" src="{{asset('/assets/avatar.png')}}" alt="">
-                                    <p class="text-gray-600">{{auth('peserta')->user()->fullName}}</p>
+                                    <p class="text-gray-600">{{auth('account')->user()->fullName}}</p>
                                 </a>
                                 <div x-cloak x-show="open" class="absolute flex flex-col gap-1 right-0 outline-1 outline-gray-200 py-2  my-4 rounded bg-white">
-                                    <a href="{{route('peserta.dashboard')}}" class="text-gray-600 font-semibold px-9 py-2 hover:bg-gray-50">Dashboard</a>
+                                    <a href="{{route('account.dashboard')}}" class="text-gray-600 font-semibold px-9 py-2 hover:bg-gray-50">Dashboard</a>
                                     <div>
                                         <form action="{{route('logout')}}" method="post">
                                             @csrf
@@ -91,15 +91,15 @@
                     </div>
                     
                     <div class="mt-6 flow-root divide-gray-300 divide-y">
-                        @auth('peserta')
-                        <a href="{{route('peserta.dashboard')}}" class="flex pb-4 items-center gap-x-2 ">
+                        @auth('account')
+                        <a href="{{route('account.dashboard')}}" class="flex pb-4 items-center gap-x-2 ">
                             <img class="size-8 rounded-full bg-gray-50" src="{{asset('/assets/avatar.png')}}" alt="">
-                            <p class="text-gray-600">{{auth('peserta')->user()->fullName}}</p>
+                            <p class="text-gray-600">{{auth('account')->user()->fullName}}</p>
                         </a>
                         @endauth
                        <x-themes.basic.menu-mobile :menu="$menu"></x-themes.basic.menu-mobile>
                        <div class="my-4">
-                        @auth('peserta')
+                        @auth('account')
 
                         <div class="my-4">
                             <form action="{{route('logout')}}" method="post">
@@ -111,9 +111,9 @@
                         </div>
                         @endauth
 
-                        @guest('peserta')
+                        @guest('account')
                         <div>
-                            <a href="{{route('peserta.login.create')}}" class="button-accent-indigo w-full" x-text="__('form.sign_in')"></a>
+                            <a href="{{route('account.login.create')}}" class="button-accent-indigo w-full" x-text="__('form.sign_in')"></a>
                         </div>
                         @endguest
                     </div>

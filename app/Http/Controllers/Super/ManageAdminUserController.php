@@ -33,7 +33,7 @@ class ManageAdminUserController extends SuperRoot
     
     public function update(User $admin,AdminRequest $request)
     {
-        if($admin->hasRole('admin') && $admin->update($request->validated()))
+        if($admin->hasRole('administrator') && $admin->update($request->validated()))
         {
             return response()->noContent();            
         }

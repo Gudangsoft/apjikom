@@ -196,7 +196,7 @@
   document.addEventListener('alpine:init',()=>{
     Alpine.data('changed_name',()=>({
         routes:{
-            "peserta.update-name":"/api/v1/user/update-name"
+            "account.update-name":"/api/v1/account/update-name"
         },
         init(){
             dialog.toggle()
@@ -223,7 +223,7 @@
             
             this.load.toggle('changedName')
             
-            api.post(this.routes['peserta.update-name'],form)
+            api.post(this.routes['account.update-name'],form)
             .then(Res.statusCode(201,()=>{
                                 
                 notification('',__('account_updated'))
