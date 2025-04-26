@@ -15,11 +15,13 @@ use App\Http\Controllers\Account\ManageProfileController as AccountManageProfile
 use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileController;
 use App\Http\Controllers\Admin\ManageSeminarController;
 use App\Http\Controllers\Account\ManageSeminarController as AccountManageSeminarController;
+use App\Http\Controllers\Admin\ManageAsosiasiController;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\Auth\LoginController as SuperLoginController;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManagePermissionController;
+use App\Utils\ImageGenerator;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
 Route::get('/',[HomepageController::class,'create'])->name('home');
@@ -67,7 +69,10 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('profiles',[AdminManageProfileController::class,'create'])->name('profiles');
 
-        Route::get('seminars',[ManageSeminarController::class,'create'])->name('seminars');
+        Route::get('asosiasi',[ManageAsosiasiController::class,'create'])->name('asosiasi');
+
+        // Route::get('seminars',[ManageSeminarController::class,'create'])->name('seminars');
+
     });
 
 });
@@ -111,6 +116,16 @@ Route::name('google.')->group(function(){
     Route::get('/auth/google/callback',[LoginGoogleController::class,'store'])->name('callback');
 
     Route::post('/google-one-tap-login',[LoginGoogleController::class,'oneTap'])->name('one-tap');
+});
+
+Route::get('sample',function(){
+
+    return response((new ImageGenerator)->jpegImage())->header('Content-Type','image/jpeg');
+
+});
+
+Route::get('tes',function(){
+        return view('samples.index');
 });
 
 

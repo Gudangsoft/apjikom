@@ -14,6 +14,12 @@ class FullName implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
+        /**
+         * A-Z a-z
+         * space
+         * 
+         */
+
         $pattern = '/^[A-Za-z]+(?: [A-Za-z]+)*$/';
 
         if(!preg_match($pattern,$value)){

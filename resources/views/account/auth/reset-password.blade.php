@@ -26,14 +26,14 @@
                     <label for="password" class="block text-sm/6 font-medium text-gray-900">Password</label>
                     <div class="mt-2">
                         <input type="password" x-model="forms.field.password" id="password" class="input">
-                        <x-themes.basic.password-realtime-validation/>
+                        <x-themes.basic.password-realtime-validation :field="'forms.field.password'"/>
                     </div>
                 </div>
                 <div>
                     <label for="password_confirmation" class="block text-sm/6 font-medium text-gray-900" x-text="__('repeat')+' Password'"></label>
                     <div class="mt-2">
                         <input type="password" x-model="forms.field.password_confirmation" id="password_confirmation"  class="input">
-                        <x-themes.basic.password-realtime-validation/>
+                        <x-themes.basic.password-realtime-validation :field="'forms.field.password_confirmation'"/>
                     </div>
                 </div>
 

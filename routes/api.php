@@ -3,6 +3,12 @@
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Account\UpdateNameController;
+use App\Http\Controllers\Admin\Asosiasi\TipeAsosiasiController;
+use App\Http\Controllers\Admin\Image\CopyImageToAsosiasiController;
+use App\Http\Controllers\Admin\Image\UploadInAsosiasi;
+use App\Http\Controllers\Admin\LibrariesController;
+use App\Http\Controllers\Admin\ManageAsosiasiController;
+use App\Http\Controllers\Admin\ManageImageController;
 use App\Http\Controllers\Share\AccountController;
 use App\Http\Controllers\Super\Auth\ResetPasswordController as SuperResetPasswordController;
 use App\Http\Controllers\Super\ManageAdminUserController;
@@ -16,6 +22,8 @@ use App\Http\Controllers\Super\Permission\RestrictAccountController;
 use App\Http\Controllers\Super\Permission\RestrictUserController;
 use App\Http\Controllers\Super\Permission\RoleController;
 use App\Http\Controllers\Super\ResetPasswordAdminController;
+use App\Models\TipeAsosiasi;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\PasswordResetLinkController;
 
@@ -89,7 +97,23 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::post('reset-password',ResetPasswordController::class)->name('reset-password');
 
+        Route::apiResource('asosiasi',ManageAsosiasiController::class)->only(['index','store','update']);
+
+        Route::get('asosiasi-tipe',TipeAsosiasiController::class)->name('asosiasi-tipe');
+
+        Route::post('asosiasi-image/{asosiasi}',UploadInAsosiasi::class)->name('asosiasi-image');
+
+        Route::get('asosiasi-image-copy/{asosiasi}/{image}',CopyImageToAsosiasiController::class)->name('asosiasi-image-copy');
+
+        Route::apiResource('libraries',LibrariesController::class)->only(['index']);
+
     });
+});
+
+Route::get('sample',function(){
+    return User::query()
+            ->latest()
+            ->paginate(10);
 });
 
 Route::get('unauthenticated',function(){

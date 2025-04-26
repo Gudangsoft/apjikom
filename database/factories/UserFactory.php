@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Image;
 use App\Models\Role;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -56,5 +58,17 @@ class UserFactory extends Factory
             'role_id'=>(new Role)->roleId('superuser'),
             "password"=>Hash::make('superuser')
         ]);
+    }
+
+    public function withImages(int $count=3)
+    {
+        return $this->afterCreating(function(User $user)use($count){
+
+            Image::factory()->count($count)->create([
+                'imageable_id'=>$user->id,
+                'imageable_type'=>User::class,
+                'upload_by'=>$user->id
+            ]);
+        });
     }
 }

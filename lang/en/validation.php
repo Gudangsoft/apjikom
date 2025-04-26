@@ -199,6 +199,8 @@ return [
     'json_format_permission'=>'json :attribute is not valid',
     'error_create_permission_constraint'=>'Data is already exists',
     'full_name'=>'The :attribute only letter and space allowed',
+    'full_name_title'=>"The :attribute only letters ' , . allowed",
+    'alpha_spaces'=>'The :attribute only letter and space allowed',
     'captcha'=>'Captcha not valid',
     'too_many_request'=>'Too many requests. Please wait before retrying.'
 ];

@@ -1,0 +1,515 @@
+@push('styles')
+    <link rel="stylesheet" href="{{asset('assets/css/easymde.min.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/css/font-awesome.min.css')}}">
+@endpush
+
+@push('scripts')
+    <script src="{{asset('assets/js/easymde.min.js')}}"></script>
+@endpush
+<x-themes.basic.dashboard :menu="$menu">
+<div x-data="asosiasi">
+
+    <!--Dialogs-->
+    <div>            
+        <!--Create-->
+        <template x-teleport="#dialog-content">
+            <div x-show="dialogs.content=='uploadImageMarkdown'" class="relative bg-white rounded-lg w-80">
+                
+                <!--Content placeholder-->
+                <div class="p-2 border-default">
+
+                    <!--Header-->
+                    <div class="form-header p-4! flex items-center gap-2">
+                        <div class="rounded bg-gray-100 p-2">
+                            <span class="fa fa-file-image-o fa-lg"></span>
+                        </div>
+                        <h2 class="font-semibold text-gray-600">Tambah Gambar</h2>
+                    </div>
+
+                    <!--Tabs-->
+                    <div class="my-4 flex gap-2">
+                        <form x-ref="mdUploadForm" enctype="multipart/form-data">
+                            <input @change="mdUploadImage" hidden x-ref="fileImageMarkdown" id="image" type="file">
+                            <button @click.prevent="mdOpenDialog" class="button-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                    <path d="M9.25 13.25a.75.75 0 0 0 1.5 0V4.636l2.955 3.129a.75.75 0 0 0 1.09-1.03l-4.25-4.5a.75.75 0 0 0-1.09 0l-4.25 4.5a.75.75 0 1 0 1.09 1.03L9.25 4.636v8.614Z" />
+                                    <path d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z" />
+                                </svg>
+                                
+                                Upload
+                            </button>
+                        </form>
+                        <button  class="button-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                <path d="M5.127 3.502 5.25 3.5h9.5c.041 0 .082 0 .123.002A2.251 2.251 0 0 0 12.75 2h-5.5a2.25 2.25 0 0 0-2.123 1.502ZM1 10.25A2.25 2.25 0 0 1 3.25 8h13.5A2.25 2.25 0 0 1 19 10.25v5.5A2.25 2.25 0 0 1 16.75 18H3.25A2.25 2.25 0 0 1 1 15.75v-5.5ZM3.25 6.5c-.04 0-.082 0-.123.002A2.25 2.25 0 0 1 5.25 5h9.5c.98 0 1.814.627 2.123 1.502a3.819 3.819 0 0 0-.123-.002H3.25Z" />
+                              </svg>
+                              
+                            Galery
+                        </button>
+                        <button class="button-accent-red flex-grow">Cancel</button>
+                    </div>
+
+                    <!--Error-uploading-->
+                    <div x-cloak x-show="mdForm.errorForm">
+                        <x-themes.basic.alert-form :form="'mdForm.errorForm'"/>
+                    </div>
+
+                    <!--User-galery-->
+                    <div>
+                        
+                    </div>
+
+                </div>
+            
+            </div>
+        </template>
+        
+    </div>
+
+
+    <!--Main Navigation-->
+    <nav class="flex gap-3">
+        <a href="#" class="button-primary" x-cloak x-show="views=='show'" @click.prevent="switchView('create')" >
+            
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5 text-gray-500">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            
+            <p x-text="__('add')+' '+__('asosiasi')"></p>
+        </a>
+    </nav>
+
+    <!--Content-dashboard-->
+    <section :class="!load.initial && 'content-dashboard'">
+
+        <div class="grid grid-cols-4">
+        <template x-for="data in [1,2,3,4,5,6,7,8,9]">
+                <div class="border">
+                    <img class="h-32 w-full object-cover object-center" :src="'/sample?rand='+data" alt="">
+                </div>
+            </template>
+        </div>
+
+        <!--Loading-asosiasi.index-->
+
+        <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
+
+        <!--List-asosiasi-->
+        <div x-cloak x-show="views=='show'">
+            <div>
+                <!--Empty-list-->
+                <div x-cloak x-show="!dataAsosiasi?.data.length && !load['asosiasi.index']">
+                    <x-themes.basic.empty-state/>
+                </div>
+                
+                <!--Lists-asosiasi-->
+                <div x-cloak x-show="dataAsosiasi!=null" class="flex flex-col w-full gap-2 my-4">
+                    <template x-for="data in dataAsosiasi?.data">
+                        <div class="border p-4">
+                            <p x-text="data.kode"></p>
+                            <p x-text="data.nama"></p>
+                            <p x-text="data.pemilik"></p>
+                            <p x-text="data.kontak"></p>
+                            <div class="flex gap-2 border w-fit">
+                                <p>tipe</p>
+                                <p x-text="data.tipe_asosiasi.nama"></p>
+                            </div>
+                            <div class="flex gap-2 border w-fit">
+                                <p>status</p>
+                                <p x-text="data.status"></p>
+                            </div>
+                            <div class="flex gap-2 border w-fit">
+                                <p>Created by</p>
+                                <p x-text="data.user.name"></p>
+                            </div>
+                            <button @click="actionEditAsosiasi(data)">Edit</button>
+                        </div>
+                    </template>
+                </div>
+
+            </div>
+        </div>
+
+        <!--Create||Update-->
+        <div x-cloak x-show="views=='create'||views=='update'">
+
+            <!--Form-->
+            <form x-ref="asosiasiCreateForm" class="lg:border lg:border-gray-300 lg:rounded-lg relative">
+
+                <!--Loading-actionAsosiasi-->
+
+                <div  x-cloak x-show="load['actionAsosiasi']">
+                    <x-themes.basic.loading-content/>
+                </div>
+
+                <!--Form-content-->
+                <div>        
+                    <!--Header-->
+                    <div class="form-header flex items-center gap-2">
+                        <div class="bg-gray-100 p-2 rounded-lg text-gray-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+                            </svg>
+                        </div>
+                        <div class="flex flex-col">
+                            <h2 class="font-semibold text-base/7 text-gray-600" x-text="__('add')+' '+__('asosiasi')"></h2>
+                            <p class="text-xs text-gray-400" x-text="editAsosiasi?.kode || __(editAsosiasi?.kode) "></p>
+                        </div>
+
+                    </div>
+                    
+                    <!--Form-control-->
+                    <div class="form-control">
+                        
+                        <div class="sm:col-span-5 grid grid-cols-1 sm:grid-cols-5 gap-6 relative">
+
+                            <!--Locked-form-->
+                            <div x-data="{open:true}" x-cloak x-show="views=='update' && open" class="absolute w-full h-full bg-gray-300/10 rounded-lg flex items-start justify-end">
+                                <button @click.prevent="open=false"  class="p-2 text-gray-700 bg-gray-200 hover:cursor-pointer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                                        <path d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-8.4 8.4a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32l8.4-8.4Z" />
+                                        <path d="M5.25 5.25a3 3 0 0 0-3 3v10.5a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3V13.5a.75.75 0 0 0-1.5 0v5.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5V8.25a1.5 1.5 0 0 1 1.5-1.5h5.25a.75.75 0 0 0 0-1.5H5.25Z" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="sm:col-span-5 lg:col-span-2">
+                                <label for="nama" x-text="__('form.field.nama')+'*'"></label>
+                                <div class="mt-2">
+                                    <input x-model="asosiasiForms.field.nama" type="text" id="nama" class="input">
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-5 lg:col-span-2">
+                                <label for="pemilik" x-text="__('form.field.pemilik')+'*'"></label>
+                                <div class="mt-2">
+                                    <input x-model="asosiasiForms.field.pemilik" type="text" id="pemilik" class="input">
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-5 lg:col-span-2">
+                                <label for="narahubung" x-text="__('form.field.narahubung')"></label>
+                                <div class="mt-2">
+                                    <input x-model="asosiasiForms.field.narahubung" type="text" id="narahubung" class="input">
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-5 lg:col-span-2">         
+                                <label for="kontak" x-text="__('form.field.kontak')+'*'"></label>
+                                <div class="mt-2">
+                                    <input x-model="asosiasiForms.field.kontak" type="text" id="kontak" class="input">
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-5 lg:col-span-2">         
+                                <label for="tipe_asosiasi" x-text="__('form.field.tipe_asosiasi')+'*'"></label>
+                                <div class="mt-2">
+                                    <select class="input" x-model="asosiasiForms.field.tipe_asosiasi" id="tipe_asosiasi">
+                                        <option></option>
+                                        <template x-for="asosiasi in tipeAsosiasi">
+                                            <option :value="asosiasi.id" x-text="asosiasi.nama"></option>
+                                        </template>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="sm:col-span-5 lg:col-span-2">         
+                                <label for="website" x-text="__('form.field.website')"></label>
+                                <div class="mt-2">
+                                    <input x-model="asosiasiForms.field.website" type="text" id="website" class="input">
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="sm:col-span-5" x-cloak x-show="views=='update'">
+                            <label for="deskripsi" x-text="__('form.field.deskripsi')+' '+__('asosiasi')"></label>
+                            <div class="prose mt-2">
+                                <textarea x-ref="deskripsiEditor" x-model="asosiasiForms.field.deskripsi"  id="deskripsi"></textarea>
+                            </div>
+                        </div>
+                        
+                        
+                    </div>
+                    
+                    <!--Alert-->
+                    <div x-cloak x-show="asosiasiForms.errorForm">
+                        <x-themes.basic.alert-form :form="'asosiasiForms.errorForm'"></x-themes.basic.alert-form>
+                    </div>
+                    
+                </div>
+
+                <!--Form-Navigation-->
+                <div class="form-navigation flex items-center justify-end gap-x-6 ">
+                    <button class="button-optional" @click.prevent="cancelAdd">Cancel</button>
+                    <input @click.prevent="addAsosiasi" type="submit" value="simpan" class="button-primary">
+                </div>
+
+            </form>
+
+            
+
+
+        </div>
+
+    </section>
+
+</div>
+</x-themes.basic.dashboard>
+<script>
+document.addEventListener('alpine:init',()=>{
+        Alpine.data('asosiasi',()=>({
+            routes:{
+                "admin.asosiasi-tipe":"/api/admin/asosiasi-tipe",
+                "admin.asosiasi.store":"/api/admin/asosiasi",
+                "admin.asosiasi.index":"/api/admin/asosiasi",
+                "admin.asosiasi-image":"/api/admin/asosiasi-image"
+            },
+            initVar(key)
+            {
+                const actions = {
+                    
+                }
+
+                Actionable(actions,key)
+            },
+            init()
+            {
+                this.initVar();
+                this.fetchTipeAsosiasi();
+                this.fetchAsosiasi(true);
+                this.simpleMDE = new EasyMDE({
+                    element:this.$refs.deskripsiEditor,
+                    spellChecker:false,
+                    autoDownloadFontAwesome:false,
+                    status:['upload-image'],
+                    toolbar:[{
+                        name: "heading",
+                        className: "fa fa-header",
+                        title: "Heading",
+                        children: [
+                        {
+                            name: "heading-1",
+                            action: EasyMDE.toggleHeading1,
+                            className: "fa fa-header header-1",
+                            title: "heading-1",
+                        },
+                        {
+                            name: "heading-2",
+                            action: EasyMDE.toggleHeading2,
+                            className: "fa fa-header header-2",
+                            title: "heading-2",
+                        },
+                        {
+                            name: "heading-3",
+                            action: EasyMDE.toggleHeading2,
+                            className: "fa fa-header header-3",
+                            title: "heading-3",
+                        },
+                        ]
+                    },
+                    {
+                        name:'custom',
+                        title:'Custom',
+                        className:"fa fa-file-image-o",
+                        action:(editor)=>{
+                            dialog.toggle()
+                            this.dialogs.content = 'uploadImageMarkdown'
+                            // const cm = editor.codemirror
+                        //    return cm.replaceSelection('as')
+                        }
+                    },
+                    'bold','italic','|','link','upload-image','|',
+                    {
+                        name: "lists",
+                        className: "fa fa-th-list",
+                        title: "Lists",
+                        children: [
+                        {
+                            name: "ordered-list",
+                            action: EasyMDE.toggleOrderedList,
+                            className: "fa fa-list-ol",
+                            title: "Ordered List",
+                        },
+                        {
+                            name: "unordered-list",
+                            action: EasyMDE.toggleUnorderedList,
+                            className: "fa fa-list-ul",
+                            title: "Unordered List",
+                        }
+                        ]
+                    },
+                    '|','preview','guide'],
+                    uploadImage:true,
+                    imageAccept:"image/png, image/jpeg",
+                    imageUploadFunction:(file,onSucces,onError)=>{
+                        
+                        const schema =z.object({
+                            image:savedSchema.imageSchema
+                        });
+                        
+                        result = schema.safeParse({image:file})
+                                                
+                        if(!result.success)                        
+                        {
+                            
+                            obj = result.error.flatten().fieldErrors
+                            
+                            
+                            keys= _o.keys(obj)
+                            
+                            return onError(obj[keys[0]][0])
+                        }
+                        
+                        
+                        let form = new FormData;
+                        
+                        form.append('image',file)
+                        
+                        const route = this.routes['admin.asosiasi-image']+`/${this.editAsosiasi.id}`;
+                        
+                        axios.post(route,form,{
+                            headers:{
+                                'Content-Type': 'multipart/form-data'
+                            },
+                        })
+                        .then(Res.statusCode(202,(data)=>onSucces(data.data['message'])))
+                        .catch(e=>onError("Image upload failed"))
+                        
+                    }
+                });                
+            },
+            views:'show',
+            tipeAsosiasi:null,
+            dataAsosiasi:null,
+            editAsosiasi:null,
+            simpleMDE:null,
+            asosiasiForms:FormRequest(['nama','pemilik','narahubung','kontak','tipe_asosiasi','website','deskripsi']),
+            load:Loader(['asosiasi.index','actionAsosiasi']),
+            mdForm:FormRequest(['image']),
+            mdOpenDialog()
+            {
+                this.$refs.fileImageMarkdown.click()
+            },
+            mdUploadImage(e)
+            {
+
+                const file = e.target.files[0];
+
+                this.mdForm.bind(this.$refs.mdUploadForm)
+
+                const schema =z.object({
+                    image:savedSchema.imageSchema
+                });
+
+                result = schema.safeParse({image:file})
+
+                if(!result.success)                        
+                {
+                    
+                    return this.mdForm.check(result.error.flatten().fieldErrors)
+                }
+
+                let form = new FormData;
+
+                form.append('image',file)
+
+                console.log(file);
+                
+
+                // const route = this.routes['admin.asosiasi-image']+`/${this.editAsosiasi.id}`;
+
+                // axios.post(route,form,{
+                //     headers:{
+                //         'Content-Type': 'multipart/form-data'
+                //     },
+                // })
+                // .then(Res.statusCode(202,(data)=>onSucces(data.data['message'])))
+                // .catch(e=>onError("Image upload failed"))
+
+
+                        
+            },  
+            dialogs:{
+                content:'show',
+            },
+            showDialog(){
+                this.dialogs.content=''
+                dialog.toggle()
+            },
+            fetchTipeAsosiasi()
+            {
+                api.get(this.routes['admin.asosiasi-tipe'])
+                .then(Res.statusCode(200,f=>this.tipeAsosiasi=f.data.data))
+            },
+            fetchAsosiasi(initial=false)
+            {
+                this.load.init(initial,'asosiasi.index')
+
+                api.get(this.routes['admin.asosiasi.index'])
+                .then(Res.statusCode(200,data=>{
+                    this.dataAsosiasi = data.data
+                }))
+                .finally(()=>this.load.init(initial,'asosiasi.index'))
+            },
+            addAsosiasi()
+            {
+                this.asosiasiForms.bind(this.$refs.asosiasiCreateForm)
+
+                const schema = z.object({
+                    'nama':savedSchema.defaultString.refine(..._o.values(cz.alphaSpaces)),
+                    'pemilik':savedSchema.defaultString.refine(..._o.values(cz.fullNameTitle)),
+                    'narahubung':savedSchema.defaultString.optional(),
+                    'kontak':savedSchema.defaultString,
+                    'tipe_asosiasi':savedSchema.defaultString,
+                    'website':savedSchema.defaultString.optional(),
+                    'deskripsi':savedSchema.markdownSchema.optional()
+                }).strict();
+
+                this.asosiasiForms.bindSchema(schema)
+
+                this.asosiasiForms.execute()
+                .then(data=>{
+
+                    this.load.toggle('actionAsosiasi')
+
+                    api.post(this.routes['admin.asosiasi.store'],data)
+                    .then(Res.statusCode(202,(data)=>{
+                        this.actionEditAsosiasi(data.data['message'])
+                        notification('',__('created_success',{name:__('asosiasi')}))
+                        this.fetchAsosiasi()
+                    }))   
+                    .finally(this.load.toggle('actionAsosiasi'))                 
+                })
+            },
+            actionEditAsosiasi(data)
+            {
+                this.switchView('update')       
+                this.editAsosiasi = data   
+                this.syncToForm(data)      
+            },
+            syncToForm(data)
+            {
+                _o.keys(this.asosiasiForms.field).map(e=>{
+
+                    this.asosiasiForms.field[e]= (e=='tipe_asosiasi') ? data[e]['id'] || data[e] : data[e]
+
+                })                
+            },
+            updateAsosiasi()
+            {
+
+            },
+            switchView(view)
+            {
+                this.views = view
+            },
+            cancelAdd()
+            {
+                this.switchView('show')
+                this.editAsosiasi = null
+                this.asosiasiForms.reset()
+            }
+        }))
+    })
+</script>

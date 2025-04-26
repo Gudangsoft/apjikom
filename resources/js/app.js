@@ -38,6 +38,7 @@ i18next.use(LanguageDetector).init({
           "alert":"Alert",
           "warning":"Warning"
         },
+        "asosiasi":"Association",
         form:{
           field:{
             "username":"Username",
@@ -45,7 +46,15 @@ i18next.use(LanguageDetector).init({
             "email":"Email",
             "password":"Password",
             "captcha":"Captcha",
-            "password_confirmation":"Password Confirmation"
+            "password_confirmation":"Password Confirmation",
+            "nama":"Name",
+            "pemilik":"Owner",
+            "kontak":"Contact",
+            "tipe_asosiasi":"Type of Association",
+            "narahubung":"Contact Person",
+            "website":"Website",
+            "deskripsi":"Description",
+            "image":"Image"
           },
           password:{
             "lowercase":"Must include a lowercase letter",
@@ -94,7 +103,7 @@ i18next.use(LanguageDetector).init({
         },
         reset_password:{
           "title":"Reset your Password !",
-          "subtitle":"Use your strong Password for authentication",
+          "subtitle":"Use strong Password for authentication",
           "reset":"Reset password",
         },
         verify_email:{
@@ -141,6 +150,7 @@ i18next.use(LanguageDetector).init({
           "alert":"Terjadi kesalahan",
           "warning":"Perhatian !"
         },
+        "asosiasi":"Asosiasi",
         form:{
           field:{
             "username":"Username",
@@ -149,6 +159,14 @@ i18next.use(LanguageDetector).init({
             "password":"Password",
             "captcha":"Captcha",
             "password_confirmation":"Ulangi password",
+            "nama":"Nama",
+            "pemilik":"Pemilik",
+            "kontak":"Telepon/Handphone/Whatsapp",
+            "tipe_asosiasi":"Jenis Asosiasi",
+            "narahubung":"Narahubung/Kontak Person",
+            "website":"Website",
+            "deskripsi":"Deskripsi",
+            "image":"Gambar"
           },
           password:{
             "lowercase": "Harus mengandung huruf kecil",
@@ -197,7 +215,7 @@ i18next.use(LanguageDetector).init({
         },
         reset_password:{
           "title":"Atur ulang Password !",
-          "subtitle":"Gunakan karakter unik untuk Password anda",
+          "subtitle":"Gunakan karakter unik untuk Password",
           "reset":"Ubah password",        
         },
         verify_email:{
@@ -296,6 +314,14 @@ window.cz = {
     check:(val)=>/^(?! )[A-Za-z ]+(?<! )$/.test(val),
     error:()=>({message:__('zod.fullName')})
   },
+  alphaSpaces:{
+    check:(val)=>/^[A-Za-z ]+$/.test(val),
+    error:()=>({message:__('zod.alphaSpace')})
+  },
+  fullNameTitle:{
+    check:(val)=>/^[A-Za-z\',\. ]+$/.test(val),
+    error:()=>({message:__('zod.fullNameTitle')})
+  },
   passwordRequirement:{
     "lowercase":/[a-z]/,
     "uppercase":/[A-Z]/,
@@ -306,6 +332,7 @@ window.cz = {
 }
 
 window.savedSchema  = {
+  defaultString:z.string().min(3).max(255),
   usernameSchema:z.string().min(2).max(50).refine(..._o.values(cz.alphaDash)),
   nameSchema:z.string().max(100).refine(..._o.values(cz.fullName)),
   captchaSchema:z.string().max(5),
@@ -325,7 +352,16 @@ window.savedSchema  = {
         path: ['password_confirmation'],
         code: z.ZodIssueCode.custom,
       });
-    }})
+    }}),
+  markdownSchema:z.string().min(10).max(10000),
+  imageSchema: z
+  .instanceof(File)
+  .refine(file => ['image/jpeg', 'image/png', 'image/jpg'].includes(file.type), {
+      message: 'File must be an image (jpg, jpeg, or png)',
+  })
+  .refine(file => file.size <= 5 * 1024 * 1024, {
+      message: "Image must be less than 5MB",
+  })
   }
 
 /** String function */
@@ -472,6 +508,18 @@ class LoadingControl{
   toggle(name){
       this[name]=!this[name]
   }
+  init(initializer,name)
+  {    
+    if(!!initializer)
+    {
+      this.toggle('initial')
+      
+    }else
+    {
+      this.toggle(name)
+    }
+    
+  }
 }
 
 window.Loader = (loader)=>new LoadingControl(loader)
@@ -511,6 +559,22 @@ Alpine.store('dialog',{
     toggle(){      
       this.show=!this.show
     }
+})
+
+Alpine.store('realtimeValidation',{
+  checkRule(rule,password) {
+      if (typeof rule === 'function') {
+          return rule(password);
+      }
+      return rule.test(password);
+  },
+
+  ruleClass(isValid) {
+      return isValid ? 'text-green-600' : 'text-red-600';
+  },
+  icon(isValid) {
+      return isValid ? '✅' : '❌';
+  },
 })
 
 window.notification = (title,message,type)=>Alpine.store('notification').action(title,message,type)

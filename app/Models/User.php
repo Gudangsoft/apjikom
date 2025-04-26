@@ -9,6 +9,7 @@ use App\Utils\ActionablePermission;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
@@ -71,6 +72,26 @@ class User extends Authenticatable implements ActionablePermission
     public function hasRole(string $role)
     {
         return $this->role?->name == $role;
+    }
+
+    public function image():MorphMany
+    {
+        return $this->morphMany(Image::class,'imageable');
+    }
+
+    public function savedImage($path)
+    {
+        $this->image()->create([
+            'path'=>$path,
+            'upload_by'=>$this->id
+        ]);
+
+        return $this;
+    }
+
+    public function imagePath()
+    {
+        return 'user/'.$this->id;
     }
 
     public function createdDefaultAdmin(AdminRequest $request): User

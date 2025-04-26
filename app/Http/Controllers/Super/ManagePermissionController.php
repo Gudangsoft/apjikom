@@ -16,7 +16,7 @@ class ManagePermissionController extends SuperRoot
         $data = ActionPermission::with([
                 'permissionRole:id,name',
                 'permissionUser:id,name',
-                'permissionPeserta:id,name',
+                'permissionAccount:id,name',
             ])
             ->when(in_array($action, $validActions), function ($query) use ($action) {
                 return match($action) {

@@ -6,6 +6,7 @@ use App\Actions\Helper\ActionFinder;
 use App\Utils\LoginRedirector;
 use App\Utils\MenuBuilder;
 use App\Utils\NoticeBuilder;
+use App\Utils\Utility;
 use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
@@ -29,6 +30,10 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton('noticer',function(Application $app){
             return new NoticeBuilder;
+        });
+
+        $this->app->singleton('utility',function(Application $app){
+            return new Utility;
         });
     }
 

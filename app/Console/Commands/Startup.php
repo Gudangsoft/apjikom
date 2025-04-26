@@ -33,8 +33,7 @@ class Startup extends Command
      */
     public function handle(DatabaseSeeder $seeder,User $user,Role $role)
     {
-        $seeder->call(RoleSeeder::class);
-        $seeder->call(PermissionSeeder::class);
+        $seeder->call(DatabaseSeeder::class);
 
         $user->create([
             "name"=>"Superuser",

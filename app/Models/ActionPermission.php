@@ -50,9 +50,9 @@ class ActionPermission extends Model
         return $this->belongsTo(Role::class,'permission_type');
     }
     
-    public function permissionPeserta()
+    public function permissionAccount()
     {
-        return $this->belongsTo(Peserta::class,'permission_type');
+        return $this->belongsTo(Account::class,'permission_type');
     }
 
     public function scopeRolePermission($query)

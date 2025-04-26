@@ -6,8 +6,11 @@
     <title>{{ env('APP_NAME')}}</title>
     @vite('resources/css/app.css')
     @vite('resources/js/app.js')
+    @stack('styles')
 </head>
 <body>
+
+    @stack('scripts')
     {{ $slot }}
 
     <!--Notifications-->

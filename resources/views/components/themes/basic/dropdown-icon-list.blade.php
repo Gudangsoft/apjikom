@@ -1,5 +1,9 @@
+@php
+    $currentUrl = url()->current();
+    $shouldOpen = collect($listItems['lists'])->pluck('url')->contains($currentUrl);
+@endphp
 <li>
-    <div x-data="{ open: false }">
+    <div x-data="{ open: {{ $shouldOpen ? 'true' : 'false' }}  }">
         <button type="button" class="hover:bg-gray-50 hover:cursor-pointer flex items-center w-full text-left rounded-md p-2 gap-x-3 text-sm/6 font-semibold text-gray-700" aria-controls="sub-menu-1" @click="open = !open" aria-expanded="false" x-bind:aria-expanded="open.toString()">
             <img src="{{$listItems['icon']}}" class="size-6 shrink-0 " alt="dropdown-icon">
             {{$listItems['title']}}
@@ -11,7 +15,7 @@
             @foreach($listItems['lists'] as $item)
             <li>
                 <!-- 44px -->
-                <a href="{{$item['url']}}" class="hover:bg-gray-50 block rounded-md py-2 pr-2 pl-9 text-sm/6 text-gray-700">{{$item['text']}}</a>
+                <a href="{{$item['url']}}" :class="'{{$item['url']}}' ==window.location.href && 'bg-gray-100' " class="hover:bg-gray-50 block rounded-md py-2 pr-2 pl-9 text-sm/6 text-gray-700">{{$item['text']}}</a>
             </li>
             @endforeach
         </ul>

@@ -93,23 +93,7 @@
             <div x-cloak x-show="savedPermission?.data.length">
                 
                 <!--Pagination-list-->
-                <div class="bg-gray-100">
-                    <div class="mx-auto max-w-none">
-                        <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
-                            
-                            <nav class="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-3 sm:px-6" aria-label="Pagination">
-                                <div class="hidden sm:block">
-                                    <p class="text-sm text-gray-700" x-text="__('pagination.nav_show',{from:savedPermission?.from,to:savedPermission?.to,total:savedPermission?.total})"></p>
-                                </div>
-                                <div class="flex flex-1 justify-between sm:justify-end">
-                                    <a href="#" x-show="savedPermission?.current_page!==1" @click.prevent="prev('savedPermission')" class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.previous')"></a>
-                                    <a href="#" x-show="savedPermission?.current_page<savedPermission?.last_page" @click.prevent="next('savedPermission')" class="relative ml-3 inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.next')"></a>
-                                </div>
-                            </nav>
-                            
-                        </div>
-                    </div>
-                </div>
+                <x-themes.basic.pagination :data="'savedPermission'" :nav="'savedPermissionNav'"/>
                 
             </div>
             
@@ -127,7 +111,7 @@
                 <!--Loading-get-->
                 
                 <div x-cloak x-show="load.get">
-                    <x-themes.basic.loading-content></x-themes.basic.loading-content>
+                    <x-themes.basic.loading-content/>
                 </div>
                 
                 <!--Header-->
@@ -235,23 +219,7 @@
                 <div x-cloak x-show="users?.data.length">
                     
                     <!--Pagination-user-->
-                    <div class="bg-gray-100">
-                        <div class="mx-auto max-w-none">
-                            <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
-                                
-                                <nav class="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-3 sm:px-6" aria-label="Pagination">
-                                    <div class="hidden sm:block">
-                                        <p class="text-sm text-gray-700" x-text="__('pagination.nav_show',{from:users?.from,to:users?.to,total:users?.total})"></p>
-                                    </div>
-                                    <div class="flex flex-1 justify-between sm:justify-end">
-                                        <a href="#" x-show="users?.current_page!==1" @click.prevent="prev('user')" class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.previous')"></a>
-                                        <a href="#" x-show="users?.current_page<users?.last_page" @click.prevent="next('user')" class="relative ml-3 inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.next')"></a>
-                                    </div>
-                                </nav>
-                                
-                            </div>
-                        </div>
-                    </div>
+                    <x-themes.basic.pagination :data="'users'" :nav="'usersNav'"/>
                     
                 </div>
             </div>
@@ -266,7 +234,7 @@
         <!--Loading-configuration-->
         
         <div x-cloak x-show="load.configuration">
-            <x-themes.basic.loading-content></x-themes.basic.loading-content>
+            <x-themes.basic.loading-content/>
         </div>
         
         <!--Header-->
@@ -421,7 +389,7 @@
                 type(permission){
                     return permission.permission_role ? 'role' : 'user';
                 },
-                name(permission){
+                name(permission){                    
                     if(permission.permission_role) return 'role';
                     if(permission.permission_user) return 'administrator';
                     if(permission.permission_account) return 'account';
@@ -463,9 +431,32 @@
             groups:[],
             configured:[],
             users:null,
+            usersNav:{
+                next()
+                {
+                    this.userQuery.currentPage++
+                    this.pickUser()
+                },
+                prev()
+                {
+                    this.userQuery.currentPage--
+                    this.pickUser()
+                }
+            },
             userQuery:{},
             config:{},
             savedPermission:null,
+            savedPermissionNav:{
+                next(){
+                    this.savedPermissionQuery.currentPage++
+                    this.fetchSavedPermission(false)
+                },
+                prev()
+                {
+                    this.savedPermissionQuery.currentPage--
+                    this.fetchSavedPermission(false)
+                }
+            },
             readablePermission:[],
             actionFilter:'all',
             dataView:{
@@ -626,40 +617,10 @@
                 return this.config.action == 'restrict'
             },
             humanize(key)
-            {
+            {                
                 return key
-                .replace(/([a-z])([A-Z])/g, "$1 $2")
-                .replace(/^./, str => str.toUpperCase()); 
-            },
-            prev(target)
-            {
-                if(target == 'savedPermission')
-                {
-                    this.savedPermissionQuery.currentPage--
-                    this.fetchSavedPermission(false)
-                }
-
-                if(target=='user')
-                {
-                    this.userQuery.currentPage--
-                    this.pickUser()
-                }
-            },
-            next(target)
-            {
-                if(target == 'savedPermission')
-                {
-                    this.savedPermissionQuery.currentPage++
-                    this.fetchSavedPermission(false)
-                }
-
-
-                if(target=='user')
-                {
-
-                    this.userQuery.currentPage++
-                    this.pickUser()
-                }
+                ?.replace(/([a-z])([A-Z])/g, "$1 $2")
+                ?.replace(/^./, str => str.toUpperCase()); 
             },
             search()
             {

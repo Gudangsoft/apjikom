@@ -3,74 +3,74 @@
 
         <!--Dialogs-->
         <div>            
+
             <!--Create-->
             <template x-teleport="#dialog-content">
                 <div x-show="dialogs.content=='createAdmin' || dialogs.content=='updateAdmin'" class="relative bg-white rounded-lg w-80">
 
                     <!--Lock-form-->
-                    <div x-cloak x-show="load.modal" class="absolute inset-0 items-center justify-center flex z-11 bg-gray-400/20"></div>
+                    <div x-cloak x-show="load.modal"><x-themes.basic.loading-content/></div>
                     
                     <!--Form-->
                     <form @submit.prevent="formAction" x-ref="userAdmin">
-
-                        <div class="p-5">
-                            <div>
-
-                                <!--Header-->
-                                <div class="flex gap-2 items-center py-2 border-b border-gray-200">
-                                    <div class="p-2 rounded bg-gray-100">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-600">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h2 class="text-base/7 font-semibold text-gray-600" x-text="__('profile._')"></h2>
-                                        <p class="text-sm/6 text-gray-400" x-text="__('profile.desc',{action:__(dialogs.inAction)})"></p>
-                                    </div>
+                        
+                        <!--Form-content-->
+                        <div>
+                            
+                            <!--Header-->
+                            <div class="form-header p-4! flex gap-2 items-center">
+                                <div class="p-2 rounded bg-gray-100">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-600">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                                    </svg>
                                 </div>
-                                
-                                <!--Form-control-->
-                                <div class="mt-6 grid  grid-cols-1  gap-6 sm:grid-cols-5">
-                                    
-                                    <div class="sm:col-span-5">
-                                        <label for="username" class="input-label" x-text="__('form.field.username')+' *'"></label>
-                                        <div class="mt-2 flex flex-col">
-                                            <div class="flex rounded w-full">
-                                                <p class="rounded-l-md flex justify-center items-center text-gray-600 w-10 bg-gray-500/20 outline-1 outline-gray-300 -outline-offset-1">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                                        <path fill-rule="evenodd" d="M5.404 14.596A6.5 6.5 0 1 1 16.5 10a1.25 1.25 0 0 1-2.5 0 4 4 0 1 0-.571 2.06A2.75 2.75 0 0 0 18 10a8 8 0 1 0-2.343 5.657.75.75 0 0 0-1.06-1.06 6.5 6.5 0 0 1-9.193 0ZM10 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" clip-rule="evenodd" />
-                                                    </svg>
-                                                </p>
-                                                <input type="text" :disabled="dialogs.inAction=='update' && !userEdit.isEditUsername" x-model="forms.field.username" id="username" class="input rounded-l-none!">
-                                            </div>
-                                            <div x-show="dialogs.inAction=='update'  && !userEdit.isEditUsername" class="flex justify-end">
-                                                <button @click.prevent="userEdit.isEditUsername=!userEdit.isEditUsername" class="button-optional mt-1 p-1 text-gray-500">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
-                                                        <path d="M13.488 2.513a1.75 1.75 0 0 0-2.475 0L6.75 6.774a2.75 2.75 0 0 0-.596.892l-.848 2.047a.75.75 0 0 0 .98.98l2.047-.848a2.75 2.75 0 0 0 .892-.596l4.261-4.262a1.75 1.75 0 0 0 0-2.474Z" />
-                                                        <path d="M4.75 3.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h6.5c.69 0 1.25-.56 1.25-1.25V9A.75.75 0 0 1 14 9v2.25A2.75 2.75 0 0 1 11.25 14h-6.5A2.75 2.75 0 0 1 2 11.25v-6.5A2.75 2.75 0 0 1 4.75 2H7a.75.75 0 0 1 0 1.5H4.75Z" />
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="sm:col-span-5">
-                                        <label for="name" class="input-label" x-text="__('form.field.name')+' *'"></label>
-                                        <div class="mt-2">
-                                            <input type="text" x-model="forms.field.name" id="name" class="input">
-                                        </div>
-                                    </div>
+                                <div>
+                                    <h2 class="text-base/7 font-semibold text-gray-600" x-text="__('profile._')"></h2>
+                                    <p class="text-sm/6 text-gray-400" x-text="__('profile.desc',{action:__(dialogs.inAction)})"></p>
                                 </div>
-                                
-                                <!--Alert-->
-                                <div x-cloak x-show="forms.errorForm">
-                                    <x-themes.basic.alert-form></x-themes.basic.alert-form>
-                                </div>
-                                
                             </div>
+                            
+                            <!--Form-control-->
+                            <div class="form-control">
+                                
+                                <div class="sm:col-span-5">
+                                    <label for="username" class="input-label" x-text="__('form.field.username')+' *'"></label>
+                                    <div class="mt-2 flex flex-col">
+                                        <div class="flex rounded w-full">
+                                            <p class="rounded-l-md flex justify-center items-center text-gray-600 w-10 bg-gray-500/20 outline-1 outline-gray-300 -outline-offset-1">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                                    <path fill-rule="evenodd" d="M5.404 14.596A6.5 6.5 0 1 1 16.5 10a1.25 1.25 0 0 1-2.5 0 4 4 0 1 0-.571 2.06A2.75 2.75 0 0 0 18 10a8 8 0 1 0-2.343 5.657.75.75 0 0 0-1.06-1.06 6.5 6.5 0 0 1-9.193 0ZM10 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" clip-rule="evenodd" />
+                                                </svg>
+                                            </p>
+                                            <input type="text" :disabled="dialogs.inAction=='update' && !userEdit.isEditUsername" x-model="forms.field.username" id="username" class="input rounded-l-none!">
+                                        </div>
+                                        <div x-show="dialogs.inAction=='update'  && !userEdit.isEditUsername" class="flex justify-end">
+                                            <button @click.prevent="userEdit.isEditUsername=!userEdit.isEditUsername" class="button-optional mt-1 p-1 text-gray-500">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+                                                    <path d="M13.488 2.513a1.75 1.75 0 0 0-2.475 0L6.75 6.774a2.75 2.75 0 0 0-.596.892l-.848 2.047a.75.75 0 0 0 .98.98l2.047-.848a2.75 2.75 0 0 0 .892-.596l4.261-4.262a1.75 1.75 0 0 0 0-2.474Z" />
+                                                    <path d="M4.75 3.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h6.5c.69 0 1.25-.56 1.25-1.25V9A.75.75 0 0 1 14 9v2.25A2.75 2.75 0 0 1 11.25 14h-6.5A2.75 2.75 0 0 1 2 11.25v-6.5A2.75 2.75 0 0 1 4.75 2H7a.75.75 0 0 1 0 1.5H4.75Z" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="sm:col-span-5">
+                                    <label for="name" class="input-label" x-text="__('form.field.name')+' *'"></label>
+                                    <div class="mt-2">
+                                        <input type="text" x-model="forms.field.name" id="name" class="input">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!--Alert-->
+                            <div x-cloak x-show="forms.errorForm">
+                                <x-themes.basic.alert-form/>
+                            </div>
+                            
                         </div>
                         
                         <!--Navigation-->
-                        <div class="flex items-center justify-end gap-x-6 px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg">
+                        <div class="form-navigation flex items-center justify-end gap-x-6">
                             <button type="button"  @click="cancelCreate" class="button-optional" x-text="__('cancel')"></button>
                             <button type="submit" :disabled="dialogs.inAction=='update' && getChanged || !forms.filled" class="button-primary">
                                 <div x-cloak x-show="load.modal" class="loading loading-sm loading-bars"></div>
@@ -84,22 +84,31 @@
             <!--Reset-password-->
             <template x-teleport="#dialog-content">
                 <div x-show="dialogs.content=='resetPassword'" class="relative bg-white rounded-lg w-80">
-                    <!--Lock-form-->
-                    <div x-cloak x-show="load.resetPassword" class="absolute inset-0 items-center justify-center flex z-11 bg-gray-400/20"></div>
+
+                    <!--Loading-resetPassword-->
+                    <div x-cloak x-show="load.resetPassword"><x-themes.basic.loading-content/></div>
+
                     <!--Form-->
                     <form x-ref="resetPasswordForm">
 
-                        <div class="p-5">
+                        <!--Form-content-->
+                        <div>
                             <!--Header-->
-                            <div class="flex gap-2 items-center py-2 border-b border-gray-200">
+                            <div class="form-header p-4! flex gap-2 items-center">
+                                <div class="p-2 rounded bg-gray-100">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z" />
+                                    </svg>
+                                </div>
+
                                 <div>
                                     <h2 class="text-base/7 font-semibold text-gray-600" x-text="__('reset_password.reset')"></h2>
-                                    <p class="text-gray-600" x-text="Str.capitalize(userReset.name)"></p>
+                                    <p class="text-gray-400" x-text="Str.capitalize(userReset.name)"></p>
                                 </div>
                             </div>
 
                             <!--Form-control-->
-                            <div class="mt-6 grid  grid-cols-1  gap-6 sm:grid-cols-5">
+                            <div class="form-control">
                                 <div class="sm:col-span-5">
                                     <label for="password" class="input-label" x-text="__('form.field.password')+' *'"></label>
                                     <div class="mt-2">
@@ -110,13 +119,13 @@
 
                             <!--Alert-->
                             <div x-cloak x-show="resetForms.errorForm">
-                                <x-themes.basic.alert-form :form="'resetForms.errorForm'"></x-themes.basic.alert-form>
+                                <x-themes.basic.alert-form :form="'resetForms.errorForm'"/>
                             </div>
 
                         </div>
 
                         <!--Navigation-->
-                        <div class="flex items-center justify-end gap-x-6 px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg">
+                        <div class="form-navigation flex items-center justify-end gap-x-6">
                             <button type="button"  @click="dialog.toggle()" class="button-optional" x-text="__('cancel')"></button>
                             <button type="submit" @click.prevent="updatePassword" :disabled="!resetForms.filled" class="button-primary">
                                 <div x-cloak x-show="load.resetPassword" class="loading loading-sm loading-bars"></div>
@@ -141,24 +150,20 @@
             </a>
         </nav>
 
-        <!--Lists-->
-        <div :class="!load.init&&'outline-1'" class="my-4 outline-gray-300 rounded-lg">
+        <!--Content-dashboard-->
+        <div :class="!load.init && 'content-dashboard p-0!'">
 
             <!--Loading-init-->
-            <div x-cloak x-show="load.init">
-                <x-themes.basic.loading-page></x-themes.basic.loading-page>
-            </div>
+            <div x-cloak x-show="load.init"><x-themes.basic.loading-page/></div>
 
+            <!--Content-->
             <div x-cloak x-show="!load.init" class="relative">
 
                 <!--Loading-get-->
-
-                <div x-cloak x-show="load.get">
-                    <x-themes.basic.loading-content></x-themes.basic.loading-content>
-                </div>
+                <div x-cloak x-show="load.get"><x-themes.basic.loading-content/></div>
 
                 <!--Header-->
-                <div x-cloak x-show="users?.data.length || userQuery.search" class="bg-gray-100/20 rounded-t-lg p-2">
+                <div x-cloak x-show="users?.data.length || userQuery.search" class="bg-gray-100 rounded-t-lg p-2">
                     <div class="flex gap-3">
                         <input type="text" x-model="userQuery.search" class="input max-w-64">
                         <button x-show="userQuery.search" @click="clear" class="button-optional" x-text="__('form.clear')"></button>
@@ -172,7 +177,7 @@
                 </div>
 
                 <!--User-->
-                <div x-cloak x-show="users?.data.length" class="bg-white p-6">
+                <div x-cloak x-show="users?.data.length" class="px-6">
                     <template x-for="(user,index) in users?.data" :key="index">
                         <button @click="actionUser('update',user)" class="flex flex-col my-2 w-full hover:cursor-pointer hover:shadow-sm rounded border-b px-2  border-gray-200 ">
                             <div class="flex justify-between w-full items-center">
@@ -202,34 +207,15 @@
                 </div>
 
                 <!--Empty-state-->
-                <div x-cloak x-show="!load.get && !users?.data.length" class="w-full bg-white p-[10%] py-[40%] md:p-[20%] flex justify-center gap-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-gray-500">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m6 4.125 2.25 2.25m0 0 2.25 2.25M12 13.875l2.25-2.25M12 13.875l-2.25 2.25M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
-                    </svg>
-                    <h1 class="text-gray-700 font-normal text-sm md:font-semibold" x-text="__('form.empty')"></h1>
+                <div x-cloak x-show="!load.get && !users?.data.length">
+                    <x-themes.basic.empty-state/>
                 </div>
 
                 <!--Footer-->
                 <div x-cloak x-show="users?.data.length">
 
                     <!--Pagination-->
-                    <div class="bg-gray-100">
-                        <div class="mx-auto max-w-none">
-                            <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
-                                
-                                <nav class="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-3 sm:px-6" aria-label="Pagination">
-                                    <div class="hidden sm:block">
-                                        <p class="text-sm text-gray-700" x-text="__('pagination.nav_show',{from:users?.from,to:users?.to,total:users?.total})"></p>
-                                    </div>
-                                    <div class="flex flex-1 justify-between sm:justify-end">
-                                        <a href="#" x-show="users?.current_page!==1" @click.prevent="prev" class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.previous')"></a>
-                                        <a href="#" x-show="users?.current_page<users?.last_page" @click.prevent="next" class="relative ml-3 inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.next')"></a>
-                                    </div>
-                                </nav>
-                                                            
-                            </div>
-                        </div>
-                    </div>
+                    <x-themes.basic.pagination :data="'users'" :nav="'userNav'"/>
 
                 </div>
             </div>
@@ -279,6 +265,16 @@
                 search:'',
                 currentPage:1
             },
+            userNav:{
+                prev(){
+                    this.userQuery.currentPage--
+                    this.indexUser()
+                },
+                next(){
+                    this.userQuery.currentPage++
+                    this.indexUser()                    
+                }
+            },
             users:null,
             userEdit:{},
             userReset:{},
@@ -286,14 +282,6 @@
             load:Loader(['get','modal','init','resetPassword']),
             forms:FormRequest(['username','name']),
             resetForms:FormRequest(['password']),
-            prev(){
-                this.userQuery.currentPage--
-                this.indexUser()
-            },
-            next(){
-                this.userQuery.currentPage++
-                this.indexUser()
-            },
             search(){
                 this.userQuery.currentPage=1
                 this.indexUser()
@@ -301,7 +289,7 @@
             clear()
             {
                 this.userQuery.search = ''
-                this.indexUser()
+                this.indexUser(true)
             },
             indexUser(fromInit=false){
 

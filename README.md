@@ -36,6 +36,7 @@ Notes
 
 200 Success
 201 Created ( Create )
+202 Created tapi bawa data
 204 No Content ( Update,Delete )
 400 Bad Request ( Error Validasi,Error yang disebabkan oleh user,Error Format tidak sesuai) | jangan digunakan dulu
 401 Unauthorized

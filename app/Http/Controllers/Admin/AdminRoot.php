@@ -12,8 +12,13 @@ class AdminRoot extends Controller
     {
         return Menu::createMenu()
         ->iconMenu(asset('assets/home.svg'),route('admin.dashboard'),'Home')
+        ->iconDropdownMenu(asset('assets/seminar.svg'),'Pustaka Data',function($dropdown){
+            $dropdown->simpleMenu(route('admin.asosiasi'),'Asosiasi')
+                    ->simpleMenu('#','Member')
+                ->simpleMenu('#','Surat Tugas');
+            })
         ->iconDropdownMenu(asset('assets/seminar.svg'),'Seminar & Prosiding',function($dropdown){
-            $dropdown->simpleMenu(route('admin.seminars'),'Seminar')
+            $dropdown
             ->simpleMenu('#','Sempro list')
             ->simpleMenu('#','Peserta')
             ->simpleMenu('#','Sertifikat')
