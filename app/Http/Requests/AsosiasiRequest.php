@@ -34,17 +34,5 @@ class AsosiasiRequest extends FormRequest
             'deskripsi'=>['sometimes','min:10','max:10000'],
         ];
     }
-    
-    public function validDataKey():array
-    {
-
-        $data = $this->validated();
-
-        $data['tipe_asosiasi_id']=$data['tipe_asosiasi'];
-
-        unset($data['tipe_asosiasi']);
-
-        return $data;
-    }
 
 }

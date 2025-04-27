@@ -14,7 +14,7 @@ class SuperuserAuthenticationTest extends TestCase
     {
         parent::setUp();
 
-        $this->artisan('app:startup');
+        $this->artisan('startup dev');
     }
 
     public function test_pertama_kali_setting_aplikasi_harus_ada_superuser()

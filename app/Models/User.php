@@ -4,8 +4,8 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use App\Contracts\ActionablePermission;
 use App\Http\Requests\AdminRequest;
-use App\Utils\ActionablePermission;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,7 +21,7 @@ use Illuminate\Support\Str;
 class User extends Authenticatable implements ActionablePermission
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable,HasUlids,HasApiTokens;
+    use HasFactory, Notifiable,HasUlids,HasApiTokens,HasActionablePermission;
 
     /**
      * The attributes that are mass assignable.
@@ -59,10 +59,7 @@ class User extends Authenticatable implements ActionablePermission
         ];
     }
 
-    public function superuser()
-    {
-        return $this->query()->where(['role_id'=>(new Role())->roleId('superuser')])->first();
-    }
+    /** Relationship */
 
     public function role():BelongsTo
     {
@@ -77,6 +74,13 @@ class User extends Authenticatable implements ActionablePermission
     public function image():MorphMany
     {
         return $this->morphMany(Image::class,'imageable');
+    }
+
+    /** Function */
+
+    public function superuser()
+    {
+        return $this->query()->where(['role_id'=>(new Role())->roleId('superuser')])->first();
     }
 
     public function savedImage($path)
@@ -105,10 +109,16 @@ class User extends Authenticatable implements ActionablePermission
         return User::create($data); 
     }
 
-    public function getId()
+    public function logoutAllSession()
     {
-        return $this->id;
+        $this->tokens()->delete();
+
+        DB::table('sessions')->where('user_id',$this->id)->delete();
+
+        return $this;
     }
+
+    /** Scope Query */
 
     public function scopeRoleAdmin($query)
     {
@@ -123,6 +133,8 @@ class User extends Authenticatable implements ActionablePermission
                 ->orWhere('name','like','%'.$key.'%');
     }
 
+    /** Accessors & Mutators */
+
     public function getFullNameAttribute()
     {
         return Str::headline($this->name);
@@ -136,14 +148,5 @@ class User extends Authenticatable implements ActionablePermission
         }
 
         return route('admin.profiles');
-    }
-
-    public function logoutAllSession()
-    {
-        $this->tokens()->delete();
-
-        DB::table('sessions')->where('user_id',$this->id)->delete();
-
-        return $this;
     }
 }

@@ -2,10 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Facades\Utils;
 use App\Models\Asosiasi;
 use App\Models\TipeAsosiasi;
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -26,7 +24,6 @@ class AsosiasiFactory extends Factory
             'pemilik'=>fake('id')->name(),
             'kontak'=>fake()->e164PhoneNumber(),
             'deskripsi'=>fake()->text(),
-            'created_by'=>User::factory()->roleAdmin()->create()
         ];
     }
 
@@ -38,11 +35,5 @@ class AsosiasiFactory extends Factory
             ];
         });
     }
-
-    public function formatForm() : array
-    {
-        return Utils::arrayReplaceKey($this->afterMaking(fn($d)=>$d)->raw(),'tipe_asosiasi_id','tipe_asosiasi');
-    }
-
 
 }

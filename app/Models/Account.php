@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Utils\ActionablePermission;
+use App\Contracts\ActionablePermission;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
 
 class Account extends User implements ActionablePermission,MustVerifyEmail
 {
-    use HasUlids,Notifiable,HasFactory,HasApiTokens;
+    use HasUlids,Notifiable,HasFactory,HasApiTokens,HasActionablePermission;
 
     protected $fillable = [
         'name',
@@ -39,10 +39,7 @@ class Account extends User implements ActionablePermission,MustVerifyEmail
         ];
     }
 
-    public function getID()
-    {
-        return $this->id;
-    }
+    /** Relationship */
 
     public function role():BelongsTo
     {
@@ -53,6 +50,8 @@ class Account extends User implements ActionablePermission,MustVerifyEmail
     {
         return $this->role?->name == $role;
     }
+
+    /** Function */
 
     public function hasGoogleAccount() : bool
     {
@@ -94,6 +93,8 @@ class Account extends User implements ActionablePermission,MustVerifyEmail
         return $this;
     }
 
+    /** Scope Query */
+
     public function scopeRoleAccount($query)
     {
         $adminId = (new Role())->roleId('account');
@@ -112,9 +113,12 @@ class Account extends User implements ActionablePermission,MustVerifyEmail
         return $query->whereNotNull('email_verified_at');
     }
 
+    /** Accessors & Mutators  */
+
     public function getFullNameAttribute()
     {
-        return Str::limit(Str::headline($this->name),20);
+        return Str::headline($this->name);
+
     }
 
     public function getProfilePathAttribute()

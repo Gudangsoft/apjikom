@@ -1,5 +1,6 @@
 <?php
 
+use App\Logging\ActivityPath;
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
@@ -125,6 +126,14 @@ return [
 
         'emergency' => [
             'path' => storage_path('logs/laravel.log'),
+        ],
+
+
+        'activity' => [
+            'driver' => 'daily',
+            'path' => storage_path('app/logs/laravel.log'),
+            'days' => 0,
+            'replace_placeholders' => true,
         ],
 
     ],

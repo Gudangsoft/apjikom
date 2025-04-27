@@ -5,8 +5,6 @@ namespace App\Console\Commands;
 use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
-use Database\Seeders\PermissionSeeder;
-use Database\Seeders\RoleSeeder;
 use FilesystemIterator;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
@@ -19,7 +17,7 @@ class Startup extends Command
      *
      * @var string
      */
-    protected $signature = 'app:startup';
+    protected $signature = 'startup {key?}';
 
     /**
      * The console command description.
@@ -42,7 +40,14 @@ class Startup extends Command
             "password"=>Hash::make('superuser')
         ]);
 
-        $this->copyFolder(storage_path('app/init'),storage_path('app/assets'));
+        if($this->argument('key')!=='dev')
+        {
+            $this->copyFolder(
+                storage_path('app/init'),
+                storage_path('app/assets')
+            );
+        }
+
     }
 
     function copyFolder($source, $destination)

@@ -46,14 +46,6 @@ return [
             'throw' => false,
             'report' => false,
         ],
-        'assets' => [
-            'driver' => 'local',
-            'root' => storage_path('app/assets'),
-            'url' => env('APP_URL').'/assets',
-            'visibility' => 'public',
-            'throw' => false,
-            'report' => false,
-        ],
 
         's3' => [
             'driver' => 's3',
@@ -66,6 +58,20 @@ return [
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
             'throw' => false,
             'report' => false,
+        ],
+
+        'assets' => [
+            'driver' => 'local',
+            'root' => storage_path('app/assets'),
+            'url' => env('APP_URL').'/assets',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
+        'logs'=>[
+            'driver'=>'local',
+            'root'=>storage_path('app/logs')
         ],
 
     ],

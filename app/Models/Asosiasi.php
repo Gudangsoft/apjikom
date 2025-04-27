@@ -2,17 +2,20 @@
 
 namespace App\Models;
 
+use App\Contracts\HasActivityRecordInterface;
 use App\Http\Requests\AsosiasiRequest;
+use App\Logging\HasActivityRecord;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Facades\Auth;
 
-class Asosiasi extends Model
+class Asosiasi extends Model implements HasActivityRecordInterface
 {
     /** @use HasFactory<\Database\Factories\AsosiasiFactory> */
-    use HasFactory,HasUlids;
+    use HasFactory,HasUlids,HasActivityRecord;
 
     protected $table = 'asosiasi';
 
@@ -24,25 +27,13 @@ class Asosiasi extends Model
         'deleted_at'
     ];
 
-    public function generateCode()
+    protected static $logEvents=['created','updated'];
+
+    /** Relationship */
+
+    public function log(): MorphMany
     {
-        return  'AS'.fake()->randomNumber(8,true);
-    }
-
-    public function createAsosiasi(AsosiasiRequest $data)
-    {
-        $value = $data->validDataKey();
-
-        $value['kode']=$this->generateCode();
-
-        $value['created_by']=request()->user()->id;
-
-        return $this->create($value);
-    }
-
-    public function tipeAsosiasi() : BelongsTo
-    {
-        return $this->belongsTo(TipeAsosiasi::class,'tipe_asosiasi_id');
+        return $this->morphMany(ActivityRecord::class,'subject');
     }
 
     public function user() :BelongsTo
@@ -55,11 +46,41 @@ class Asosiasi extends Model
         return $this->morphMany(Image::class,'imageable');
     }
 
+    public function tipeAsosiasi() : BelongsTo
+    {
+        return $this->belongsTo(TipeAsosiasi::class,'tipe_asosiasi_id');
+    }
+
+    /** Function */
+
+    public function logPath()
+    {
+        $path = "asosiasi/$this->id";
+
+        return storage_path('app/logs/'.$path.'/laravel.log');
+    }
+
+    public function generateCode()
+    {
+        return  'AS'.fake()->randomNumber(8,true);
+    }
+
+    public function createAsosiasi(AsosiasiRequest $data)
+    {
+        $value = $data->validated();
+
+        change_key($value,'tipe_asosiasi','tipe_asosiasi_id');
+
+        $value['kode']=$this->generateCode();
+        
+        return $this->create($value);
+    }
+
     public function savedImage($path)
     {
         $this->image()->create([
             'path'=>$path,
-            'upload_by'=>auth()->user()->id
+            'upload_by'=>Auth::user()->id
         ]);
 
         return $this;

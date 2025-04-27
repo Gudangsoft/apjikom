@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Utils\ActionablePermission;
+use App\Contracts\ActionablePermission;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
 
 class Peserta extends User implements ActionablePermission,MustVerifyEmail,ShouldQueue
 {
-    use HasUlids,Notifiable,HasFactory,HasApiTokens;
+    use HasUlids,Notifiable,HasFactory,HasApiTokens,HasActionablePermission;
 
     protected $table = 'peserta';
 
@@ -42,15 +42,14 @@ class Peserta extends User implements ActionablePermission,MustVerifyEmail,Shoul
         ];
     }
 
-    public function getID()
-    {
-        return $this->id;
-    }
+    /** Relationship */
 
     public function role():BelongsTo
     {
         return $this->belongsTo(Role::class,'role_id');
     }
+
+    /** Function */
 
     public function hasRole(string $role)
     {
@@ -97,6 +96,8 @@ class Peserta extends User implements ActionablePermission,MustVerifyEmail,Shoul
         return $this;
     }
 
+    /** Scope Query */
+
     public function scopeRolePeserta($query)
     {
         $adminId = (new Role())->roleId('peserta');
@@ -115,9 +116,11 @@ class Peserta extends User implements ActionablePermission,MustVerifyEmail,Shoul
         return $query->whereNotNull('email_verified_at');
     }
 
+    /** Accessors & Mutators  */
+
     public function getFullNameAttribute()
     {
-        return Str::limit(Str::headline($this->name),20);
+        return Str::headline($this->name);
     }
 
     public function getProfilePathAttribute()

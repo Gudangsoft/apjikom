@@ -28,13 +28,21 @@ class ManageAsosiasiController extends AdminRoot
     {
         $saved = $asosiasi->createAsosiasi($request);
 
-        $replacerKey = Utils::arrayReplaceKey($saved->refresh()->toArray(),'tipe_asosiasi_id','tipe_asosiasi');
+        $result = $saved->refresh()->toArray();
 
-        return $saved ? response()->json(['message'=>$replacerKey],202) : response()->noContent(200);
+        change_key($result,'tipe_asosiasi_id','tipe_asosiasi');
+
+        return $saved ? response()->json(['message'=>$result],202) : response()->noContent(200);
     }
 
-    public function update(AsosiasiRequest $request,Asosiasi $asosiasi)
+    public function update(Asosiasi $asosiasi,AsosiasiRequest $request)
     {
-        
+        $data = $request->validated();
+
+        change_key($data,'tipe_asosiasi','tipe_asosiasi_id');
+
+        $asosiasi->update($data);
+
+        return response()->noContent(204);
     }
 }

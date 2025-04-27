@@ -1,8 +1,6 @@
 <?php
 namespace App\Utils;
 
-use Illuminate\Support\Facades\Auth;
-
 class NoticeBuilder{
 
     public function message($value)

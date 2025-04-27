@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('asosiasi', function (Blueprint $table) {
             $table->ulid('id')->primary();
             $table->foreignUlid('tipe_asosiasi_id');
-            $table->foreignUlid('created_by');
             $table->string('kode');
             $table->string('nama');
             $table->string('pemilik');
