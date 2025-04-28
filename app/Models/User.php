@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Contracts\ActionablePermission;
+use App\Facades\Utils;
 use App\Http\Requests\AdminRequest;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,6 +15,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Str;
 
@@ -81,6 +83,25 @@ class User extends Authenticatable implements ActionablePermission
     public function superuser()
     {
         return $this->query()->where(['role_id'=>(new Role())->roleId('superuser')])->first();
+    }
+
+    public function saveInGalery($path)
+    {
+        $disk = Storage::disk('assets');
+
+        $fileName = basename($path);
+        $userPath = $this->imagePath().DIRECTORY_SEPARATOR;
+
+        $fullImagePath = $userPath.$fileName;
+        $thumbnailPath = $userPath.'thumb-'.$fileName;
+
+        if(!$disk->copy($path,$fullImagePath))return;
+
+        $thumbnail = Utils::imageThumbnail($disk->path($path));
+
+        return $disk->put($thumbnailPath,$thumbnail) 
+                ? $this->savedImage($fullImagePath)
+                : null;
     }
 
     public function savedImage($path)

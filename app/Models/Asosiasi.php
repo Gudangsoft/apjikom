@@ -10,7 +10,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class Asosiasi extends Model implements HasActivityRecordInterface
 {
@@ -53,14 +55,45 @@ class Asosiasi extends Model implements HasActivityRecordInterface
 
     /** Function */
 
-    public function logPath()
+    public function checkImageDeskripsi(array $links):void
+    {
+        $images = Arr::flatten($this->image()->select('path')->get()->toArray());
+
+        $found =$this->findMissingImage($links,$images);
+
+        if($found)
+        {
+            Storage::disk('assets')->delete($found);
+        }    
+    }
+
+    protected function findMissingImage(array $links,array $images):array
+    {
+        $lists = array_map(fn($image) => "/assets/".$image,$images);
+        
+        $matches = array_filter($links, function($link) use ($lists) {
+            $path = parse_url($link, PHP_URL_PATH);
+            return in_array($path, $lists);
+        });
+        
+        if ($matches) {
+            $matchedPaths = array_map(fn($link) => parse_url($link, PHP_URL_PATH), $matches);
+            $notMatched = array_diff($lists, $matchedPaths);
+            
+            return array_map(fn($path) => preg_replace('/^\/assets\//', '', $path), $notMatched);
+        }
+        
+        return [];   
+    }
+
+    public function logPath():string
     {
         $path = "asosiasi/$this->id";
 
         return storage_path('app/logs/'.$path.'/laravel.log');
     }
 
-    public function generateCode()
+    public function generateCode():string
     {
         return  'AS'.fake()->randomNumber(8,true);
     }
@@ -86,7 +119,7 @@ class Asosiasi extends Model implements HasActivityRecordInterface
         return $this;
     }
 
-    public function imagePath()
+    public function imagePath():string
     {
         return 'asosiasi/'.$this->id;
     }

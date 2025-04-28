@@ -2,8 +2,7 @@
 
 namespace Tests\Feature\Admin;
 
-use App\Exceptions\DevException;
-use App\Facades\Utils;
+use App\Models\ActivityRecord;
 use App\Models\Asosiasi;
 use App\Models\Image;
 use App\Models\TipeAsosiasi;
@@ -34,18 +33,41 @@ class ManageAsosiasiTest extends TestCase
         $this->actingAs($admin);
     }
 
-    public function test_admin_update_asosiasi()
+    public function test_admin_update_asosiasi_upload()
     {
 
-        $asosiasi = Asosiasi::factory()->withTipe()->create()->getRawOriginal();
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk = Storage::fake('assets');
 
-        $asosiasi['nama']="Pemuda pancasila";
+        $asosiasi = Asosiasi::factory()->withTipe()->create();
 
-        change_key($asosiasi,'tipe_asosiasi_id','tipe_asosiasi');
+        $deletedImage = $this->postJson(route('admin.asosiasi-image',[$asosiasi]),[
+            'image'=>UploadedFile::fake()->image('photo.jpg',2000,1000)
+        ]);
 
-        $form = Arr::only($asosiasi,['nama','pemilik','kontak','tipe_asosiasi','kontak']);
+        $image = $this->postJson(route('admin.asosiasi-image',[$asosiasi]),[
+            'image'=>UploadedFile::fake()->image('photo.jpg',100,100)
+        ]);
 
-        $this->putJson(route('admin.asosiasi.update',[$asosiasi['id']]),$form);
+        $fileImage = env('APP_URL')."/assets/".$asosiasi->imagePath().DIRECTORY_SEPARATOR.basename($image['message']);
+
+        $raw = $asosiasi->getRawOriginal();
+
+        change_key($raw,'tipe_asosiasi_id','tipe_asosiasi');
+
+        $form = Arr::only($raw,['nama','pemilik','kontak','tipe_asosiasi','kontak']);
+
+        $form['deskripsi']=<<<TEXT
+        Pemuda pancasila adalaha suatu organisasi ![Logo pemuda pancasla]($fileImage) dari sesuatu yang sudah dijelaskan sebelumnya bahwa hanya
+        segelintir orang yang mampu [Google](https://google.com) dan bisa berinteraksi langsung dengan masyarakat  ![twitboms](http://panter.com/urkd.jpg)
+        TEXT;
+
+        $this->putJson(route('admin.asosiasi.update',[$raw['id']]),$form)->assertStatus(204);
+
+        $missing = $asosiasi->imagePath().DIRECTORY_SEPARATOR.basename($deletedImage['message']);
+
+        $disk->assertMissing($missing);
+
     }
 
     public function test_admin_bisa_buat_asosiasi()
@@ -80,12 +102,16 @@ class ManageAsosiasiTest extends TestCase
 
     public function test_admin_upload_image_di_asosiasi()
     {
-        Storage::fake('assets');
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk = Storage::fake('assets');
+
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
 
         $asosiasi = Asosiasi::factory()->withTipe()->create();
 
         $response = $this->postJson(route('admin.asosiasi-image',[$asosiasi]),[
-            'image'=>UploadedFile::fake()->image('photo.jpg')
+            'image'=>UploadedFile::fake()->image('photo.jpg',2000,1000)
         ])->assertStatus(202)
         ->assertSee('message');
 
@@ -95,25 +121,27 @@ class ManageAsosiasiTest extends TestCase
 
         $path = basename($response['message']);
 
-        Storage::disk('assets')->assertExists($asosiasi->imagePath()."/$path");
+        $disk->assertExists($asosiasi->imagePath()."/$path");
 
-        Storage::disk('assets')->assertExists(Auth::user()?->imagePath()."/$path");
+        $disk->assertExists($user->imagePath()."/$path");
     }
 
     public function test_admin_bisa_copy_image_ke_asosiasi()
     {
 
-        Storage::fake('assets');
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk = Storage::fake('assets');
 
         $fileName = Str::random(10).'.jpg';
 
-        $userPathFile = auth()->user()->imagePath()."/$fileName";
+        /** @var App\Models\User */
+        $user = Auth::user();
 
-        // Storage::disk('assets')->put($userPathFile,fake()->image(null));
+        $userPathFile = $user->imagePath()."/$fileName";
 
-        // Storage::disk('assets')->assertExists($userPathFile);
+        $disk->putFileAs($user->imagePath(),UploadedFile::fake()->image($fileName,2000,100),$fileName);
 
-        $image = auth()->user()->savedImage($userPathFile)->image()->first();
+        $image = $user->savedImage($userPathFile)->image()->first();
 
         $adminLain = User::factory()->roleAdmin()->create();
 
@@ -122,9 +150,10 @@ class ManageAsosiasiTest extends TestCase
         $asosiasi = Asosiasi::factory()->withTipe()->create();
 
         $this->getJson(route('admin.asosiasi-image-copy',[$asosiasi,$imageLain]))->assertStatus(401);
+
         $this->getJson(route('admin.asosiasi-image-copy',[$asosiasi,$image]))->assertStatus(202);
 
-        Storage::disk('assets')->assertExists($asosiasi->imagePath()."/$fileName");
+        $disk->assertExists($asosiasi->imagePath()."/$fileName");
         
     }
 }

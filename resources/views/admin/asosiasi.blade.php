@@ -319,7 +319,7 @@ document.addEventListener('alpine:init',()=>{
                         //    return cm.replaceSelection('as')
                         }
                     },
-                    'bold','italic','|','link','upload-image','|',
+                    'bold','italic','|','link','image','|',
                     {
                         name: "lists",
                         className: "fa fa-th-list",

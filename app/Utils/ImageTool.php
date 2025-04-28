@@ -2,7 +2,7 @@
 
 namespace App\Utils;
 
-use Exception;
+use App\Exceptions\DevException;
 use GdImage;
 
 class ImageTool{
@@ -16,9 +16,9 @@ class ImageTool{
      * 
      */
 
-    public function resizeWidth($image,$maxWidth=1200) : bool | string
+    public function resizeWidth(string $filename,int $maxWidth=1200) : bool | string
     {
-        [$origWidth, $origHeight,$imageType] = getimagesize($image);
+        [$origWidth, $origHeight,$imageType] = getimagesize($filename);
 
         if($origWidth<=$maxWidth)
         {
@@ -32,7 +32,7 @@ class ImageTool{
         // Create new blank canvas
         $newImage = imagecreatetruecolor($newWidth, $newHeight);
 
-        $sourceImage = $this->createFrom($image);
+        $sourceImage = $this->createFrom($filename);
 
         // Copy and resize
         imagecopyresampled($newImage, $sourceImage, 0, 0, 0, 0, $newWidth, $newHeight, $origWidth, $origHeight);
@@ -46,9 +46,9 @@ class ImageTool{
 
     }
 
-    public function cropThumbnail($image):string
+    public function cropThumbnail(string $filename):string
     {
-        [$origWidth, $origHeight,$imageType] = getimagesize($image);
+        [$origWidth, $origHeight,$imageType] = getimagesize($filename);
 
         $cropWidth = 200;
         $cropHeight = 200;
@@ -57,7 +57,7 @@ class ImageTool{
         $x = max(0, ($origWidth - $cropWidth) / 2);
         $y = max(0, ($origHeight - $cropHeight) / 2);
 
-        $src = $this->createFrom($image);
+        $src = $this->createFrom($filename);
 
         $dst = imagecreatetruecolor($cropWidth,$cropHeight);
 
@@ -88,14 +88,14 @@ class ImageTool{
 
     }
 
-    protected function createFrom($file):GdImage
+    protected function createFrom(string $filename):GdImage
     {
-        $image= getimagesize($file);
+        $image= getimagesize($filename);
 
         return match($image[2]){
-            IMAGETYPE_PNG=> imagecreatefrompng($file),
-            IMAGETYPE_JPEG=>imagecreatefromjpeg($file),
-            default=> throw new Exception("ImageTool:Format image not valid")
+            IMAGETYPE_PNG=> imagecreatefrompng($filename),
+            IMAGETYPE_JPEG=>imagecreatefromjpeg($filename),
+            default=> throw new DevException(__CLASS__.__METHOD__)
         };
     }
 
@@ -106,7 +106,7 @@ class ImageTool{
         {
             IMAGETYPE_JPEG=>imagejpeg($image,null,$quality),
             IMAGETYPE_PNG=>imagepng($image,null,(int) round((100 - $quality) * 9 / 100)),
-            default=>throw new Exception("ImageTool:Failed image to string")
+            default=>throw new DevException(__CLASS__.__METHOD__)
         };
         return ob_get_clean();
 

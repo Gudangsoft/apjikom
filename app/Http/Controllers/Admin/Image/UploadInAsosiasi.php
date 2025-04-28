@@ -2,36 +2,42 @@
 
 namespace App\Http\Controllers\Admin\Image;
 
+use App\Facades\Utils;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ImageRequest;
 use App\Models\Asosiasi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Validator;
 
 class UploadInAsosiasi extends Controller
 {
     /**
      * Handle the incoming request.
+     * 
+     * 
      */
     public function __invoke(Asosiasi $asosiasi,ImageRequest $request)
     {
-        $path = Storage::disk('assets')->putFileAs(
-            $asosiasi->imagePath(),
-            $file = $request->file('image'),$fileName = $file->hashName()
-        );
-        
-        $userPath = auth()->user()->imagePath()."/$fileName";
+      
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk = Storage::disk('assets');
 
-        /** Copy ke folder user */
+        $file = $request->file('image');
+        $filePath = $asosiasi->imagePath().DIRECTORY_SEPARATOR.$file->hashName();
 
-        $copy = Storage::disk('assets')->copy($path,$userPath);
+        $savedImage = Utils::fixImageWidthRequest($file,$asosiasi->imagePath());
 
-        auth()->user()->savedImage($userPath);
+        /** Simpan di galery user */
 
-        $resultPath = Storage::disk('assets')->url($path);
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+        $user->saveInGalery($filePath);
 
-        return $asosiasi->savedImage($path) && $copy ? response()->json(['message'=>$resultPath],202) 
+        $resultPath = $disk->url($filePath);
+
+        return $asosiasi->savedImage($filePath) && $savedImage
+                    ? response()->json(['message'=>$resultPath],202) 
                     : response()->noContent(200) ;
     }
 }

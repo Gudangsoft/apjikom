@@ -6,6 +6,8 @@ use App\Facades\Utils;
 use App\Http\Requests\AsosiasiRequest;
 use App\Models\Asosiasi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Storage;
 
 class ManageAsosiasiController extends AdminRoot
 {
@@ -40,6 +42,21 @@ class ManageAsosiasiController extends AdminRoot
         $data = $request->validated();
 
         change_key($data,'tipe_asosiasi','tipe_asosiasi_id');
+
+        /** Cek link di deskripsi */
+
+        if($deskripsi = $request->validated('deskripsi'))
+        {
+            preg_match_all('/!\[.*?\]\((.*?)\)/', $deskripsi, $matches);
+
+            $links = $matches[1] ?? [];
+
+            if(count($links))
+            {
+                $asosiasi->checkImageDeskripsi($links);
+
+            }
+        }
 
         $asosiasi->update($data);
 

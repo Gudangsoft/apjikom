@@ -2,35 +2,35 @@
 
 namespace App\Http\Controllers\Admin\Image;
 
+use App\Facades\Utils;
 use App\Http\Controllers\Controller;
 use App\Models\Asosiasi;
 use App\Models\Image;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class CopyImageToAsosiasiController extends Controller
 {
     public function __invoke(Asosiasi $asosiasi,Image $image)
     {
-        if(!auth()->user()->is($image->imageable))
+        /** @var App\Models\User $user */
+        $user = Auth::user();
+
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk = Storage::disk('assets');
+
+        if(!$user->is($image->imageable))
         {
             return response()->json([
                 "message"=> __('auth.unauthorized'),
             ],401);
         }
+        $imagePath = $asosiasi->imagePath().DIRECTORY_SEPARATOR.basename($image->path);
 
-        $filename = basename($image->path);
+        $savedImage = Utils::fixImageWidth($image->path,$imagePath);
 
-        $asosiasiPath = $asosiasi->imagePath()."/$filename";
-
-        $action = Storage::disk('assets')->put($asosiasiPath,$image->path);
-
-        if($action)
-        {
-            $path = Storage::disk('assets')->url($asosiasiPath);
-
-            return response()->json(['message'=>$path],202);
-        }
+        return !$savedImage ?: response()->json(['message'=>$disk->url($imagePath)],202);
 
     }
 }
