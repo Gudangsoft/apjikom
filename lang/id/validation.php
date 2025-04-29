@@ -156,7 +156,7 @@ return [
     'string' => 'The :attribute field must be a string.',
     'timezone' => 'The :attribute field must be a valid timezone.',
     'unique' => 'Data :attribute sudah ada di database.',
-    'uploaded' => 'The :attribute failed to upload.',
+    'uploaded' => ':attribute gagal di unggah.',
     'uppercase' => 'The :attribute field must be uppercase.',
     'url' => 'The :attribute field must be a valid URL.',
     'ulid' => 'The :attribute field must be a valid ULID.',
@@ -164,7 +164,8 @@ return [
 
     'attributes'=>[
         'username'=>'Username',
-        'name'=>'Nama Lengkap'
+        'name'=>'Nama Lengkap',
+        'image'=>'Gambar'
     ],
 
     /** CUSTOMIZE */

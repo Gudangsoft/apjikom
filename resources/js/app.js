@@ -10,6 +10,14 @@ import _o from 'lodash/object';
 
 window._o = _o
 
+/** GLOBAL CONFIGURATION */
+
+const app ={
+      maxWordMarkdown:1000
+}
+
+window.app = app;
+
 /** TRANSLATIONS */
 
 i18next.use(LanguageDetector).init({
@@ -128,7 +136,8 @@ i18next.use(LanguageDetector).init({
         "account_updated":"Account successfully updated !",
         "return_to":"Return to",
         "email_sended":"Email was sended",
-        "check_email":"Please check your email, we send you link for verify"
+        "check_email":"Please check your email, we send you link for verify",
+        "markdown_char_alert":"only {{char}} allowed"
       }
     },
     id:{
@@ -253,7 +262,8 @@ i18next.use(LanguageDetector).init({
         "account_updated":"Akun berhasil diperbarui !",
         "return_to":"Kembali ke",
         "email_sended":"Email sudah terkirim",
-        "check_email":"Silahkan cek email untuk verifikasi akun anda"
+        "check_email":"Silahkan cek email untuk verifikasi akun anda",
+        "markdown_char_alert":"hanya {{char}} karakter yang diperbolehkan"
       }
     }
   }
@@ -353,7 +363,7 @@ window.savedSchema  = {
         code: z.ZodIssueCode.custom,
       });
     }}),
-  markdownSchema:z.string().min(10).max(10000),
+  markdownSchema:z.string().min(10).max(app.maxWordMarkdown),
   imageSchema: z
   .instanceof(File)
   .refine(file => ['image/jpeg', 'image/png', 'image/jpg'].includes(file.type), {

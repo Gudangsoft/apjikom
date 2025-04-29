@@ -36,14 +36,14 @@ class Utility{
 
         [$width]=getimagesize($realPath);
 
-        if($width>=$maxWidth)
+        if($width>$maxWidth)
         {
             $newImage = Utils::imageResizeWidth($realPath,$maxWidth);
 
             return $disk->put($imagePath,$newImage);
         }
 
-        return $disk->put($imagePath,$filename);
+        return $disk->copy($filename,$imagePath);
         
     }
 

@@ -48,6 +48,12 @@ class AxiosWrapper {
                 
                 return       
             }
+
+           if(error.code === 'ERR_CANCELED')
+           {
+            return Promise.reject(error)
+           }
+            
             
             if(error.response?.status < 500){
                 
@@ -57,9 +63,19 @@ class AxiosWrapper {
     }
     
     request(method, url, data, config = {}) {        
-        return this.instance[method](url, data ?? config)
+        const methodsWithData = ['post', 'put', 'patch'];
+
+        if (methodsWithData.includes(method.toLowerCase())) {
+          // Methods that accept (url, data, config)
+          return this.instance[method](url, data, config)
             .catch(this.defaultErrorHandler)
             .finally(() => this._removeInterceptor());
+        } else {
+          // Methods like GET, DELETE accept (url, config)
+          return this.instance[method](url, config)
+            .catch(this.defaultErrorHandler)
+            .finally(() => this._removeInterceptor());
+        }
     }
 
     get(url, config) { return this.request('get', url, null, config); }

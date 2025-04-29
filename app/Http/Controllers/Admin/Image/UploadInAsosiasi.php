@@ -18,8 +18,7 @@ class UploadInAsosiasi extends Controller
      * 
      */
     public function __invoke(Asosiasi $asosiasi,ImageRequest $request)
-    {
-      
+    {      
         /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
         $disk = Storage::disk('assets');
 

@@ -193,7 +193,8 @@ return [
 
     'attributes' => [
         'username'=>'Username',
-        'name'=>'Fullname'
+        'name'=>'Fullname',
+        'image'=>'Image'
     ],
     'type_permission'=>':attribute permission is not valid',
     'json_format_permission'=>'json :attribute is not valid',

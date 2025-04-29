@@ -4,15 +4,29 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class LibrariesController extends Controller
 {
     public function index(Request $request)
     {
-        $data = auth()->user()->image()
-                ->select(['id','path'])
-                ->paginate($request->limitPage());
+        /** @var App\Models\User $user */
+        $user = Auth::user();
 
-        return response()->json($data);
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk = Storage::disk('assets');
+
+        $images = $user->image()
+            ->select(['id', 'path'])
+            ->latest()
+            ->paginate(2);
+
+        $images->getCollection()->transform(function ($data) use ($disk) {
+            $data->path = $disk->url($data->path);
+            return $data;
+        });
+
+        return response()->json($images);
     }
 }
