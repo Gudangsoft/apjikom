@@ -20,7 +20,7 @@ class LibrariesController extends Controller
         $images = $user->image()
             ->select(['id', 'path'])
             ->latest()
-            ->paginate(2);
+            ->paginate($request->limitPage());
 
         $images->getCollection()->transform(function ($data) use ($disk) {
             $data->path = $disk->url($data->path);

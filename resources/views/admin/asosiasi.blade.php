@@ -11,7 +11,7 @@
 
     <!--Dialogs-->
     <div>            
-        <!--Create-->
+        <!--Galery & Upload-->
         <template x-teleport="#dialog-content">
             <div class="relative bg-white rounded-lg w-80">
 
@@ -97,7 +97,7 @@
 
     <!--Main Navigation-->
     <nav class="flex gap-3">
-        <a href="#" class="button-primary" x-cloak x-show="views=='show'" @click.prevent="switchView('create')" >
+        <a href="#" class="button-primary" x-cloak x-show="views=='show'" @click.prevent="switchView('add')" >
             
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5 text-gray-500">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -108,15 +108,7 @@
     </nav>
 
     <!--Content-dashboard-->
-    <section :class="[!load.initial && 'content-dashboard',(views == 'create' || views == 'update') && 'p-0! sm:p-6!']" >
-
-        <!-- <div class="grid grid-cols-4">
-        <template x-for="data in [1,2,3,4,5,6,7,8,9]">
-                <div class="border">
-                    <img class="h-32 w-full object-cover object-center" :src="'/sample?rand='+data" alt="">
-                </div>
-            </template>
-        </div> -->
+    <section :class="[!load.initial && 'content-dashboard',(views == 'add' || views == 'update') && 'p-0! sm:p-6!']" >
 
         <!--Loading-asosiasi.index-->
 
@@ -155,7 +147,7 @@
         </div>
 
         <!--Create||Update-->
-        <div x-cloak x-show="views=='create'||views=='update'">
+        <div x-cloak x-show="views=='add'||views=='update'">
 
             <!--Form-->
             <form x-ref="asosiasiCreateForm" class="lg:border lg:border-gray-300 lg:rounded-lg relative">
@@ -265,8 +257,8 @@
 
                 <!--Form-Navigation-->
                 <div class="form-navigation flex items-center justify-end gap-x-6 ">
-                    <button class="button-optional" @click.prevent="cancelAdd">Cancel</button>
-                    <input @click.prevent="addAsosiasi" type="submit" value="simpan" class="button-primary">
+                    <button class="button-optional" @click.prevent="cancelAdd" x-text="__('cancel')"></button>
+                    <input @click.prevent="actionCall" type="submit" :value="__(views)" class="button-primary">
                 </div>
 
             </form>
@@ -286,7 +278,8 @@ document.addEventListener('alpine:init',()=>{
                 "admin.asosiasi.index":"/api/admin/asosiasi",
                 "admin.asosiasi-image":"/api/admin/asosiasi-image",
                 "admin.libraries.index":"/api/admin/libraries",
-                "admin.asosiasi-image-copy":"/api/admin/asosiasi-image-copy"
+                "admin.asosiasi-image-copy":"/api/admin/asosiasi-image-copy",
+                "admin.asosiasi.update":"/api/admin/asosiasi"
             },
             initVar(key)
             {
@@ -296,18 +289,17 @@ document.addEventListener('alpine:init',()=>{
                             percent:0,
                             abortSignal:new AbortController()
                         }
+                    },
+                    emptyEditor:()=>{
+                        this.easyMDE.value('')
                     }
                 }
 
                 Actionable(actions,key)
             },
             init()
-            {
-                // dialog.toggle()                
-                this.initVar();
-                this.fetchTipeAsosiasi();
-                this.fetchAsosiasi(true);
-                this.simpleMDE = new EasyMDE({
+            {                
+               const easyMDE = new EasyMDE({
                     element:this.$refs.deskripsiEditor,
                     spellChecker:false,
                     autoDownloadFontAwesome:false,
@@ -370,10 +362,25 @@ document.addEventListener('alpine:init',()=>{
                             title: "Unordered List",
                         }
                         ]
+                    },'|',
+                    {
+                        name:"preview",
+                        className:"fa fa-eye no-disable",
+                        title:"Preview",
+                        action:(editor)=>{
+                            editor.codemirror.focus()
+                            editor.codemirror.setCursor(editor.codemirror.getCursor());                            
+
+                            this.easyMDE.togglePreview()
+                        }
                     },
-                    '|','preview','guide'],
-                })
-                .codemirror.on("beforeChange",(cm,change)=>{
+                    'guide'
+                ],
+                });
+
+                this.easyMDE = easyMDE   
+
+                easyMDE.codemirror.on("beforeChange",(cm,change)=>{
                     cm.focus()
                     const currentText = cm.getValue();
                     const addedText = change.text.join(" ");
@@ -390,15 +397,18 @@ document.addEventListener('alpine:init',()=>{
                     if (wordCount > app.maxWordMarkdown) {
                         alert(__('markdown_char_alert',{char:app.maxWordMarkdown}));
                         change.cancel();
-                    }
-                        
-                })             
+                    }      
+                })  
+                
+                this.initVar();
+                this.fetchTipeAsosiasi();
+                this.fetchAsosiasi(true);
             },
             views:'show',
             tipeAsosiasi:null,
             dataAsosiasi:null,
             editAsosiasi:null,
-            simpleMDE:null,
+            easyMDE:null,
             editor:null,
             asosiasiForms:FormRequest(['nama','pemilik','narahubung','kontak','tipe_asosiasi','website','deskripsi']),
             load:Loader(['asosiasi.index','actionAsosiasi','uploadImage','galeryFetch','galeryPick']),
@@ -589,14 +599,69 @@ document.addEventListener('alpine:init',()=>{
 
                     this.asosiasiForms.field[e]= (e=='tipe_asosiasi') ? data[e]['id'] || data[e] : data[e]
 
-                })                
+                })    
+
+                this.easyMDE.value(data['deskripsi']??'');
+                this.previewMode()               
+                
             },
             updateAsosiasi()
             {
+                this.asosiasiForms.bind(this.$refs.asosiasiCreateForm)
+
+                const schema = z.object({
+                    'nama':savedSchema.defaultString.refine(..._o.values(cz.alphaSpaces)),
+                    'pemilik':savedSchema.defaultString.refine(..._o.values(cz.fullNameTitle)),
+                    'narahubung':savedSchema.defaultString.optional(),
+                    'kontak':savedSchema.defaultString,
+                    'tipe_asosiasi':savedSchema.defaultString,
+                    'website':savedSchema.defaultString.optional(),
+                    'deskripsi':savedSchema.markdownSchema.optional()
+                }).strict();
+
+                this.asosiasiForms.bindSchema(schema)
+
+                this.asosiasiForms.field.deskripsi=this.easyMDE.value();
+            
+                this.asosiasiForms.execute()
+                .then(data=>{
+
+                    this.load.toggle('actionAsosiasi')
+
+                    api.put(this.routes['admin.asosiasi.update']+`/${this.editAsosiasi.id}`,data)
+                    .then(Res.statusCode(204,(data)=>{
+                        notification('',__('created_success',{name:__('asosiasi')}))
+                        this.fetchAsosiasi()
+                    }))   
+                    .finally(this.load.toggle('actionAsosiasi'))                 
+                    })
+                
+            },
+            previewMode()
+            {
+                if(!this.easyMDE.isPreviewActive())
+                {
+                    this.easyMDE.togglePreview()
+                }
+                
+            },
+            actionCall()
+            {
+                if(this.views=='add')
+                {
+                    this.addAsosiasi()
+                }
+
+                if(this.views=='update')
+                {
+                    this.updateAsosiasi()
+                }
 
             },
             switchView(view)
             {
+                this.initVar(['emptyEditor'])
+
                 this.views = view
             },
             cancelAdd()

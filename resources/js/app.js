@@ -502,7 +502,8 @@ class FormsRequest{
   }
   cleanField()
   {
-    return _o.pickBy(this.field,e=>e!='');
+    
+    return _o.pickBy(this.field,e=>e !== '' && e !== 'null' && e != null);
     
   }
 }

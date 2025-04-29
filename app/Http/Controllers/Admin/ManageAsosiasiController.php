@@ -2,12 +2,9 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Facades\Utils;
 use App\Http\Requests\AsosiasiRequest;
 use App\Models\Asosiasi;
 use Illuminate\Http\Request;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Storage;
 
 class ManageAsosiasiController extends AdminRoot
 {
@@ -55,6 +52,9 @@ class ManageAsosiasiController extends AdminRoot
             {
                 $asosiasi->checkImageDeskripsi($links);
 
+            }else
+            {
+                $asosiasi->deleteImageIfExists();
             }
         }
 

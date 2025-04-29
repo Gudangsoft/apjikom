@@ -67,6 +67,16 @@ class Asosiasi extends Model implements HasActivityRecordInterface
         }    
     }
 
+    public function deleteImageIfExists()
+    {
+        $images = Arr::flatten($this->image()->select('path')->get()->toArray());
+
+        if($images)
+        {
+            Storage::disk('assets')->delete($images);
+        }
+    }
+
     protected function findMissingImage(array $links,array $images):array
     {
         $lists = array_map(fn($image) => "/assets/".$image,$images);
