@@ -249,6 +249,10 @@
     @apply p-1
   }
 
+  .EasyMDEContainer img{
+     pointer-events: auto;
+  }
+
 
 @plugin "@tailwindcss/forms"
 

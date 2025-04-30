@@ -1,53 +1,34 @@
-<x-layouts.default>
-  <div x-data="userLibrary" class="max-w-md m-auto h-64 overflow-auto">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+    <link rel="stylesheet" href="{{asset('assets/css/easymde.min.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/css/font-awesome.min.css')}}">
+    <script src="{{asset('assets/js/easymde.min.js')}}"></script>
+</head>
+<body>
 
-    <div class="grid grid-cols-4 gap-2 p-4">
-      <template x-for="data in users">
-        <div class="border col-span-2">
-          <p class="h-32 w-full" x-text="data.name"></p>
-          <!-- <img class="h-32 w-full object-cover object-center" :src="'/sample?rand='+data" alt=""> -->
-        </div>
-      </template>
-    </div>
-
-    <p x-text="page"></p>
-    <p x-text="lastPage"></p>
-
-    <button class="button-accent-indigo w-full" x-cloak x-show="page<=lastPage" @click="fetchUser">Load more</button>
-
+  <div>
+    <textarea name="" id="textEditor"></textarea>
   </div>
-</x-layouts.default>
-<script>
-  document.addEventListener('alpine:init',()=>{
-    Alpine.data('userLibrary',()=>({
-        init()
-        {
-          this.fetchUser()
-        },
-        users:null,
-        page:1,
-        lastPage:0,
-        fetchUser()
-        {
-          
-          api.get(`/api/sample?page=${this.page}`)
-          .then(Res.statusCode(200,e=>{
+  
+  <script>
+          const mde=  new EasyMDE({
+          element: document.querySelector('#textEditor'),
+          spellChecker: false
+        });
 
-            this.lastPage =e.data.last_page
+        const markdown = `# ecercrecvrev 
+![gambar](https://png.pngtree.com/png-vector/20230531/ourmid/pngtree-boy-s-face-outline-coloring-page-vector-png-image_6787401.png)
 
-          if(this.users==null)
-          {
-            this.users = e.data.data
-            
-          }else{
-            this.users = [...this.users,...e.data.data]
-          }
+![Image](http://localhost/assets/asosiasi/01jt26ysa01mmjpcar1bwc784s/P5mGnqTLgOOKr8UUOSXLfbm8YaRknza3huSZe8uM.png)
 
-          this.page++
+![Image](http://localhost/assets/asosiasi/01jt26ysa01mmjpcar1bwc784s/JCINML32b7wBCwtY7fEhL1syMZy1WoFfS6N6d0D9.png)`
 
-          }))
+mde.value(markdown)
 
-        }
-    }))
-  })
-</script>
+  </script>
+</body>
+</html>

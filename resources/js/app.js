@@ -127,6 +127,7 @@ i18next.use(LanguageDetector).init({
         "validation_error":"Check your submitted data again!",
         "created_success":"Data {{name}} has been successfully added to the database.",
         "delete_success":"Data successfully deleted.",
+        "updated_data":"Data successfully updated.",
         "action_failed":"An error occurred while saving data. Please try again.",
         "permission":"Permission",
         "configuration":"Configuration",
@@ -253,6 +254,7 @@ i18next.use(LanguageDetector).init({
         "validation_error":"Periksa isian anda kembali",
         "created_success":"Data {{name}} berhasil ditambahkan ke database.",
         "deleted_success":"Data berhasil dihapus.",
+        "updated_data":"Data berhasil diperbarui.",
         "action_failed":"Terjadi kesalahan saat menyimpan data. Silakan coba lagi.",
         "permission":"Perizinan",
         "configuration":"Konfigurasi",
@@ -545,6 +547,19 @@ window.truncate = (text,length)=>{
 /** ALPINE */
 
 window.Alpine = Alpine
+
+Alpine.store('textEditor',{
+  easyMDE:null,
+  value:'',
+  reset()
+  {
+    this.value=''
+    if(window.easyMDE)
+    {
+      window.easyMDE.value('');
+    }
+  }
+})
 
 Alpine.store('notification',{
   show:false,

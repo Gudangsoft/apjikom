@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -55,25 +54,66 @@ class Asosiasi extends Model implements HasActivityRecordInterface
 
     /** Function */
 
-    public function checkImageDeskripsi(array $links):void
+    public function checkImageDeskripsi(array $links)
     {
-        $images = Arr::flatten($this->image()->select('path')->get()->toArray());
-
-        $found =$this->findMissingImage($links,$images);
-
-        if($found)
+        $images = $this->image()->select(['id','path'])->get();
+        
+        if($images->count())
         {
-            Storage::disk('assets')->delete($found);
-        }    
+            $path = $images->pluck('path')->toArray();
+
+            $foundMissing =$this->findMissingImage($links,$path);
+                    
+            if($foundMissing)
+            {
+                $id = $images->filter(function($data)use($foundMissing){
+                        return in_array($data['path'],$foundMissing);
+                })->pluck('id')->toArray();
+
+                $this->image()->whereIn('id',$id)->delete();
+
+                Storage::disk('assets')->delete($foundMissing);
+            } 
+
+            $foundMatch = $this->findMatchImage($links,$path);
+
+            if(!$foundMatch)
+            {
+                $this->deleteImageIfExists();
+            }            
+        }
+    }
+
+    protected function findMatchImage(array $links,array $images)
+    {
+        $lists = array_map(fn($image) => "/assets/".$image,$images);
+
+        $matches = array_filter($links, function($link) use ($lists) {
+            $path = parse_url($link, PHP_URL_PATH);
+            return in_array($path, $lists);
+        });
+
+        if ($matches) {
+            $matchedPaths = array_map(fn($link) => parse_url($link, PHP_URL_PATH), $matches);
+            
+            return array_map(fn($path) => preg_replace('/^\/assets\//', '', $path), $matchedPaths);
+        }
+
     }
 
     public function deleteImageIfExists()
     {
-        $images = Arr::flatten($this->image()->select('path')->get()->toArray());
-
-        if($images)
+        $images = $this->image()->select(['id','path'])->get();
+        
+        if($images->count())
         {
-            Storage::disk('assets')->delete($images);
+            $id = $images->pluck('id')->toArray();
+
+            $this->image()->whereIn('id',$id)->delete();
+
+            $images->map(function($data){
+                Storage::disk('assets')->delete($data['path']);
+            });
         }
     }
 
