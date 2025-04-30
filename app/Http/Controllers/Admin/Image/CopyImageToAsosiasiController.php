@@ -30,6 +30,8 @@ class CopyImageToAsosiasiController extends Controller
 
         $savedImage = Utils::fixImageWidth($image->path,$imagePath);
 
+        $asosiasi->savedImage($imagePath);
+
         return !$savedImage ?: response()->json(['message'=>$disk->url($imagePath)],202);
 
     }
