@@ -46,6 +46,87 @@
     @apply hover:bg-gray-100 hover:text-yellow-800 hover:rounded p-1 px-2 hover:cursor-pointer
 }
 
+.my-toggle {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+}
+
+.my-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  @apply bg-red-900;
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: 0.4s;
+  border-radius: 9999px;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  top: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  @apply bg-indigo-600
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+/* responsive */
+
+.toggle-xs {
+  &:is([type="checkbox"]),
+  &:has([type="checkbox"]) {
+    --size: calc(var(--size-selector, 0.25rem) * 4);
+  }
+}
+
+.toggle-sm {
+  &:is([type="checkbox"]),
+  &:has([type="checkbox"]) {
+    --size: calc(var(--size-selector, 0.25rem) * 5);
+  }
+}
+
+.toggle-md {
+  &:is([type="checkbox"]),
+  &:has([type="checkbox"]) {
+    --size: calc(var(--size-selector, 0.25rem) * 6);
+  }
+}
+
+.toggle-lg {
+  &:is([type="checkbox"]),
+  &:has([type="checkbox"]) {
+    --size: calc(var(--size-selector, 0.25rem) * 7);
+  }
+}
+
+.toggle-xl {
+  &:is([type="checkbox"]),
+  &:has([type="checkbox"]) {
+    --size: calc(var(--size-selector, 0.25rem) * 8);
+  }
+}
+
 .loading {
     @apply pointer-events-none inline-block aspect-square bg-current align-middle;
     width: calc(var(--size-selector, 0.25rem) * 6);
@@ -109,6 +190,10 @@
 
   .button-primary {
     @apply inline-flex items-center rounded-md bg-white shadow-sm border-1 border-gray-300 gap-x-1 text-sm font-semibold px-3 py-2.5 text-gray-800 hover:shadow-md hover:cursor-pointer focus:outline-1 disabled:cursor-auto  disabled:bg-gray-200/50 disabled:shadow-none disabled:text-gray-600
+  }
+
+  .button-primary-indigo{
+    @apply inline-flex items-center rounded-md bg-indigo-600  gap-x-1 text-sm font-semibold px-3 py-2.5 text-white hover:shadow-md hover:cursor-pointer focus:outline-1 disabled:cursor-auto  disabled:bg-indigo-200/50 disabled:shadow-none disabled:text-indigo-600
   }
 
   .button-primary-old{
@@ -194,7 +279,11 @@
   }
 
   .prose p {
-    @apply mb-2 text-base text-gray-800;
+    @apply mb-2 text-base text-gray-800 pl-2;
+  }
+  
+  .prose li p {
+    @apply inline-block
   }
 
   .prose img {
@@ -222,11 +311,11 @@
   }
 
   .prose ul {
-    @apply list-disc list-inside;
+    @apply list-disc list-inside pl-4;
   }
 
   .prose ol {
-    @apply list-decimal list-inside;
+    @apply list-decimal list-inside pl-4;
   }
 
   .prose li {
@@ -242,16 +331,17 @@
   }
 
   .prose blockquote {
-    @apply bg-gray-200 border-l-5 border-gray-300
+    @apply bg-gray-200/60 rounded-lg p-1 m-2 italic shadow
+  }
+
+  .prose hr{
+    @apply border-gray-300 my-4
   }
 
   .prose blockquote p{
     @apply p-1
   }
 
-  .EasyMDEContainer img{
-     pointer-events: auto;
-  }
 
 
 @plugin "@tailwindcss/forms"

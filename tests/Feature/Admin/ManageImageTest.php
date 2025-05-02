@@ -19,7 +19,7 @@ class ManageImageTest extends TestCase
 
         $this->actingAs($admin);
 
-        $response = $this->getJson(route('admin.libraries.index'));
+        $response = $this->getJson(route('admin.libraries.index'))->dump();
 
         $response->assertJsonCount(10,'data');
 

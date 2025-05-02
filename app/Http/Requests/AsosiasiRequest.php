@@ -30,7 +30,7 @@ class AsosiasiRequest extends FormRequest
             'tipe_asosiasi'=>['required','ulid','exists:tipe_asosiasi,id'],
             'kontak'=>['required',...Utils::defaultFormLength()],
             'narahubung'=>['sometimes',...Utils::defaultFormLength()],
-            'url'=>['sometimes',...Utils::defaultFormLength()],
+            'website'=>['sometimes',...Utils::defaultFormLength()],
             'deskripsi'=>['sometimes','min:10','max:10000'],
         ];
     }

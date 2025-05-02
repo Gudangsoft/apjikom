@@ -7,16 +7,26 @@ import i18next from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import {z,setErrorMap,ZodIssueCode} from 'zod';
 import _o from 'lodash/object';
+import MarkdownIt from 'markdown-it';
 
 window._o = _o
 
 /** GLOBAL CONFIGURATION */
 
 const app ={
-      maxWordMarkdown:1000
+      maxWordMarkdown:10000,
+      maxImageFile:5
 }
 
 window.app = app;
+
+/** MARKDOWN VIEWER */
+
+const md = new MarkdownIt({
+  html:true
+})
+
+window.md = md
 
 /** TRANSLATIONS */
 
@@ -41,6 +51,14 @@ i18next.use(LanguageDetector).init({
         "all":"All",
         "repeat":"Repeat",
         "sent":"Send it",
+        "upload":"Upload",
+        "galery":"Galery",
+        "image":"Image",
+        "back":"Return",
+        "active":"Active",
+        "deactivated":"Deactivated",
+        "list":"List",
+        "crop":"Crop",
         "type":{
           "success":"Success",
           "alert":"Alert",
@@ -121,8 +139,11 @@ i18next.use(LanguageDetector).init({
         zod:{
           "invalid_type_received_undefined":"required.",
           "alphaDash":"field must only contain letters, numbers, dashes, and underscores.",
+          "alphaSpace":"field only contain letter and space allowed",
           "fullName":"only letter and space allowed.",
-          "password_confirmation":"Pasword do not macth"
+          "password_confirmation":"Pasword do not macth",
+          "allowed_image_type":"File must be an image (jpg, jpeg, or png)",
+          "max_image_size":"Image must be less than {{size}} MB"
         },
         "validation_error":"Check your submitted data again!",
         "created_success":"Data {{name}} has been successfully added to the database.",
@@ -138,7 +159,8 @@ i18next.use(LanguageDetector).init({
         "return_to":"Return to",
         "email_sended":"Email was sended",
         "check_email":"Please check your email, we send you link for verify",
-        "markdown_char_alert":"only {{char}} allowed"
+        "markdown_char_alert":"only {{char}} allowed",
+        "croppie_caption_image":"Drag & drop files here or click to browse.Image with size {{width}}x{{height}} px."
       }
     },
     id:{
@@ -155,6 +177,14 @@ i18next.use(LanguageDetector).init({
         "all":"Semua",
         "repeat":"Ulangi",
         "sent":"Kirim",
+        "upload":"Unggah",
+        "galery":"Galeri",
+        "image":"Gambar",
+        "back":"Kembali",
+        "active":"Aktif",
+        "deactivated":"Nonaktif",
+        "list":"Daftar",
+        "crop":"Ambil",
         "type":{
           "success":"Sukses",
           "alert":"Terjadi kesalahan",
@@ -248,8 +278,11 @@ i18next.use(LanguageDetector).init({
               "not_inclusive":"tidak boleh lebih dari {{maximum}} karakter."
             }
           },
-          "alphaDash":"hanya boleh huruf, angka, dash(-), dan underscore(_).",
+          "alphaDash":"Hanya boleh huruf, angka, dash(-), dan underscore(_).",
+          "alphaSpace":"Hanya diperbolehkan karakter huruf dan spasi",
           "fullName":"Data hanya huruf dan spasi yang diperbolehkan.",
+          "allowed_image_type":"File hanya diperbolehkan (jpg, jpeg, atau png)",
+          "max_image_size":"Ukuran gambar tidak boleh melebihi {{size}} MB"
         },
         "validation_error":"Periksa isian anda kembali",
         "created_success":"Data {{name}} berhasil ditambahkan ke database.",
@@ -265,7 +298,8 @@ i18next.use(LanguageDetector).init({
         "return_to":"Kembali ke",
         "email_sended":"Email sudah terkirim",
         "check_email":"Silahkan cek email untuk verifikasi akun anda",
-        "markdown_char_alert":"hanya {{char}} karakter yang diperbolehkan"
+        "markdown_char_alert":"hanya {{char}} karakter yang diperbolehkan",
+        "croppie_caption_image":"Letakkan file Anda di sini atau klik untuk unggah.Gambar dengan ukuran {{width}}x{{height}} px."
       }
     }
   }
@@ -273,6 +307,17 @@ i18next.use(LanguageDetector).init({
 
 window.__ = (word,option={})=>i18next.t(word,option)
 
+function concate(arr)
+{
+  const str = arr.map(e=>{
+    return __(e)
+  })
+
+  return __(str.join(" "))
+  
+}
+
+window.___ =(arr)=>concate(arr)
 /** FORM VALIDATION */
 
 setErrorMap((issue, ctx) => {
@@ -369,10 +414,10 @@ window.savedSchema  = {
   imageSchema: z
   .instanceof(File)
   .refine(file => ['image/jpeg', 'image/png', 'image/jpg'].includes(file.type), {
-      message: 'File must be an image (jpg, jpeg, or png)',
+      message: __('zod.allowed_image_type'),
   })
-  .refine(file => file.size <= 5 * 1024 * 1024, {
-      message: "Image must be less than 5MB",
+  .refine(file => file.size <= app.maxImageFile * 1024 * 1024, {
+      message: __('zod.max_image_size',{size:app.maxImageFile}),
   })
   }
 
@@ -581,8 +626,17 @@ Alpine.store('notification',{
 })
 
 Alpine.store('dialog',{
+    content:'',
     show:false,
-    toggle(){      
+    toggle(content=null){
+      if(content!=null && this.content=='')
+      {
+          this.content = content
+      }
+      if(content!=null && this.content!=='')
+      {
+        this.content = ''
+      }      
       this.show=!this.show
     }
 })

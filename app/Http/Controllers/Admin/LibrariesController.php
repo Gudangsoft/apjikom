@@ -24,6 +24,7 @@ class LibrariesController extends Controller
 
         $images->getCollection()->transform(function ($data) use ($disk) {
             $data->path = $disk->url($data->path);
+            $data->thumbnail = $disk->url($data->thumbnail);
             return $data;
         });
 

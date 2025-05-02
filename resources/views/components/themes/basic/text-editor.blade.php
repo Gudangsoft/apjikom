@@ -1,3 +1,4 @@
+@once
 @push('styles')
 <link rel="stylesheet" href="{{asset('assets/css/easymde.min.css')}}">
 <link rel="stylesheet" href="{{asset('assets/css/font-awesome.min.css')}}">
@@ -6,7 +7,7 @@
 @push('scripts')
 <script src="{{asset('assets/js/easymde.min.js')}}"></script>
 @endpush
-
+@endonce
 <!-- Text edit sync with store textEditor -->
 
 <div>
@@ -15,7 +16,7 @@
         <div>            
             <!--Galery & Upload-->
             <template x-teleport="#dialog-content">
-                <div class="relative bg-white rounded-lg w-80">
+                <div x-cloak  x-show="dialogs.content=='textEditor'" class="relative bg-white rounded-lg w-80 md:w-xl">
                     
                     
                     <!--Content placeholder-->
@@ -36,30 +37,34 @@
                             <div class="rounded bg-gray-100 p-2">
                                 <span class="fa fa-file-image-o fa-lg"></span>
                             </div>
-                            <h2 class="font-semibold text-gray-600">Tambah Gambar</h2>
+                            <h2 class="font-semibold text-gray-600" x-text="__('add')+' '+__('image')"></h2>
                         </div>
                         
                         <!--Tabs-->
-                        <div class="my-4 flex gap-2">
-                            <form x-ref="mdUploadForm" enctype="multipart/form-data">
-                                <input @change="mdUploadImage" hidden x-ref="fileImageMarkdown" id="image" type="file">
-                                <button @click.prevent="mdOpenDialog" class="button-primary">
+                        <div class="my-4 flex justify-between w-full">
+                            <div class="flex gap-2">
+                                <form x-ref="mdUploadForm" enctype="multipart/form-data">
+                                    <input @change="mdUploadImage" hidden x-ref="fileImageMarkdown" id="image" type="file">
+                                    <button @click.prevent="mdOpenDialog" class="button-primary">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                            <path d="M9.25 13.25a.75.75 0 0 0 1.5 0V4.636l2.955 3.129a.75.75 0 0 0 1.09-1.03l-4.25-4.5a.75.75 0 0 0-1.09 0l-4.25 4.5a.75.75 0 1 0 1.09 1.03L9.25 4.636v8.614Z" />
+                                            <path d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z" />
+                                        </svg>
+                                        
+                                        <span x-text="__('upload')"></span>
+                                    </button>
+                                </form>
+                                <button @click="openGalery"  class="button-primary">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                        <path d="M9.25 13.25a.75.75 0 0 0 1.5 0V4.636l2.955 3.129a.75.75 0 0 0 1.09-1.03l-4.25-4.5a.75.75 0 0 0-1.09 0l-4.25 4.5a.75.75 0 1 0 1.09 1.03L9.25 4.636v8.614Z" />
-                                        <path d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z" />
+                                        <path d="M5.127 3.502 5.25 3.5h9.5c.041 0 .082 0 .123.002A2.251 2.251 0 0 0 12.75 2h-5.5a2.25 2.25 0 0 0-2.123 1.502ZM1 10.25A2.25 2.25 0 0 1 3.25 8h13.5A2.25 2.25 0 0 1 19 10.25v5.5A2.25 2.25 0 0 1 16.75 18H3.25A2.25 2.25 0 0 1 1 15.75v-5.5ZM3.25 6.5c-.04 0-.082 0-.123.002A2.25 2.25 0 0 1 5.25 5h9.5c.98 0 1.814.627 2.123 1.502a3.819 3.819 0 0 0-.123-.002H3.25Z" />
                                     </svg>
                                     
-                                    Upload
+                                    <span x-text="__('galery')"></span>
                                 </button>
-                            </form>
-                            <button @click="openGalery"  class="button-primary">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                    <path d="M5.127 3.502 5.25 3.5h9.5c.041 0 .082 0 .123.002A2.251 2.251 0 0 0 12.75 2h-5.5a2.25 2.25 0 0 0-2.123 1.502ZM1 10.25A2.25 2.25 0 0 1 3.25 8h13.5A2.25 2.25 0 0 1 19 10.25v5.5A2.25 2.25 0 0 1 16.75 18H3.25A2.25 2.25 0 0 1 1 15.75v-5.5ZM3.25 6.5c-.04 0-.082 0-.123.002A2.25 2.25 0 0 1 5.25 5h9.5c.98 0 1.814.627 2.123 1.502a3.819 3.819 0 0 0-.123-.002H3.25Z" />
-                                </svg>
-                                
-                                Galery
-                            </button>
-                            <button @click="cancelLibrary" class="button-accent-red flex-grow">Cancel</button>
+                            </div>
+                            <div>
+                                <button @click="cancelLibrary" class="button-accent-red flex-grow" x-text="__('cancel')"></button>
+                            </div>
                         </div>
                         
                         <!--Error-uploading-->
@@ -68,23 +73,35 @@
                         </div>
                         
                         <!--User-galery-->
-                        <div x-cloak x-show="galery.images.length">
-                            <div class="max-w-md m-auto h-64 overflow-auto">
+                        <div x-cloak x-show="galery.images.length" class="border border-gray-300 rounded-lg">
+                            <div class="w-full m-auto h-64 overflow-auto p-2">
                                 
-                                <div class="grid grid-cols-4 gap-2 p-4">
-                                    <template x-for="data in galery.images">
-                                        <div class="col-span-2 relative">
-                                            <img class="h-32 border border-gray-300 rounded-md w-full object-cover object-center" :src="data.path" alt="">
-                                            <button @click="pickImage(data.id)" class="absolute hover:cursor-pointer bottom-0 right-0 rounded-full border bg-gray-50 border-white p-1 m-1 text-gray-500 active:text-green-500 focus:text-green-500">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
-                                                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
-                                                </svg>                                            
-                                            </button>
-                                        </div>
-                                    </template>
+                                <!--List-->
+                                <div x-cloak x-show="!magnify.zoom">
+                                    <div class="grid grid-cols-4 md:grid-cols-8 gap-2 p-4 md:p-2">
+                                        <template x-for="data in galery.images">
+                                            <div class="col-span-2 relative">
+                                                <img @click.stop="zoomImage(data.path)" class="h-32 border border-gray-300 rounded-md w-full object-cover object-center" :src="data.thumbnail" alt="image">
+                                                <button @click.stop="pickImage(data.id)" class="absolute hover:cursor-pointer bottom-0 right-0 rounded-full border bg-gray-50 border-white p-1 m-1 text-gray-500 active:text-green-500 focus:text-green-500">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                                                        <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                                                    </svg>                                            
+                                                </button>
+                                            </div>
+                                        </template>
+                                    </div>
+                                    
+                                    <button class="button-accent-indigo w-full" x-cloak x-show="galery.page<=galery.lastPage" @click="fetchUserGalery">Load more</button>
                                 </div>
-                                
-                                <button class="button-accent-indigo w-full" x-cloak x-show="galery.page<=galery.lastPage" @click="fetchUserGalery">Load more</button>
+
+                                <div x-cloak x-show="magnify.zoom" class="relative">
+                                    <button @click="magnify.zoom=false;magnify.link=''" class="fixed left-4 m-2 p-1 px-2 bg-gray-400/80 text-white border border-gray-300 text-lg rounded-lg">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                                          </svg>                                          
+                                    </button>
+                                    <img :src="magnify.link" alt="Zoom">
+                                </div>
                                 
                             </div>
                         </div>
@@ -151,7 +168,7 @@
 
                 dialog.toggle()
 
-                alpine.dialogs.content = 'uploadImageMardown'
+                alpine.dialogs.content = 'textEditor'
                                 
             }
         },
@@ -195,6 +212,26 @@
     });
 
     window.easyMDE = easyMDE
+
+    easyMDE.codemirror.on("beforeChange",(cm,change)=>{
+        cm.focus()
+        const currentText = cm.getValue();
+        const addedText = change.text.join(" ");
+        
+        const isDeleting = addedText.trim() === "";
+        
+        if (isDeleting || currentText=='') {
+            return;
+        }
+        
+        const simulatedText = currentText.slice(0, cm.indexFromPos(change.from)) + addedText + currentText.slice(cm.indexFromPos(change.to));
+        const wordCount = simulatedText.length;
+        
+        if (wordCount > app.maxWordMarkdown) {
+            alert(__('markdown_char_alert',{char:app.maxWordMarkdown}));
+            change.cancel();
+        }      
+    })  
     
     
     document.addEventListener('alpine:init',()=>{
@@ -235,6 +272,15 @@
             editor:null,
             progress:{
                 upload:{}
+            },
+            magnify:{
+                zoom:false,
+                link:''
+            },
+            zoomImage(link)
+            {
+                this.magnify.zoom=!this.magnify.zoom                
+                this.magnify.link=link
             },
             showDialog(){                
                 this.dialogs.content=''
@@ -278,6 +324,7 @@
                 this.galery.page=1
                 this.galery.images=[]
                 this.galery.lastPage=0
+                this.magnify.zoom=false
                 this.fetchUserGalery()
             },
             fetchUserGalery()

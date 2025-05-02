@@ -1,6 +1,8 @@
 <x-themes.basic.dashboard :menu="$menu">
 <div x-data="asosiasi">
 
+    <x-themes.basic.croppie x-bind="croppieConfig"/>
+
     <!--Main Navigation-->
     <nav class="flex gap-3">
         <a href="#" class="button-primary" x-cloak x-show="views=='show'" @click.prevent="switchView('add')" >
@@ -9,12 +11,12 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
             </svg>
             
-            <p x-text="__('add')+' '+__('asosiasi')"></p>
+            <p x-text="___(['add','asosiasi'])"></p>
         </a>
     </nav>
 
     <!--Content-dashboard-->
-    <section :class="[!load.initial && 'content-dashboard',(views == 'add' || views == 'update') && 'p-0! sm:p-6!']" >
+    <section :class="[!load.initial && 'content-dashboard',(views == 'add' || views == 'update') && 'p-0! sm:p-6!',(views=='profile' || views=='show')&&'p-0!']" >
 
         <!--Loading-asosiasi.index-->
 
@@ -29,28 +31,135 @@
                 </div>
                 
                 <!--Lists-asosiasi-->
-                <div x-cloak x-show="dataAsosiasi!=null" class="flex flex-col w-full gap-2 my-4">
+                <div x-cloak x-show="dataAsosiasi!=null" class="grid grid-cols-2 gap-2 m-4">
+                    <h2 class="col-span-2 text-xl font-semibold my-2 text-gray-600"  x-text="___(['list','asosiasi'])"></h2>
                     <template x-for="data in dataAsosiasi?.data">
-                        <div class="border p-4">
-                            <p x-text="data.kode"></p>
-                            <p x-text="data.nama"></p>
-                            <p x-text="data.pemilik"></p>
-                            <p x-text="data.kontak"></p>
-                            <div class="flex gap-2 border w-fit">
-                                <p>tipe</p>
-                                <p x-text="data.tipe_asosiasi.nama"></p>
+                        <div class="p-4 shadow rounded-lg col-span-2 md:col-span-1">
+                            <div class="w-full">
+                                <!--Title-->
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-1 mb-4 justify-between">
+                                    <div class="flex items-center order-2 sm:order-1 gap-1 min-h-12">
+                                        <div class="w-12 h-12 shrink-0 border border-gray-200 shadow rounded-full"> 
+                                            <img class="w-12 h-12 p-1 bg-white rounded-full object-cover" src="{{asset('assets/logo.jpg')}}" alt="">
+                                        </div>
+                                        <div >
+                                            <h3 class="text-lg xl:text-2xl leading-none" x-text="data.nama"></h3>
+                                        </div>
+                                    </div>
+                                    <div class="order-1 sm:order-2 flex justify-end">
+                                        <p class="text-sm w-fit px-2 rounded-full border" :class="data.status?'text-indigo-900 bg-indigo-100 border-indigo-300':'text-red-900'" x-text="__(data.status==1?'active':'deactivated')"></p>
+                                    </div>
+                                </div>
+                                <!--Detail-->
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <div>
+                                        <!--Logo-->
+                                        <div class="flex  hidden">
+                                            <div class="w-32 h-32 flex items-center justify-center border rounded border-gray-300">
+                                                <img src="{{asset('assets/logo.jpg')}}" alt="">
+                                            </div>
+                                        </div>
+                                    </div>  
+                                    <div>
+                                        <p class="text-sm px-2 bg-gray-800 my-1 text-white w-fit" x-text="data.kode"></p>
+                                        <p class="border w-fit rounded px-1.5 bg-green-100 border-green-300 font-semibold text-green-900/70" x-text="data.pemilik"></p>
+                                        <div class="text-gray-600 text-sm my-2">
+                                            <div class="flex gap-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 text-gray-600">
+                                                    <path fill-rule="evenodd" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h1.148a1.5 1.5 0 0 1 1.465 1.175l.716 3.223a1.5 1.5 0 0 1-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 0 0 6.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 0 1 1.767-1.052l3.223.716A1.5 1.5 0 0 1 18 15.352V16.5a1.5 1.5 0 0 1-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 0 1 2.43 8.326 13.019 13.019 0 0 1 2 5V3.5Z" clip-rule="evenodd" />
+                                                </svg>
+                                                <p x-text="data.kontak"></p>
+                                            </div>
+                                            <p class="w-fit px-1 text-indigo-600" x-text="data.tipe_asosiasi.nama"></p>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="button-primary" @click="actionProfileAsosiasi(data)">Profile</button>
+                                            <button class="button-optional" @click="actionEditAsosiasi(data)">Edit</button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="flex gap-2 border w-fit">
-                                <p>status</p>
-                                <p x-text="data.status"></p>
-                            </div>
-                            <button @click="actionEditAsosiasi(data)">Edit</button>
                         </div>
                     </template>
                 </div>
 
             </div>
         </div>
+
+        <!--Profile-asosiasi-->
+        <div x-cloak x-show="views=='profile' && editAsosiasi">
+            
+            <!--Back-->
+            <button class="p-4 pb-2 sm:p-6 sm:pb-4" @click="switchView('show')">
+                <x-themes.basic.back-button/>
+            </button>
+            
+            <!--Header-->
+            <div class="p-4 border-y sm:p-6 bg-gray-50 flex flex-col gap-1 border-gray-300">
+                <!--Title-->
+                <div class="flex flex-col sm:flex-row justify-between">
+                    <div class=" order-2 sm:order-1">
+                        <h2 class="text-3xl font-bold text-gray-800" x-text="editAsosiasi?.nama&&''"></h2>
+                        <a x-cloak x-show="editAsosiasi?.website" :href="editAsosiasi?.website" class="underline text-blue-500" x-text="editAsosiasi?.website"></a>
+                    </div>
+                    <div class="flex items-center gap-1 order-1 sm:order-2  justify-end my-2 sm:my-0">
+                        <p class="font-semibold text-sm px-1 text-gray-600">Status</p>
+                        <x-themes.basic.toggle :checked="'editAsosiasi.status'"/>
+                    </div>
+                </div>
+                
+                <!--Detail-->
+                <div class="flex flex-col sm:flex-row gap-2 ">
+                    <!--Logo-->
+                    <div class="h-32 w-full sm:w-32 rounded-lg flex items-center justify-center bg-white border border-gray-300">
+                        <img class="w-32 w-32" src="{{asset('assets/logo.jpg')}}" alt="">
+                    </div>
+                    <!---->
+                    <div>
+                        <!--Contacts-->
+                        <div class="flex w-full flex-col sm:flex-row justify-between">
+                            <div class="flex flex-col md:flex-row gap-2 text-gray-400 my-2">
+                                <p class="border w-fit rounded px-1.5 bg-green-100 border-green-300 font-semibold text-green-900/70" x-text="editAsosiasi?.pemilik"></p>
+                                <span class="hidden md:block">|</span>
+                                <div class="flex items-center gap-x-2 text-gray-500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 text-gray-600">
+                                        <path fill-rule="evenodd" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h1.148a1.5 1.5 0 0 1 1.465 1.175l.716 3.223a1.5 1.5 0 0 1-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 0 0 6.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 0 1 1.767-1.052l3.223.716A1.5 1.5 0 0 1 18 15.352V16.5a1.5 1.5 0 0 1-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 0 1 2.43 8.326 13.019 13.019 0 0 1 2 5V3.5Z" clip-rule="evenodd" />
+                                    </svg>
+                                    
+                                    <p x-text="editAsosiasi?.kontak"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <!--Group-->
+                        <div class="flex flex-col sm:flex-row sm:gap-2 text-gray-500">
+                            <p class="font-semibold flex gap-1 items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 text-gray-600">
+                                    <path fill-rule="evenodd" d="M1 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V6Zm4 1.5a2 2 0 1 1 4 0 2 2 0 0 1-4 0Zm2 3a4 4 0 0 0-3.665 2.395.75.75 0 0 0 .416 1A8.98 8.98 0 0 0 7 14.5a8.98 8.98 0 0 0 3.249-.604.75.75 0 0 0 .416-1.001A4.001 4.001 0 0 0 7 10.5Zm5-3.75a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Zm0 6.5a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Zm.75-4a.75.75 0 0 0 0 1.5h2.5a.75.75 0 0 0 0-1.5h-2.5Z" clip-rule="evenodd" />
+                                </svg>
+                                
+                                <span class="border bg-gray-600 text-white px-2" x-text="editAsosiasi?.kode"></span>
+                            </p>
+                            <p class="px-6 sm:px-0 text-indigo-600" x-text="editAsosiasi?.tipe_asosiasi?.nama"></p>
+                        </div>
+                        <!--Contact-person-->
+                        <div x-cloak x-show="editAsosiasi?.narahubung" class="flex flex-col sm:flex-row sm:gap-2 text-gray-500">
+                            <div class="flex gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 text-gray-600">
+                                    <path d="M10 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM1.615 16.428a1.224 1.224 0 0 1-.569-1.175 6.002 6.002 0 0 1 11.908 0c.058.467-.172.92-.57 1.174A9.953 9.953 0 0 1 7 18a9.953 9.953 0 0 1-5.385-1.572ZM16.25 5.75a.75.75 0 0 0-1.5 0v2h-2a.75.75 0 0 0 0 1.5h2v2a.75.75 0 0 0 1.5 0v-2h2a.75.75 0 0 0 0-1.5h-2v-2Z" />
+                                </svg>
+                                <p x-text="__('form.field.narahubung')"></p>
+                            </div>
+                            <p class="italic px-6 sm:px-0 underline" x-text="editAsosiasi?.narahubung"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="my-4 p-4 sm:p-6">
+                <x-themes.basic.markdown-viewer :data="'editAsosiasi?.deskripsi'"/>
+            </div>
+        </div>
+
 
         <!--Create||Update-->
         <div x-cloak x-show="views=='add'||views=='update'">
@@ -81,8 +190,9 @@
                     </div>
                     
                     <!--Form-control-->
-                    <div class="form-control">
+                    <div class="form-control p-0! m-0!">
                         
+                        <!--Group-form-1-->
                         <div class="sm:col-span-5 grid grid-cols-1 sm:grid-cols-5 gap-6 relative">
 
                             <!--Locked-form-->
@@ -95,56 +205,71 @@
                                 </button>
                             </div>
 
-                            <div class="sm:col-span-5 lg:col-span-2">
-                                <label for="nama" x-text="__('form.field.nama')+'*'"></label>
-                                <div class="mt-2">
-                                    <input x-model="asosiasiForms.field.nama" type="text" id="nama" class="input">
+                            <div class="sm:col-span-5 col-span-1  grid grid-cols-1 sm:grid-cols-5 p-6 gap-6">
+                                  
+                                <div class="sm:col-span-5 lg:col-span-2">
+                                    <label for="nama" x-text="__('form.field.nama')+'*'"></label>
+                                    <div class="mt-2">
+                                        <input x-model="asosiasiForms.field.nama" type="text" id="nama" class="input">
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div class="sm:col-span-5 lg:col-span-2">
-                                <label for="pemilik" x-text="__('form.field.pemilik')+'*'"></label>
-                                <div class="mt-2">
-                                    <input x-model="asosiasiForms.field.pemilik" type="text" id="pemilik" class="input">
+                                
+                                <div class="sm:col-span-5 lg:col-span-2">
+                                    <label for="pemilik" x-text="__('form.field.pemilik')+'*'"></label>
+                                    <div class="mt-2">
+                                        <input x-model="asosiasiForms.field.pemilik" type="text" id="pemilik" class="input">
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div class="sm:col-span-5 lg:col-span-2">
-                                <label for="narahubung" x-text="__('form.field.narahubung')"></label>
-                                <div class="mt-2">
-                                    <input x-model="asosiasiForms.field.narahubung" type="text" id="narahubung" class="input">
+                                
+                                <div class="sm:col-span-5 lg:col-span-2">
+                                    <label for="narahubung" x-text="__('form.field.narahubung')"></label>
+                                    <div class="mt-2">
+                                        <input x-model="asosiasiForms.field.narahubung" type="text" id="narahubung" class="input">
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div class="sm:col-span-5 lg:col-span-2">         
-                                <label for="kontak" x-text="__('form.field.kontak')+'*'"></label>
-                                <div class="mt-2">
-                                    <input x-model="asosiasiForms.field.kontak" type="text" id="kontak" class="input">
+                                
+                                <div class="sm:col-span-5 lg:col-span-2">         
+                                    <label for="kontak" x-text="__('form.field.kontak')+'*'"></label>
+                                    <div class="mt-2">
+                                        <input x-model="asosiasiForms.field.kontak" type="text" id="kontak" class="input">
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div class="sm:col-span-5 lg:col-span-2">         
-                                <label for="tipe_asosiasi" x-text="__('form.field.tipe_asosiasi')+'*'"></label>
-                                <div class="mt-2">
-                                    <select class="input" x-model="asosiasiForms.field.tipe_asosiasi" id="tipe_asosiasi">
-                                        <option></option>
-                                        <template x-for="asosiasi in tipeAsosiasi">
-                                            <option :value="asosiasi.id" x-text="asosiasi.nama"></option>
-                                        </template>
-                                    </select>
+                                
+                                <div class="sm:col-span-5 lg:col-span-2">         
+                                    <label for="tipe_asosiasi" x-text="__('form.field.tipe_asosiasi')+'*'"></label>
+                                    <div class="mt-2">
+                                        <select class="input" x-model="asosiasiForms.field.tipe_asosiasi" id="tipe_asosiasi">
+                                            <option></option>
+                                            <template x-for="asosiasi in tipeAsosiasi">
+                                                <option :value="asosiasi.id" x-text="asosiasi.nama"></option>
+                                            </template>
+                                        </select>
+                                    </div>
                                 </div>
-                            </div>
-                            
-                            <div class="sm:col-span-5 lg:col-span-2">         
-                                <label for="website" x-text="__('form.field.website')"></label>
-                                <div class="mt-2">
-                                    <input x-model="asosiasiForms.field.website" type="text" id="website" class="input">
+                                
+                                <div class="sm:col-span-5 lg:col-span-2">         
+                                    <label for="website" x-text="__('form.field.website')"></label>
+                                    <div class="mt-2">
+                                        <input x-model="asosiasiForms.field.website" type="text" id="website" class="input">
+                                    </div>
                                 </div>
+                                
                             </div>
 
                         </div>
 
-                        <div class="sm:col-span-5" x-cloak x-show="views=='update'">
+                        <div class="sm:col-span-5 px-6! -py-4 -my-4! gap-0">
+                            <label for="deskripsi" class="p-2 block" x-text="'Logo '+__('asosiasi')"></label>
+                            <button @click.prevent="changeLogo" class="w-32 h-32 border rounded-lg border-gray-300 flex items-center justify-center bg-gray-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 text-gray-700">
+                                    <path d="M12 9a3.75 3.75 0 1 0 0 7.5A3.75 3.75 0 0 0 12 9Z" />
+                                    <path fill-rule="evenodd" d="M9.344 3.071a49.52 49.52 0 0 1 5.312 0c.967.052 1.83.585 2.332 1.39l.821 1.317c.24.383.645.643 1.11.71.386.054.77.113 1.152.177 1.432.239 2.429 1.493 2.429 2.909V18a3 3 0 0 1-3 3h-15a3 3 0 0 1-3-3V9.574c0-1.416.997-2.67 2.429-2.909.382-.064.766-.123 1.151-.178a1.56 1.56 0 0 0 1.11-.71l.822-1.315a2.942 2.942 0 0 1 2.332-1.39ZM6.75 12.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Zm12-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd" />
+                                  </svg>
+                                  
+                            </button>
+                        </div>
+
+                        <div class="sm:col-span-5 pt-0 px-2" x-cloak x-show="views=='update'">
                             <label for="deskripsi" x-text="__('form.field.deskripsi')+' '+__('asosiasi')"></label>
                             <x-themes.basic.text-editor/>
                         </div>
@@ -186,7 +311,12 @@ document.addEventListener('alpine:init',()=>{
             },
             initVar(key)
             {
-                const actions = {}
+                const actions = {
+                    emptyForm:()=>{
+                        this.asosiasiForms.reset()
+                        this.editAsosiasi={}
+                    }
+                }
 
                 Actionable(actions,key)
             },
@@ -195,14 +325,40 @@ document.addEventListener('alpine:init',()=>{
                 this.initVar();
                 this.fetchTipeAsosiasi();
                 this.fetchAsosiasi(true);
+                this.$watch('croppieConfig.file',f=>{
+
+                    if(f!==null)
+                    {
+                        this.uploadLogo(f)
+                    }
+                    
+                })
             },
             views:'show',
             tipeAsosiasi:null,
             dataAsosiasi:null,
-            editAsosiasi:null,
+            editAsosiasi:{},
             deskripsiEditor:'',
             asosiasiForms:FormRequest(['nama','pemilik','narahubung','kontak','tipe_asosiasi','website','deskripsi']),
             load:Loader(['asosiasi.index','actionAsosiasi']),
+            croppieConfig:{
+                dialogs:{
+                    content:'',
+                },
+                width:250,
+                height:250,
+                file:null
+            },
+            changeLogo()
+            {
+                this.croppieConfig.dialogs.content='croppieDialog'
+                dialog.toggle()
+        
+            },
+            uploadLogo(file)
+            {
+                
+            },
             fetchTipeAsosiasi()
             {
                 api.get(this.routes['admin.asosiasi-tipe'])
@@ -252,7 +408,12 @@ document.addEventListener('alpine:init',()=>{
             {
                 this.switchView('update')       
                 this.editAsosiasi = data   
-                this.syncToForm(data)      
+                this.syncToForm(data)    
+            },
+            actionProfileAsosiasi(data)
+            {
+                this.switchView('profile')
+                this.editAsosiasi=data
             },
             syncToForm(data)
             {
@@ -319,13 +480,18 @@ document.addEventListener('alpine:init',()=>{
             switchView(view)
             {
                 this.views = view
+                if(view=='add')
+            {
+                this.initVar(['emptyForm'])
+            }
             },
             cancelAdd()
             {
                 this.switchView('show')
-                this.editAsosiasi = null
+                this.editAsosiasi = {}
                 this.asosiasiForms.reset()
                 this.$store.textEditor.reset()
+                window.scrollTo(0, 0);
             }
         }))
     })
