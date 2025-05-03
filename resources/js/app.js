@@ -15,7 +15,8 @@ window._o = _o
 
 const app ={
       maxWordMarkdown:10000,
-      maxImageFile:5
+      maxImageFile:5,
+      organisationImage:"/assets/organisation.png"
 }
 
 window.app = app;

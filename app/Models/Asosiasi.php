@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Contracts\HasActivityRecordInterface;
+use App\Facades\Utils;
 use App\Http\Requests\AsosiasiRequest;
 use App\Logging\HasActivityRecord;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -12,7 +13,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 
 class Asosiasi extends Model implements HasActivityRecordInterface
 {
@@ -62,8 +62,7 @@ class Asosiasi extends Model implements HasActivityRecordInterface
 
     public function updateLogo($image):?string
     {
-        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
-        $disk = Storage::disk('assets');
+        $disk = Image::disk();
         
         /** @var App\Models\User $user */
         $user= Auth::user();
@@ -75,12 +74,10 @@ class Asosiasi extends Model implements HasActivityRecordInterface
             $oldLogo->delete();
         }
 
-        $filename = $image->hashName();
+        $path = Utils::saveImageToAsset($image,$this->imagePath());
 
-        $path = $this->imagePath().DIRECTORY_SEPARATOR."$filename";
-
-        $disk->putFile($this->imagePath(),$image);
-
+        if(!$path)return null;
+        
         $saved = $this->image()->create([
             'category'=>'logo',
             'path'=>$path,
@@ -99,7 +96,7 @@ class Asosiasi extends Model implements HasActivityRecordInterface
 
     public function checkImageDeskripsi(array $links)
     {
-        $images = $this->image()->select(['id','path'])->get();
+        $images = $this->image()->select(['id','path'])->where('category','deskripsi')->get();
         
         if($images->count())
         {
@@ -115,7 +112,7 @@ class Asosiasi extends Model implements HasActivityRecordInterface
 
                 $this->image()->whereIn('id',$id)->delete();
 
-                Storage::disk('assets')->delete($foundMissing);
+                Image::disk()->delete($foundMissing);
             } 
 
             $foundMatch = $this->findMatchImage($links,$path);
@@ -146,7 +143,7 @@ class Asosiasi extends Model implements HasActivityRecordInterface
 
     public function deleteImageIfExists()
     {
-        $images = $this->image()->select(['id','path'])->get();
+        $images = $this->image()->select(['id','path'])->where('category','deskripsi')->get();
         
         if($images->count())
         {
@@ -155,7 +152,7 @@ class Asosiasi extends Model implements HasActivityRecordInterface
             $this->image()->whereIn('id',$id)->delete();
 
             $images->map(function($data){
-                Storage::disk('assets')->delete($data['path']);
+                Image::disk()->delete($data['path']);
             });
         }
     }

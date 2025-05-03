@@ -155,6 +155,7 @@ class ManageAsosiasiTest extends TestCase
 
         $asosiasi = Asosiasi::factory()->withTipe()->create();
 
+        /** Ganti resolusi jadi besar/kecil */
         $response = $this->postJson(route('admin.asosiasi-image',[$asosiasi]),[
             'image'=>UploadedFile::fake()->image('photo.jpg',2000,1000)
         ])->assertStatus(202)
@@ -162,7 +163,7 @@ class ManageAsosiasiTest extends TestCase
 
         $this->assertDatabaseCount('images',2);
 
-        $this->assertDatabaseHas('images',['imageable_id'=>Auth::user()->id]);
+        $this->assertDatabaseHas('images',['imageable_id'=>Auth::user()->id,'category'=>'user_upload']);
 
         $path = basename($response['message']);
 

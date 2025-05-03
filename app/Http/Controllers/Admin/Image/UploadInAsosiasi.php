@@ -6,9 +6,9 @@ use App\Facades\Utils;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ImageRequest;
 use App\Models\Asosiasi;
+use App\Models\Image;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 
 class UploadInAsosiasi extends Controller
 {
@@ -19,11 +19,7 @@ class UploadInAsosiasi extends Controller
      */
     public function __invoke(Asosiasi $asosiasi,ImageRequest $request)
     {      
-        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
-        $disk = Storage::disk('assets');
-
         $file = $request->file('image');
-        $filePath = $asosiasi->imagePath().DIRECTORY_SEPARATOR.$file->hashName();
 
         $savedImage = Utils::fixImageWidthRequest($file,$asosiasi->imagePath());
 
@@ -31,12 +27,15 @@ class UploadInAsosiasi extends Controller
 
         /** @var \App\Models\User $user */
         $user = Auth::user();
-        $user->saveInGalery($filePath);
 
-        $resultPath = $disk->url($filePath);
+        if($savedImage && $user->saveInGalery($savedImage))
+        {
+            $asosiasi->savedImage($savedImage,'deskripsi');
 
-        return $asosiasi->savedImage($filePath) && $savedImage
-                    ? response()->json(['message'=>$resultPath],202) 
-                    : response()->noContent(200) ;
+            return response()->json(['message'=>Image::disk()->url($savedImage)],202); 
+        }
+        
+        return response()->noContent(200);
+
     }
 }

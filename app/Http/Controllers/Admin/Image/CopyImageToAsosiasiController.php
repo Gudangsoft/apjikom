@@ -8,7 +8,6 @@ use App\Models\Asosiasi;
 use App\Models\Image;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 
 class CopyImageToAsosiasiController extends Controller
 {
@@ -17,22 +16,23 @@ class CopyImageToAsosiasiController extends Controller
         /** @var App\Models\User $user */
         $user = Auth::user();
 
-        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
-        $disk = Storage::disk('assets');
-
         if(!$user->is($image->imageable))
         {
             return response()->json([
                 "message"=> __('auth.unauthorized'),
             ],401);
         }
-        $imagePath = $asosiasi->imagePath().DIRECTORY_SEPARATOR.basename($image->path);
 
-        $savedImage = Utils::fixImageWidth($image->path,$imagePath);
+        $savedImage = Utils::fixImageWidth($image->path,$asosiasi->imagePath());
 
-        $asosiasi->savedImage($imagePath);
+        if(!$savedImage)
+        {
+            return response()->noContent(200);
+        }
 
-        return !$savedImage ?: response()->json(['message'=>$disk->url($imagePath)],202);
+        $asosiasi->savedImage($savedImage,'deskripsi');
+
+        return response()->json(['message'=>$image->disk()->url($savedImage)],202);
 
     }
 }

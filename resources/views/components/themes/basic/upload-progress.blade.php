@@ -1,6 +1,6 @@
 <!-- Progress Circle -->
 <div x-data class="absolute inset-0 items-center justify-center flex z-11 bg-gray-400/40 rounded-lg">
-    <div class="relative h-16 w-16"> 
+    <div class="relative h-14 w-14"> 
         <!-- Background Circle -->
         <svg class="w-full h-full" viewBox="0 0 36 36">
             <path
@@ -25,7 +25,7 @@
         
         <!-- Center Text -->
         <div class="absolute inset-0 flex items-center justify-center">
-            <button class="hover:cursor-pointer" @click="{{$signal}}">
+            <button class="hover:cursor-pointer" @click.prevent.stop="{{$signal}}">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-6 text-white font-bold">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                   </svg>                  

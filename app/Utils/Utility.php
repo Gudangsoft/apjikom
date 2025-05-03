@@ -3,6 +3,8 @@
 namespace App\Utils;
 
 use App\Facades\Utils;
+use App\Models\Image;
+use Dflydev\DotAccessData\Util;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -28,10 +30,9 @@ class Utility{
      * 
      */
 
-    public function saveImageToAsset($content,string $path,?string $filename=null):bool|string
+    public function saveImageToAsset($content,string $path,?string $filename=null):string|false
     {
-        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
-        $disk=Storage::disk('assets');
+        $disk=Image::disk();
 
         if($content instanceof UploadedFile)
         {
@@ -56,17 +57,23 @@ class Utility{
         return $imageTool->cropThumbnail($filename);
     }
 
-    public function imageResizeWidth(string $filename,int $size=1200):bool|string
+    public function imageResizeWidth(string $filename,int $size=1200):string|false
     {
         $imageTool = new ImageTool;
 
         return $imageTool->resizeWidth($filename,$size);
     }
 
-    public function fixImageWidth(string $filename,string $imagePath,int $maxWidth=1200)
+    /**
+     * @param string $filename
+     * fullpath dari storage disk misal user/{user id}/namafile.jpg
+     * @param string $imagePath
+     * lokasi tujuan direktori misal asosiasi/{asosiasi id}
+     */
+
+    public function fixImageWidth(string $filename,string $imagePath,int $maxWidth=1200):string|false
     {
-        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
-        $disk = Storage::disk('assets');
+        $disk = Image::disk();
 
         $realPath = $disk->path($filename);
 
@@ -76,28 +83,27 @@ class Utility{
         {
             $newImage = Utils::imageResizeWidth($realPath,$maxWidth);
 
-            return $disk->put($imagePath,$newImage);
+            return Utils::saveImageToAsset($newImage,$imagePath,basename($filename));
         }
 
-        return $disk->copy($filename,$imagePath);
+        $copy = $disk->copy($filename,$fullpath = $imagePath.DIRECTORY_SEPARATOR.basename($filename));
+
+        return $copy ? $fullpath : false;
         
     }
 
-    public function fixImageWidthRequest(UploadedFile $uploadedFile,string $path,int $maxWidth=1200) :bool
+    public function fixImageWidthRequest(UploadedFile $uploadedFile,string $path,int $maxWidth=1200) :string|false
     {
-        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
-        $disk = Storage::disk('assets');
-
         [$width]=$uploadedFile->dimensions();
+
+        $image = null;
 
         if($width>=$maxWidth)
         {
-            $newImage = Utils::imageResizeWidth($uploadedFile->getRealPath(),$maxWidth);
-
-            return $disk->put($path.DIRECTORY_SEPARATOR.$uploadedFile->hashName(),$newImage);
+            $image = Utils::imageResizeWidth($uploadedFile->getRealPath(),$maxWidth);
         }
-        
-        return $disk->putFileAs($path,$uploadedFile,$uploadedFile->hashName());
+
+        return Utils::saveImageToAsset($image?:$uploadedFile,$path,$uploadedFile->hashName());  
     }
 
     public function ErrorValidation($key,$message):array

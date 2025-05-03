@@ -95,6 +95,7 @@
         Alpine.data('croppieComponent', (croppieConfig) => ({
             croppie: null,
             result: null,
+            blob:null,
             configuration:croppieConfig,
             loadImage:true,
             initVar(key)
@@ -102,6 +103,7 @@
                 const actions={
                     reset:()=>{
                         this.result=null;
+                        this.blob=null;
                         this.loadImage=true;                        
                         if (this.croppie) 
                         {
@@ -131,7 +133,7 @@
             done()
             {
                 dialog.toggle()
-                this.configuration.file = this.result;
+                this.configuration.file = this.blob;
                 this.initVar(['reset'])
 
             },
@@ -178,9 +180,7 @@
 
                 reader.onload=e=>{
                     if(this.croppie)
-                    {
-                        console.log(e.target);
-                        
+                    {                        
                         this.croppie.bind({url:e.target.result})
                     }
                 }
@@ -193,10 +193,18 @@
                     this.croppie.result({
                         type: 'base64',
                         size: 'viewport',
-                        format:'png',
+                        format:this.configuration.extension,
                     }).then((output) => {
                         this.result = output;  
                     });
+
+                    this.croppie.result({
+                        type:'blob',
+                        size:'viewport',
+                        format:this.configuration.extension
+                    }).then(e=>{
+                        this.blob = e;
+                    })
                 }
             }
         }));

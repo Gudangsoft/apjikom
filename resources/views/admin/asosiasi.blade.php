@@ -60,7 +60,7 @@
                                 <div class="flex mx-4 mt-4 flex-col sm:flex-row sm:items-center gap-1 justify-between">
                                     <button  @click="actionProfileAsosiasi(data)" class="flex items-center order-2 sm:order-1 gap-1 min-h-12 hover:cursor-pointer hover:underline">
                                         <div class="w-12 h-12 shrink-0 border border-gray-200 shadow rounded-full"> 
-                                            <img class="w-12 h-12 p-1 bg-white rounded-full object-cover" src="{{asset('assets/logo.jpg')}}" alt="">
+                                            <img class="w-12 h-12 p-1 bg-white rounded-full object-cover" :src="data?.logo||app.organisationImage" alt="">
                                         </div>
                                         <div>
                                             <h3 class="text-lg xl:text-2xl leading-none" x-text="Str.capitalize(data.nama)"></h3>
@@ -97,8 +97,18 @@
         </div>
 
         <!--Profile-asosiasi-->
-        <div x-cloak x-show="views=='profile' && _o.keys(editAsosiasi).length">
-            
+        <div x-cloak x-show="views=='profile' && _o.keys(editAsosiasi).length" class="relative">
+
+            <!--Scroll-button-->
+            <div class="fixed right-0 bottom-0 m-6">
+                <button @click="scrollTop" class="p-2 border-2 hover:cursor-pointer shadow border-gray-200 text-gray-600 bg-white  rounded-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                    </svg>
+
+                </button>
+            </div>
+
             <!--Back-->
             <button class="p-4 mb-4 sm:p-6 sm:pb-4" @click="switchView('show')">
                 <x-themes.basic.back-button/>
@@ -114,7 +124,12 @@
                     </div>
                     <div class="flex items-center gap-1 order-1 sm:order-2  justify-end my-2 sm:my-0">
                         <p class="font-semibold text-sm px-1 text-gray-600">Status</p>
-                        <x-themes.basic.toggle :checked="'editAsosiasi?.status'"/>
+                        <div class="relative">
+                            <div x-cloak x-show="load.updateStatus" :class="editAsosiasi?.status&&'justify-end'" class="absolute z-9 flex items-center inset-0">
+                                <div  class="loading loading-spinner text-white"></div>
+                            </div>
+                            <x-themes.basic.toggle :action="'changeStatus'" :checked="'editAsosiasi?.status'"/>
+                        </div>
                     </div>
                 </div>
                 
@@ -122,7 +137,7 @@
                 <div class="flex flex-col sm:flex-row gap-2 ">
                     <!--Logo-->
                     <div class="h-32 w-full sm:w-32 rounded-lg flex items-center justify-center bg-white border border-gray-300">
-                        <img class="w-32 w-32" src="{{asset('assets/logo.jpg')}}" alt="">
+                        <img class="w-32 w-32 rounded-lg" :src="editAsosiasi?.logo || app.organisationImage" alt="">
                     </div>
                     <!---->
                     <div>
@@ -273,15 +288,25 @@
 
                         </div>
 
-                        <div class="sm:col-span-5 px-6! -py-4 -my-4! gap-0">
+                        <div x-cloak x-show="views=='update'" class="sm:col-span-5 px-6! -py-4 -my-4! gap-0 ">
                             <label for="deskripsi" class="p-2 block" x-text="'Logo '+__('asosiasi')"></label>
-                            <button @click.prevent="changeLogo" class="w-32 h-32 border rounded-lg border-gray-300 flex items-center justify-center bg-gray-100">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 text-gray-700">
-                                    <path d="M12 9a3.75 3.75 0 1 0 0 7.5A3.75 3.75 0 0 0 12 9Z" />
-                                    <path fill-rule="evenodd" d="M9.344 3.071a49.52 49.52 0 0 1 5.312 0c.967.052 1.83.585 2.332 1.39l.821 1.317c.24.383.645.643 1.11.71.386.054.77.113 1.152.177 1.432.239 2.429 1.493 2.429 2.909V18a3 3 0 0 1-3 3h-15a3 3 0 0 1-3-3V9.574c0-1.416.997-2.67 2.429-2.909.382-.064.766-.123 1.151-.178a1.56 1.56 0 0 0 1.11-.71l.822-1.315a2.942 2.942 0 0 1 2.332-1.39ZM6.75 12.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Zm12-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd" />
-                                  </svg>
-                                  
-                            </button>
+                            <div class="w-64 h-64 relative">
+                                <!--Loading-upload-->
+                                <div x-cloak x-show="load.uploadLogo" >
+                                     <x-themes.basic.upload-progress :signal="'progress.upload.abortSignal.abort()'" :percent="'progress.upload.percent'"/>
+                                </div>
+
+                                <!--Button-upload-->
+                                <button x-cloak x-show="!load.uploadLogo" @click.prevent="changeLogo" class="w-64 h-64 border m-auto sm:m-0 relative rounded-lg border-gray-300 flex items-center justify-center bg-gray-100">
+                                    <div class="bg-gray-400/70 rounded absolute inset-0 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-11 text-gray-700">
+                                            <path d="M12 9a3.75 3.75 0 1 0 0 7.5A3.75 3.75 0 0 0 12 9Z" />
+                                            <path fill-rule="evenodd" d="M9.344 3.071a49.52 49.52 0 0 1 5.312 0c.967.052 1.83.585 2.332 1.39l.821 1.317c.24.383.645.643 1.11.71.386.054.77.113 1.152.177 1.432.239 2.429 1.493 2.429 2.909V18a3 3 0 0 1-3 3h-15a3 3 0 0 1-3-3V9.574c0-1.416.997-2.67 2.429-2.909.382-.064.766-.123 1.151-.178a1.56 1.56 0 0 0 1.11-.71l.822-1.315a2.942 2.942 0 0 1 2.332-1.39ZM6.75 12.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Zm12-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <img class="rounded" :src="editAsosiasi.logo" alt="">
+                                </button>
+                            </div>
                         </div>
 
                         <div class="sm:col-span-5 pt-0 px-2" x-cloak x-show="views=='update'">
@@ -322,7 +347,9 @@ document.addEventListener('alpine:init',()=>{
                 "admin.asosiasi-image":"/api/admin/asosiasi-image",
                 "admin.libraries.index":"/api/admin/libraries",
                 "admin.asosiasi-image-copy":"/api/admin/asosiasi-image-copy",
-                "admin.asosiasi.update":"/api/admin/asosiasi"
+                "admin.asosiasi.update":"/api/admin/asosiasi",
+                "admin.asosiasi-update-logo":"/api/admin/asosiasi-update-logo",
+                "admin.asosiasi-status":"/api/admin/asosiasi-status"
             },
             initVar(key)
             {
@@ -335,13 +362,18 @@ document.addEventListener('alpine:init',()=>{
                         actions.emptyForm()
                         this.$store.textEditor.reset()
                         this.switchView('show')
-                        this.$nextTick(e=>{
-                            
-                            window.scrollTo(0, 0);
+                        this.$nextTick(e=>{                            
+                            this.scrollTop()
                         })                    
                     },
                     lockedForm:()=>{
                         this.lockForm=true
+                    },
+                    uploadInit:()=>{
+                        this.progress.upload={
+                            percent:0,
+                            abortSignal:new AbortController()
+                        }
                     }
 
                     }
@@ -354,12 +386,10 @@ document.addEventListener('alpine:init',()=>{
                 this.fetchTipeAsosiasi();
                 this.fetchAsosiasi(true);
                 this.$watch('croppieConfig.file',f=>{
-
                     if(f!==null)
                     {
                         this.uploadLogo(f)
-                    }
-                    
+                    }       
                 })
             },
             views:'show',
@@ -367,15 +397,17 @@ document.addEventListener('alpine:init',()=>{
             dataAsosiasi:[],
             editAsosiasi:{},
             deskripsiEditor:'',
+            progress:{},
             asosiasiForms:FormRequest(['nama','pemilik','narahubung','kontak','tipe_asosiasi','website','deskripsi']),
-            load:Loader(['asosiasi.index','actionAsosiasi']),
+            load:Loader(['asosiasi.index','actionAsosiasi','uploadLogo','updateStatus']),
             croppieConfig:{
                 dialogs:{
                     content:'',
                 },
                 width:250,
                 height:250,
-                file:null
+                file:null,
+                extension:'png'
             },
             changeLogo()
             {
@@ -385,6 +417,50 @@ document.addEventListener('alpine:init',()=>{
             },
             uploadLogo(file)
             {
+                const formData = new FormData();
+                formData.append('image', file, 'cropped-image.png');
+
+                this.load.toggle('uploadLogo')
+                api.post(this.routes['admin.asosiasi-update-logo']+"/"+this.editAsosiasi.id,formData,{
+                    headers:{
+                        'Content-Type': 'multipart/form-data'
+                    },
+                    onUploadProgress:(progressEvent)=>{
+                        const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);                        
+                        this.progress.upload.percent =  `${percentCompleted}`
+                    },
+                    signal:this.progress.upload.abortSignal.signal
+                })
+                .then(Res.statusCode(202,(e)=>{
+                        this.editAsosiasi.logo = e.data['message']
+                        this.initVar(['uploadInit'])
+                        this.fetchAsosiasi()
+                }))
+                .catch(e=>{
+                    if(axios.isCancel(e))
+                    {
+                        this.initVar(['uploadInit'])
+                    }                      
+                })
+                .finally(this.load.toggle('uploadLogo'))
+
+                
+            },
+            changeStatus()
+            {
+                let status = !this.editAsosiasi.status ? 1:0;
+
+                let form=new FormData;
+
+                form.append('status',status)
+                
+                this.load.toggle('updateStatus')
+                api.post(this.routes['admin.asosiasi-status']+`/${this.editAsosiasi.id}`,form)
+                .then(Res.statusCode(204,()=>{
+                    this.editAsosiasi.status = status
+                    this.fetchAsosiasi()
+                }))
+                .finally(this.load.toggle('updateStatus'))
                 
             },
             fetchTipeAsosiasi()
@@ -446,14 +522,12 @@ document.addEventListener('alpine:init',()=>{
                 _o.keys(this.asosiasiForms.field).map(e=>{
 
                     this.asosiasiForms.field[e]= (e=='tipe_asosiasi') ? data[e]['id'] || data[e] : data[e]
-
                 })                    
 
                 if(data['deskripsi'])
                 {                                
                     return this.$store.textEditor.value = data['deskripsi']
                 }
-
             },
             updateAsosiasi()
             {
@@ -515,6 +589,13 @@ document.addEventListener('alpine:init',()=>{
                 {
                     this.initVar(['lockedForm'])
                 }
+            },
+            scrollTop()
+            {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });            
             }
         }))
     })

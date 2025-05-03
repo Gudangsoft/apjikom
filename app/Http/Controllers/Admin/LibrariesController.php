@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Image;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 
 class LibrariesController extends Controller
 {
@@ -14,8 +14,7 @@ class LibrariesController extends Controller
         /** @var App\Models\User $user */
         $user = Auth::user();
 
-        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
-        $disk = Storage::disk('assets');
+        $disk = Image::disk();
 
         $images = $user->image()
             ->select(['id', 'path'])

@@ -1,34 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-    <link rel="stylesheet" href="{{asset('assets/css/easymde.min.css')}}">
-    <link rel="stylesheet" href="{{asset('assets/css/font-awesome.min.css')}}">
-    <script src="{{asset('assets/js/easymde.min.js')}}"></script>
-</head>
-<body>
+<x-layouts.default>
+  <div class=" m-2 w-[100px] h-[100px]  flex items-center justify-center bg-gray-100 text-gray-600">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-11">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+</svg>
 
-  <div>
-    <textarea name="" id="textEditor"></textarea>
+
   </div>
-  
-  <script>
-          const mde=  new EasyMDE({
-          element: document.querySelector('#textEditor'),
-          spellChecker: false
-        });
-
-        const markdown = `# ecercrecvrev 
-![gambar](https://png.pngtree.com/png-vector/20230531/ourmid/pngtree-boy-s-face-outline-coloring-page-vector-png-image_6787401.png)
-
-![Image](http://localhost/assets/asosiasi/01jt26ysa01mmjpcar1bwc784s/P5mGnqTLgOOKr8UUOSXLfbm8YaRknza3huSZe8uM.png)
-
-![Image](http://localhost/assets/asosiasi/01jt26ysa01mmjpcar1bwc784s/JCINML32b7wBCwtY7fEhL1syMZy1WoFfS6N6d0D9.png)`
-
-mde.value(markdown)
-
-  </script>
-</body>
-</html>
+</x-layouts.default>

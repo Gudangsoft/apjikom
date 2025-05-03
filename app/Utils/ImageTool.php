@@ -15,7 +15,7 @@ class ImageTool{
      * 
      */
 
-    public function resizeWidth(string $filename,int $maxWidth=1200) : bool | string
+    public function resizeWidth(string $filename,int $maxWidth=1200) : string|false
     {
         [$origWidth, $origHeight,$imageType] = getimagesize($filename);
 

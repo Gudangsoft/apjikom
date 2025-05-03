@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Requests\AsosiasiRequest;
 use App\Models\Asosiasi;
+use App\Models\Image;
 use Illuminate\Http\Request;
 
 class ManageAsosiasiController extends AdminRoot
@@ -15,12 +16,20 @@ class ManageAsosiasiController extends AdminRoot
 
     public function index(Request $request)
     {
+        /** @var \Illuminate\Pagination\LengthAwarePaginator $data */
         $data = Asosiasi::query()
-                ->with(['tipeAsosiasi','user:id,name'])
+                ->with(['tipeAsosiasi','takeLogo:id,path'])
                 ->latest()
                 ->paginate($request->limitPage());
 
-                return response()->json($data);
+        $data->getCollection()->transform(function($data){
+            $path = $data->takeLogo?->path ? Image::disk()->url($data->takeLogo?->path) : null;
+            $data->logo=$path;
+            unset($data->takeLogo);
+            return $data;
+        });
+
+        return response()->json($data);
      }
 
     public function store(AsosiasiRequest $request,Asosiasi $asosiasi)
@@ -58,8 +67,6 @@ class ManageAsosiasiController extends AdminRoot
             }
         }
 
-        $asosiasi->update($data);
-
-        return response()->noContent(204);
+        return response()->noContent($asosiasi->update($data)?204:200);
     }
 }
