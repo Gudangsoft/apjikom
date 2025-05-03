@@ -104,17 +104,34 @@ class User extends Authenticatable implements ActionablePermission
                 : null;
     }
 
-    public function savedImage($path)
+    /**
+     * @param string $path
+     * Fullpath of disk
+     */
+
+    public function savedImage(string $path,?string $category=null)
     {
-        $this->image()->create([
+        $data = [
             'path'=>$path,
             'upload_by'=>$this->id
-        ]);
+        ];
+
+        if($category)
+        {
+            $data['category']=$category;
+        }
+
+        $this->image()->create($data);
 
         return $this;
     }
 
-    public function imagePath()
+    /**
+     * @return string
+     * Fullpath of disk
+     */
+
+    public function imagePath():string
     {
         return 'user/'.$this->id;
     }

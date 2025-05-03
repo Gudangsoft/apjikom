@@ -6,11 +6,47 @@ use App\Facades\Utils;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ *  @method saveImageToAsset($content,$path)
+ */
+
+
 class Utility{
+
 
     public function defaultFormLength():array
     {
         return ['min:3','max:255'];
+    }
+
+    /**
+     * 
+     * @param UploadedFile|string $content
+     * @param string $path
+     *  path to storage disk asset like user/{user id} or asosiasi/{asosiasi id}
+     * @param string|null $filename
+     * 
+     */
+
+    public function saveImageToAsset($content,string $path,?string $filename=null):bool|string
+    {
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk=Storage::disk('assets');
+
+        if($content instanceof UploadedFile)
+        {
+            return $disk->putFileAs($path,$content,$content->hashName());
+        }
+
+        if(is_string($content))
+        {
+            $fullpath = $path.DIRECTORY_SEPARATOR.$filename;
+
+            return $disk->put($fullpath,$content) ? $fullpath :false;
+        }
+
+        return false;
+        
     }
 
     public function imageThumbnail(string $filename):string
@@ -62,6 +98,16 @@ class Utility{
         }
         
         return $disk->putFileAs($path,$uploadedFile,$uploadedFile->hashName());
+    }
+
+    public function ErrorValidation($key,$message):array
+    {
+        return [
+            'message'=>$message,
+            'errors'=>[
+                $key=>[$message]
+            ]
+            ];
     }
 
 }

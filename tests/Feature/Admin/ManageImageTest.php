@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Models\Image;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -19,7 +20,7 @@ class ManageImageTest extends TestCase
 
         $this->actingAs($admin);
 
-        $response = $this->getJson(route('admin.libraries.index'))->dump();
+        $response = $this->getJson(route('admin.libraries.index'));
 
         $response->assertJsonCount(10,'data');
 

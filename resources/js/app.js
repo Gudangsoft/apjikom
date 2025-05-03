@@ -1,7 +1,7 @@
 import './bootstrap';
-import.meta.glob([
-    '../images/**',
-  ]);
+// import.meta.glob([
+//     '../images/**',
+//   ]);
 import Alpine from 'alpinejs';
 import i18next from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
@@ -54,7 +54,7 @@ i18next.use(LanguageDetector).init({
         "upload":"Upload",
         "galery":"Galery",
         "image":"Image",
-        "back":"Return",
+        "back":"Back",
         "active":"Active",
         "deactivated":"Deactivated",
         "list":"List",

@@ -21,7 +21,7 @@ return new class extends Migration
             $table->boolean('status')->default(true);
             $table->string('narahubung')->nullable();
             $table->string('website')->nullable();
-            $table->string('logo')->nullable();
+            $table->foreignUlid('logo')->nullable();
             $table->text('deskripsi')->nullable();
             $table->softDeletes();
             $table->timestamps();

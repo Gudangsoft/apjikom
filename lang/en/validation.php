@@ -203,5 +203,6 @@ return [
     'full_name_title'=>"The :attribute only letters ' , . allowed",
     'alpha_spaces'=>'The :attribute only letter and space allowed',
     'captcha'=>'Captcha not valid',
-    'too_many_request'=>'Too many requests. Please wait before retrying.'
+    'too_many_request'=>'Too many requests. Please wait before retrying.',
+    'image_square'=>'Image must have size :width x :height px.'
 ];

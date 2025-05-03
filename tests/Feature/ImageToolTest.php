@@ -3,14 +3,61 @@
 namespace Tests\Feature;
 
 use App\Facades\Utils;
+use App\Models\Image;
+use App\Models\User;
 use App\Utils\ImageGenerator;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ImageToolTest extends TestCase
 {
+
+    use RefreshDatabase;
+    
+    public function test_modifikasi_file_image_ke_storage()
+    {
+        $this->artisan('startup dev');
+
+        $this->actingAs(User::first());
+
+        $disk = Image::disk();
+
+        /** @var App\Models\User $user */
+
+        $user = Auth::user();
+
+        /** From Request */
+
+        $fileRequest = UploadedFile::fake()->image('logo.png',250,250);
+
+        $saveRequest = Utils::saveImageToAsset($fileRequest,$user->imagePath());
+
+        $this->assertEquals($user->imagePath().DIRECTORY_SEPARATOR.$fileRequest->hashName(),$saveRequest);
+
+        $disk->assertExists($saveRequest);
+
+        /** Manipulated by GdImage */
+
+        $filename = $fileRequest->getRealPath();
+
+        $crop = Utils::imageThumbnail($filename);
+
+        $saveString = Utils::saveImageToAsset($crop,$user->imagePath(),$fileRequest->hashName());
+        
+        $this->assertEquals($user->imagePath().DIRECTORY_SEPARATOR.$fileRequest->hashName(),$saveString);
+
+        $disk->assertExists($saveString);
+
+        [$width,$height]=getimagesize($disk->path($saveString));
+
+        $this->assertEquals($width,$height);
+
+    }
+
     public function test_tool_bisa_buat_thumbnail_jpg()
     {
 

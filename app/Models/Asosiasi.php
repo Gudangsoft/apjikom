@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -52,7 +53,49 @@ class Asosiasi extends Model implements HasActivityRecordInterface
         return $this->belongsTo(TipeAsosiasi::class,'tipe_asosiasi_id');
     }
 
+    public function takeLogo():HasOne
+    {
+        return $this->hasOne(Image::class,'id','logo');
+    }
+
     /** Function */
+
+    public function updateLogo($image):?string
+    {
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk = Storage::disk('assets');
+        
+        /** @var App\Models\User $user */
+        $user= Auth::user();
+
+        if($oldLogo=$this->takeLogo()->first())
+        {
+            $disk->delete($oldLogo->path);
+
+            $oldLogo->delete();
+        }
+
+        $filename = $image->hashName();
+
+        $path = $this->imagePath().DIRECTORY_SEPARATOR."$filename";
+
+        $disk->putFile($this->imagePath(),$image);
+
+        $saved = $this->image()->create([
+            'category'=>'logo',
+            'path'=>$path,
+            'upload_by'=>$user->id
+        ]);
+
+        if(!$saved)return null;
+
+        $update = $this->update([
+            'logo'=>$saved->id
+        ]);
+
+        return $update ? $disk->url($path) :null;
+
+    }
 
     public function checkImageDeskripsi(array $links)
     {
@@ -159,12 +202,19 @@ class Asosiasi extends Model implements HasActivityRecordInterface
         return $this->create($value);
     }
 
-    public function savedImage($path)
+    public function savedImage($path,?string $category=null)
     {
-        $this->image()->create([
+        $data = [
             'path'=>$path,
             'upload_by'=>Auth::user()->id
-        ]);
+        ];
+
+        if($category)
+        {
+            $data['category']=$category;
+        }
+
+        $this->image()->create($data);
 
         return $this;
     }

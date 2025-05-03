@@ -7,6 +7,7 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use FilesystemIterator;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 
@@ -31,22 +32,43 @@ class Startup extends Command
      */
     public function handle(DatabaseSeeder $seeder,User $user,Role $role)
     {
+
         $seeder->call(DatabaseSeeder::class);
 
-        $user->create([
-            "name"=>"Superuser",
-            "username"=>"superuser",
-            "role_id"=>$role->typeRole('superuser')->id,
-            "password"=>Hash::make('superuser')
-        ]);
+        if(!$user->where('username','superuser')->exists())
+        {
+            $user->create([
+                "name"=>"Superuser",
+                "username"=>"superuser",
+                "role_id"=>$role->typeRole('superuser')->id,
+                "password"=>Hash::make('superuser')
+            ]);
+        }
+
+        if($user=$user->first())
+        {
+            $this->info($user->name." was created");
+        
+        }
 
         if($this->argument('key')!=='dev')
         {
-            $this->copyFolder(
+           $copy = $this->copyFolder(
                 storage_path('app/init'),
                 storage_path('app/assets')
-            );
+           );
+
+           $this->info($copy);
         }
+
+        if(!file_exists(public_path('assets')) || !file_exists(public_path('bucket')))
+        {
+            Artisan::call('storage:link');
+
+            $this->info('Storage link execute');
+        }
+
+        return 0;
 
     }
 
@@ -76,6 +98,6 @@ class Startup extends Command
             }
         }
         
-        return "Files copied successfully!";
+        return "Files resources copied successfully!";
     }
 }

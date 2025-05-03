@@ -2,18 +2,14 @@
 
 namespace Tests\Feature\Admin;
 
-use App\Models\ActivityRecord;
 use App\Models\Asosiasi;
 use App\Models\Image;
-use App\Models\TipeAsosiasi;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -31,6 +27,55 @@ class ManageAsosiasiTest extends TestCase
         $admin = User::factory()->roleAdmin()->create();
 
         $this->actingAs($admin);
+    }
+
+    public function test_admin_bisa_merubah_status_asosiasi()
+    {
+        $asosiasi = Asosiasi::factory()->withTipe()->create();
+
+        $data = [
+            'status'=>false
+        ];
+
+        $this->postJson(route('admin.asosiasi-status',[$asosiasi->id]),$data)->assertNoContent();
+
+        $this->assertFalse(!!$asosiasi->refresh()->status);
+    }
+
+    public function test_admin_bisa_update_logo_asosiasi()
+    {
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        $disk=Storage::fake('assets');
+
+        $asosiasi = Asosiasi::factory()->withTipe()->create();
+
+        $data = [
+            'image'=>UploadedFile::fake()->image('logo.jpg',250,250)
+        ];
+
+        $response = $this->postJson(route('admin.update-logo',[$asosiasi->id]),$data);
+
+        $response->assertStatus(202);
+
+        $filename = basename($response['message']);
+
+        $asosiasi->refresh();
+
+        $disk->assertExists($asosiasi->imagePath()."/$filename");
+
+        $this->assertDatabaseHas('images',['id'=>$asosiasi->takeLogo()->first()->id]);
+
+        /** Jika ada timpa logonya */
+
+        $data['image']=UploadedFile::fake()->image('logoBaru.png',250,250);
+
+        $timpa = $this->postJson(route('admin.update-logo',[$asosiasi->id]),$data);
+
+        $this->assertDatabaseCount('images',1);
+
+        $disk->assertExists($asosiasi->imagePath().DIRECTORY_SEPARATOR.basename($timpa['message']));
+
+        $disk->assertMissing($asosiasi->imagePath()."/$filename");
     }
 
     public function test_admin_update_asosiasi_upload()

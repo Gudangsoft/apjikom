@@ -177,5 +177,7 @@ return [
     'full_name_title'=>"Data :attribute hanya huruf ' , . yang diperbolehkan",
     'alpha_spaces'=>'Data :attribute hanya huruf dan spasi yang diperbolehkan',
     'captcha'=>'Captcha tidak valid',
-    'too_many_request'=>'Terlalu banyak permintaan, coba lagi dengan jeda waktu'
+    'too_many_request'=>'Terlalu banyak permintaan, coba lagi dengan jeda waktu',
+    'image_square'=>'Gambar hanya diperbolehkan dengan ukuran :width x :height px.'
+
 ];

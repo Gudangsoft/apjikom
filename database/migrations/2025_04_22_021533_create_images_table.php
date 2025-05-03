@@ -14,10 +14,14 @@ return new class extends Migration
         Schema::create('images', function (Blueprint $table) {
             $table->ulid('id')->primary();
             $table->foreignUlid('upload_by');
+            $table->string('filename')->nullable();
+            $table->string('category')->nullable();
             $table->text('path');
             $table->ulidMorphs('imageable');
             $table->timestamps();
             $table->softDeletes();
+
+            $table->unique(['imageable_id','imageable_type','filename'],'unique_filename');
         });
     }
 

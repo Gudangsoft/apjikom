@@ -10,7 +10,6 @@ class ImageTool{
     /**
      * 
      * Only support
-     * 
      * -jpg or jpeg
      * -png
      * 
