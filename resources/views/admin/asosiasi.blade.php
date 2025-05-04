@@ -62,7 +62,7 @@
                                         <div class="w-12 h-12 shrink-0 border border-gray-200 shadow rounded-full"> 
                                             <img class="w-12 h-12 p-1 bg-white rounded-full object-cover" :src="data?.logo||app.organisationImage" alt="">
                                         </div>
-                                        <div>
+                                        <div class="text-start">
                                             <h3 class="text-lg xl:text-2xl leading-none" x-text="Str.capitalize(data.nama)"></h3>
                                         </div>
                                     </button>
@@ -71,8 +71,18 @@
                                     </div>
                                 </div>
                                 <!--Detail-->
-                                <div class="flex mx-4 flex-col gap-1">
-                                    <p class="text-sm px-2 bg-gray-800 my-1 text-white w-fit" x-text="data.kode"></p>
+                                <div class="flex mx-4 h-full flex-col gap-1">
+                                    <div class="flex justify-between">
+                                        <p class="text-sm px-2 bg-gray-800 my-1 border font-semibold text-white w-fit" x-text="data.kode"></p>
+                                        <a x-cloak x-show="data.website"  :href="data.website" class="flex items-center gap-1">
+                                            <span class="underline text-blue-500" x-text="data.website">
+                                            </span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                                <path fill-rule="evenodd" d="M4.25 5.5a.75.75 0 0 0-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 1 1.5 0v4A2.25 2.25 0 0 1 12.75 17h-8.5A2.25 2.25 0 0 1 2 14.75v-8.5A2.25 2.25 0 0 1 4.25 4h5a.75.75 0 0 1 0 1.5h-5Z" clip-rule="evenodd" />
+                                                <path fill-rule="evenodd" d="M6.194 12.753a.75.75 0 0 0 1.06.053L16.5 4.44v2.81a.75.75 0 0 0 1.5 0v-4.5a.75.75 0 0 0-.75-.75h-4.5a.75.75 0 0 0 0 1.5h2.553l-9.056 8.194a.75.75 0 0 0-.053 1.06Z" clip-rule="evenodd" />
+                                            </svg>
+                                        </a>
+                                    </div>
                                     <p class="border w-fit rounded px-1.5 bg-green-100 border-green-300 font-semibold text-green-900/70" x-text="Str.capitalize(data.pemilik)"></p>
                                     <div class="text-gray-600 text-sm my-2">
                                         <div class="flex gap-2">
@@ -85,8 +95,39 @@
                                     </div>
                                 </div>
                                 <!--Navigation-->
-                                <div class="flex bg-gray-100 p-2 rounded-b">
-                                    <button class="button-primary" @click="actionEditAsosiasi(data)" x-text="__('edit')"></button>
+                                <div class="bg-gray-100 p-2 gap-1 flex rounded-b">
+                                    <div class="py-2 flex gap-1  overflow-scroll ">
+                                        <button class="button-primary" @click="actionEditAsosiasi(data)">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                                <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z" />
+                                                <path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z" />
+                                            </svg>
+                                            <span  x-text="__('edit')"></span>
+                                        </button>
+                                        <button class="button-primary" @click="actionEditAsosiasi(data)">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                                <path fill-rule="evenodd" d="M4.5 2A1.5 1.5 0 0 0 3 3.5v13A1.5 1.5 0 0 0 4.5 18h11a1.5 1.5 0 0 0 1.5-1.5V7.621a1.5 1.5 0 0 0-.44-1.06l-4.12-4.122A1.5 1.5 0 0 0 11.378 2H4.5ZM10 8a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5v1.5a.75.75 0 0 1-1.5 0v-1.5h-1.5a.75.75 0 0 1 0-1.5h1.5v-1.5A.75.75 0 0 1 10 8Z" clip-rule="evenodd" />
+                                              </svg>
+                                              
+                                              
+                                            <span  >Artikel</span>
+                                        </button>
+                                        <button class="button-primary" @click="actionEditAsosiasi(data)">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                                <path d="M10 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM1.49 15.326a.78.78 0 0 1-.358-.442 3 3 0 0 1 4.308-3.516 6.484 6.484 0 0 0-1.905 3.959c-.023.222-.014.442.025.654a4.97 4.97 0 0 1-2.07-.655ZM16.44 15.98a4.97 4.97 0 0 0 2.07-.654.78.78 0 0 0 .357-.442 3 3 0 0 0-4.308-3.517 6.484 6.484 0 0 1 1.907 3.96 2.32 2.32 0 0 1-.026.654ZM18 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM5.304 16.19a.844.844 0 0 1-.277-.71 5 5 0 0 1 9.947 0 .843.843 0 0 1-.277.71A6.975 6.975 0 0 1 10 18a6.974 6.974 0 0 1-4.696-1.81Z" />
+                                              </svg>
+                                                                                        
+                                            <span class="whitespace-nowrap">Kerjasama Kampus</span>
+                                        </button>
+                                        <button class="button-primary" @click="actionEditAsosiasi(data)">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                                <path d="M10.75 16.82A7.462 7.462 0 0 1 15 15.5c.71 0 1.396.098 2.046.282A.75.75 0 0 0 18 15.06v-11a.75.75 0 0 0-.546-.721A9.006 9.006 0 0 0 15 3a8.963 8.963 0 0 0-4.25 1.065V16.82ZM9.25 4.065A8.963 8.963 0 0 0 5 3c-.85 0-1.673.118-2.454.339A.75.75 0 0 0 2 4.06v11a.75.75 0 0 0 .954.721A7.506 7.506 0 0 1 5 15.5c1.579 0 3.042.487 4.25 1.32V4.065Z" />
+                                              </svg>
+                                              
+                                            <span>Jurnal</span>
+                                        </button>
+                                    </div>
+                                
                                 </div>
                             </div>
                         </template>

@@ -71,7 +71,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('asosiasi',[ManageAsosiasiController::class,'create'])->name('asosiasi');
 
-        // Route::get('seminars',[ManageSeminarController::class,'create'])->name('seminars');
+        Route::get('sempro',[ManageSeminarController::class,'create'])->name('sempro');
 
     });
 

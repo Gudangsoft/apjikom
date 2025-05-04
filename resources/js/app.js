@@ -60,6 +60,7 @@ i18next.use(LanguageDetector).init({
         "deactivated":"Deactivated",
         "list":"List",
         "crop":"Crop",
+        "schedule":"Schedule",
         "type":{
           "success":"Success",
           "alert":"Alert",
@@ -186,6 +187,7 @@ i18next.use(LanguageDetector).init({
         "deactivated":"Nonaktif",
         "list":"Daftar",
         "crop":"Ambil",
+        "schedule":"Jadwal",
         "type":{
           "success":"Sukses",
           "alert":"Terjadi kesalahan",

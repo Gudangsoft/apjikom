@@ -10,10 +10,8 @@ use Illuminate\Http\Request;
 
 class ManageSeminarController extends AdminRoot
 {
-    public function create(Request $request,User $user)
+    public function create()
     {
-        $menu = $this->menu();
-
-        return Action::to([AdminManageSeminar::class,'seminarPage'],[$request,$user,$menu]);
+        return view('admin.sempro')->with('menu',$this->menu());
     }
 }

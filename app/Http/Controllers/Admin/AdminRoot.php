@@ -19,7 +19,7 @@ class AdminRoot extends Controller
             })
         ->iconDropdownMenu(asset('assets/seminar.svg'),'Seminar & Prosiding',function($dropdown){
             $dropdown
-            ->simpleMenu('#','Sempro list')
+            ->simpleMenu(route('admin.sempro'),'Sempro')
             ->simpleMenu('#','Peserta')
             ->simpleMenu('#','Sertifikat')
             ->simpleMenu('#','Validasi tagihan');
