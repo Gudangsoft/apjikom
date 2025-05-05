@@ -259,11 +259,7 @@
                     {
                         easyMDE.togglePreview()
                     }                      
-                })
-
-                console.log(this.configuration);
-                
-                
+                })                
                 this.easyMDE =easyMDE
 
                 this.initVar()

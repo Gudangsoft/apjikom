@@ -79,14 +79,10 @@
                                 </div>
                             </div>
 
-                            <div class="col-span-1 lg:col-span-2">         
+                            <div class="col-span-1 lg:col-span-2" id="asosiasi">         
                                 <label>Asosiasi dan Penyelenggara *</label>
-                                <div class="mt-2">
-                                    <select class="input" x-model="semproForm.field.asosiasi" id="asosiasi">
-                                        <option></option>
-                                        <option>1</option>
-                                        <option>2</option>
-                                    </select>
+                                <div class="mt-2 input rounded p-2 ">
+                                    <x-themes.basic.comboboxes x-bind="comboData"/>
                                 </div>
                             </div>
                             
@@ -236,11 +232,7 @@
                 </div>
 
             </form>
-
-        </div>
-
-
-        
+        </div> 
     </section>
 </div>
 </x-themes.basic.dashboard>
@@ -251,16 +243,17 @@
         Alpine.data('sempro',()=>({
             routes:{
                 "admin.libraries.index":"/api/admin/libraries",
+                "admin.sempro-asosiasi":"/api/admin/sempro-asosiasi"
             },
             initVar(key)
             {
                 const actions = {
                     groupFormInit:()=>{
                         this.groupForm={
-                            page:4,
+                            page:1,
                             last_page:4,
                             groups:[
-                                ['judul','asosiasi','jenis','tgl_buka','tgl_selesai','lokasi','rekening','kontak','narahubung'],
+                                ['judul','jenis','tgl_buka','tgl_selesai','lokasi','rekening','kontak','narahubung'],
                                 ['pemakalah_dosen','pemakalah_mahasiswa','pemakalah_umum','peserta'],
                                 ['url_panduan','url_template','url_grup_wa','url_terbit_jurnal'],
                                 ['deskripsi']
@@ -275,8 +268,14 @@
                                 copy:this.routes['admin.asosiasi-image-copy']
                             }
                         }
+                    },
+                    emptyCombo:()=>{
+                        this.comboData={
+                            url:this.routes['admin.sempro-asosiasi'],
+                            selected:null,
+                            data:[]
+                        }
                     }
-
                 }
 
                 Actionable(actions,key)
@@ -297,7 +296,7 @@
                 })
             },
             configEditor:{},
-            views:'update',
+            views:'add',
             switchView(view)
             {
                 this.views = view
@@ -320,7 +319,6 @@
                     judul:savedSchema.defaultString,
                     tgl_buka:z.string(),
                     tgl_selesai:z.string(),
-                    asosiasi:z.string(),
                     pemakalah_dosen:savedSchema.validNumber,
                     pemakalah_mahasiswa:savedSchema.validNumber,
                     pemakalah_umum:savedSchema.validNumber,
@@ -344,6 +342,16 @@
                         this.semproForm.group(this.groupForm.groups[0])
                         .then(e=>{
 
+                            const comboSchema = z.object({
+                                combo:z.string()
+                            }).strict()
+
+                            const result = this.semproForm.customSchema(comboSchema,{combo:this.comboData.selected?.id})
+
+                           if(!result){
+                            return this.semproForm.customError('asosiasi','Asosiasi dan penyelenggara silahkan dipilih')
+                           }
+                            
                             let tanggal = _o.pick(e,['tgl_buka','tgl_selesai'])
 
                             if(Str.date(tanggal.tgl_buka) > Str.date(tanggal.tgl_selesai))
@@ -361,7 +369,6 @@
                         .then(e=>{
                             this.groupForm.page++
                         })
-
                     }
                 }
 
@@ -373,16 +380,13 @@
                         this.groupForm.page++
                         api.get('/api/sample')
                         .then()
-                        .catch(Res.errorValidation((error)=>this.semproForm.checkResponse(error.errors)))
-                        
+                        .catch(Res.errorValidation((error)=>this.semproForm.checkResponse(error.errors)))                     
                     })
                 }
-
             },
+            comboData:{},
             semproForm:null,
             semproEdit:{}
-
-            
         }))
     })
 </script>

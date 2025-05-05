@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\Image\TextEditorUpload;
 use App\Http\Controllers\Admin\Image\UpdateLogoAsosiasi;
 use App\Http\Controllers\Admin\LibrariesController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
+use App\Http\Controllers\Admin\Sempro\AsosiasiController;
 use App\Http\Controllers\Share\AccountController;
 use App\Http\Controllers\Super\Auth\ResetPasswordController as SuperResetPasswordController;
 use App\Http\Controllers\Super\ManageAdminUserController;
@@ -98,6 +99,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::post('reset-password',ResetPasswordController::class)->name('reset-password');
 
+        /** Asosiasi */
+
         Route::apiResource('asosiasi',ManageAsosiasiController::class)->only(['index','store','update']);
 
         Route::get('asosiasi-tipe',TipeAsosiasiController::class)->name('asosiasi-tipe');
@@ -116,6 +119,10 @@ Route::prefix('admin')->name('admin.')->group(function(){
                 ->whereUlid('resources');
 
         Route::post('asosiasi-status/{asosiasi}',UpdateStatus::class)->name('asosiasi-status');
+
+        /** Sempro */
+
+        Route::get('sempro-asosiasi',AsosiasiController::class)->name('sempro-asosiasi');
 
     });
 });

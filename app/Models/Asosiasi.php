@@ -58,6 +58,13 @@ class Asosiasi extends Model implements HasActivityRecordInterface
         return $this->hasOne(Image::class,'id','logo');
     }
 
+    /** Scope Query */
+
+    public function scopeSearch($query,$key)
+    {
+        return $query->where('nama','like','%'.$key.'%');
+    }
+
     /** Function */
 
     public function updateLogo($image):?string

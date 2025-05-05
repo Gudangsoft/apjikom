@@ -540,6 +540,12 @@ class FormsRequest{
       if(optionUsage.showError) return rej(result.error.flatten().fieldErrors)    
     })
   }
+  customSchema(schema,fieldTest)
+  {
+    const result = schema.safeParse(fieldTest)
+
+    return result.success
+  }
   group(field)
   {
     let fieldTest = null
