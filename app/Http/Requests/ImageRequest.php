@@ -22,7 +22,7 @@ class ImageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'image'=>['required','image','mimes:png,jpg,jpeg','max:5120']
+            'image'=>['required','image','mimes:png,jpg,jpeg','max:2048']
         ];
     }
 }

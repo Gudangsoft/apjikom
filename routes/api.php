@@ -1,13 +1,14 @@
 <?php
 
+use App\Facades\Utils;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Account\UpdateNameController;
 use App\Http\Controllers\Admin\Asosiasi\TipeAsosiasiController;
 use App\Http\Controllers\Admin\Asosiasi\UpdateStatus;
-use App\Http\Controllers\Admin\Image\CopyImageToAsosiasiController;
+use App\Http\Controllers\Admin\Image\TextEditorCopy;
+use App\Http\Controllers\Admin\Image\TextEditorUpload;
 use App\Http\Controllers\Admin\Image\UpdateLogoAsosiasi;
-use App\Http\Controllers\Admin\Image\UploadInAsosiasi;
 use App\Http\Controllers\Admin\LibrariesController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
 use App\Http\Controllers\Share\AccountController;
@@ -101,13 +102,18 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('asosiasi-tipe',TipeAsosiasiController::class)->name('asosiasi-tipe');
 
-        Route::post('asosiasi-image/{asosiasi}',UploadInAsosiasi::class)->name('asosiasi-image');
-
-        Route::get('asosiasi-image-copy/{asosiasi}/{image}',CopyImageToAsosiasiController::class)->name('asosiasi-image-copy');
+        Route::post('asosiasi-update-logo/{asosiasi}',UpdateLogoAsosiasi::class)->name('update-logo');
 
         Route::apiResource('libraries',LibrariesController::class)->only(['index']);
 
-        Route::post('asosiasi-update-logo/{asosiasi}',UpdateLogoAsosiasi::class)->name('update-logo');
+        Route::post('texteditor-upload/{destination}/{id}',TextEditorUpload::class)->name('texteditor-upload')
+                ->whereAlpha('destination')
+                ->whereUlid('id');
+
+        Route::get('texteditor-copy/{destination}/{id}/{resources}',TextEditorCopy::class)->name('texteditor-copy')
+                ->whereAlpha('destination')
+                ->whereUlid('id')
+                ->whereUlid('resources');
 
         Route::post('asosiasi-status/{asosiasi}',UpdateStatus::class)->name('asosiasi-status');
 
@@ -115,9 +121,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
 });
 
 Route::get('sample',function(){
-    return User::query()
-            ->latest()
-            ->paginate(10);
+    return response()->json(Utils::ErrorValidation('tgl_buka','asasassas'),422);
 });
 
 Route::get('unauthenticated',function(){

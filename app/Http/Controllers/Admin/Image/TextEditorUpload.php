@@ -10,18 +10,24 @@ use App\Models\Image;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class UploadInAsosiasi extends Controller
+class TextEditorUpload extends Controller
 {
-    /**
-     * Handle the incoming request.
-     * 
-     * 
-     */
-    public function __invoke(Asosiasi $asosiasi,ImageRequest $request)
-    {      
+    public function __invoke(string $destination,string $id,ImageRequest $request)
+    {
+        $allowed = ['asosiasi','sempro'];
+
+        /** Cari modelnya */
+
+        $foundModel=null;
+
+        if(in_array($destination,$allowed))
+        {
+            $foundModel = $this->$destination($id);
+        }
+
         $file = $request->file('image');
 
-        $savedImage = Utils::fixImageWidthRequest($file,$asosiasi->imagePath());
+        $savedImage = Utils::fixImageWidthRequest($file,$foundModel->imagePath());
 
         /** Simpan di galery user */
 
@@ -30,12 +36,17 @@ class UploadInAsosiasi extends Controller
 
         if($savedImage && $user->saveInGalery($savedImage))
         {
-            $asosiasi->savedImage($savedImage,'deskripsi');
+            $foundModel->savedImage($savedImage,'deskripsi');
 
             return response()->json(['message'=>Image::disk()->url($savedImage)],202); 
         }
         
         return response()->noContent(200);
 
+    }
+
+    protected function asosiasi($id)
+    {
+       return  Asosiasi::findOrFail($id);
     }
 }

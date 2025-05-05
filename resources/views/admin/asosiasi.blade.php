@@ -356,7 +356,7 @@
 
                         <div class="sm:col-span-5 pt-0 px-2" x-cloak x-show="views=='update'">
                             <label for="deskripsi" x-text="__('form.field.deskripsi')+' '+__('asosiasi')"></label>
-                            <x-themes.basic.text-editor/>
+                            <x-themes.basic.text-editor x-bind="editorConfig"/>
                         </div>
                         
                         
@@ -389,9 +389,9 @@ document.addEventListener('alpine:init',()=>{
                 "admin.asosiasi-tipe":"/api/admin/asosiasi-tipe",
                 "admin.asosiasi.store":"/api/admin/asosiasi",
                 "admin.asosiasi.index":"/api/admin/asosiasi",
-                "admin.asosiasi-image":"/api/admin/asosiasi-image",
                 "admin.libraries.index":"/api/admin/libraries",
-                "admin.asosiasi-image-copy":"/api/admin/asosiasi-image-copy",
+                "admin.texteditor-upload":"/api/admin/texteditor-upload",
+                "admin.texteditor-copy":"/api/admin/texteditor-copy",
                 "admin.asosiasi.update":"/api/admin/asosiasi",
                 "admin.asosiasi-update-logo":"/api/admin/asosiasi-update-logo",
                 "admin.asosiasi-status":"/api/admin/asosiasi-status"
@@ -418,6 +418,15 @@ document.addEventListener('alpine:init',()=>{
                         this.progress.upload={
                             percent:0,
                             abortSignal:new AbortController()
+                        }
+                    },
+                    editorInit:()=>{
+                        this.editorConfig={
+                            routes:{
+                                galery:this.routes['admin.libraries.index'],
+                                upload:null,
+                                copy:this.routes['admin.texteditor-copy']
+                            }
                         }
                     }
 
@@ -453,6 +462,9 @@ document.addEventListener('alpine:init',()=>{
                 height:250,
                 file:null,
                 extension:'png'
+            },
+            editorConfig:{
+
             },
             changeLogo()
             {
@@ -555,6 +567,8 @@ document.addEventListener('alpine:init',()=>{
             {
                 this.switchView('update')       
                 this.editAsosiasi = data   
+                this.editorConfig.routes.upload=this.routes['admin.texteditor-upload']+`/asosiasi/${this.editAsosiasi.id}`
+                this.editorConfig.routes.copy=this.routes['admin.texteditor-copy']+`/asosiasi/${this.editAsosiasi.id}`
                 this.syncToForm(data)    
             },
             actionProfileAsosiasi(data)

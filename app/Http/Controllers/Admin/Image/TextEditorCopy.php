@@ -9,10 +9,25 @@ use App\Models\Image;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class CopyImageToAsosiasiController extends Controller
+class TextEditorCopy extends Controller
 {
-    public function __invoke(Asosiasi $asosiasi,Image $image)
+    public function __invoke(string $destination,string $id,string $resources)
     {
+        $allowed = ['asosiasi','sempro'];
+
+        /** Cari modelnya */
+
+        $foundModel=null;
+
+        if(in_array($destination,$allowed))
+        {
+            $foundModel = $this->$destination($id);
+        }
+
+        /** Cari Gambar */
+
+        $image = Image::findOrFail($resources);
+
         /** @var App\Models\User $user */
         $user = Auth::user();
 
@@ -23,16 +38,21 @@ class CopyImageToAsosiasiController extends Controller
             ],401);
         }
 
-        $savedImage = Utils::fixImageWidth($image->path,$asosiasi->imagePath());
+        $savedImage = Utils::fixImageWidth($image->path,$foundModel->imagePath());
 
         if(!$savedImage)
         {
             return response()->noContent(200);
         }
 
-        $asosiasi->savedImage($savedImage,'deskripsi');
+        $foundModel->savedImage($savedImage,'deskripsi');
 
         return response()->json(['message'=>$image->disk()->url($savedImage)],202);
 
+    }
+
+    protected function asosiasi($id)
+    {
+       return  Asosiasi::findOrFail($id);
     }
 }

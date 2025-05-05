@@ -11,7 +11,7 @@
 <!-- Text edit sync with store textEditor -->
 
 <div>
-    <div x-data="textEditor" id="textEditorComponent">
+    <div x-data="textEditor(editorConfig)" id="textEditorComponent">
         <!--Dialogs-->
         <div>            
             <!--Galery & Upload-->
@@ -233,10 +233,9 @@
         }      
     })  
     
-    
     document.addEventListener('alpine:init',()=>{
         Alpine.store('textEditor').easyMDE = easyMDE
-        Alpine.data('textEditor',()=>({
+        Alpine.data('textEditor',(config)=>({
             initVar(key)
             {
                 const actions = {
@@ -250,6 +249,7 @@
 
                 Actionable(actions,key)
             },
+            configuration:config,
             init()
             {                
                 this.$watch('$store.textEditor.value',n=>{
@@ -260,6 +260,9 @@
                         easyMDE.togglePreview()
                     }                      
                 })
+
+                console.log(this.configuration);
+                
                 
                 this.easyMDE =easyMDE
 
@@ -291,8 +294,7 @@
                 if(!this.easyMDE.isPreviewActive())
                 {
                     this.easyMDE.togglePreview()
-                }
-                
+                }               
             },
             mdOpenDialog()
             {
@@ -306,7 +308,7 @@
             },
             pickImage(id)
             {
-                api.get(this.routes['admin.asosiasi-image-copy']+`/${this.editAsosiasi.id}/${id}`)
+                api.get(this.configuration.routes.copy+`/${id}`)
                     .then(Res.statusCode(202,e=>{
                         const cm = this.editor.codemirror
                         const placeholder = `![Image](${e.data.message})`
@@ -315,8 +317,7 @@
                         
                         this.cancelLibrary()
                         
-                    }))
-                
+                    }))             
             },
             openGalery()
             {
@@ -328,9 +329,9 @@
                 this.fetchUserGalery()
             },
             fetchUserGalery()
-            {
+            {     
                 this.load.toggle('galeryFetch')
-                api.get(`${this.routes['admin.libraries.index']}?page=${this.galery.page}`)
+                api.get(`${this.configuration.routes.galery}?page=${this.galery.page}`)
                 .then(Res.statusCode(200,e=>{
                     
                     this.galery.lastPage =e.data.last_page
@@ -377,7 +378,7 @@
 
                 form.append('image',file)
 
-                const route = this.routes['admin.asosiasi-image']+`/${this.editAsosiasi.id}`;
+                const route = this.configuration.routes.upload;
 
                 this.load.toggle('uploadImage')
 

@@ -15,7 +15,7 @@ window._o = _o
 
 const app ={
       maxWordMarkdown:10000,
-      maxImageFile:5,
+      maxImageFile:2,
       organisationImage:"/assets/organisation.png"
 }
 
@@ -421,10 +421,25 @@ window.savedSchema  = {
   })
   .refine(file => file.size <= app.maxImageFile * 1024 * 1024, {
       message: __('zod.max_image_size',{size:app.maxImageFile}),
+  }),
+  validNumber: z
+  .string()
+  .optional()
+  .refine(val => val === undefined || val.trim() === '' || !isNaN(Number(val)), {
+    message: 'Hanya karakter angka',
   })
-  }
+}
 
 /** String function */
+
+
+function stringDate(str)
+{
+  const [day,month,year]=str.split('-').map(Number);
+
+  return new Date(year,month-1,day)
+}
+
 
 window.Str = {
     capitalize:(e)=>{
@@ -447,6 +462,9 @@ window.Str = {
       }
     
       return result.trim(); 
+    },
+    date:(str)=>{
+      return stringDate(str)
     }
 }
 
@@ -492,16 +510,18 @@ class FormsRequest{
   {
     this.schema = schema
   }
-  check(err){
+  check(err=[]){
 
     this.formRef!==null && (this._reset_input_error(),this._inputs().map(el=>!_o.keys(err).includes(el.id)||el.setAttribute('data-error',true)))
 
-    this.errorForm = _o.mapKeys(err,(v,k,o)=>o[0]=__(`form.field.${k}`))
+    this.errorForm = _o.mapKeys(err,(v,k,o)=>{            
+      return o[0]=__(`form.field.${k}`,{defaultValue:Str.capitalize(k)})
+    })
         
   }
   checkResponse(err)
   {    
-    this.errorForm = _o.mapKeys(err,(v,k)=>__(`form.field.${k}`))
+    this.errorForm = _o.mapKeys(err,(v,k)=>__(`form.field.${k}`,{defaultValue:Str.capitalize(k)}))
   }
   execute(options)
   {
@@ -519,6 +539,34 @@ class FormsRequest{
 
       if(optionUsage.showError) return rej(result.error.flatten().fieldErrors)    
     })
+  }
+  group(field)
+  {
+    let fieldTest = null
+    
+    let filterField = _o.pick(this.field,field)
+
+    fieldTest = _o.pickBy(filterField,e=>e !== '' && e !== 'null' && e != null);
+
+    const filterSchema = _o.pick(this.schema.shape,field)    
+
+    const result = z.object(filterSchema).safeParse(fieldTest)
+    
+    return new Promise((res,rej)=>{
+      
+      if(!result.success)
+      {
+        this.check(result.error.flatten().fieldErrors)
+        return 
+      }
+      
+      this.check()
+
+      this.errorForm = null
+
+      return res(result.data)
+    })
+
   }
   _inputs(){
     if(this.formRef!=null)
@@ -549,6 +597,12 @@ class FormsRequest{
     let form = new FormData;
     _o.keys(value).forEach(k=>form.append(k,value[k]))
     return form
+  }
+  customError(key,value)
+  {
+      this.check({
+        [key]:[[value]]
+    })   
   }
   cleanField()
   {
