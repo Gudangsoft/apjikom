@@ -6,6 +6,7 @@ use App\Facades\Utils;
 use App\Models\Image;
 use Dflydev\DotAccessData\Util;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -119,6 +120,11 @@ class Utility{
                 $key=>[$message]
             ]
             ];
+    }
+
+    public function convertDate($date)
+    {
+        return Carbon::createFromFormat('d-m-Y', $date)->format('Y-m-d');
     }
 
 }

@@ -32,6 +32,21 @@ class ManageSemproTest extends TestCase
         
     }
 
+    public function test_filter_list_sempro()
+    {
+        $sempro = Sempro::factory(20)->create();
+
+        $data = [
+            'startDate'=>'05-06-2025',
+            'endDate'=>'10-06-2025'
+        ];
+
+        $this->getJson(route('admin.sempro.index'))->dump();
+        $this->getJson(route('admin.sempro.index',$data))->dump();
+
+
+    }
+
     public function test_admin_bisa_buat_sempro()
     {
         $asosiasi = Asosiasi::factory()->withTipe()->create();

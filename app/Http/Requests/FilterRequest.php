@@ -11,7 +11,7 @@ class FilterRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,15 @@ class FilterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'search' => 'nullable|string|max:100', // Max length 100
+            'page' => 'nullable|integer|min:1', // Ensure page is a number
+            'startDate'=>['nullable','date_format:d-m-Y','required_with:endDate'],
+            'endDate'=>['nullable','date_format:d-m-Y','required_with:startDate','after_or_equal:startDate']
         ];
+    }
+
+    public function validationData()
+    {
+        return $this->query->all();
     }
 }

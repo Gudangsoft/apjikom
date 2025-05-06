@@ -40,6 +40,12 @@ class Sempro extends Model implements HasActivityRecordInterface
         return $query->where('judul','like','%'.$key.'%');
     }
 
+    public function scopeFilterDate($query,$startDate,$endDate)
+    {
+        return $query->whereBetween('tgl_buka',[$startDate,$endDate])
+                ->whereBetween('tgl_selesai',[$startDate,$endDate]);
+    }
+
     /** Accessor & Mutators */
 
     public function getAsosiasiDataAttribute()

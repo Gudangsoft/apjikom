@@ -17,7 +17,7 @@
 
     <!--Main Navigation-->
     <nav class="flex gap-3">
-        <a href="#" class="button-primary" x-cloak x-show="views=='show'" @click.prevent="switchView('update')" >
+        <a href="#" class="button-primary" x-cloak x-show="views=='show'" @click.prevent="switchView('add')" >
             
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5 text-gray-500">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -59,9 +59,9 @@
                 </div>
 
                 <!--Navigation-->
-                <div  class="flex flex-col gap-2">
+                <div  class="flex flex-col gap-2 border-b border-gray-300 my-2">
                     <!--Search-->
-                    <div class="flex gap-3">
+                    <div class="flex gap-3 bg-gray-100 p-2 rounded-lg border-gray-300 border">
                         <input type="text" x-model="userQuery.search" class="input max-w-64">
                         <button x-show="userQuery.search" @click="clear" class="button-optional" x-text="__('form.clear')"></button>
                         <button @click.prevent="search" class="button-primary gap-x-2">
@@ -73,32 +73,64 @@
                     </div>
                     <!--Filter-date-->
                     <div class="flex flex-col gap-2">
-                        <div class="flex gap-2">
-                            <input id="startDate" x-model="filterQuery.date.startDate" type="text" class="input" placeholder="dd-mm-yyyy">
-                            <input id="endDate" x-model="filterQuery.date.endDate" type="text" class="input">
-                        </div>
-  
-                        <div x-cloak x-show="filterQuery.data" :class="filterQuery?.data||'my-2'">
-                            <template x-for="query in filterQuery.data">
-                                <button @click="clearQuery(query)" class="border border-gray-300 text-gray-600 px-4 relative hover:cursor-pointer rounded-full">
-                                    <span class="absolute -right-2 -top-2 text-gray-700">
+                        
+                        <div class="flex items-end flex-col sm:flex-row gap-1">
+                            <div class="flex gap-2">
+                                <div class="flex gap-x-1 flex-col sm:flex-row items-center">
+                                    <label class="text-gray-600 text-sm flex gap-1 py-1">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                            <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clip-rule="evenodd" />
+                                            <path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z" clip-rule="evenodd" />
                                         </svg>
-                                        
-                                    </span>
-                                    <span x-text="query"></span>
-                                </button>
-                            </template>
-                        </div>
-                        <button @click="filterData" class="button-primary-indigo flex items-center justify-center w-full! border">
-                            <div class="flex items-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                    <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 0 1 .628.74v2.288a2.25 2.25 0 0 1-.659 1.59l-4.682 4.683a2.25 2.25 0 0 0-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 0 1 8 18.25v-5.757a2.25 2.25 0 0 0-.659-1.591L2.659 6.22A2.25 2.25 0 0 1 2 4.629V2.34a.75.75 0 0 1 .628-.74Z" clip-rule="evenodd" />
-                                </svg>
-                                <span >Filter</span>
+                                        <span class="lg:hidden">
+                                            Buka
+                                        </span>
+                                    </label>
+                                    <div>
+                                        <input id="startDate" x-model="filterQuery.date.startDate" type="text" class="input">
+                                    </div>
+                                </div>
+                                <div class="flex gap-x-1 flex-col sm:flex-row  items-center">
+                                    <label class="text-gray-600 text-sm flex gap-1 py-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                            <path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z" clip-rule="evenodd" />
+                                        </svg>   
+                                        <span class="lg:hidden">
+                                            Selesai
+                                        </span>                                   
+                                    </label>
+                                    <div>
+                                        <input id="endDate" x-model="filterQuery.date.endDate" type="text" class="input">
+                                    </div>
+                                </div>
                             </div>
-                        </button>
+                            <div class="w-full sm:w-fit"> 
+                                <button @click="filterData" class="button-primary-indigo flex items-center justify-center w-full lg:w-fit border">
+                                    <div class="flex items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                            <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 0 1 .628.74v2.288a2.25 2.25 0 0 1-.659 1.59l-4.682 4.683a2.25 2.25 0 0 0-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 0 1 8 18.25v-5.757a2.25 2.25 0 0 0-.659-1.591L2.659 6.22A2.25 2.25 0 0 1 2 4.629V2.34a.75.75 0 0 1 .628-.74Z" clip-rule="evenodd" />
+                                        </svg>
+                                        <span >Filter</span>
+                                    </div>
+                                </button>
+                            </div>
+                            
+                        </div>
+
+                        <div x-cloak x-show="filterQuery.data" :class="filterQuery?.data||'my-6'">
+                            <div class="my-4">
+                                <template x-for="query in filterQuery.data">
+                                    <button @click="clearQuery(query)" class="border border-gray-300 text-gray-600 px-4 relative hover:cursor-pointer rounded-full">
+                                        <span class="absolute -right-2 -top-2 text-gray-700">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                                <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clip-rule="evenodd" />
+                                            </svg>
+                                            
+                                        </span>
+                                        <span x-text="query"></span>
+                                    </button>
+                                </template>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -353,7 +385,8 @@
                 "admin.texteditor-upload":"/api/admin/texteditor-upload",
                 "admin.texteditor-copy":"/api/admin/texteditor-copy",
                 "admin.sempro-asosiasi":"/api/admin/sempro-asosiasi",
-                "admin.sempro.index":"/api/admin/sempro"
+                "admin.sempro.index":"/api/admin/sempro",
+                "admin.sempro.store":"/api/admin/sempro"
             },
             initVar(key)
             {
@@ -542,6 +575,8 @@
                     this.semproForm.execute()
                     .then(e=>{
 
+                        console.log(this.views);
+                        
                         if(this.views=='add')
                         {
                             api.post(this.routes['admin.sempro.store'],e)
@@ -580,8 +615,8 @@
 
                 if(startDate && endDate && this.filterQuery.data.includes('date'))
                 {
-                    params.append('starDate',df(startDate).format('YYYY-MM-DD'))
-                    params.append('endDate',df(startDate).format('YYYY-MM-DD'))
+                    params.append('startDate',startDate)
+                    params.append('endDate',endDate)
                 }
 
 
