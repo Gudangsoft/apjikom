@@ -13,9 +13,9 @@ use App\Http\Controllers\Account\Auth\RegisterController;
 use App\Http\Controllers\Account\Auth\ResetPasswordController;
 use App\Http\Controllers\Account\ManageProfileController as AccountManageProfileController;
 use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileController;
-use App\Http\Controllers\Admin\ManageSeminarController;
 use App\Http\Controllers\Account\ManageSeminarController as AccountManageSeminarController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
+use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\Auth\LoginController as SuperLoginController;
@@ -71,7 +71,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('asosiasi',[ManageAsosiasiController::class,'create'])->name('asosiasi');
 
-        Route::get('sempro',[ManageSeminarController::class,'create'])->name('sempro');
+        Route::get('sempro',[ManageSemproController::class,'create'])->name('sempro');
 
     });
 

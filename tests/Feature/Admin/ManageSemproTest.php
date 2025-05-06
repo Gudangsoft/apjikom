@@ -3,6 +3,7 @@
 namespace Tests\Feature\Admin;
 
 use App\Models\Asosiasi;
+use App\Models\Sempro;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -21,6 +22,30 @@ class ManageSemproTest extends TestCase
         $admin = User::factory()->roleAdmin()->create();
 
         $this->actingAs($admin);
+    }
+
+    public function test_admin_bisa_lihat_list_sempro()
+    {
+        $sempro = Sempro::factory(20)->create();
+
+        $this->getJson(route('admin.sempro.index'))->assertOk();
+        
+    }
+
+    public function test_admin_bisa_buat_sempro()
+    {
+        $asosiasi = Asosiasi::factory()->withTipe()->create();
+
+        $data = [
+            'judul'=>'judul',
+            'asosiasi'=>$asosiasi->id,
+            'jenis'=>1,
+            'tgl_buka'=>'01-01-2025',
+            'tgl_selesai'=>'01-02-2025',
+            'pemakalah_umum'=>10000
+        ];
+
+        $this->postJson(route('admin.sempro.store',$data))->dump();
     }
 
     public function test_admin_list_asosiasi()

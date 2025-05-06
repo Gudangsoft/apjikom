@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static string|false saveImageToAsset(\Illuminate\Http\UploadedFile|string $content,string $path,string|null $filename=null)
  *  path to storage disk asset like user/{user id} or asosiasi/{asosiasi id}
  * @method static array defaultFormLength()
+ * @method static array defaultMarkdown()
  * @method static string imageThumbnail(string $filename)
  * filename is fullpath of file
  * @method static string|false imageResizeWidth(string $filename,int $size=1200)

@@ -31,7 +31,7 @@ class AsosiasiRequest extends FormRequest
             'kontak'=>['required',...Utils::defaultFormLength()],
             'narahubung'=>['sometimes',...Utils::defaultFormLength()],
             'website'=>['sometimes',...Utils::defaultFormLength()],
-            'deskripsi'=>['sometimes','min:10','max:10000'],
+            'deskripsi'=>['sometimes',...Utils::defaultMarkdown()],
         ];
     }
 

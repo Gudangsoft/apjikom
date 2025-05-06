@@ -21,6 +21,11 @@ class Utility{
         return ['min:3','max:255'];
     }
 
+    public function defaultMarkdown():array
+    {
+        return ['min:10','max:10000'];
+    }
+
     /**
      * 
      * @param UploadedFile|string $content

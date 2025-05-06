@@ -33,7 +33,7 @@ class TextEditorImageTest extends TestCase
 
         $this->post(route('admin.texteditor-upload',['asosiasi',Str::ulid()]),$data)->assertNotFound();
 
-        $this->post(route('admin.texteditor-upload',['asosiasi',$asosiasi->id]),$data)->assertOk();
+        $this->post(route('admin.texteditor-upload',['asosiasi',$asosiasi->id]),$data)->assertStatus(202);
     }
 
     public function test_admin_copy_image_dari_text_editor_acak()

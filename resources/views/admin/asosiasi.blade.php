@@ -19,19 +19,18 @@
     <section :class="[!load.initial && 'content-dashboard',(views == 'add' || views == 'update') && 'p-0! sm:p-6!',(views=='profile' || views=='show')&&'p-0!']" >
 
         <!--Loading-asosiasi.index-->
-
         <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
 
         <!--List-asosiasi-->
         <div x-cloak x-show="views=='show'">
             <div>
                 <!--Empty-list-->
-                <div x-cloak x-show="!dataAsosiasi.data?.length && !load['asosiasi.index']">
+                <div x-cloak x-show="!load['asosiasi.index'] && !dataAsosiasi?.data?.length && !load.initial">
                     <x-themes.basic.empty-state/>
                 </div>
                 
                 <!--Lists-asosiasi-->
-                <div x-cloak x-show="dataAsosiasi?.data?.length" class="grid grid-cols-2 gap-2 m-4">
+                <div x-cloak x-show="dataAsosiasi?.data?.length && (!load['asosiasi.index'] && !load.initial )" class="grid grid-cols-2 gap-2 m-4">
 
                     <!--Title-->
                     <div class="col-span-2 flex justify-between items-end">
@@ -424,7 +423,7 @@ document.addEventListener('alpine:init',()=>{
                         this.editorConfig={
                             routes:{
                                 galery:this.routes['admin.libraries.index'],
-                                upload:null,
+                                upload:this.routes['admin.texteditor-copy'],
                                 copy:this.routes['admin.texteditor-copy']
                             }
                         }
@@ -435,7 +434,7 @@ document.addEventListener('alpine:init',()=>{
                     Actionable(actions,key)
             },
             init()
-            {                               
+            {                        
                 this.initVar();
                 this.fetchTipeAsosiasi();
                 this.fetchAsosiasi(true);
@@ -463,9 +462,7 @@ document.addEventListener('alpine:init',()=>{
                 file:null,
                 extension:'png'
             },
-            editorConfig:{
-
-            },
+            editorConfig:{},
             changeLogo()
             {
                 this.croppieConfig.dialogs.content='croppieDialog'

@@ -86,11 +86,11 @@ class ManageAsosiasiTest extends TestCase
 
         $asosiasi = Asosiasi::factory()->withTipe()->create();
 
-        $deletedImage = $this->postJson(route('admin.asosiasi-image',[$asosiasi]),[
+        $deletedImage = $this->postJson(route('admin.texteditor-upload',['asosiasi',$asosiasi]),[
             'image'=>UploadedFile::fake()->image('photo.jpg',2000,1000)
         ]);
 
-        $image = $this->postJson(route('admin.asosiasi-image',[$asosiasi]),[
+        $image = $this->postJson(route('admin.texteditor-upload',['asosiasi',$asosiasi]),[
             'image'=>UploadedFile::fake()->image('photo.jpg',100,100)
         ]);
 
@@ -156,7 +156,7 @@ class ManageAsosiasiTest extends TestCase
         $asosiasi = Asosiasi::factory()->withTipe()->create();
 
         /** Ganti resolusi jadi besar/kecil */
-        $response = $this->postJson(route('admin.asosiasi-image',[$asosiasi]),[
+        $response = $this->postJson(route('admin.texteditor-upload',['asosiasi',$asosiasi]),[
             'image'=>UploadedFile::fake()->image('photo.jpg',2000,1000)
         ])->assertStatus(202)
         ->assertSee('message');
@@ -195,9 +195,9 @@ class ManageAsosiasiTest extends TestCase
 
         $asosiasi = Asosiasi::factory()->withTipe()->create();
 
-        $this->getJson(route('admin.asosiasi-image-copy',[$asosiasi,$imageLain]))->assertStatus(401);
+        $this->getJson(route('admin.texteditor-copy',['asosiasi',$asosiasi,$imageLain]))->assertStatus(401);
 
-        $this->getJson(route('admin.asosiasi-image-copy',[$asosiasi,$image]))->assertStatus(202);
+        $this->getJson(route('admin.texteditor-copy',['asosiasi',$asosiasi,$image]))->assertStatus(202);
 
         $disk->assertExists($asosiasi->imagePath()."/$fileName");
         

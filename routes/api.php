@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\Image\TextEditorUpload;
 use App\Http\Controllers\Admin\Image\UpdateLogoAsosiasi;
 use App\Http\Controllers\Admin\LibrariesController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
+use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\Sempro\AsosiasiController;
 use App\Http\Controllers\Share\AccountController;
 use App\Http\Controllers\Super\Auth\ResetPasswordController as SuperResetPasswordController;
@@ -123,6 +124,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
         /** Sempro */
 
         Route::get('sempro-asosiasi',AsosiasiController::class)->name('sempro-asosiasi');
+
+        Route::apiResource('sempro',ManageSemproController::class)->only(['index','store','update']);
 
     });
 });

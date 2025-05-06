@@ -5,6 +5,11 @@
 
 @push('scripts')
 <script src="{{asset('assets/js/flatpickr.min.js')}}"></script>
+<script src="{{asset('assets/js/dayjs/dayjs.min.js')}}"></script>
+<script src="{{asset('assets/js/dayjs/duration.min.js')}}"></script>
+<script src="{{asset('assets/js/dayjs/utc.min.js')}}"></script>
+<script src="{{asset('assets/js/dayjs/timezone.min.js')}}"></script>
+<script src="{{asset('assets/js/dayjs/relativeTime.min.js')}}"></script>
 @endpush
 @endonce
 <x-themes.basic.dashboard :menu="$menu">
@@ -23,13 +28,107 @@
     </nav>
 
     <!--Content-dashboard-->
-    <section class="content-dashboard p-0! sm:p-6!">
+    <section :class="[!load.initial && 'content-dashboard p-0! sm:p-6! relative']">
+
+        <!--Loading-asosiasi.index-->
+        <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
+
+        <!--List Sempro-->
+        <div x-cloak x-show="views=='show'" class="p-4">
+
+            <!--lists-->
+            <div x-cloak x-show="(!load['sempro.index'] && !load.initial )" class="flex flex-col gap-2">
+
+                <!--Title-->
+                <div class="col-span-2 flex justify-between items-end">
+                    <div class="flex items-center gap-2">
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                <path fill-rule="evenodd" d="M6 4.75A.75.75 0 0 1 6.75 4h10.5a.75.75 0 0 1 0 1.5H6.75A.75.75 0 0 1 6 4.75ZM6 10a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H6.75A.75.75 0 0 1 6 10Zm0 5.25a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H6.75a.75.75 0 0 1-.75-.75ZM1.99 4.75a1 1 0 0 1 1-1H3a1 1 0 0 1 1 1v.01a1 1 0 0 1-1 1h-.01a1 1 0 0 1-1-1v-.01ZM1.99 15.25a1 1 0 0 1 1-1H3a1 1 0 0 1 1 1v.01a1 1 0 0 1-1 1h-.01a1 1 0 0 1-1-1v-.01ZM1.99 10a1 1 0 0 1 1-1H3a1 1 0 0 1 1 1v.01a1 1 0 0 1-1 1h-.01a1 1 0 0 1-1-1V10Z" clip-rule="evenodd" />
+                            </svg>                        
+                        </div>
+                        <h2 class="text-xl font-semibold my-2 text-gray-600"  x-text="___(['list','Seminar & Prosiding'])"></h2>
+                    </div>
+                    <div>
+                        <button @click="fetchSempro" class="text-gray-600 p-2 hover:cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                                <path fill-rule="evenodd" d="M4.755 10.059a7.5 7.5 0 0 1 12.548-3.364l1.903 1.903h-3.183a.75.75 0 1 0 0 1.5h4.992a.75.75 0 0 0 .75-.75V4.356a.75.75 0 0 0-1.5 0v3.18l-1.9-1.9A9 9 0 0 0 3.306 9.67a.75.75 0 1 0 1.45.388Zm15.408 3.352a.75.75 0 0 0-.919.53 7.5 7.5 0 0 1-12.548 3.364l-1.902-1.903h3.183a.75.75 0 0 0 0-1.5H2.984a.75.75 0 0 0-.75.75v4.992a.75.75 0 0 0 1.5 0v-3.18l1.9 1.9a9 9 0 0 0 15.059-4.035.75.75 0 0 0-.53-.918Z" clip-rule="evenodd" />
+                            </svg>                                  
+                        </button>
+                    </div>
+                </div>
+
+                <!--Navigation-->
+                <div  class="flex flex-col gap-2">
+                    <!--Search-->
+                    <div class="flex gap-3">
+                        <input type="text" x-model="userQuery.search" class="input max-w-64">
+                        <button x-show="userQuery.search" @click="clear" class="button-optional" x-text="__('form.clear')"></button>
+                        <button @click.prevent="search" class="button-primary gap-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 text-gray-600">
+                                <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
+                              </svg>
+                            <p  x-text="__('form.search')"></p>
+                        </button>
+                    </div>
+                    <!--Filter-date-->
+                    <div class="flex flex-col gap-2">
+                        <div class="flex gap-2">
+                            <input id="startDate" x-model="filterQuery.date.startDate" type="text" class="input" placeholder="dd-mm-yyyy">
+                            <input id="endDate" x-model="filterQuery.date.endDate" type="text" class="input">
+                        </div>
+  
+                        <div x-cloak x-show="filterQuery.data" :class="filterQuery?.data||'my-2'">
+                            <template x-for="query in filterQuery.data">
+                                <button @click="clearQuery(query)" class="border border-gray-300 text-gray-600 px-4 relative hover:cursor-pointer rounded-full">
+                                    <span class="absolute -right-2 -top-2 text-gray-700">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clip-rule="evenodd" />
+                                        </svg>
+                                        
+                                    </span>
+                                    <span x-text="query"></span>
+                                </button>
+                            </template>
+                        </div>
+                        <button @click="filterData" class="button-primary-indigo flex items-center justify-center w-full! border">
+                            <div class="flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                    <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 0 1 .628.74v2.288a2.25 2.25 0 0 1-.659 1.59l-4.682 4.683a2.25 2.25 0 0 0-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 0 1 8 18.25v-5.757a2.25 2.25 0 0 0-.659-1.591L2.659 6.22A2.25 2.25 0 0 1 2 4.629V2.34a.75.75 0 0 1 .628-.74Z" clip-rule="evenodd" />
+                                </svg>
+                                <span >Filter</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!--Empty list-->
+                <div x-cloak x-show="!load['sempro.index'] && !load.initial && !semproData?.data?.data?.length">
+                    <x-themes.basic.empty-state/>
+                </div>
+
+                <!--Content-->
+                <div x-cloak x-show="(!load['sempro.index'] && !load.initial ) && semproData?.data?.data?.length" class="rounded-lg col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <template x-for="data in semproData?.data?.data">
+                        <div class="col-span-1 border border-gray-300 rounded flex flex-col gap-4">
+                            <p x-text="data.judul"></p>
+                            <p x-text="data.asosiasi_label"></p>
+                            <p x-text="data.jenis_label"></p>
+                            <p x-text="data.tgl_buka"></p>
+                            <p x-text="data.tgl_selesai"></p>
+                        </div>
+                    </template>
+                </div>
+
+            </div>
+
+        </div>
 
         <!--Create||Update-->
         <div x-cloak x-show="views=='add'||views=='update'">
             
             <!--Back-->
-            <button @click="" class="p-4 sm:p-0 sm:mb-6">
+            <button @click="showPage" class="p-4 sm:p-0 sm:mb-6">
                 <x-themes.basic.back-button/>
             </button>
 
@@ -79,10 +178,10 @@
                                 </div>
                             </div>
 
-                            <div class="col-span-1 lg:col-span-2" id="asosiasi">         
+                            <div class="col-span-1 lg:col-span-2" >         
                                 <label>Asosiasi dan Penyelenggara *</label>
-                                <div class="mt-2 input rounded p-2 ">
-                                    <x-themes.basic.comboboxes x-bind="comboData"/>
+                                <div class="mt-2 input rounded p-2 " id="asosiasi">
+                                    <x-themes.basic.comboboxes  x-bind="comboData"/>
                                 </div>
                             </div>
                             
@@ -91,8 +190,8 @@
                                 <div class="mt-2">
                                     <select class="input" x-model="semproForm.field.jenis" id="jenis">
                                         <option>Seminar & Prosiding</option>
-                                        <option>Prosiding</option>
-                                        <option>Seminar</option>
+                                        <option value="1">Prosiding</option>
+                                        <option value="2">Seminar</option>
                                     </select>
                                 </div>
                             </div>
@@ -237,13 +336,24 @@
 </div>
 </x-themes.basic.dashboard>
 <script>
+
+    flatpickr("#startDate",{dateFormat:"d-m-Y",minDate:'today'})
+    flatpickr("#endDate",{dateFormat:"d-m-Y",minDate:'today'})
     flatpickr("#tgl_buka",{dateFormat:"d-m-Y",minDate:'today',defaultDate:'today'})
     flatpickr("#tgl_selesai",{dateFormat:"d-m-Y",minDate:'today',defaultDate:'today'})
+    dayjs.extend(window.dayjs_plugin_utc)
+    dayjs.extend(window.dayjs_plugin_timezone)
+    dayjs.tz.setDefault('Asia/Jakarta')
+    const df = ()=>dayjs().tz()
+    window.df = df
     document.addEventListener('alpine:init',()=>{
         Alpine.data('sempro',()=>({
             routes:{
                 "admin.libraries.index":"/api/admin/libraries",
-                "admin.sempro-asosiasi":"/api/admin/sempro-asosiasi"
+                "admin.texteditor-upload":"/api/admin/texteditor-upload",
+                "admin.texteditor-copy":"/api/admin/texteditor-copy",
+                "admin.sempro-asosiasi":"/api/admin/sempro-asosiasi",
+                "admin.sempro.index":"/api/admin/sempro"
             },
             initVar(key)
             {
@@ -253,7 +363,7 @@
                             page:1,
                             last_page:4,
                             groups:[
-                                ['judul','jenis','tgl_buka','tgl_selesai','lokasi','rekening','kontak','narahubung'],
+                                ['judul','jenis','tgl_buka','tgl_selesai','lokasi','rekening','asosiasi','kontak','narahubung'],
                                 ['pemakalah_dosen','pemakalah_mahasiswa','pemakalah_umum','peserta'],
                                 ['url_panduan','url_template','url_grup_wa','url_terbit_jurnal'],
                                 ['deskripsi']
@@ -264,8 +374,8 @@
                         this.editorConfig={
                             routes:{
                                 galery:this.routes['admin.libraries.index'],
-                                upload:this.routes['admin.asosiasi-image'],
-                                copy:this.routes['admin.asosiasi-image-copy']
+                                upload:null,
+                                copy:null
                             }
                         }
                     },
@@ -275,6 +385,21 @@
                             selected:null,
                             data:[]
                         }
+                    },
+                    userQuery:()=>{
+                        this.userQuery={
+                            search:'',
+                            currentPage:1
+                        }
+                    },
+                    filterQuery:()=>{
+                        this.filterQuery={
+                            data:[],
+                            date:{
+                                startDate:df().format('DD-MM-YYYY'),
+                                endDate:df().format('DD-MM-YYYY')
+                            }
+                        }
                     }
                 }
 
@@ -282,6 +407,7 @@
             },
             init()
             {
+
                 this.initVar()
                 this.semproForm = FormRequest(this.groupForm.groups.flat())                   
 
@@ -292,16 +418,62 @@
                     }else{
                         this.groupForm.last_page = 3
                     }
-                    
                 })
+
+                this.fetchSempro(true)
             },
+            search(){
+                this.userQuery.currentPage=1
+                this.fetchSempro()
+            },
+            clear()
+            {
+                this.userQuery.search = ''
+                this.fetchSempro(true)
+            },
+            filterQuery:{},
+            clearQuery(query)
+            {
+                this.filterQuery.data = this.filterQuery.data.filter(e=>e!==query)
+
+                this.initVar(['filterQuery'])
+
+                this.fetchSempro(true)
+
+            },
+            addQuery(query)
+            {
+                if(!this.filterQuery.data.includes(query))
+                {
+                    this.filterQuery.data.push(query)
+                }
+            },
+            filterData()
+            {
+                const startDate = this.filterQuery.date.startDate
+                const endDate = this.filterQuery.date.endDate
+
+                if(startDate && endDate)
+                {
+                    if(Str.date(startDate) > Str.date(endDate))
+                    {
+                        return notification('',"Tanggal tidak valid",'warning')
+                    }
+
+                    this.addQuery('date')
+
+                    this.fetchSempro(true)
+                    
+                }
+            },
+            userQuery:{},
             configEditor:{},
-            views:'add',
+            views:'show',
             switchView(view)
             {
                 this.views = view
             },
-            load:Loader(['actionSempro']),
+            load:Loader(['actionSempro','initial','sempro.index']),
             groupForm:{},
             backActionGroup()
             {
@@ -317,13 +489,14 @@
 
                 const requiredForm = {
                     judul:savedSchema.defaultString,
-                    tgl_buka:z.string(),
-                    tgl_selesai:z.string(),
+                    tgl_buka:savedSchema.dateIndo,
+                    tgl_selesai:savedSchema.dateIndo,
+                    jenis:z.string(),
+                    asosiasi:z.string(),
                     pemakalah_dosen:savedSchema.validNumber,
                     pemakalah_mahasiswa:savedSchema.validNumber,
                     pemakalah_umum:savedSchema.validNumber,
                     peserta:savedSchema.validNumber,
-                    jenis:z.string()
                 }
 
                 const additionalForm = _o.keys(this.semproForm.field).filter(f=>!_o.keys(requiredForm).includes(f))
@@ -339,18 +512,10 @@
                 {
                     if(this.groupForm.page==1)
                     {
+                        this.semproForm.field.asosiasi = this.comboData.selected?.id
+
                         this.semproForm.group(this.groupForm.groups[0])
                         .then(e=>{
-
-                            const comboSchema = z.object({
-                                combo:z.string()
-                            }).strict()
-
-                            const result = this.semproForm.customSchema(comboSchema,{combo:this.comboData.selected?.id})
-
-                           if(!result){
-                            return this.semproForm.customError('asosiasi','Asosiasi dan penyelenggara silahkan dipilih')
-                           }
                             
                             let tanggal = _o.pick(e,['tgl_buka','tgl_selesai'])
 
@@ -376,15 +541,63 @@
                 {   
                     this.semproForm.execute()
                     .then(e=>{
-                        this.views = 'update'
-                        this.groupForm.page++
-                        api.get('/api/sample')
-                        .then()
-                        .catch(Res.errorValidation((error)=>this.semproForm.checkResponse(error.errors)))                     
+
+                        if(this.views=='add')
+                        {
+                            api.post(this.routes['admin.sempro.store'],e)
+                            .then(Res.statusCode(202,(data)=>{
+                                this.views = 'update'
+                                this.groupForm.page++
+                                notification('',__('created_success',{name:__('schedule')}))
+                                this.semproEdit=data.data?.message
+                                
+                            }))
+                            .catch(Res.errorValidation((error)=>this.semproForm.checkResponse(error.errors)))                     
+                        }
+
+                        if(this.views=='update')
+                        {
+                            this.groupForm.page++
+                        }
+
+                        
                     })
                 }
             },
+            fetchSempro(initial=false)
+            {
+                let params = new URLSearchParams()
+                
+                params.append('page',this.userQuery.currentPage)
+                
+                if(this.userQuery.search!=='')
+                {
+                    params.append('search',this.userQuery.search)
+                }
+
+                const startDate = this.filterQuery.date.startDate
+                const endDate = this.filterQuery.date.endDate
+
+                if(startDate && endDate && this.filterQuery.data.includes('date'))
+                {
+                    params.append('starDate',df(startDate).format('YYYY-MM-DD'))
+                    params.append('endDate',df(startDate).format('YYYY-MM-DD'))
+                }
+
+
+                this.load.init(initial,'sempro.index')
+                api.get(`${this.routes['admin.sempro.index']}?${params}`)
+                .then(Res.statusCode(200,e=>{
+                    this.semproData = e
+                }))
+                .finally(()=>this.load.init(initial,'sempro.index'))
+            },
+            showPage()
+            {
+                this.views='show'
+            },
             comboData:{},
+            semproData:[],
             semproForm:null,
             semproEdit:{}
         }))

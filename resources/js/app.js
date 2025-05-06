@@ -16,7 +16,8 @@ window._o = _o
 const app ={
       maxWordMarkdown:10000,
       maxImageFile:2,
-      organisationImage:"/assets/organisation.png"
+      organisationImage:"/assets/organisation.png",
+      timezone:"Asia/Jakarta"
 }
 
 window.app = app;
@@ -428,6 +429,24 @@ window.savedSchema  = {
   .refine(val => val === undefined || val.trim() === '' || !isNaN(Number(val)), {
     message: 'Hanya karakter angka',
   })
+  .refine(val => {
+    if (val === undefined || val.trim() === '') return true
+    const num = Number(val)
+    return num >= 1000 && num <= 10000000
+  }, {
+    message: 'Nilai harus antara 1000 dan 10000000',
+  }),
+  dateIndo:z.string()
+  .regex(/^\d{2}-\d{2}-\d{4}$/, { message: 'Format must be DD-MM-YYYY' })
+  .refine(val => {
+    const [d, m, y] = val.split('-').map(Number)
+    const date = new Date(y, m - 1, d)
+    return (
+      date.getFullYear() === y &&
+      date.getMonth() === m - 1 &&
+      date.getDate() === d
+    )
+  }, { message: 'Invalid calendar date' })
 }
 
 /** String function */
