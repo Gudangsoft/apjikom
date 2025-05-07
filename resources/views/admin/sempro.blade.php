@@ -161,7 +161,7 @@
             
             <!--Back-->
             <button @click="showPage" class="p-4 sm:p-0 sm:mb-6">
-                <x-themes.basic.back-button/>
+                <x-themes.basic.forms.back-button/>
             </button>
 
             <!--Form-->
@@ -194,7 +194,7 @@
 
                         <!--Group pagination-->
                         <div class="col-span-5">
-                            <x-themes.basic.group-form-pagination :groupForm="'groupForm'"/>
+                            <x-themes.basic.forms.group-form-pagination :groupForm="'groupForm'"/>
                         </div>
     
                         <!--Group-1-->
@@ -341,7 +341,7 @@
                             <!--Deskripsi-->
                             <div class="sm:col-span-5 pt-0 px-2" x-cloak x-show="true">
                                 <label x-text="__('form.field.deskripsi')"></label>
-                                <x-themes.basic.text-editor x-bind="configEditor"/>
+                                <x-themes.basic.forms.text-editor x-bind="configEditor"/>
                             </div>
                         </div>
                     </div>

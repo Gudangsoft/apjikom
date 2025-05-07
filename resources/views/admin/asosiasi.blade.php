@@ -1,7 +1,7 @@
 <x-themes.basic.dashboard :menu="$menu">
 <div x-data="asosiasi">
 
-    <x-themes.basic.croppie x-bind="croppieConfig"/>
+    <x-themes.basic.forms.croppie x-bind="croppieConfig"/>
 
     <!--Main Navigation-->
     <nav class="flex gap-3">
@@ -141,7 +141,7 @@
 
             <!--Scroll-button-->
             <div class="fixed right-0 bottom-0 m-6">
-                <button @click="scrollTop" class="p-2 border-2 hover:cursor-pointer shadow border-gray-200 text-gray-600 bg-white  rounded-full">
+                <button @click="up" class="p-2 border-2 hover:cursor-pointer shadow border-gray-200 text-gray-600 bg-white  rounded-full">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="size-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
                     </svg>
@@ -151,7 +151,7 @@
 
             <!--Back-->
             <button class="p-4 mb-4 sm:p-6 sm:pb-4" @click="switchView('show')">
-                <x-themes.basic.back-button/>
+                <x-themes.basic.forms.back-button/>
             </button>
             
             <!--Header-->
@@ -168,7 +168,7 @@
                             <div x-cloak x-show="load.updateStatus" :class="editAsosiasi?.status&&'justify-end'" class="absolute z-9 flex items-center inset-0">
                                 <div  class="loading loading-spinner text-white"></div>
                             </div>
-                            <x-themes.basic.toggle :action="'changeStatus'" :checked="'editAsosiasi?.status'"/>
+                            <x-themes.basic.forms.toggle :action="'changeStatus'" :checked="'editAsosiasi?.status'"/>
                         </div>
                     </div>
                 </div>
@@ -231,7 +231,7 @@
 
             <!--Back-->
             <button class="p-4 sm:p-0 sm:mb-6" @click="initVar(['showPage'])">
-                <x-themes.basic.back-button/>
+                <x-themes.basic.forms.back-button/>
             </button>
 
             <!--Form-->
@@ -334,7 +334,7 @@
                                 <!--Loading-upload-->
                                 <div x-cloak x-show="load.uploadLogo" class="absolute inset-0 flex items-center" >
                                     <div class="w-64 h-64">
-                                        <x-themes.basic.upload-progress :signal="'progress.upload.abortSignal.abort()'" :percent="'progress.upload.percent'"/>
+                                        <x-themes.basic.forms.upload-progress :upload="'uploader'"/>
                                     </div>
                                 </div>
 
@@ -355,7 +355,7 @@
 
                         <div class="sm:col-span-5 pt-0 px-2" x-cloak x-show="views=='update'">
                             <label for="deskripsi" x-text="__('form.field.deskripsi')+' '+__('asosiasi')"></label>
-                            <x-themes.basic.text-editor x-bind="editorConfig"/>
+                            <x-themes.basic.forms.text-editor x-bind="editorConfig"/>
                         </div>
                         
                         
@@ -404,37 +404,20 @@ document.addEventListener('alpine:init',()=>{
                     },
                     showPage:()=>{
                         this.switchView('show')
-                        this.$nextTick(e=>{                            
-                            this.scrollTop()
-                        })                    
+                        this.$nextTick(e=>up())                    
                         actions.emptyForm()
-                        this.$store.textEditor.reset()
+                        this.editorConfig.reset()
                     },
                     lockedForm:()=>{
                         this.lockForm=true
                     },
-                    uploadInit:()=>{
-                        this.progress.upload={
-                            percent:0,
-                            abortSignal:new AbortController()
-                        }
-                    },
-                    editorInit:()=>{
-                        this.editorConfig={
-                            routes:{
-                                galery:this.routes['admin.libraries.index'],
-                                upload:this.routes['admin.texteditor-copy'],
-                                copy:this.routes['admin.texteditor-copy']
-                            }
-                        }
-                    }
-
                     }
                     
                     Actionable(actions,key)
             },
             init()
             {                        
+                this.editorConfig = TextEditor(this.routes['admin.libraries.index'])
                 this.initVar();
                 this.fetchTipeAsosiasi();
                 this.fetchAsosiasi(true);
@@ -451,6 +434,7 @@ document.addEventListener('alpine:init',()=>{
             editAsosiasi:{},
             deskripsiEditor:'',
             progress:{},
+            uploader:uploadInit(),
             asosiasiForms:FormRequest(['nama','pemilik','narahubung','kontak','tipe_asosiasi','website','deskripsi']),
             load:Loader(['asosiasi.index','actionAsosiasi','uploadLogo','updateStatus']),
             croppieConfig:{
@@ -479,26 +463,20 @@ document.addEventListener('alpine:init',()=>{
                     headers:{
                         'Content-Type': 'multipart/form-data'
                     },
-                    onUploadProgress:(progressEvent)=>{
-                        const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);                        
-                        this.progress.upload.percent =  `${percentCompleted}`
-                    },
-                    signal:this.progress.upload.abortSignal.signal
+                    onUploadProgress:e=>this.uploader.percentage(e),
+                    signal:this.uploader.signal()
                 })
                 .then(Res.statusCode(202,(e)=>{
                         this.editAsosiasi.logo = e.data['message']
-                        this.initVar(['uploadInit'])
                         this.fetchAsosiasi()
                 }))
                 .catch(e=>{
                     if(axios.isCancel(e))
                     {
-                        this.initVar(['uploadInit'])
+                        this.uploader.init()                        
                     }                      
                 })
                 .finally(this.load.toggle('uploadLogo'))
-
-                
             },
             changeStatus()
             {
@@ -564,8 +542,8 @@ document.addEventListener('alpine:init',()=>{
             {
                 this.switchView('update')       
                 this.editAsosiasi = data   
-                this.editorConfig.routes.upload=this.routes['admin.texteditor-upload']+`/asosiasi/${this.editAsosiasi.id}`
-                this.editorConfig.routes.copy=this.routes['admin.texteditor-copy']+`/asosiasi/${this.editAsosiasi.id}`
+                this.editorConfig.setUpload(this.routes['admin.texteditor-upload']+`/asosiasi/${this.editAsosiasi.id}`)
+                this.editorConfig.setCopy(this.routes['admin.texteditor-copy']+`/asosiasi/${this.editAsosiasi.id}`)
                 this.syncToForm(data)    
             },
             actionProfileAsosiasi(data)
@@ -578,12 +556,10 @@ document.addEventListener('alpine:init',()=>{
                 _o.keys(this.asosiasiForms.field).map(e=>{
 
                     this.asosiasiForms.field[e]= (e=='tipe_asosiasi') ? data[e]['id'] || data[e] : data[e]
-                })                    
+                })             
+                
+                this.editorConfig.setValue(data['deskripsi']??'')
 
-                if(data['deskripsi'])
-                {                                
-                    return this.$store.textEditor.value = data['deskripsi']
-                }
             },
             updateAsosiasi()
             {
@@ -601,7 +577,7 @@ document.addEventListener('alpine:init',()=>{
 
                 this.asosiasiForms.bindSchema(schema)
 
-                this.asosiasiForms.field.deskripsi=this.$store.textEditor.easyMDE.value()
+                this.asosiasiForms.field.deskripsi=this.editorConfig.getValue()
             
                 this.asosiasiForms.execute()
                 .then(data=>{
@@ -611,7 +587,7 @@ document.addEventListener('alpine:init',()=>{
                     api.put(this.routes['admin.asosiasi.update']+`/${this.editAsosiasi.id}`,data)
                     .then(Res.statusCode(204,(data)=>{
                         notification('',__('updated_data'))
-                        this.$store.textEditor.reset()
+                        this.editorConfig.reset()
                         this.initVar(['showPage'])
                         this.fetchAsosiasi()
                     }))   
@@ -624,7 +600,7 @@ document.addEventListener('alpine:init',()=>{
                 if(this.views=='add')
                 {
                     this.addAsosiasi()
-                    this.$store.textEditor.reset()
+                    this.editorConfig.reset()
                 }
 
                 if(this.views=='update')
@@ -645,13 +621,6 @@ document.addEventListener('alpine:init',()=>{
                 {
                     this.initVar(['lockedForm'])
                 }
-            },
-            scrollTop()
-            {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });            
             }
         }))
     })

@@ -29,7 +29,7 @@
                         
                         <!--Loading-upload-->
                         <div x-cloak x-show="load.uploadImage" >
-                            <x-themes.basic.upload-progress :signal="'progress.upload.abortSignal.abort()'" :percent="'progress.upload.percent'"/>
+                            <x-themes.basic.forms.upload-progress :upload="'uploader'"/>
                         </div>
                         
                         <!--Header-->
@@ -234,44 +234,18 @@
     })  
     
     document.addEventListener('alpine:init',()=>{
-        Alpine.store('textEditor').easyMDE = easyMDE
         Alpine.data('textEditor',(config)=>({
-            initVar(key)
-            {
-                const actions = {
-                    uploadInit:()=>{
-                        this.progress.upload={
-                            percent:0,
-                            abortSignal:new AbortController()
-                        }
-                    }
-                }
-
-                Actionable(actions,key)
+            init()
+            {                           
+                this.easyMDE =easyMDE
             },
             configuration:config,
-            init()
-            {                
-                this.$watch('$store.textEditor.value',n=>{
-                    
-                    easyMDE.value(n)
-                    if(!easyMDE.isPreviewActive())
-                    {
-                        easyMDE.togglePreview()
-                    }                      
-                })                
-                this.easyMDE =easyMDE
-
-                this.initVar()
-            },
             easyMDE:null,
             load:Loader(['uploadImage','galeryFetch','galeryPick']),
             mdForm:FormRequest(['image']),
             easyMDE:null,
             editor:null,
-            progress:{
-                upload:{}
-            },
+            uploader:uploadInit(),
             magnify:{
                 zoom:false,
                 link:''
@@ -382,11 +356,8 @@
                     headers:{
                         'Content-Type': 'multipart/form-data'
                     },
-                    onUploadProgress:(progressEvent)=>{
-                        const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);                        
-                        this.progress.upload.percent =  `${percentCompleted}`
-                    },
-                    signal:this.progress.upload.abortSignal.signal
+                    onUploadProgress:e=>this.uploader.percentage(e),
+                    signal:this.uploader.signal()
                 })
                 .then(Res.statusCode(202,(data)=>{
                     
@@ -401,7 +372,7 @@
                 .catch(e=>{
                     if(axios.isCancel(e))
                     {
-                        this.initVar(['uploadInit'])
+                        this.uploader.init()                        
                     }                    
 
                     if(e.status==422)

@@ -15,7 +15,7 @@ window._o = _o
 
 const app ={
       maxWordMarkdown:10000,
-      maxImageFile:2,
+      maxImageFile:20,
       organisationImage:"/assets/organisation.png",
       timezone:"Asia/Jakarta"
 }
@@ -713,6 +713,81 @@ class ComboControl{
 
 window.ComboBox = (url,key,value)=>new ComboControl(url,key,value)
 
+/** FORM TEXT EDITOR */
+
+class TextEditor{
+constructor(galery='',upload='',copy='')
+{
+  this.routes = {}
+
+  this.routes.galery = galery
+  this.routes.upload = upload
+  this.routes.copy = copy
+
+  this.easyMDE = null  
+  this.value=''
+}
+setUpload(url)
+{
+  this.routes['upload']=url
+}
+setCopy(url)
+{
+  this.routes['copy']=url
+}
+setValue(value)
+{
+  window.easyMDE.value(value)
+  this.easyMDE = window.easyMDE
+  if(!window.easyMDE.isPreviewActive())
+  {
+    window.easyMDE.togglePreview()
+  } 
+}
+getValue()
+{
+  return this.easyMDE.value()
+}
+reset()
+{
+  this.value=''
+  this.easyMDE=null
+  if(window.easyMDE)
+  {
+    window.easyMDE.value('');
+  }
+}
+}
+
+window.TextEditor = (galery,upload,copy)=>new TextEditor(galery,upload,copy)
+
+/** UPLOAD PROGRESS */
+class Uploader{
+  constructor()
+  {
+    this.progress={}
+    this.init()
+
+  }
+  init()
+  {
+    this.progress={
+      percent:0,
+      abortSignal:new AbortController()
+    }
+  }
+  percentage(value)
+  {
+    this.progress.percent = Math.round((value.loaded * 100) / value.total);
+  }
+  signal()
+  {
+    return this.progress.abortSignal.signal
+  }
+}
+
+window.uploadInit =()=>new Uploader()
+
 /** PAGINATION */
 
 class Pagination{
@@ -792,22 +867,16 @@ window.truncate = (text,length)=>{
   return text.length > length ? text.substring(0, length) + '...' : text;
 }
 
+window.up =()=>{
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+});  
+}
+
 /** ALPINE */
 
 window.Alpine = Alpine
-
-Alpine.store('textEditor',{
-  easyMDE:null,
-  value:'',
-  reset()
-  {
-    this.value=''
-    if(window.easyMDE)
-    {
-      window.easyMDE.value('');
-    }
-  }
-})
 
 Alpine.store('notification',{
   show:false,

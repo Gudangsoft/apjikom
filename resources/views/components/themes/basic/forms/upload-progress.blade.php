@@ -16,16 +16,16 @@
             stroke="currentColor"
             stroke-width="4"
             fill="none"
+            :stroke-dashoffset="100-{{$upload}}.progress.percent"
             stroke-linecap="round"
             stroke-dasharray="100"
-            :stroke-dashoffset="100-{{$percent}}"
             d="M18 2a16 16 0 1 1 0 32 16 16 0 1 1 0-32"
             />
         </svg>
         
         <!-- Center Text -->
         <div class="absolute inset-0 flex items-center justify-center">
-            <button class="hover:cursor-pointer" @click.prevent.stop="{{$signal}}">
+            <button class="hover:cursor-pointer" @click.prevent.stop="{{$upload}}.progress.abortSignal.abort()">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-6 text-white font-bold">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                   </svg>                  
