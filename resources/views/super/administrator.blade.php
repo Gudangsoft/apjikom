@@ -163,16 +163,9 @@
                 <div x-cloak x-show="load.get"><x-themes.basic.loading-content/></div>
 
                 <!--Header-->
-                <div x-cloak x-show="users?.data.length || userQuery.search" class="bg-gray-100 rounded-t-lg p-2">
-                    <div class="flex gap-3">
-                        <input type="text" x-model="userQuery.search" class="input max-w-64">
-                        <button x-show="userQuery.search" @click="clear" class="button-optional" x-text="__('form.clear')"></button>
-                        <button @click.prevent="search" class="button-primary gap-x-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 text-gray-600">
-                                <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
-                              </svg>
-                            <p  x-text="__('form.search')"></p>
-                        </button>
+                <div x-cloak x-show="users?.data.length || query.get('search')" class="bg-gray-100 rounded-t-lg p-2">
+                    <div @search="search($event.detail)">
+                        <x-themes.basic.forms.searchbar/>
                     </div>
                 </div>
 
@@ -221,7 +214,6 @@
             </div>
 
         </div>
-           
     </div>
 </x-themes.basic.dashboard>
 
@@ -261,17 +253,13 @@
 
                 Actionable(actions,key)
             },
-            userQuery:{
-                search:'',
-                currentPage:1
-            },
             userNav:{
                 prev(){
-                    this.userQuery.currentPage--
+                    this.page.dec('users')
                     this.indexUser()
                 },
                 next(){
-                    this.userQuery.currentPage++
+                    this.page.inc('users')
                     this.indexUser()                    
                 }
             },
@@ -282,14 +270,13 @@
             load:Loader(['get','modal','init','resetPassword']),
             forms:FormRequest(['username','name']),
             resetForms:FormRequest(['password']),
-            search(){
-                this.userQuery.currentPage=1
-                this.indexUser()
-            },
-            clear()
+            page:Page(['users']),
+            query:Query(['search']),
+            search(query)
             {
-                this.userQuery.search = ''
-                this.indexUser(true)
+                this.query.set('search',query)
+                this.page.init('users')
+                this.indexUser()                
             },
             indexUser(fromInit=false){
 
@@ -297,12 +284,11 @@
 
                 let params = new URLSearchParams()
 
-                params.append('page',this.userQuery.currentPage)
+                params.append('page',this.page.value('users'))
 
-                if(this.userQuery.search!=='')
-                {
-                    params.append('search',this.userQuery.search)
-                }
+                this.query.valued().forEach(e=>{
+                   params.append(e.key,e.value) 
+                })
                 
                 api.get(`${this.routes['super.admins']}?${params}`)
                 .then(Res.statusCode(200,(res)=>this.users=res.data))

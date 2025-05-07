@@ -62,8 +62,8 @@
                 <div  class="flex flex-col gap-2 border-b border-gray-300 my-2">
                     <!--Search-->
                     <div class="flex gap-3 bg-gray-100 p-2 rounded-lg border-gray-300 border">
-                        <input type="text" x-model="userQuery.search" class="input max-w-64">
-                        <button x-show="userQuery.search" @click="clear" class="button-optional" x-text="__('form.clear')"></button>
+                        <input type="text" x-model="userQuery.search" placeholder="nama" class="input max-w-64">
+                        <button x-show="userQuery.search" @click="clear"  class="button-optional" x-text="__('form.clear')"></button>
                         <button @click.prevent="search" class="button-primary gap-x-2">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 text-gray-600">
                                 <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
@@ -412,17 +412,6 @@
                             }
                         }
                     },
-                    emptyCombo:()=>{
-                        this.comboData={
-                            url:this.routes['admin.sempro-asosiasi'],
-                            bind:{
-                                key:"id",
-                                value:"nama"
-                            },
-                            selected:null,
-                            isSelect:false
-                    }
-                    },
                     userQuery:()=>{
                         this.userQuery={
                             search:'',
@@ -437,9 +426,8 @@
                                 endDate:df().format('DD-MM-YYYY')
                             }
                         }
-                    }
-                }
-
+                    }             
+                } 
                 Actionable(actions,key)
             },
             init()
@@ -457,8 +445,9 @@
                     }
                 })
 
-                this.fetchSempro(true)
-                
+                this.comboData = ComboBox(this.routes['admin.sempro-asosiasi'],'id','nama')
+
+                this.fetchSempro(true)         
             },
             search(){
                 this.userQuery.currentPage=1
@@ -506,7 +495,7 @@
             },
             userQuery:{},
             configEditor:{},
-            views:'add',
+            views:'show',
             switchView(view)
             {
                 this.views = view
@@ -616,6 +605,9 @@
                     params.append('search',this.userQuery.search)
                 }
 
+                console.log(params);
+                
+
                 const startDate = this.filterQuery.date.startDate
                 const endDate = this.filterQuery.date.endDate
 
@@ -630,8 +622,8 @@
                 api.get(`${this.routes['admin.sempro.index']}?${params}`)
                 .then(Res.statusCode(200,e=>{
                     this.semproData = e
-                    this.semproEdit =e.data.data[0];
-                    this.syncForm(this.semproEdit)
+                    // this.semproEdit =e.data.data[0];
+                    // this.syncForm(this.semproEdit)
                     
                 }))
                 .finally(()=>this.load.init(initial,'sempro.index'))
@@ -640,14 +632,9 @@
             {
                 _o.keys(this.semproForm.field).map(e=>{
                     this.semproForm.field[e]= data[e]
-                })                    
-
-                this.comboData.isSelect=true
-
-                this.comboData.selected =  {
-                    "id":data['asosiasi_id'],
-                    "nama":data['asosiasi_label']
-                }                
+                })        
+                
+                this.comboData.valued(data['asosiasi_id'],data['asosiasi_label'])               
 
                 if(data['deskripsi'])
                 {                                
@@ -660,10 +647,10 @@
                 this.views='show'
                 this.semproForm.reset()
                 this.semproEdit = {}
-                this.comboData.selected=''
-                this.initVar(['groupFormInit','emptyCombo','editorInit'])
+                this.comboData.reset()
+                this.initVar(['groupFormInit','editorInit'])
             },
-            comboData:{},
+            comboData:null,
             semproData:[],
             semproForm:null,
             semproEdit:{}

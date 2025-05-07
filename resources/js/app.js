@@ -657,12 +657,109 @@ class FormsRequest{
 
 window.FormRequest = (args)=>new FormsRequest(args)
 
+/** FORM QueryBuilder */
+
+class QueryBuilder{
+  constructor(keys = []) {
+    this.queries = keys.map(key => ({ key, value: '' }));
+  }
+    get(key) {
+      const entry = this.queries.find(q => q.key === key);
+      return entry ? entry.value : undefined;
+    }
+  
+    set(key, value) {
+      const entry = this.queries.find(q => q.key === key);
+      if (entry) {
+        entry.value = value;
+      } else {
+        this.queries.push({ key, value });
+      }
+    }
+    valued()
+    {
+      return this.queries.filter(({ value }) => value !== '');      
+    }
+}
+
+window.Query =(arr)=> new QueryBuilder(arr);
+
 /** FORM UTILITY */
 
 class ComboControl{
-  
+  constructor(url,key,value)
+  {
+    this.url = url,
+    this.bind={
+      key:[key],
+      value:[value]
+    }
+    this.selected=null
+    this.isSelect=false
+  }
+  valued(key,value){
+    this.isSelect=true
+    this.selected={
+      [this.bind.key]:[key],
+      [this.bind.value]:[value]
+    }
+  }
+  reset()
+  {
+    this.selected =null
+    this.isSelect=false
+  }
 }
 
+window.ComboBox = (url,key,value)=>new ComboControl(url,key,value)
+
+/** PAGINATION */
+
+class Pagination{
+  constructor(obj)
+  {
+    this.data={}
+
+    obj.forEach(e=>{
+      this.data[e]={
+          page:1
+      }
+      
+    })
+  }
+  exists(page)
+  {
+    if(!_o.keys(this.data).includes(page))
+      {
+        throw new Error('page not found')
+      }
+  }
+  init(page)
+  {
+    this.exists(page)
+    this.data[page].page=1
+  }
+  value(page)
+  {
+    this.exists(page)
+    return this.data[page].page
+  }
+  dec(page)
+  {
+    this.exists(page)
+    if(this.data[page].page==1)return
+    this.data[page].page--;
+    
+  }
+  inc(page)
+  {
+    this.exists(page)
+    this.data[page].page++
+  }
+}
+
+window.Page = (arr)=>new Pagination(arr)
+  
 /** LOADER */
 
 class LoadingControl{
