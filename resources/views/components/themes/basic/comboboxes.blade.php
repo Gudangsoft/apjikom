@@ -11,12 +11,12 @@
         <div class="loading loading-spinner"></div>
     </button>
 
-    <ul x-cloak x-show="configuration.data.length && show" class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base ring-1 shadow-lg ring-black/5 focus:outline-hidden sm:text-sm"  role="listbox">
+    <ul x-cloak x-show="dataOption.length && show" class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base ring-1 shadow-lg ring-black/5 focus:outline-hidden sm:text-sm"  role="listbox">
 
-    <template x-for="data in configuration.data">
+    <template x-for="data in dataOption">
         <li  class="relative block text-gray-900  flex gap-2 block" role="option" tabindex="-1">
             <button @click.prevent="selectData(data)"   class="flex p-3 hover:bg-gray-100 items-start my-1 w-full hover:cursor-pointer">
-                <span class=" truncate" x-text="data.nama"></span>
+                <span class=" truncate" x-text="data[configuration.bind.value]"></span>
             </button>
         </li>
     </template>
@@ -28,10 +28,19 @@
         Alpine.data('combo',(config)=>({
             init()
             {
+                this.$watch('configuration',e=>{
+                    
+                    if(e.isSelect)
+                    {
+                        this.search = this.configuration.selected[this.configuration.bind.value]
+                    }
+                })
             },
             reset()
             {
                 this.configuration.selected =null
+                this.dataOption=[]
+                this.configuration.isSelect = false
                 this.search = ''
             },
             close()
@@ -41,7 +50,11 @@
                 if(!!!this.configuration.selected)
                 {
                     this.search = ''
+                    this.configuration.isSelect=false
                 }
+            },
+            filled(){
+                return this.configuration.isSelect && (this.configuration.selected ? this.configuration.selected[this.configuration.bind.key]:false);
             },
             configuration:config,
             show:false,
@@ -49,13 +62,20 @@
             load:Loader(['combobox']),
             selectData(data)
             {
-                this.configuration.selected = data
-                this.search = data.nama
+                this.configuration.selected = {
+                    [this.configuration.bind.key]:data[this.configuration.bind.key],
+                    [this.configuration.bind.value]:data[this.configuration.bind.value]
+                }
+
+                this.configuration.isSelect=true                    
+                this.search = data[this.configuration.bind.value]
                 this.show=!this.show
             },
+            dataOption:[],
             fetchData(el)
-            {
+            {                
                 this.configuration.selected=null
+                this.configuration.isSelect=false
                 this.load.toggle('comboboxes')
                 let query = ''
                 if(this.search!=='')
@@ -64,7 +84,7 @@
                 }
                 api.get(this.configuration.url+query)
                 .then(Res.statusCode(200,e=>{
-                    this.configuration.data=e.data.message
+                    this.dataOption=e.data.message
                     this.show=!this.show
                 }))
                 .finally(()=>this.load.toggle('comboboxes'))

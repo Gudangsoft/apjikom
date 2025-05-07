@@ -204,21 +204,21 @@
                             </div>
 
                             <div class="col-span-1 lg:col-span-4">
-                                <label >Judul *</label>
+                                <label x-text="___(['form.field.judul','*'])"></label>
                                 <div class="mt-2">
                                     <textarea class="input" x-model="semproForm.field.judul" id="judul"></textarea>
                                 </div>
                             </div>
 
                             <div class="col-span-1 lg:col-span-2" >         
-                                <label>Asosiasi dan Penyelenggara *</label>
-                                <div class="mt-2 input rounded p-2 " id="asosiasi">
+                                <label x-text="___(['form.field.asosiasi_id','*'])"></label>
+                                <div class="mt-2 input rounded p-2 " id="asosiasi_id">
                                     <x-themes.basic.comboboxes  x-bind="comboData"/>
                                 </div>
                             </div>
                             
                             <div class="col-span-1 lg:col-span-2">         
-                                <label >Jenis *</label>
+                                <label x-text="___(['form.field.jenis','*'])"></label>
                                 <div class="mt-2">
                                     <select class="input" x-model="semproForm.field.jenis" id="jenis">
                                         <option>Seminar & Prosiding</option>
@@ -228,37 +228,37 @@
                                 </div>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >Tanggal Buka *</label>
+                                <label x-text="___(['form.field.tgl_buka','*'])"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.tgl_buka" type="text" id="tgl_buka" class="input">
                                 </div>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >Tanggal Selesai *</label>
+                                <label x-text="___(['form.field.tgl_selesai','*'])"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.tgl_selesai" type="text" id="tgl_selesai" class="input">
                                 </div>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >Lokasi</label>
+                                <label x-text="___(['form.field.lokasi'])"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.lokasi" type="text" id="lokasi" class="input">
                                 </div>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >Kontak</label>
+                                <label x-text="__('form.field.kontak')"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.kontak" type="text" id="kontak" class="input">
                                 </div>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >Narahubung</label>
+                                <label x-text="__('form.field.narahubung')"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.narahubung" type="text" id="narahubung" class="input">
                                 </div>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >Rekening</label>
+                                <label x-text="__('form.field.rekening')"></label>
                                 <div class="mt-2">
                                     <textarea x-model="semproForm.field.rekening" type="text" id="rekening" class="input"></textarea>
                                 </div>
@@ -271,25 +271,25 @@
                                 <h2 class="font-semibold text-lg text-gray-600">Biaya</h2>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >Pemakalah Dosen</label>
+                                <label x-text="__('form.field.pemakalah_dosen')"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.pemakalah_dosen" type="text" id="pemakalah_dosen" class="input">
                                 </div>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >Pemakalah mahasiswa</label>
+                                <label  x-text="__('form.field.pemakalah_mahasiswa')"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.pemakalah_mahasiswa" type="text" id="pemakalah_mahasiswa" class="input">
                                 </div>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >Pemakalah Umum</label>
+                                <label  x-text="__('form.field.pemakalah_umum')"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.pemakalah_umum" type="text" id="pemakalah_umum" class="input">
                                 </div>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >Biaya Peserta (Non-Pemakalah)</label>
+                                <label  x-text="__('form.field.peserta')"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.peserta" type="text" id="peserta" class="input">
                                 </div>
@@ -302,25 +302,25 @@
                                 <h2 class="font-semibold text-lg text-gray-600">Bantuan</h2>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >URL Panduan</label>
+                                <label x-text="__('form.field.url_panduan')"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.url_panduan" type="text" id="url_panduan" class="input">
                                 </div>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >URL Template Sem-Pro</label>
+                                <label  x-text="__('form.field.url_template')"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.url_template" type="text" id="url_template" class="input">
                                 </div>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >URL Grup WA</label>
+                                <label  x-text="__('form.field.url_grup_wa')"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.url_grup_wa" type="text" id="url_grup_wa" class="input">
                                 </div>
                             </div>
                             <div class="col-span-1 lg:col-span-2">
-                                <label >URL Terbitkan di jurnal</label>
+                                <label  x-text="__('form.field.url_terbit_jurnal')"></label>
                                 <div class="mt-2">
                                     <input x-model="semproForm.field.url_terbit_jurnal" type="text" id="url_terbit_jurnal" class="input">
                                 </div>
@@ -340,7 +340,7 @@
 
                             <!--Deskripsi-->
                             <div class="sm:col-span-5 pt-0 px-2" x-cloak x-show="true">
-                                <label for="deskripsi">Deskripsi</label>
+                                <label x-text="__('form.field.deskripsi')"></label>
                                 <x-themes.basic.text-editor x-bind="configEditor"/>
                             </div>
                         </div>
@@ -396,7 +396,7 @@
                             page:1,
                             last_page:4,
                             groups:[
-                                ['judul','jenis','tgl_buka','tgl_selesai','lokasi','rekening','asosiasi','kontak','narahubung'],
+                                ['judul','jenis','tgl_buka','tgl_selesai','lokasi','rekening','asosiasi_id','kontak','narahubung'],
                                 ['pemakalah_dosen','pemakalah_mahasiswa','pemakalah_umum','peserta'],
                                 ['url_panduan','url_template','url_grup_wa','url_terbit_jurnal'],
                                 ['deskripsi']
@@ -415,9 +415,13 @@
                     emptyCombo:()=>{
                         this.comboData={
                             url:this.routes['admin.sempro-asosiasi'],
+                            bind:{
+                                key:"id",
+                                value:"nama"
+                            },
                             selected:null,
-                            data:[]
-                        }
+                            isSelect:false
+                    }
                     },
                     userQuery:()=>{
                         this.userQuery={
@@ -454,6 +458,7 @@
                 })
 
                 this.fetchSempro(true)
+                
             },
             search(){
                 this.userQuery.currentPage=1
@@ -501,7 +506,7 @@
             },
             userQuery:{},
             configEditor:{},
-            views:'show',
+            views:'add',
             switchView(view)
             {
                 this.views = view
@@ -524,12 +529,12 @@
                     judul:savedSchema.defaultString,
                     tgl_buka:savedSchema.dateIndo,
                     tgl_selesai:savedSchema.dateIndo,
-                    jenis:z.string(),
-                    asosiasi:z.string(),
-                    pemakalah_dosen:savedSchema.validNumber,
-                    pemakalah_mahasiswa:savedSchema.validNumber,
-                    pemakalah_umum:savedSchema.validNumber,
-                    peserta:savedSchema.validNumber,
+                    jenis:z.coerce.number(),
+                    asosiasi_id:z.string(),
+                    pemakalah_dosen:savedSchema.amountLimit(1000,10000000),
+                    pemakalah_mahasiswa:savedSchema.amountLimit(1000,10000000),
+                    pemakalah_umum:savedSchema.amountLimit(1000,10000000),
+                    peserta:savedSchema.amountLimit(1000,10000000),
                 }
 
                 const additionalForm = _o.keys(this.semproForm.field).filter(f=>!_o.keys(requiredForm).includes(f))
@@ -544,8 +549,8 @@
                 if(this.groupForm.page<3)
                 {
                     if(this.groupForm.page==1)
-                    {
-                        this.semproForm.field.asosiasi = this.comboData.selected?.id
+                    {                        
+                        this.semproForm.field.asosiasi_id = this.comboData.selected?.id
 
                         this.semproForm.group(this.groupForm.groups[0])
                         .then(e=>{
@@ -572,10 +577,10 @@
 
                 if(this.groupForm.page==3)
                 {   
+                    console.log(this.semproForm.field);
                     this.semproForm.execute()
                     .then(e=>{
 
-                        console.log(this.views);
                         
                         if(this.views=='add')
                         {
@@ -585,6 +590,7 @@
                                 this.groupForm.page++
                                 notification('',__('created_success',{name:__('schedule')}))
                                 this.semproEdit=data.data?.message
+                                this.fetchSempro()
                                 
                             }))
                             .catch(Res.errorValidation((error)=>this.semproForm.checkResponse(error.errors)))                     
@@ -624,12 +630,38 @@
                 api.get(`${this.routes['admin.sempro.index']}?${params}`)
                 .then(Res.statusCode(200,e=>{
                     this.semproData = e
+                    this.semproEdit =e.data.data[0];
+                    this.syncForm(this.semproEdit)
+                    
                 }))
                 .finally(()=>this.load.init(initial,'sempro.index'))
+            },
+            syncForm(data)
+            {
+                _o.keys(this.semproForm.field).map(e=>{
+                    this.semproForm.field[e]= data[e]
+                })                    
+
+                this.comboData.isSelect=true
+
+                this.comboData.selected =  {
+                    "id":data['asosiasi_id'],
+                    "nama":data['asosiasi_label']
+                }                
+
+                if(data['deskripsi'])
+                {                                
+                    return this.$store.textEditor.value = data['deskripsi']
+                }
+                
             },
             showPage()
             {
                 this.views='show'
+                this.semproForm.reset()
+                this.semproEdit = {}
+                this.comboData.selected=''
+                this.initVar(['groupFormInit','emptyCombo','editorInit'])
             },
             comboData:{},
             semproData:[],

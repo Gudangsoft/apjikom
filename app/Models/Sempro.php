@@ -18,7 +18,7 @@ class Sempro extends Model implements HasActivityRecordInterface
 
     protected $guarded=[];
 
-    protected $hidden = ['created_at','updated_at'];
+    protected $hidden = ['asosiasi','created_at','updated_at'];
 
     protected static $logEvents=['created','updated'];
 

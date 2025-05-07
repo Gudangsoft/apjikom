@@ -40,10 +40,6 @@ class ManageSemproController extends AdminRoot
                 ->paginate($request->limitPage());
 
         $data->getCollection()->transform(function($data){
-            // $path = $data->takeLogo?->path ? Image::disk()->url($data->takeLogo?->path) : null;
-            // $data->logo=$path;
-            unset($data->asosiasi);
-            $data->asosiasi = $data->asosiasiData?->id;
             $data->asosiasi_label = $data->asosiasiData?->nama;
             $data->jenis_label = $data->jenis==1 ? 'Seminar' : 'Prosiding';
             return $data;
@@ -56,11 +52,11 @@ class ManageSemproController extends AdminRoot
     {
         $data = $request->validated();
 
-        change_key($data,'asosiasi','asosiasi_id');
+        unset($data['deskripsi']);
 
         $save = Sempro::create($data);
 
-        return response()->json(['message'=>$save],202);
+        return response()->json(['message'=>$save->refresh()],202);
 
     }
 }

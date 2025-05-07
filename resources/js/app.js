@@ -210,7 +210,24 @@ i18next.use(LanguageDetector).init({
             "narahubung":"Narahubung/Kontak Person",
             "website":"Website",
             "deskripsi":"Deskripsi",
-            "image":"Gambar"
+            "image":"Gambar",
+            "judul":"Judul",
+            "jenis":"Jenis",
+            "asosiasi_id":"Asosiasi dan Penyelenggara",
+            "tgl_buka":"Tanggal buka",
+            "tgl_selesai":"Tanggal selesai",
+            "lokasi":"Lokasi",
+            "kontak":"Kontak",
+            "narahubung":"Narahubung",
+            "rekening":"Rekening",
+            "pemakalah_dosen":"Pemakalah umum",
+            "pemakalah_mahasiswa":"Pemakalah mahasiswa",
+            "pemakalah_umum":"Pemakalah umum",
+            "peserta":"Biaya Peserta (Non-Pemakalah)",
+            "url_panduan":"URL Panduan",
+            "url_template":"URL template",
+            "url_grup_wa":"URL grup WA",
+            "url_terbit_jurnal":"URL terbitkan di jurnal"
           },
           password:{
             "lowercase": "Harus mengandung huruf kecil",
@@ -423,6 +440,14 @@ window.savedSchema  = {
   .refine(file => file.size <= app.maxImageFile * 1024 * 1024, {
       message: __('zod.max_image_size',{size:app.maxImageFile}),
   }),
+  amountLimit:(min,max)=>z.coerce.number()
+  .optional()
+  .refine(val => {
+    const num = Number(val)
+    return num >= min && num <= max
+  }, {
+    message: `Nilai harus antara ${min} dan ${max}`,
+  }),
   validNumber: z
   .string()
   .optional()
@@ -451,15 +476,6 @@ window.savedSchema  = {
 
 /** String function */
 
-
-function stringDate(str)
-{
-  const [day,month,year]=str.split('-').map(Number);
-
-  return new Date(year,month-1,day)
-}
-
-
 window.Str = {
     capitalize:(e)=>{
       return e?.replace(/\b\w/g, char => char.toUpperCase());
@@ -483,7 +499,9 @@ window.Str = {
       return result.trim(); 
     },
     date:(str)=>{
-      return stringDate(str)
+      const [day,month,year]=str.split('-').map(Number);
+
+      return new Date(year,month-1,day)
     }
 }
 
@@ -638,6 +656,12 @@ class FormsRequest{
 }
 
 window.FormRequest = (args)=>new FormsRequest(args)
+
+/** FORM UTILITY */
+
+class ComboControl{
+  
+}
 
 /** LOADER */
 

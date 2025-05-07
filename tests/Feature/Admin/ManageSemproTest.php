@@ -44,7 +44,6 @@ class ManageSemproTest extends TestCase
         $this->getJson(route('admin.sempro.index'))->dump();
         $this->getJson(route('admin.sempro.index',$data))->dump();
 
-
     }
 
     public function test_admin_bisa_buat_sempro()
@@ -53,14 +52,19 @@ class ManageSemproTest extends TestCase
 
         $data = [
             'judul'=>'judul',
-            'asosiasi'=>$asosiasi->id,
+            'asosiasi_id'=>$asosiasi->id,
             'jenis'=>1,
             'tgl_buka'=>'01-01-2025',
             'tgl_selesai'=>'01-02-2025',
-            'pemakalah_umum'=>10000
+            'pemakalah_umum'=>10000,
+            'deskripsi'=>'lorem ipsum dolor'
         ];
 
-        $this->postJson(route('admin.sempro.store',$data))->dump();
+        $response = $this->postJson(route('admin.sempro.store',$data));
+
+        $this->assertNull($response['message']['deskripsi']);
+
+        $response->assertStatus(202);
     }
 
     public function test_admin_list_asosiasi()

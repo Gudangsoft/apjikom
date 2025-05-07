@@ -24,7 +24,7 @@ class SemproRequest extends FormRequest
     {
         return [
             'judul'=>['required','string',...Utils::defaultFormLength()],
-            'asosiasi'=>['required','exists:asosiasi,id','string',...Utils::defaultFormLength()],
+            'asosiasi_id'=>['required','exists:asosiasi,id','string',...Utils::defaultFormLength()],
             'jenis'=>['required','integer'],
             'tgl_buka'=>['required','date_format:d-m-Y'],
             'tgl_selesai'=>['required','date_format:d-m-Y'],
