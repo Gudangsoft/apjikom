@@ -90,7 +90,7 @@
                                             </svg>
                                             <p x-text="data.kontak"></p>
                                         </div>
-                                        <p class="w-fit px-1 text-gray-700" x-text="data.tipe_asosiasi.nama"></p>
+                                        <p class="w-fit px-1 text-gray-700" x-text="data.tipe_asosiasi_label"></p>
                                     </div>
                                 </div>
                                 <!--Navigation-->
@@ -204,7 +204,7 @@
                                 
                                 <span class="border bg-gray-600 text-white px-2" x-text="editAsosiasi?.kode"></span>
                             </p>
-                            <p class="px-6 sm:px-0 text-gray-600" x-text="editAsosiasi?.tipe_asosiasi?.nama"></p>
+                            <p class="px-6 sm:px-0 text-gray-600" x-text="editAsosiasi?.tipe_asosiasi_label"></p>
                         </div>
                         <!--Contact-person-->
                         <div x-cloak x-show="editAsosiasi?.narahubung" class="flex flex-col sm:flex-row sm:gap-2 text-gray-500">
@@ -306,9 +306,9 @@
                                 </div>
                                 
                                 <div class="sm:col-span-5 lg:col-span-2">         
-                                    <label for="tipe_asosiasi" x-text="__('form.field.tipe_asosiasi')+'*'"></label>
+                                    <label for="tipe_asosiasi_id" x-text="__('form.field.tipe_asosiasi_id')+'*'"></label>
                                     <div class="mt-2">
-                                        <select class="input" x-model="asosiasiForms.field.tipe_asosiasi" id="tipe_asosiasi">
+                                        <select class="input" x-model="asosiasiForms.field.tipe_asosiasi_id" id="tipe_asosiasi_id">
                                             <option></option>
                                             <template x-for="asosiasi in tipeAsosiasi">
                                                 <option :value="asosiasi.id" x-text="asosiasi.nama"></option>
@@ -355,7 +355,7 @@
 
                         <div class="sm:col-span-5 pt-0 px-2" x-cloak x-show="views=='update'">
                             <label for="deskripsi" x-text="__('form.field.deskripsi')+' '+__('asosiasi')"></label>
-                            <x-themes.basic.forms.text-editor x-bind="editorConfig"/>
+                            <x-themes.basic.forms.text-editor :editor="'editorConfig'"/>
                         </div>
                         
                         
@@ -435,7 +435,7 @@ document.addEventListener('alpine:init',()=>{
             deskripsiEditor:'',
             progress:{},
             uploader:uploadInit(),
-            asosiasiForms:FormRequest(['nama','pemilik','narahubung','kontak','tipe_asosiasi','website','deskripsi']),
+            asosiasiForms:FormRequest(['nama','pemilik','narahubung','kontak','tipe_asosiasi_id','website','deskripsi']),
             load:Loader(['asosiasi.index','actionAsosiasi','uploadLogo','updateStatus']),
             croppieConfig:{
                 dialogs:{
@@ -517,7 +517,7 @@ document.addEventListener('alpine:init',()=>{
                     'pemilik':savedSchema.defaultString.refine(..._o.values(cz.fullNameTitle)),
                     'narahubung':savedSchema.defaultString.optional(),
                     'kontak':savedSchema.defaultString,
-                    'tipe_asosiasi':savedSchema.defaultString,
+                    'tipe_asosiasi_id':savedSchema.defaultString,
                     'website':savedSchema.defaultString.optional(),
                     'deskripsi':savedSchema.markdownSchema.optional()
                 }).strict();
@@ -555,7 +555,7 @@ document.addEventListener('alpine:init',()=>{
             {
                 _o.keys(this.asosiasiForms.field).map(e=>{
 
-                    this.asosiasiForms.field[e]= (e=='tipe_asosiasi') ? data[e]['id'] || data[e] : data[e]
+                    this.asosiasiForms.field[e]= data[e]
                 })             
                 
                 this.editorConfig.setValue(data['deskripsi']??'')
@@ -570,7 +570,7 @@ document.addEventListener('alpine:init',()=>{
                     'pemilik':savedSchema.defaultString.refine(..._o.values(cz.fullNameTitle)),
                     'narahubung':savedSchema.defaultString.optional(),
                     'kontak':savedSchema.defaultString,
-                    'tipe_asosiasi':savedSchema.defaultString,
+                    'tipe_asosiasi_id':savedSchema.defaultString,
                     'website':savedSchema.defaultString.optional(),
                     'deskripsi':savedSchema.markdownSchema.optional()
                 }).strict();

@@ -11,13 +11,12 @@
 <!-- Text edit sync with store textEditor -->
 
 <div>
-    <div x-data="textEditor(editorConfig)" id="textEditorComponent">
+    <div x-data="textEditor({{$editor}})" id="textEditorComponent">
         <!--Dialogs-->
         <div>            
             <!--Galery & Upload-->
             <template x-teleport="#dialog-content">
                 <div x-cloak  x-show="dialogs.content=='textEditor'" class="relative bg-white rounded-lg w-80 md:w-xl">
-                    
                     
                     <!--Content placeholder-->
                     <div class="p-2 border border-default relative">

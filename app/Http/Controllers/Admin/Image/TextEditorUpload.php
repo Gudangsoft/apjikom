@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ImageRequest;
 use App\Models\Asosiasi;
 use App\Models\Image;
+use App\Models\Sempro;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -36,7 +37,7 @@ class TextEditorUpload extends Controller
 
         if($savedImage && $user->saveInGalery($savedImage))
         {
-            $foundModel->savedImage($savedImage,'deskripsi');
+            $foundModel->savedImageEditor($savedImage,'deskripsi');
 
             return response()->json(['message'=>Image::disk()->url($savedImage)],202); 
         }
@@ -48,5 +49,10 @@ class TextEditorUpload extends Controller
     protected function asosiasi($id)
     {
        return  Asosiasi::findOrFail($id);
+    }
+
+    protected function sempro($id)
+    {
+        return Sempro::findOrFail($id);
     }
 }

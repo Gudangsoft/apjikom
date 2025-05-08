@@ -143,7 +143,7 @@
                 <div x-cloak x-show="(!load['sempro.index'] && !load.initial ) && semproData?.data?.data?.length" class="rounded-lg col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <template x-for="data in semproData?.data?.data">
                         <div class="col-span-1 border border-gray-300 rounded flex flex-col gap-4">
-                            <p x-text="data.judul"></p>
+                            <a href="#" @click="editSempro(data)" x-text="data.judul"></a>
                             <p x-text="data.asosiasi_label"></p>
                             <p x-text="data.jenis_label"></p>
                             <p x-text="data.tgl_buka"></p>
@@ -194,11 +194,11 @@
 
                         <!--Group pagination-->
                         <div class="col-span-5">
-                            <x-themes.basic.forms.group-form-pagination :groupForm="'groupForm'"/>
+                            <x-themes.basic.forms.group-form-pagination :groups="'formGroup'"/>
                         </div>
     
                         <!--Group-1-->
-                        <div x-cloak x-show="groupForm.page==1" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
+                        <div x-cloak x-show="formGroup.page(1)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
                             <div class="col-span-1 lg:col-span-4">
                                 <h2 class="font-semibold text-lg text-gray-600">Rincian</h2>
                             </div>
@@ -213,7 +213,7 @@
                             <div class="col-span-1 lg:col-span-2" >         
                                 <label x-text="___(['form.field.asosiasi_id','*'])"></label>
                                 <div class="mt-2 input rounded p-2 " id="asosiasi_id">
-                                    <x-themes.basic.comboboxes  x-bind="comboData"/>
+                                    <x-themes.basic.comboboxes  :combo="'comboData'"/>
                                 </div>
                             </div>
                             
@@ -266,7 +266,7 @@
                         </div>
 
                         <!--Group-2-->
-                        <div x-cloak x-show="groupForm.page==2" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
+                        <div x-cloak x-show="formGroup.page(2)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
                             <div class="col-span-1 lg:col-span-4">
                                 <h2 class="font-semibold text-lg text-gray-600">Biaya</h2>
                             </div>
@@ -297,7 +297,7 @@
                         </div>
 
                         <!--Group-3-->
-                        <div x-cloak x-show="groupForm.page==3" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
+                        <div x-cloak x-show="formGroup.page(3)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
                             <div class="col-span-1 lg:col-span-4">
                                 <h2 class="font-semibold text-lg text-gray-600">Bantuan</h2>
                             </div>
@@ -328,7 +328,7 @@
                         </div>
 
                         <!--Group-4-->
-                        <div x-cloak x-show="groupForm.page==4" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
+                        <div x-cloak x-show="formGroup.page(4)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
                             
                             <!--Brosur-->
                             <div>
@@ -341,7 +341,7 @@
                             <!--Deskripsi-->
                             <div class="sm:col-span-5 pt-0 px-2" x-cloak x-show="true">
                                 <label x-text="__('form.field.deskripsi')"></label>
-                                <x-themes.basic.forms.text-editor x-bind="configEditor"/>
+                                <x-themes.basic.forms.text-editor :editor="'editorConfig'"/>
                             </div>
                         </div>
                     </div>
@@ -355,10 +355,11 @@
                 <!--Form-navigation-->
                 <div class="form-navigation flex justify-between">
                     <div>
-                        <button x-cloak x-show="groupForm.page!=1" @click.prevent="backActionGroup" class="button-primary" x-text="__('pagination.previous')"></button>
+                        <button x-cloak x-show="formGroup.isFirst()" @click.prevent="backActionGroup" class="button-primary" x-text="__('pagination.previous')"></button>
                     </div>
-                    <div>
-                        <button @click.prevent="actionGroupForm" x-text="groupForm.page<groupForm.last_page?__('pagination.next'):views=='add'?__('save'):__(views)" class="button-primary"></button>
+                    <div class="flex gap-2">
+                        <button @click.prevent="showPage" x-text="__('back')" class="button-optional"></button>
+                        <button @click.prevent="actionGroupForm" x-text="formGroup.isLast()?__('pagination.next'):views=='add'?__('save'):__(views)" class="button-primary"></button>
                     </div>
                 </div>
 
@@ -386,32 +387,12 @@
                 "admin.texteditor-copy":"/api/admin/texteditor-copy",
                 "admin.sempro-asosiasi":"/api/admin/sempro-asosiasi",
                 "admin.sempro.index":"/api/admin/sempro",
-                "admin.sempro.store":"/api/admin/sempro"
+                "admin.sempro.store":"/api/admin/sempro",
+                "admin.sempro.update":"/api/admin/sempro"
             },
             initVar(key)
             {
                 const actions = {
-                    groupFormInit:()=>{
-                        this.groupForm={
-                            page:1,
-                            last_page:4,
-                            groups:[
-                                ['judul','jenis','tgl_buka','tgl_selesai','lokasi','rekening','asosiasi_id','kontak','narahubung'],
-                                ['pemakalah_dosen','pemakalah_mahasiswa','pemakalah_umum','peserta'],
-                                ['url_panduan','url_template','url_grup_wa','url_terbit_jurnal'],
-                                ['deskripsi']
-                            ]
-                        }
-                    },
-                    editorInit:()=>{
-                        this.editorConfig={
-                            routes:{
-                                galery:this.routes['admin.libraries.index'],
-                                upload:null,
-                                copy:null
-                            }
-                        }
-                    },
                     userQuery:()=>{
                         this.userQuery={
                             search:'',
@@ -432,23 +413,19 @@
             },
             init()
             {
-
-                this.initVar()
-                this.semproForm = FormRequest(this.groupForm.groups.flat())                   
-
-                this.$watch('views',e=>{
-                    if(this.views=='update')
-                    {
-                        this.groupForm.last_page=4
-                    }else{
-                        this.groupForm.last_page = 3
-                    }
-                })
-
+                this.initVar()   
+                this.semproForm = FormRequest(this.formGroup.field())                   
                 this.comboData = ComboBox(this.routes['admin.sempro-asosiasi'],'id','nama')
-
+                this.editorConfig = TextEditor(this.routes['admin.libraries.index'])
+                this.editorConfig.reset()
                 this.fetchSempro(true)         
             },
+            formGroup:FormGroup([
+                ['judul','jenis','tgl_buka','tgl_selesai','lokasi','rekening','asosiasi_id','kontak','narahubung'],
+                ['pemakalah_dosen','pemakalah_mahasiswa','pemakalah_umum','peserta'],
+                ['url_panduan','url_template','url_grup_wa','url_terbit_jurnal'],
+                ['deskripsi']
+            ]),
             search(){
                 this.userQuery.currentPage=1
                 this.fetchSempro()
@@ -501,10 +478,9 @@
                 this.views = view
             },
             load:Loader(['actionSempro','initial','sempro.index']),
-            groupForm:{},
             backActionGroup()
             {
-                this.groupForm.page--
+                this.formGroup.dec()
                 if(this.semproForm.errorForm)
                 {
                     this.semproForm.errorForm = null
@@ -514,7 +490,7 @@
             {                
                 this.semproForm.bind(this.$refs.semproFormRef)
 
-                const requiredForm = {
+                const configuredForm = {
                     judul:savedSchema.defaultString,
                     tgl_buka:savedSchema.dateIndo,
                     tgl_selesai:savedSchema.dateIndo,
@@ -524,74 +500,88 @@
                     pemakalah_mahasiswa:savedSchema.amountLimit(1000,10000000),
                     pemakalah_umum:savedSchema.amountLimit(1000,10000000),
                     peserta:savedSchema.amountLimit(1000,10000000),
+                    deskripsi:savedSchema.markdownSchema.optional()
                 }
 
-                const additionalForm = _o.keys(this.semproForm.field).filter(f=>!_o.keys(requiredForm).includes(f))
+                const additionalForm = _o.keys(this.semproForm.field).filter(f=>!_o.keys(configuredForm).includes(f))
 
                 const schema = z.object({
-                    ...requiredForm,
+                    ...configuredForm,
                     ...Object.fromEntries(additionalForm.map(key=>[key,savedSchema.defaultString.optional()]))
                 }).strict();
 
                 this.semproForm.bindSchema(schema);                
                                 
-                if(this.groupForm.page<3)
-                {
-                    if(this.groupForm.page==1)
-                    {                        
-                        this.semproForm.field.asosiasi_id = this.comboData.selected?.id
-
-                        this.semproForm.group(this.groupForm.groups[0])
-                        .then(e=>{
-                            
-                            let tanggal = _o.pick(e,['tgl_buka','tgl_selesai'])
-
-                            if(Str.date(tanggal.tgl_buka) > Str.date(tanggal.tgl_selesai))
-                            {
-                               this.semproForm.customError('tgl_buka','Tanggal buka tidak boleh lebih dari tanggal selesai')
-                            }
-                            
-                            this.groupForm.page++ 
-                        })
-
-                    }
-                    if(this.groupForm.page==2)
-                    {
-                        this.semproForm.group(this.groupForm.groups[1])
-                        .then(e=>{
-                            this.groupForm.page++
-                        })
-                    }
-                }
-
-                if(this.groupForm.page==3)
-                {   
-                    console.log(this.semproForm.field);
-                    this.semproForm.execute()
+                if(this.formGroup.page(1))
+                {                        
+                    this.semproForm.field.asosiasi_id = this.comboData.selected?.id
+                    
+                    this.semproForm.group(this.formGroup.group(1))
                     .then(e=>{
-
                         
+                        let tanggal = _o.pick(e,['tgl_buka','tgl_selesai'])
+                        
+                        if(Str.date(tanggal.tgl_buka) > Str.date(tanggal.tgl_selesai))
+                        {
+                            this.semproForm.customError('tgl_buka','Tanggal buka tidak boleh lebih dari tanggal selesai')
+                        }
+                        
+                        this.formGroup.inc()
+                    })
+                    
+                }
+                if(this.formGroup.page(2))
+                {
+                    this.semproForm.group(this.formGroup.group(2))
+                    .then(e=>{
+                        this.formGroup.inc()
+                    })
+                }
+                
+                if(this.formGroup.page(3))
+                {   
+                    this.semproForm.execute()
+                    .then(e=>{                        
                         if(this.views=='add')
                         {
+                            this.load.toggle('actionSempro')
                             api.post(this.routes['admin.sempro.store'],e)
                             .then(Res.statusCode(202,(data)=>{
                                 this.views = 'update'
-                                this.groupForm.page++
+                                this.formGroup.inc()
                                 notification('',__('created_success',{name:__('schedule')}))
-                                this.semproEdit=data.data?.message
+                                this.editSempro(data.data?.message);
                                 this.fetchSempro()
                                 
                             }))
-                            .catch(Res.errorValidation((error)=>this.semproForm.checkResponse(error.errors)))                     
+                            .catch(Res.errorValidation((error)=>this.semproForm.checkResponse(error.errors))) 
+                            .then(()=>this.load.toggle('actionSempro'))                    
                         }
 
                         if(this.views=='update')
                         {
-                            this.groupForm.page++
-                        }
-
-                        
+                            this.formGroup.inc()
+                        }    
                     })
+                }
+
+                if(this.formGroup.page(4))
+                {
+                    this.semproForm.field.deskripsi=this.editorConfig.getValue()  
+
+                    this.semproForm.execute()
+                        .then(data=>{
+                            
+                            this.load.toggle('actionSempro')
+                            api.put(`${this.routes['admin.sempro.update']}/${this.semproEdit.id}`,data)
+                            .then(Res.statusCode(204,(data)=>{
+                                notification('',__('updated_data'))
+                                this.fetchSempro()
+                                this.showPage()
+                                up()
+                            }))   
+                            .finally(this.load.toggle('actionSempro'))   
+                        })                    
                 }
             },
             fetchSempro(initial=false)
@@ -632,23 +622,28 @@
             {
                 _o.keys(this.semproForm.field).map(e=>{
                     this.semproForm.field[e]= data[e]
-                })        
-                
-                this.comboData.valued(data['asosiasi_id'],data['asosiasi_label'])               
-
-                if(data['deskripsi'])
-                {                                
-                    return this.$store.textEditor.value = data['deskripsi']
-                }
-                
+                })       
+                                
+                this.comboData.valued(data['asosiasi_id'],data['asosiasi_label'])   
+                this.editorConfig.setValue(data['deskripsi']??'') 
+            },
+            editSempro(data)
+            {
+                this.switchView('update')
+                this.semproEdit = data
+                this.syncForm(data)
+                this.editorConfig.setUpload(this.routes['admin.texteditor-upload']+`/sempro/${this.semproEdit.id}`)
+                this.editorConfig.setCopy(this.routes['admin.texteditor-copy']+`/sempro/${this.semproEdit.id}`)        
             },
             showPage()
             {
-                this.views='show'
+                this.switchView('show')
+                up()               
                 this.semproForm.reset()
                 this.semproEdit = {}
                 this.comboData.reset()
-                this.initVar(['groupFormInit','editorInit'])
+                this.formGroup.reset()
+                this.editorConfig.reset() 
             },
             comboData:null,
             semproData:[],

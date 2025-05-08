@@ -27,6 +27,11 @@ class Image extends Model
                 $model->filenameDefault($model);
             }
 
+            if(!$model->upload_by)
+            {
+                $model->upload_by = Auth::user()->id;
+            }
+
         });
     }
 

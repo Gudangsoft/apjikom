@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Facades\Utils;
 use App\Http\Requests\AsosiasiRequest;
 use App\Models\Asosiasi;
 use App\Models\Image;
@@ -25,7 +26,7 @@ class ManageAsosiasiController extends AdminRoot
         $data->getCollection()->transform(function($data){
             $path = $data->takeLogo?->path ? Image::disk()->url($data->takeLogo?->path) : null;
             $data->logo=$path;
-            unset($data->takeLogo);
+            $data->tipe_asosiasi_label=$data->tipeAsosiasi->nama;
             return $data;
         });
 
@@ -34,37 +35,25 @@ class ManageAsosiasiController extends AdminRoot
 
     public function store(AsosiasiRequest $request,Asosiasi $asosiasi)
     {
-        $saved = $asosiasi->createAsosiasi($request);
+        $data = $request->validated();
 
-        $result = $saved->refresh()->toArray();
+        unset($data['deskripsi']);
 
-        change_key($result,'tipe_asosiasi_id','tipe_asosiasi');
+        $saved = $asosiasi->createAsosiasi($data);
 
-        return $saved ? response()->json(['message'=>$result],202) : response()->noContent(200);
+        return $saved->exists ? response()->json(['message'=>$saved->refresh()->toArray()],202) 
+                            : response()->noContent(200);
     }
 
     public function update(Asosiasi $asosiasi,AsosiasiRequest $request)
     {
         $data = $request->validated();
 
-        change_key($data,'tipe_asosiasi','tipe_asosiasi_id');
-
         /** Cek link di deskripsi */
 
-        if($deskripsi = $request->validated('deskripsi'))
+        if(array_key_exists('deskripsi',$data))
         {
-            preg_match_all('/!\[.*?\]\((.*?)\)/', $deskripsi, $matches);
-
-            $links = $matches[1] ?? [];
-
-            if(count($links))
-            {
-                $asosiasi->checkImageDeskripsi($links);
-
-            }else
-            {
-                $asosiasi->deleteImageIfExists();
-            }
+            Utils::checkImageDeskripsi($asosiasi,$data['deskripsi']);
         }
 
         return response()->noContent($asosiasi->update($data)?204:200);

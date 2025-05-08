@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('sempro', function (Blueprint $table) {
             $table->ulid('id')->primary();
+            $table->string('kode');
             $table->text('judul');
             $table->foreignUlid('asosiasi_id');
             $table->integer('jenis');
@@ -31,6 +32,7 @@ return new class extends Migration
             $table->string('url_grup_wa')->nullable();
             $table->string('url_terbit_jurnal')->nullable();
             $table->text('deskripsi')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

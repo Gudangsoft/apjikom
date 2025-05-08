@@ -5,6 +5,7 @@ namespace App\Utils;
 use App\Facades\Utils;
 use App\Models\Image;
 use Dflydev\DotAccessData\Util;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
@@ -16,6 +17,26 @@ use Illuminate\Support\Facades\Storage;
 
 class Utility{
 
+    public function codeGenerator(?string $prefix=null):string
+    {
+        return ($prefix??'default') .fake()->randomNumber(8,true);
+    }
+
+    public function checkImageDeskripsi(Model $model,string $deskripsi):void
+    {
+        preg_match_all('/!\[.*?\]\((.*?)\)/', $deskripsi, $matches);
+
+        $links = $matches[1] ?? [];
+
+        if(count($links))
+        {
+            $model->checkImageDeskripsi($links);
+
+        }else
+        {
+            $model->deleteImageIfExists();
+        }
+    }
 
     public function defaultFormLength():array
     {

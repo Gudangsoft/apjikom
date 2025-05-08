@@ -47,7 +47,7 @@ class ImageTest extends TestCase
 
         $fullpath = $asosiasi->imagePath().DIRECTORY_SEPARATOR.$imageFile;
 
-        $asosiasi->savedImage($fullpath,'deskripsi');
+        $asosiasi->savedImageEditor($fullpath,'deskripsi');
 
         $this->assertStringContainsString(date('Ymd'),Image::first()->filename);
 

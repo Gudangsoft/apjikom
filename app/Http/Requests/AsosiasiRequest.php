@@ -27,7 +27,7 @@ class AsosiasiRequest extends FormRequest
         return [
             'nama'=>['required',...Utils::defaultFormLength(),new AlphaSpaces],
             'pemilik'=>['required',...Utils::defaultFormLength(),new FullNameTitle],
-            'tipe_asosiasi'=>['required','ulid','exists:tipe_asosiasi,id'],
+            'tipe_asosiasi_id'=>['required','ulid','exists:tipe_asosiasi,id'],
             'kontak'=>['required',...Utils::defaultFormLength()],
             'narahubung'=>['sometimes',...Utils::defaultFormLength()],
             'website'=>['sometimes',...Utils::defaultFormLength()],

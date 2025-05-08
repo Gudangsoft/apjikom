@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Facades\Utils;
 use App\Models\Asosiasi;
 use App\Models\TipeAsosiasi;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -19,7 +20,7 @@ class AsosiasiFactory extends Factory
     public function definition(): array
     {
         return [
-            'kode'=>(new Asosiasi())->generateCode(),
+            'kode'=>Utils::codeGenerator('AS'),
             'nama'=>join(' ',fake()->words(5)),
             'pemilik'=>fake('id')->name(),
             'kontak'=>fake()->e164PhoneNumber(),

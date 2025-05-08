@@ -34,4 +34,18 @@ abstract class TestCase extends BaseTestCase
             return true;
         });
     }
+
+    public function validationBypass(array $rules)
+    {  
+        $keyword = $rules;
+
+        Validator::resolver(function ($translator, $data, $rules, $messages, $attributes)use($keyword) {
+        foreach($keyword as $key)
+        {
+            unset($rules[$key]);
+        }
+        return new \Illuminate\Validation\Validator($translator, $data, $rules, $messages, $attributes);
+    });  
+        
+    }
 }

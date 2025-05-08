@@ -3,16 +3,19 @@
 namespace App\Models;
 
 use App\Contracts\HasActivityRecordInterface;
+use App\Contracts\HasImage;
+use App\Facades\Utils;
 use App\Logging\HasActivityRecord;
+use App\Traits\HasTextEditor;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Carbon;
 
-class Sempro extends Model implements HasActivityRecordInterface
+class Sempro extends Model implements HasActivityRecordInterface,HasImage
 {
-    use HasUlids,HasActivityRecord,HasFactory;
+    use HasUlids,HasActivityRecord,HasFactory,HasTextEditor;
 
     protected $table = 'sempro';
 
@@ -33,6 +36,26 @@ class Sempro extends Model implements HasActivityRecordInterface
     {
         return $this->belongsTo(Asosiasi::class,'asosiasi_id');
     }
+
+    public function image(): MorphMany
+    {
+        return $this->morphMany(Image::class,'imageable');
+    }
+
+    /** Function */
+
+    public function imagePath(): string
+    {
+        return 'sempro/'.$this->id;
+    }
+    
+    public function createSempro(array $data)
+    {
+        $data['kode']=Utils::codeGenerator('SM');
+
+        return $this->create($data);
+    }
+
     /** Scope Query */
 
     public function scopeSearch($query,$key)

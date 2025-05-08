@@ -79,7 +79,7 @@ i18next.use(LanguageDetector).init({
             "nama":"Name",
             "pemilik":"Owner",
             "kontak":"Contact",
-            "tipe_asosiasi":"Type of Association",
+            "tipe_asosiasi_id":"Type of Association",
             "narahubung":"Contact Person",
             "website":"Website",
             "deskripsi":"Description",
@@ -144,6 +144,7 @@ i18next.use(LanguageDetector).init({
           "alphaDash":"field must only contain letters, numbers, dashes, and underscores.",
           "alphaSpace":"field only contain letter and space allowed",
           "fullName":"only letter and space allowed.",
+          "fullNameTitle":"only letter and space allowed comma(,) and period (.).",
           "password_confirmation":"Pasword do not macth",
           "allowed_image_type":"File must be an image (jpg, jpeg, or png)",
           "max_image_size":"Image must be less than {{size}} MB"
@@ -206,7 +207,7 @@ i18next.use(LanguageDetector).init({
             "nama":"Nama",
             "pemilik":"Pemilik",
             "kontak":"Telepon/Handphone/Whatsapp",
-            "tipe_asosiasi":"Jenis Asosiasi",
+            "tipe_asosiasi_id":"Jenis Asosiasi",
             "narahubung":"Narahubung/Kontak Person",
             "website":"Website",
             "deskripsi":"Deskripsi",
@@ -302,6 +303,7 @@ i18next.use(LanguageDetector).init({
           "alphaDash":"Hanya boleh huruf, angka, dash(-), dan underscore(_).",
           "alphaSpace":"Hanya diperbolehkan karakter huruf dan spasi",
           "fullName":"Data hanya huruf dan spasi yang diperbolehkan.",
+          "fullNameTitle":"Data hanya huruf dan spasi yang diperbolehkan koma (,) dan titik(.).",
           "allowed_image_type":"File hanya diperbolehkan (jpg, jpeg, atau png)",
           "max_image_size":"Ukuran gambar tidak boleh melebihi {{size}} MB"
         },
@@ -694,20 +696,23 @@ class ComboControl{
       key:[key],
       value:[value]
     }
+    this.search=''
     this.selected=null
     this.isSelect=false
   }
   valued(key,value){
     this.isSelect=true
+    this.search = value
     this.selected={
-      [this.bind.key]:[key],
-      [this.bind.value]:[value]
+      [this.bind.key]:key,
+      [this.bind.value]:value
     }
   }
   reset()
   {
     this.selected =null
     this.isSelect=false
+    this.search=''
   }
 }
 
@@ -760,6 +765,51 @@ reset()
 }
 
 window.TextEditor = (galery,upload,copy)=>new TextEditor(galery,upload,copy)
+
+/** FORM GROUPS */
+
+class FormGroup{
+  constructor(groups)
+  {
+    this.current = 1
+    this.last_page = groups.length
+    this.groups =groups    
+  }
+  field()
+  {
+    return this.groups.flat()
+  }
+  inc()
+  {
+    this.current++
+  }
+  dec()
+  {
+    this.current--
+  }
+  page(num)
+  {
+    return this.current ==num
+  }
+  isFirst()
+  {
+    return this.current!=1
+  }
+  isLast()
+  {
+    return this.current<this.last_page
+  }
+  group(index)
+  {
+    return this.groups[index-1]
+  }
+  reset()
+  {
+    this.current =1
+  }
+}
+
+window.FormGroup =(groups)=> new FormGroup(groups)
 
 /** UPLOAD PROGRESS */
 class Uploader{

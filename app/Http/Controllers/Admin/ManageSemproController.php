@@ -48,15 +48,32 @@ class ManageSemproController extends AdminRoot
         return response()->json($data);
     }
 
-    public function store(SemproRequest $request)
+
+    public function update(Sempro $sempro,SemproRequest $request)
+    {
+        $data = $request->validated();
+
+        /** Cek link di deskripsi */
+
+        if(array_key_exists('deskripsi',$data))
+        {
+            Utils::checkImageDeskripsi($sempro,$data['deskripsi']);
+        }
+
+        return response()->noContent($sempro->update($data)?204:200);
+
+    }
+
+    public function store(SemproRequest $request,Sempro $sempro)
     {
         $data = $request->validated();
 
         unset($data['deskripsi']);
 
-        $save = Sempro::create($data);
+        $save = $sempro->createSempro($data);
 
-        return response()->json(['message'=>$save->refresh()],202);
+        return $save->exists ? response()->json(['message'=>$save->refresh()],202)
+                            : response()->noContent(200);
 
     }
 }

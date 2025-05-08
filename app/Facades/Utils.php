@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\Facade;
  * @method static string|false fixImageWidthRequest(\Illuminate\Http\UploadedFile $uploadedFile,string $path,int $maxWidth=1200)
  * @method static string|false fixImageWidth(string $filename,string $imagePath,int $maxWidth=1200)
  * fix image antar disk copy
+ * @method static void checkImageDeskripsi(Model $model,string $deskripsi)
+ * @method static string codeGenerator(null|string $prefix)
+ * 
  */
 
 class Utils extends Facade{

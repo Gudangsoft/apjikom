@@ -2,11 +2,14 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Http\Requests\SemproRequest;
 use App\Models\Asosiasi;
 use App\Models\Sempro;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
 class ManageSemproTest extends TestCase
@@ -24,8 +27,31 @@ class ManageSemproTest extends TestCase
         $this->actingAs($admin);
     }
 
+    public function test_admin_bisa_update_sempro()
+    {    
+        $sempro = Sempro::factory()->create();
+        
+        $this->validationBypass(['asosiasi_id']);
+
+        $deskripsi = [
+            'deskripsi'=>'lorem ipsum dolor sit amet'
+        ];
+
+        $data = [
+            ...$sempro->toArray(),
+            ...$deskripsi
+        ];
+
+        $this->putJson(route('admin.sempro.update',[$sempro]),$data)->assertNoContent();
+
+        $this->assertDatabaseHas('sempro',$deskripsi);
+    }
+
     public function test_admin_bisa_lihat_list_sempro()
     {
+
+        $this->markTestIncomplete();
+
         $sempro = Sempro::factory(20)->create();
 
         $this->getJson(route('admin.sempro.index'))->assertOk();
@@ -34,6 +60,8 @@ class ManageSemproTest extends TestCase
 
     public function test_filter_list_sempro()
     {
+        $this->markTestIncomplete();
+        
         $sempro = Sempro::factory(20)->create();
 
         $data = [

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Facades\Utils;
 use App\Models\Asosiasi;
 use App\Models\Image;
 use App\Models\User;
@@ -98,9 +99,7 @@ class ManageAsosiasiTest extends TestCase
 
         $raw = $asosiasi->getRawOriginal();
 
-        change_key($raw,'tipe_asosiasi_id','tipe_asosiasi');
-
-        $form = Arr::only($raw,['nama','pemilik','kontak','tipe_asosiasi','kontak']);
+        $form = Arr::only($raw,['nama','pemilik','kontak','tipe_asosiasi_id','kontak']);
 
         $form['deskripsi']=<<<TEXT
         Pemuda pancasila adalaha suatu organisasi ![Logo pemuda pancasla]($fileImage) dari sesuatu yang sudah dijelaskan sebelumnya bahwa hanya
@@ -120,13 +119,13 @@ class ManageAsosiasiTest extends TestCase
 
         $data = Asosiasi::factory()->withTipe()->raw();
 
-        $data['tipe_asosiasi']=$data['tipe_asosiasi_id'];
-
         $response = $this->postJson(route('admin.asosiasi.store'),$data);
 
         $response->assertStatus(202);
 
         $response->assertSee('id');
+
+        $response->assertSee('deskripsi');
     }
 
     public function test_admin_bisa_list_tipe_asosiasi()

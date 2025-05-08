@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Facades\Utils;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -20,7 +21,8 @@ class SemproFactory extends Factory
         $defaultid = Str::ulid();
 
         return [
-            'judul'=>fake()->word(),
+            'kode'=>Utils::codeGenerator('SM'),
+            'judul'=>fake()->sentence(),
             'asosiasi_id'=>$defaultid,
             'jenis'=>1,
             'tgl_buka'=>$this->faker->dateTimeBetween('now','+1 month')->format('d-m-Y'),

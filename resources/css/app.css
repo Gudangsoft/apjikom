@@ -287,7 +287,18 @@ input:checked + .slider:before {
   }
 
   .prose img {
-    @apply m-auto max-w-full my-4;
+    @apply max-w-full my-4;
+  }
+
+  .prose .align-center{
+    @apply flex justify-center;
+  }
+
+  .prose .align-left{
+    @apply flex justify-start;
+  }
+  .prose .align-right{
+    @apply flex justify-end;
   }
 
   .prose a {

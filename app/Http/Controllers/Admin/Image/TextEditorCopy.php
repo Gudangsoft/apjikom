@@ -6,6 +6,7 @@ use App\Facades\Utils;
 use App\Http\Controllers\Controller;
 use App\Models\Asosiasi;
 use App\Models\Image;
+use App\Models\Sempro;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -45,7 +46,7 @@ class TextEditorCopy extends Controller
             return response()->noContent(200);
         }
 
-        $foundModel->savedImage($savedImage,'deskripsi');
+        $foundModel->savedImageEditor($savedImage,'deskripsi');
 
         return response()->json(['message'=>$image->disk()->url($savedImage)],202);
 
@@ -54,5 +55,10 @@ class TextEditorCopy extends Controller
     protected function asosiasi($id)
     {
        return  Asosiasi::findOrFail($id);
+    }
+
+    protected function sempro($id)
+    {
+        return Sempro::findOrFail($id);
     }
 }
