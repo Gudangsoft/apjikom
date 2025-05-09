@@ -1,7 +1,8 @@
 <x-themes.basic.dashboard :menu="$menu">
-<div x-data="asosiasi">
+<div x-data="asosiasi" class="main-area">
 
-    <x-themes.basic.forms.croppie x-bind="croppieConfig"/>
+    <!--Croppie-dialog-->
+    <x-themes.basic.forms.croppie :config="'croppieConfig'"/>
 
     <!--Main Navigation-->
     <nav class="flex gap-3">
@@ -16,7 +17,7 @@
     </nav>
 
     <!--Content-dashboard-->
-    <section :class="[!load.initial && 'content-dashboard',(views == 'add' || views == 'update') && 'p-0! sm:p-6!',(views=='profile' || views=='show')&&'p-0!']" >
+    <section :class="[!load.initial && 'content-dashboard mb-12!',(views == 'add' || views == 'update') && 'p-0! sm:p-6!',(views=='profile' || views=='show')&&'p-0!']" >
 
         <!--Loading-asosiasi.index-->
         <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
@@ -95,7 +96,7 @@
                                 </div>
                                 <!--Navigation-->
                                 <div class="bg-gray-100 p-2 gap-1 flex rounded-b">
-                                    <div class="py-2 flex gap-1  overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                                    <div class="py-2 flex gap-1  overflow-scroll scroll-container overflow-y-hidden">
                                         <button class="button-primary" @click="actionEditAsosiasi(data)">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
                                                 <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z" />
@@ -138,16 +139,6 @@
 
         <!--Profile-asosiasi-->
         <div x-cloak x-show="views=='profile' && _o.keys(editAsosiasi).length" class="relative">
-
-            <!--Scroll-button-->
-            <div class="fixed right-0 bottom-0 m-6">
-                <button @click="up" class="p-2 border-2 hover:cursor-pointer shadow border-gray-200 text-gray-600 bg-white  rounded-full">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
-                    </svg>
-
-                </button>
-            </div>
 
             <!--Back-->
             <button class="p-4 mb-4 sm:p-6 sm:pb-4" @click="switchView('show')">
@@ -223,8 +214,14 @@
             <div class="my-4 p-4 sm:p-6">
                 <x-themes.basic.markdown-viewer :data="'editAsosiasi?.deskripsi'"/>
             </div>
-        </div>
 
+            <div class="py-6 bg-gray-100 flex justify-end rounded-b-lg">
+                <!--Back-->
+                <button class="p-4 mb-4 sm:p-6 sm:pb-4" @click="switchView('show')">
+                    <x-themes.basic.forms.back-button/>
+                </button>            
+            </div>
+        </div>
 
         <!--Create||Update-->
         <div x-cloak x-show="views=='add'||views=='update'">
@@ -235,7 +232,7 @@
             </button>
 
             <!--Form-->
-            <form x-ref="asosiasiCreateForm" class="lg:border lg:border-gray-300 lg:rounded-lg relative">
+            <form x-ref="asosiasiCreateForm" class="main-form relative">
 
                 <!--Loading-actionAsosiasi-->
 

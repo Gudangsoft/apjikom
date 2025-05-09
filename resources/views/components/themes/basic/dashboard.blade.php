@@ -176,6 +176,10 @@
                 </div>
             
             <main>
+
+                <!--Scroll-button-->
+                <x-themes.basic.button-scroll-top />
+
                 <div class="lg:pl-72 bg-gray-100">
                     <div>
                         <div data-content="placeholder" message="Main area">

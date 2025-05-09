@@ -9,7 +9,7 @@
 @endonce
 
 <!-- Croppie Dialog -->
-<div x-data="croppieComponent(croppieConfig)" >
+<div x-data="croppieComponent({{$config}})" >
     <template x-teleport="#dialog-content">
         <div x-cloak x-show="configuration.dialogs.content=='croppieDialog'" class="relative bg-white rounded-lg w-80">
             <!--Close-button-->

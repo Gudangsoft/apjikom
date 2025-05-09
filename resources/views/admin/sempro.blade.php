@@ -13,7 +13,86 @@
 @endpush
 @endonce
 <x-themes.basic.dashboard :menu="$menu">
-<div x-data="sempro">
+<div x-data="sempro" class="main-area">
+
+    <!--Dialogs-->
+    <div>            
+        <!--Create-->
+        <template x-teleport="#dialog-content">
+            <div x-show="dialogs.content=='filter'" class="relative bg-white rounded-lg w-full">
+                
+                <!--Content placeholder-->
+                <div class="p-2">
+
+                    <!--Header-->
+                    <div class="flex p-4 border-b border-gray-300 justify-between items-center w-full">
+                        <div class="flex items-center gap-2">
+                            <div class="bg-gray-100 p-2 rounded">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                    <path d="M17 2.75a.75.75 0 0 0-1.5 0v5.5a.75.75 0 0 0 1.5 0v-5.5ZM17 15.75a.75.75 0 0 0-1.5 0v1.5a.75.75 0 0 0 1.5 0v-1.5ZM3.75 15a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5a.75.75 0 0 1 .75-.75ZM4.5 2.75a.75.75 0 0 0-1.5 0v5.5a.75.75 0 0 0 1.5 0v-5.5ZM10 11a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0v-5.5A.75.75 0 0 1 10 11ZM10.75 2.75a.75.75 0 0 0-1.5 0v1.5a.75.75 0 0 0 1.5 0v-1.5ZM10 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.75 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM16.25 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
+                                </svg>
+                            </div>
+                            <h2 class="font-semibold text-gray-600" x-text="__('filter')"></h2>
+                        </div>
+                        <!--Close-->
+                        <div>
+                            <button @click="filterDialog" class="hover:cursor-pointer m-2 text-gray-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-6">
+                                    <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+                                </svg>
+                                
+                            </button>
+                        </div>
+                    </div>
+
+                    <!--Filter-->
+                    <div class="flex flex-col my-6 gap-1">
+                        
+                        <!--Content-->
+                        <div class="flex gap-2">
+                            <div class="flex gap-x-1 flex-col">
+                                <label class="text-gray-600 text-sm flex gap-1 py-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                        <path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span x-text="__('form.field.tgl_buka')"></span>
+                                </label>
+                                <div>
+                                    <input id="startDate" x-ref="startDate" x-model="query.bindData('startDate').value" type="date" class="input">
+                                </div>
+                            </div>
+                            <div class="flex gap-x-1 flex-col ">
+                                <label class="text-gray-600 text-sm flex gap-1 py-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                        <path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z" clip-rule="evenodd" />
+                                    </svg>   
+                                    <span x-text="__('form.field.tgl_selesai')"></span>                                   
+                                </label>
+                                <div>
+                                    <input id="endDate"  x-ref="endDate" x-model="query.bindData('endDate').value"   type="date" class="input">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Action-->
+                        <div class="w-full my-4 sm:w-fit"> 
+                            <button @click="filterData" class="button-primary-indigo flex items-center justify-center w-full lg:w-fit border">
+                                <div class="flex gap-1 items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                                      </svg>
+                                      
+                                    <span x-text="__('apply')"></span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </template>
+        
+    </div>
 
     <!--Main Navigation-->
     <nav class="flex gap-3">
@@ -59,79 +138,29 @@
                 </div>
 
                 <!--Navigation-->
-                <div  class="flex flex-col gap-2 border-b border-gray-300 my-2">
+                <div  class="flex flex-col gap-2 my-2">
                     <!--Search-->
                     <div class="flex gap-3 bg-gray-100 p-2 rounded-lg border-gray-300 border">
-                        <input type="text" x-model="userQuery.search" placeholder="nama" class="input max-w-64">
-                        <button x-show="userQuery.search" @click="clear"  class="button-optional" x-text="__('form.clear')"></button>
-                        <button @click.prevent="search" class="button-primary gap-x-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 text-gray-600">
-                                <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
+                        <div @search="search($event.detail)">
+                            <x-themes.basic.forms.searchbar/>
+                        </div>
+                    </div>
+
+                    <!--Filter-button-dialog-->
+                    <div class="flex gap-1 items-center justify-end">
+                        <p class="text-gray-600 font-semibold">Filter</p>
+                        <button @click="filterDialog" class="button-primary-indigo">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 0 1 .628.74v2.288a2.25 2.25 0 0 1-.659 1.59l-4.682 4.683a2.25 2.25 0 0 0-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 0 1 8 18.25v-5.757a2.25 2.25 0 0 0-.659-1.591L2.659 6.22A2.25 2.25 0 0 1 2 4.629V2.34a.75.75 0 0 1 .628-.74Z" clip-rule="evenodd" />
                               </svg>
-                            <p  x-text="__('form.search')"></p>
+                              
                         </button>
                     </div>
-                    <!--Filter-date-->
-                    <div class="flex flex-col gap-2">
-                        
-                        <div class="flex items-end flex-col sm:flex-row gap-1">
-                            <div class="flex gap-2">
-                                <div class="flex gap-x-1 flex-col sm:flex-row items-center">
-                                    <label class="text-gray-600 text-sm flex gap-1 py-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                            <path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z" clip-rule="evenodd" />
-                                        </svg>
-                                        <span class="lg:hidden">
-                                            Buka
-                                        </span>
-                                    </label>
-                                    <div>
-                                        <input id="startDate" x-model="filterQuery.date.startDate" type="text" class="input">
-                                    </div>
-                                </div>
-                                <div class="flex gap-x-1 flex-col sm:flex-row  items-center">
-                                    <label class="text-gray-600 text-sm flex gap-1 py-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                            <path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z" clip-rule="evenodd" />
-                                        </svg>   
-                                        <span class="lg:hidden">
-                                            Selesai
-                                        </span>                                   
-                                    </label>
-                                    <div>
-                                        <input id="endDate" x-model="filterQuery.date.endDate" type="text" class="input">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="w-full sm:w-fit"> 
-                                <button @click="filterData" class="button-primary-indigo flex items-center justify-center w-full lg:w-fit border">
-                                    <div class="flex items-center">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                            <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 0 1 .628.74v2.288a2.25 2.25 0 0 1-.659 1.59l-4.682 4.683a2.25 2.25 0 0 0-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 0 1 8 18.25v-5.757a2.25 2.25 0 0 0-.659-1.591L2.659 6.22A2.25 2.25 0 0 1 2 4.629V2.34a.75.75 0 0 1 .628-.74Z" clip-rule="evenodd" />
-                                        </svg>
-                                        <span >Filter</span>
-                                    </div>
-                                </button>
-                            </div>
-                            
-                        </div>
-
-                        <div x-cloak x-show="filterQuery.data" :class="filterQuery?.data||'my-6'">
-                            <div class="my-4">
-                                <template x-for="query in filterQuery.data">
-                                    <button @click="clearQuery(query)" class="border border-gray-300 text-gray-600 px-4 relative hover:cursor-pointer rounded-full">
-                                        <span class="absolute -right-2 -top-2 text-gray-700">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                                <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clip-rule="evenodd" />
-                                            </svg>
-                                            
-                                        </span>
-                                        <span x-text="query"></span>
-                                    </button>
-                                </template>
-                            </div>
-                        </div>
+                    <!--Filter-page-->
+                    <div @refresh="fetchSempro">
+                        <x-themes.basic.forms.filter-view :query="'query'"/>
                     </div>
+
                 </div>
 
                 <!--Empty list-->
@@ -152,6 +181,10 @@
                     </template>
                 </div>
 
+                <!--Pagination-->
+                <div class="border-t border-gray-300 my-2">
+                    <x-themes.basic.pagination :data="'semproData.data'" :nav="'userNav'"/>
+                </div>
             </div>
 
         </div>
@@ -165,7 +198,7 @@
             </button>
 
             <!--Form-->
-            <form x-ref="semproFormRef" class="lg:border lg:border-gray-300 lg:rounded-lg relative">
+            <form x-ref="semproFormRef" class="main-form relative">
                 
                 <!--Loading-actionAsosiasi-->
                 <div  x-cloak x-show="load['actionSempro']">
@@ -358,7 +391,7 @@
                         <button x-cloak x-show="formGroup.isFirst()" @click.prevent="backActionGroup" class="button-primary" x-text="__('pagination.previous')"></button>
                     </div>
                     <div class="flex gap-2">
-                        <button @click.prevent="showPage" x-text="__('back')" class="button-optional"></button>
+                        <button @click.prevent="showPage" x-text="__('cancel')" class="button-optional"></button>
                         <button @click.prevent="actionGroupForm" x-text="formGroup.isLast()?__('pagination.next'):views=='add'?__('save'):__(views)" class="button-primary"></button>
                     </div>
                 </div>
@@ -369,11 +402,6 @@
 </div>
 </x-themes.basic.dashboard>
 <script>
-
-    flatpickr("#startDate",{dateFormat:"d-m-Y",minDate:'today'})
-    flatpickr("#endDate",{dateFormat:"d-m-Y",minDate:'today'})
-    flatpickr("#tgl_buka",{dateFormat:"d-m-Y",minDate:'today',defaultDate:'today'})
-    flatpickr("#tgl_selesai",{dateFormat:"d-m-Y",minDate:'today',defaultDate:'today'})
     dayjs.extend(window.dayjs_plugin_utc)
     dayjs.extend(window.dayjs_plugin_timezone)
     dayjs.tz.setDefault('Asia/Jakarta')
@@ -392,33 +420,36 @@
             },
             initVar(key)
             {
-                const actions = {
-                    userQuery:()=>{
-                        this.userQuery={
-                            search:'',
-                            currentPage:1
-                        }
-                    },
-                    filterQuery:()=>{
-                        this.filterQuery={
-                            data:[],
-                            date:{
-                                startDate:df().format('DD-MM-YYYY'),
-                                endDate:df().format('DD-MM-YYYY')
-                            }
-                        }
-                    }             
+                const actions = {           
                 } 
                 Actionable(actions,key)
             },
             init()
             {
                 this.initVar()   
+
                 this.semproForm = FormRequest(this.formGroup.field())                   
                 this.comboData = ComboBox(this.routes['admin.sempro-asosiasi'],'id','nama')
                 this.editorConfig = TextEditor(this.routes['admin.libraries.index'])
                 this.editorConfig.reset()
-                this.fetchSempro(true)         
+                this.filterDialog()
+                
+                this.fetchSempro(true)    
+            },
+            dialogs:{
+                content:'',
+            },
+            filters:{},
+            filterDialog()
+            {
+                this.dialogs.content = this.dialogs.content=='' ? 'filter' : '';
+
+                this.$nextTick(()=>{
+                    flatpickr(this.$refs.startDate,{dateFormat:"d-m-Y",minDate:'today'})
+                    flatpickr(this.$refs.endDate,{dateFormat:"d-m-Y",minDate:'today'})
+                })
+
+                dialog.toggle()
             },
             formGroup:FormGroup([
                 ['judul','jenis','tgl_buka','tgl_selesai','lokasi','rekening','asosiasi_id','kontak','narahubung'],
@@ -426,51 +457,35 @@
                 ['url_panduan','url_template','url_grup_wa','url_terbit_jurnal'],
                 ['deskripsi']
             ]),
-            search(){
-                this.userQuery.currentPage=1
+            search(query){
+                this.page.init('sempro')
+                this.searchKey=query
                 this.fetchSempro()
             },
-            clear()
-            {
-                this.userQuery.search = ''
-                this.fetchSempro(true)
-            },
-            filterQuery:{},
-            clearQuery(query)
-            {
-                this.filterQuery.data = this.filterQuery.data.filter(e=>e!==query)
-
-                this.initVar(['filterQuery'])
-
-                this.fetchSempro(true)
-
-            },
-            addQuery(query)
-            {
-                if(!this.filterQuery.data.includes(query))
-                {
-                    this.filterQuery.data.push(query)
-                }
-            },
+            searchKey:'',
             filterData()
             {
-                const startDate = this.filterQuery.date.startDate
-                const endDate = this.filterQuery.date.endDate
-
+                
+                const startDate =  this.query.bindData('startDate').value;
+                const endDate = this.query.bindData('endDate').value;
+                const status = this.query.bindData('status').value;
+                
                 if(startDate && endDate)
                 {
                     if(Str.date(startDate) > Str.date(endDate))
                     {
                         return notification('',"Tanggal tidak valid",'warning')
                     }
-
-                    this.addQuery('date')
-
-                    this.fetchSempro(true)
                     
+                     this.query.setRange('date',{startDate,endDate})
+
                 }
+
+                this.page.init('sempro')
+                this.fetchSempro(true)
+                this.filterDialog()
+
             },
-            userQuery:{},
             configEditor:{},
             views:'show',
             switchView(view)
@@ -587,35 +602,21 @@
             fetchSempro(initial=false)
             {
                 let params = new URLSearchParams()
-                
-                params.append('page',this.userQuery.currentPage)
-                
-                if(this.userQuery.search!=='')
+
+                params.append('page',this.page.value('sempro'))
+
+                if(this.searchKey!='')
                 {
-                    params.append('search',this.userQuery.search)
+                    params.append('search',this.searchKey)
                 }
 
-                console.log(params);
-                
-
-                const startDate = this.filterQuery.date.startDate
-                const endDate = this.filterQuery.date.endDate
-
-                if(startDate && endDate && this.filterQuery.data.includes('date'))
-                {
-                    params.append('startDate',startDate)
-                    params.append('endDate',endDate)
-                }
-
+                 this.query.valued().forEach(e=>{
+                   params.append(e.key,e.value) 
+                })
 
                 this.load.init(initial,'sempro.index')
                 api.get(`${this.routes['admin.sempro.index']}?${params}`)
-                .then(Res.statusCode(200,e=>{
-                    this.semproData = e
-                    // this.semproEdit =e.data.data[0];
-                    // this.syncForm(this.semproEdit)
-                    
-                }))
+                .then(Res.statusCode(200,e=>this.semproData = e))
                 .finally(()=>this.load.init(initial,'sempro.index'))
             },
             syncForm(data)
@@ -648,7 +649,20 @@
             comboData:null,
             semproData:[],
             semproForm:null,
-            semproEdit:{}
+            semproEdit:{},
+            page:Page(['sempro']),
+            query:Query(['startDate','endDate','status','type']),
+            userNav:{
+                prev(){
+                    this.page.dec('sempro')
+                    this.fetchSempro()
+                },
+                next(){
+                    this.page.inc('sempro')
+                    this.fetchSempro()   
+
+                }
+            },
         }))
     })
 </script>

@@ -62,6 +62,8 @@ i18next.use(LanguageDetector).init({
         "list":"List",
         "crop":"Crop",
         "schedule":"Schedule",
+        "filter":"Filter",
+        "apply":"Apply",
         "type":{
           "success":"Success",
           "alert":"Alert",
@@ -190,6 +192,8 @@ i18next.use(LanguageDetector).init({
         "list":"Daftar",
         "crop":"Ambil",
         "schedule":"Jadwal",
+        "filter":"Kriteria",
+        "apply":"Terapkan",
         "type":{
           "success":"Sukses",
           "alert":"Terjadi kesalahan",
@@ -662,27 +666,134 @@ window.FormRequest = (args)=>new FormsRequest(args)
 /** FORM QueryBuilder */
 
 class QueryBuilder{
-  constructor(keys = []) {
-    this.queries = keys.map(key => ({ key, value: '' }));
+  constructor(keys=[]) {
+    this.queries =[]
+    this.data = keys.map(key => ({ key, value: '' }));
   }
-    get(key) {
-      const entry = this.queries.find(q => q.key === key);
-      return entry ? entry.value : undefined;
+  bindData(name)
+  {
+    if(!this.data.length)return
+    
+    return this.data.filter(e=>e.key==name)[0]
+  }
+  setRange(name,value){
+
+    let format={
+      range:name,
+      value
     }
-  
-    set(key, value) {
-      const entry = this.queries.find(q => q.key === key);
-      if (entry) {
-        entry.value = value;
-      } else {
-        this.queries.push({ key, value });
-      }
-    }
-    valued()
+
+    if(!this.queries.length)
     {
-      return this.queries.filter(({ value }) => value !== '');      
+      return this.queries.push(format)
     }
+
+    if(this.queries.length && !this.checkRange().length)
+    {
+      return this.queries.push(format)
+    }
+
+    if(!this.existsRange(name))
+    {
+      return this.queries.push(format)
+    }
+    
+    this.replaceRange(name,format)
+  }
+  replaceRange(name,format)
+  {    
+     this.queries = this.queries.map(f=>(_o.has(f,'range') && f.range ==name) ? format : f)      
+  }
+  existsRange(name)
+  {
+    return !!this.checkRange().filter(e=>e.range==name).length
+  }
+  checkRange()
+  {
+    return this.queries.filter(e=>_o.has(e,'range'))
+  }
+  isRange(obj)
+  {
+    return _o.has(obj,'range')
+  }
+  removeRange(name)
+  {
+    if(this.existsRange(name))
+    {
+      this.queries.filter(e=>_o.has(e,'range') && e.range==name)
+    }
+    
+  }
+  remove(key)
+  {
+    let k = this.get(key)
+    
+    if(k)
+    {
+      this.queries = this.queries.filter(e=>e.key !==key)
+      this.data = this.data.map(e=>{        
+        if(e.key==key)
+        {
+          e.value=''
+        }
+        return e
+      })
+      
+      return
+    }
+
+    let selectedQuery = this.queries.filter(e=>_o.has(e,'range') && e.range==key);
+
+    let keyFound = _o.keys(selectedQuery[0].value);
+    
+    this.data = this.data.map(e=>{      
+      if(keyFound.includes(e.key))
+      {
+         e.value='' 
+      }
+      return e
+    })
+    
+    this.queries = this.queries.filter(e=>!(_o.has(e,'range') && e.range==key))    
+    
+  }
+  get(key) {
+    return this.queries.find(q => q.key === key);
+  }
+  
+  set(key, value) {
+    const entry = this.queries.find(q => q.key === key);
+    if (entry) {
+      entry.value = value;
+    } else {
+      this.queries.push({ key, value });
+    }
+  }
+  valued()
+  {
+    let val = this.queries.filter(e=>!this.isRange(e));      
+    let range = this.checkRange();
+
+    let result=[]
+
+    if(val.length)
+    {
+      val.forEach(e=>result.push(e))
+    }
+
+    if(range.length)
+    {
+      range.forEach(e=>{
+        _o.keys(e.value).forEach(f=>{
+          result.push({key:f,value:e.value[f]});
+        })
+      })
+    }
+
+    return result    
+  }
 }
+
 
 window.Query =(arr)=> new QueryBuilder(arr);
 

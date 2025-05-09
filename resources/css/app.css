@@ -180,6 +180,27 @@ input:checked + .slider:before {
     width: calc(var(--size-selector, 0.25rem) * 8);
   }
 
+/* For Chrome, Edge, Safari */
+.scroll-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+
+/* For Firefox */
+.scroll-container {
+  scrollbar-width: auto;
+  scrollbar-color: #888 #f1f1f1;
+  background: transparent;
+}
+
+  .main-area{
+    @apply mb-16
+  }
+
   .content-dashboard{
     @apply bg-white my-4 border border-gray-300 rounded-lg  p-6
   }
@@ -236,6 +257,10 @@ input:checked + .slider:before {
 
   .input-label{
     @apply block text-sm/6 font-medium text-gray-600
+  }
+
+  .main-form{
+    @apply sm:border sm:border-gray-300 sm:rounded-lg
   }
 
   .form-header{

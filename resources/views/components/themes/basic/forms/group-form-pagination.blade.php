@@ -1,7 +1,48 @@
 <div class="flex items-center gap-2 justify-center">
-    <template x-for="(page,index) in Array.from({length:{{$groups}}.last_page})">
-        <div>
-            <p x-cloak x-show="!{{$groups}}.page<={{$groups}}.last_page"  :class="{{$groups}}.current==index+1 || 'bg-gray-300'" class="border-2 bg-gray-100 border-gray-400 text-gray-600 font-bold rounded-full p-2 px-4" x-text="index+1"></p>
-        </div>
-    </template>
+    <nav aria-label="Progress">
+        <ol role="list" class="flex items-center">
+            <template x-for="(page,index) in Array.from({length:{{$groups}}.last_page})">
+                <li class="relative" :class="index+1=={{$groups}}.last_page||'pr-8 sm:pr-20'">
+
+                    <!--Current-->
+                    <div x-cloak x-show="index+1=={{$groups}}.current">
+                        <div class="absolute inset-0 flex items-center" aria-hidden="true" x-description="Current Step">
+                            <div class="h-0.5 w-full bg-gray-200"></div>
+                        </div>
+                        <a href="#" class="relative flex size-8 items-center justify-center rounded-full border-2 border-indigo-600 bg-white" aria-current="step">
+                            <span class="size-2.5 rounded-full bg-indigo-600" aria-hidden="true"></span>
+                            <span class="sr-only">Step 3</span>
+                        </a>
+                    </div>
+
+                    <!--Completed-->
+
+                    <div x-cloak x-show="index+1<{{$groups}}.current">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="h-0.5 w-full bg-indigo-600"></div>
+                          </div>
+                          <a href="#" class="relative flex size-8 items-center justify-center rounded-full bg-indigo-600 hover:bg-indigo-900">
+                            <svg class="size-5 text-white" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+                              <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="sr-only">Step 1</span>
+                          </a>
+                    </div>
+
+                    <!--Upcoming-->
+                    <div x-cloak x-show="index+1>{{$groups}}.current">
+                        <div class="absolute inset-0 flex items-center" aria-hidden="true" x-description="Upcoming Step">
+                            <div class="h-0.5 w-full bg-gray-200"></div>
+                          </div>
+                          <a href="#" class="group relative flex size-8 items-center justify-center rounded-full border-2 border-gray-300 bg-white hover:border-gray-400">
+                            <span class="size-2.5 rounded-full bg-transparent group-hover:bg-gray-300" aria-hidden="true"></span>
+                            <span class="sr-only">Step 4</span>
+                          </a>
+                    </div>
+
+
+                  </li>
+            </template>
+        </ol>
+    </nav>
 </div>

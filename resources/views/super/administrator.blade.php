@@ -1,5 +1,5 @@
 <x-themes.basic.dashboard :menu="$menu">
-    <div x-data="administrator">
+    <div x-data="administrator" class="main-area">
 
         <!--Dialogs-->
         <div>            

@@ -1,6 +1,6 @@
 <x-themes.basic.dashboard :menu="$menu">
 
-<div x-data="permission">
+<div x-data="permission" class="main-area">
     <!--Main navigation-->
     <div class="flex items-center justify-center">
         <div class="bg-white rounded-lg outline-1 outline-gray-200 px-3 py-1 flex gap-4">
