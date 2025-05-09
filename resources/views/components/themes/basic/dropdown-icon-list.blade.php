@@ -15,7 +15,7 @@
             @foreach($listItems['lists'] as $item)
             <li>
                 <!-- 44px -->
-                <a href="{{$item['url']}}" :class="'{{$item['url']}}' ==window.location.href && 'bg-gray-100' " class="hover:bg-gray-50 block rounded-md py-2 pr-2 pl-9 text-sm/6 text-gray-700">{{$item['text']}}</a>
+                <a href="{{$item['url']}}" :class="'{{parse_url($item['url'],PHP_URL_PATH)}}' ==window.location.pathname && 'bg-gray-100' " class="hover:bg-gray-50 block rounded-md py-2 pr-2 pl-9 text-sm/6 text-gray-700">{{$item['text']}}</a>
             </li>
             @endforeach
         </ul>

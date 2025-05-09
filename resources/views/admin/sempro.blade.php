@@ -393,6 +393,8 @@
     dayjs.tz.setDefault('Asia/Jakarta')
     const df = ()=>dayjs().tz()
     window.df = df
+    flatpickr("#tgl_buka",{dateFormat:"d-m-Y",minDate:'today',defaultDate:'today'})
+    flatpickr("#tgl_selesai",{dateFormat:"d-m-Y",minDate:'today',defaultDate:'today'})
     document.addEventListener('alpine:init',()=>{
         Alpine.data('sempro',()=>({
             routes:{
