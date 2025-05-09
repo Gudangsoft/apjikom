@@ -19,7 +19,7 @@
     <div>            
         <!--Create-->
         <template x-teleport="#dialog-content">
-            <div x-show="dialogs.content=='filter'" class="relative bg-white rounded-lg w-full">
+            <div x-show="dialogs.content=='filter'" x-transition class="relative bg-white rounded-lg w-full">
                 
                 <!--Content placeholder-->
                 <div class="p-2">
@@ -58,7 +58,7 @@
                                     <span x-text="__('form.field.tgl_buka')"></span>
                                 </label>
                                 <div>
-                                    <input id="startDate" x-ref="startDate" x-model="query.bindData('startDate').value" type="date" class="input">
+                                    <input id="startDate" x-ref="startDate" x-model="query.data.startDate" type="date" class="input">
                                 </div>
                             </div>
                             <div class="flex gap-x-1 flex-col ">
@@ -69,14 +69,14 @@
                                     <span x-text="__('form.field.tgl_selesai')"></span>                                   
                                 </label>
                                 <div>
-                                    <input id="endDate"  x-ref="endDate" x-model="query.bindData('endDate').value"   type="date" class="input">
+                                    <input id="endDate"  x-ref="endDate" x-model="query.data.endDate"   type="date" class="input">
                                 </div>
                             </div>
                         </div>
 
                         <!--Action-->
-                        <div class="w-full my-4 sm:w-fit"> 
-                            <button @click="filterData" class="button-primary-indigo flex items-center justify-center w-full lg:w-fit border">
+                        <div class="flex justify-end my-4"> 
+                            <button @click="filterData" class="button-primary-indigo flex items-center justify-center border">
                                 <div class="flex gap-1 items-center">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
                                         <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
@@ -113,28 +113,14 @@
         <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
 
         <!--List Sempro-->
-        <div x-cloak x-show="views=='show'" class="p-4">
+        <div x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-cloak x-show="views=='show'" class="p-4">
 
             <!--lists-->
-            <div x-cloak x-show="(!load['sempro.index'] && !load.initial )" class="flex flex-col gap-2">
+            <div x-cloak x-show="(!load['sempro.index'] && !load.initial )" class="flex flex-col gap-2" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
 
                 <!--Title-->
-                <div class="col-span-2 flex justify-between items-end">
-                    <div class="flex items-center gap-2">
-                        <div>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                <path fill-rule="evenodd" d="M6 4.75A.75.75 0 0 1 6.75 4h10.5a.75.75 0 0 1 0 1.5H6.75A.75.75 0 0 1 6 4.75ZM6 10a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H6.75A.75.75 0 0 1 6 10Zm0 5.25a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H6.75a.75.75 0 0 1-.75-.75ZM1.99 4.75a1 1 0 0 1 1-1H3a1 1 0 0 1 1 1v.01a1 1 0 0 1-1 1h-.01a1 1 0 0 1-1-1v-.01ZM1.99 15.25a1 1 0 0 1 1-1H3a1 1 0 0 1 1 1v.01a1 1 0 0 1-1 1h-.01a1 1 0 0 1-1-1v-.01ZM1.99 10a1 1 0 0 1 1-1H3a1 1 0 0 1 1 1v.01a1 1 0 0 1-1 1h-.01a1 1 0 0 1-1-1V10Z" clip-rule="evenodd" />
-                            </svg>                        
-                        </div>
-                        <h2 class="text-xl font-semibold my-2 text-gray-600"  x-text="___(['list','Seminar & Prosiding'])"></h2>
-                    </div>
-                    <div>
-                        <button @click="fetchSempro" class="text-gray-600 p-2 hover:cursor-pointer">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
-                                <path fill-rule="evenodd" d="M4.755 10.059a7.5 7.5 0 0 1 12.548-3.364l1.903 1.903h-3.183a.75.75 0 1 0 0 1.5h4.992a.75.75 0 0 0 .75-.75V4.356a.75.75 0 0 0-1.5 0v3.18l-1.9-1.9A9 9 0 0 0 3.306 9.67a.75.75 0 1 0 1.45.388Zm15.408 3.352a.75.75 0 0 0-.919.53 7.5 7.5 0 0 1-12.548 3.364l-1.902-1.903h3.183a.75.75 0 0 0 0-1.5H2.984a.75.75 0 0 0-.75.75v4.992a.75.75 0 0 0 1.5 0v-3.18l1.9 1.9a9 9 0 0 0 15.059-4.035.75.75 0 0 0-.53-.918Z" clip-rule="evenodd" />
-                            </svg>                                  
-                        </button>
-                    </div>
+                <div @title_action="resetPage">
+                    <x-themes.basic.pages.title title="___(['list','Seminar & Prosiding'])" />
                 </div>
 
                 <!--Navigation-->
@@ -172,7 +158,7 @@
                 <div x-cloak x-show="(!load['sempro.index'] && !load.initial ) && semproData?.data?.data?.length" class="rounded-lg col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <template x-for="data in semproData?.data?.data">
                         <div class="col-span-1 border border-gray-300 rounded flex flex-col gap-4">
-                            <a href="#" @click="editSempro(data)" x-text="data.judul"></a>
+                            <a href="#" @click.prevent="editSempro(data)" x-text="data.judul"></a>
                             <p x-text="data.asosiasi_label"></p>
                             <p x-text="data.jenis_label"></p>
                             <p x-text="data.tgl_buka"></p>
@@ -190,7 +176,7 @@
         </div>
 
         <!--Create||Update-->
-        <div x-cloak x-show="views=='add'||views=='update'">
+        <div x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-cloak x-show="views=='add'||views=='update'">
             
             <!--Back-->
             <button @click="showPage" class="p-4 sm:p-0 sm:mb-6">
@@ -231,7 +217,7 @@
                         </div>
     
                         <!--Group-1-->
-                        <div x-cloak x-show="formGroup.page(1)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
+                        <div x-cloak x-show="formGroup.page(1)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
                             <div class="col-span-1 lg:col-span-4">
                                 <h2 class="font-semibold text-lg text-gray-600">Rincian</h2>
                             </div>
@@ -299,7 +285,7 @@
                         </div>
 
                         <!--Group-2-->
-                        <div x-cloak x-show="formGroup.page(2)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
+                        <div x-cloak x-show="formGroup.page(2)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
                             <div class="col-span-1 lg:col-span-4">
                                 <h2 class="font-semibold text-lg text-gray-600">Biaya</h2>
                             </div>
@@ -330,7 +316,7 @@
                         </div>
 
                         <!--Group-3-->
-                        <div x-cloak x-show="formGroup.page(3)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
+                        <div x-cloak x-show="formGroup.page(3)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
                             <div class="col-span-1 lg:col-span-4">
                                 <h2 class="font-semibold text-lg text-gray-600">Bantuan</h2>
                             </div>
@@ -361,7 +347,7 @@
                         </div>
 
                         <!--Group-4-->
-                        <div x-cloak x-show="formGroup.page(4)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
+                        <div x-cloak x-show="formGroup.page(4)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
                             
                             <!--Brosur-->
                             <div>
@@ -432,14 +418,12 @@
                 this.comboData = ComboBox(this.routes['admin.sempro-asosiasi'],'id','nama')
                 this.editorConfig = TextEditor(this.routes['admin.libraries.index'])
                 this.editorConfig.reset()
-                this.filterDialog()
-                
+
                 this.fetchSempro(true)    
             },
             dialogs:{
                 content:'',
             },
-            filters:{},
             filterDialog()
             {
                 this.dialogs.content = this.dialogs.content=='' ? 'filter' : '';
@@ -460,15 +444,13 @@
             search(query){
                 this.page.init('sempro')
                 this.searchKey=query
-                this.fetchSempro()
+                this.fetchSempro(true)
             },
             searchKey:'',
             filterData()
             {
-                
-                const startDate =  this.query.bindData('startDate').value;
-                const endDate = this.query.bindData('endDate').value;
-                const status = this.query.bindData('status').value;
+                const startDate =  this.query.data.startDate;
+                const endDate = this.query.data.endDate;
                 
                 if(startDate && endDate)
                 {
@@ -477,7 +459,7 @@
                         return notification('',"Tanggal tidak valid",'warning')
                     }
                     
-                     this.query.setRange('date',{startDate,endDate})
+                    this.query.setRange('date',{startDate,endDate})
 
                 }
 
@@ -619,6 +601,11 @@
                 .then(Res.statusCode(200,e=>this.semproData = e))
                 .finally(()=>this.load.init(initial,'sempro.index'))
             },
+            resetPage(){
+                this.query.reset()
+                this.page.init('sempro')
+                this.fetchSempro(true)
+            },
             syncForm(data)
             {
                 _o.keys(this.semproForm.field).map(e=>{
@@ -651,7 +638,7 @@
             semproForm:null,
             semproEdit:{},
             page:Page(['sempro']),
-            query:Query(['startDate','endDate','status','type']),
+            query:Query(['startDate','endDate']),
             userNav:{
                 prev(){
                     this.page.dec('sempro')

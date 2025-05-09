@@ -23,7 +23,7 @@
         <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
 
         <!--List-asosiasi-->
-        <div x-cloak x-show="views=='show'">
+        <div x-cloak x-show="views=='show'" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
             <div>
                 <!--Empty-list-->
                 <div x-cloak x-show="!load['asosiasi.index'] && !dataAsosiasi?.data?.length && !load.initial">
@@ -34,22 +34,8 @@
                 <div x-cloak x-show="dataAsosiasi?.data?.length && (!load['asosiasi.index'] && !load.initial )" class="grid grid-cols-2 gap-2 m-4">
 
                     <!--Title-->
-                    <div class="col-span-2 flex justify-between items-end">
-                        <div class="flex items-center gap-2">
-                            <div>
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                    <path fill-rule="evenodd" d="M6 4.75A.75.75 0 0 1 6.75 4h10.5a.75.75 0 0 1 0 1.5H6.75A.75.75 0 0 1 6 4.75ZM6 10a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H6.75A.75.75 0 0 1 6 10Zm0 5.25a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H6.75a.75.75 0 0 1-.75-.75ZM1.99 4.75a1 1 0 0 1 1-1H3a1 1 0 0 1 1 1v.01a1 1 0 0 1-1 1h-.01a1 1 0 0 1-1-1v-.01ZM1.99 15.25a1 1 0 0 1 1-1H3a1 1 0 0 1 1 1v.01a1 1 0 0 1-1 1h-.01a1 1 0 0 1-1-1v-.01ZM1.99 10a1 1 0 0 1 1-1H3a1 1 0 0 1 1 1v.01a1 1 0 0 1-1 1h-.01a1 1 0 0 1-1-1V10Z" clip-rule="evenodd" />
-                                </svg>                        
-                            </div>
-                            <h2 class="text-xl font-semibold my-2 text-gray-600"  x-text="___(['list','asosiasi'])"></h2>
-                        </div>
-                        <div>
-                            <button @click="fetchAsosiasi" class="text-gray-600 p-2 hover:cursor-pointer">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
-                                    <path fill-rule="evenodd" d="M4.755 10.059a7.5 7.5 0 0 1 12.548-3.364l1.903 1.903h-3.183a.75.75 0 1 0 0 1.5h4.992a.75.75 0 0 0 .75-.75V4.356a.75.75 0 0 0-1.5 0v3.18l-1.9-1.9A9 9 0 0 0 3.306 9.67a.75.75 0 1 0 1.45.388Zm15.408 3.352a.75.75 0 0 0-.919.53 7.5 7.5 0 0 1-12.548 3.364l-1.902-1.903h3.183a.75.75 0 0 0 0-1.5H2.984a.75.75 0 0 0-.75.75v4.992a.75.75 0 0 0 1.5 0v-3.18l1.9 1.9a9 9 0 0 0 15.059-4.035.75.75 0 0 0-.53-.918Z" clip-rule="evenodd" />
-                                  </svg>                                  
-                            </button>
-                        </div>
+                    <div @title_action="fetchAsosiasi" class="col-span-2">
+                        <x-themes.basic.pages.title title="___(['list','asosiasi'])" />
                     </div>
 
                     <!--Content-->
@@ -138,7 +124,7 @@
         </div>
 
         <!--Profile-asosiasi-->
-        <div x-cloak x-show="views=='profile' && _o.keys(editAsosiasi).length" class="relative">
+        <div x-cloak x-show="views=='profile' && _o.keys(editAsosiasi).length" class="relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
 
             <!--Back-->
             <button class="p-4 mb-4 sm:p-6 sm:pb-4" @click="switchView('show')">
@@ -224,7 +210,7 @@
         </div>
 
         <!--Create||Update-->
-        <div x-cloak x-show="views=='add'||views=='update'">
+        <div x-cloak x-show="views=='add'||views=='update'" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
 
             <!--Back-->
             <button class="p-4 sm:p-0 sm:mb-6" @click="initVar(['showPage'])">

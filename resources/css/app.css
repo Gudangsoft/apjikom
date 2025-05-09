@@ -34,6 +34,10 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+.refresh-button{
+  @apply text-gray-600 p-2 hover:cursor-pointer rounded-full active:bg-gray-200 active:text-indigo-900 focus:bg-gray-200 focus:text-indigo-900
+}
+
 .button{
     @apply border px-4 py-1 rounded hover:bg-gray-900 hover:text-white hover:cursor-pointer
 }

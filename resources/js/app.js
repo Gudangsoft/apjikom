@@ -668,13 +668,13 @@ window.FormRequest = (args)=>new FormsRequest(args)
 class QueryBuilder{
   constructor(keys=[]) {
     this.queries =[]
-    this.data = keys.map(key => ({ key, value: '' }));
-  }
-  bindData(name)
-  {
-    if(!this.data.length)return
+
+    this.data={}
+
+    keys.forEach(e=>{
+      this.data[e]=''
+    })
     
-    return this.data.filter(e=>e.key==name)[0]
   }
   setRange(name,value){
 
@@ -716,51 +716,36 @@ class QueryBuilder{
   {
     return _o.has(obj,'range')
   }
-  removeRange(name)
-  {
-    if(this.existsRange(name))
-    {
-      this.queries.filter(e=>_o.has(e,'range') && e.range==name)
-    }
-    
-  }
   remove(key)
   {
-    let k = this.get(key)
-    
-    if(k)
-    {
-      this.queries = this.queries.filter(e=>e.key !==key)
-      this.data = this.data.map(e=>{        
-        if(e.key==key)
-        {
-          e.value=''
-        }
-        return e
-      })
-      
-      return
+    const query = this.get(key);
+
+    if (query) {
+      this.queries = this.queries.filter(q => q.key !== key);
+      _o.set(this.data, key, '');
+      return;
     }
-
-    let selectedQuery = this.queries.filter(e=>_o.has(e,'range') && e.range==key);
-
-    let keyFound = _o.keys(selectedQuery[0].value);
+  
+    const rangedQuery = this.queries.find(q => _o.has(q, 'range') && q.range === key);
     
-    this.data = this.data.map(e=>{      
-      if(keyFound.includes(e.key))
-      {
-         e.value='' 
-      }
-      return e
-    })
-    
-    this.queries = this.queries.filter(e=>!(_o.has(e,'range') && e.range==key))    
-    
+    if (rangedQuery && typeof rangedQuery.value === 'object' && rangedQuery.value !== null) {
+      _o.keys(rangedQuery.value).forEach(fieldKey => {
+        if (_o.has(this.data, fieldKey)) {
+          _o.set(this.data, fieldKey, '');
+        }
+      });
+    }
+    this.queries = this.queries.filter(q => !(_o.has(q, 'range') && q.range === key));  
   }
   get(key) {
     return this.queries.find(q => q.key === key);
   }
-  
+  reset()
+  {
+    this.queries=[]
+    
+    _o.keys(this.data).forEach(key=>this.data[key]='')
+  }
   set(key, value) {
     const entry = this.queries.find(q => q.key === key);
     if (entry) {
@@ -793,7 +778,6 @@ class QueryBuilder{
     return result    
   }
 }
-
 
 window.Query =(arr)=> new QueryBuilder(arr);
 
