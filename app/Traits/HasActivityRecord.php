@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Logging;
+namespace App\Traits;
 
-use App\Contracts\HasActivityRecordInterface;
+use App\Contracts\ActivityRecordable;
 use App\Exceptions\DevException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 /**
- *  - must implements HasActivityRecordInterface
+ *  - must implements App\Contracts\ActivityRecordable
  *  - must have protected static array $logEvents
  * 
  */
@@ -75,7 +75,7 @@ trait HasActivityRecord {
 
     protected static function isLogable($implementation)
     {
-        if(!in_array(HasActivityRecordInterface::class,$implementation))
+        if(!in_array(ActivityRecordable::class,$implementation))
         {
             throw new DevException(__CLASS__.__METHOD__);
         }

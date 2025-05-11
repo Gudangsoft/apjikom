@@ -24,9 +24,12 @@ class ManageAsosiasiController extends AdminRoot
                 ->paginate($request->limitPage());
 
         $data->getCollection()->transform(function($data){
+
             $path = $data->takeLogo?->path ? Image::disk()->url($data->takeLogo?->path) : null;
+
             $data->logo=$path;
             $data->tipe_asosiasi_label=$data->tipeAsosiasi->nama;
+            
             return $data;
         });
 

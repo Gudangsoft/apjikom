@@ -26,7 +26,7 @@ class TextEditorUpload extends Controller
             $foundModel = $this->$destination($id);
         }
 
-        $file = $request->file('image');
+        $file = $request->validated('image');
 
         $savedImage = Utils::fixImageWidthRequest($file,$foundModel->imagePath());
 

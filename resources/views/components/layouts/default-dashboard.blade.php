@@ -19,5 +19,7 @@
     <!--Modal-->
     <x-themes.basic.dialog></x-themes.basic.dialog>
 
+    <!--Prompter-->
+    <x-themes.basic.prompter/>
 </body>
 </html>

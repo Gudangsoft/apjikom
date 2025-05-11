@@ -4,11 +4,14 @@ namespace Tests\Feature\Admin;
 
 use App\Http\Requests\SemproRequest;
 use App\Models\Asosiasi;
+use App\Models\Image;
 use App\Models\Sempro;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
@@ -25,6 +28,43 @@ class ManageSemproTest extends TestCase
         $admin = User::factory()->roleAdmin()->create();
 
         $this->actingAs($admin);
+    }
+
+    public function test_admin_upload_brosur()
+    {
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+
+        $disk = Storage::fake('assets');
+
+        $data =[
+            'image'=>UploadedFile::fake()->image('brosur.jpg',1200,900)
+        ];
+
+        $sempro= Sempro::factory()->create();
+
+        $response = $this->postJson(route('admin.sempro-upload-brosur',[$sempro]),$data);
+
+        $response->assertStatus(202);
+
+        $response->assertSee('message');
+
+        $filename = basename($response['message']);
+
+        $preview = Image::PREVIEW.$filename;
+
+        $disk->assertExists($sempro->imagePath()."/$filename");
+        $disk->assertExists($sempro->imagePath()."/$preview");
+
+        $update = $this->postJson(route('admin.sempro-upload-brosur',[$sempro]),$data);
+
+        $updatedImage = basename($update['message']);
+
+        $preview = Image::PREVIEW.$updatedImage;
+
+        $disk->assertExists($sempro->imagePath()."/$updatedImage");
+        $disk->assertExists($sempro->imagePath()."/$preview");
+
+        $this->assertDatabaseCount('images',1);
     }
 
     public function test_admin_bisa_update_sempro()

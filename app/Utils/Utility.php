@@ -4,14 +4,12 @@ namespace App\Utils;
 
 use App\Facades\Utils;
 use App\Models\Image;
-use Dflydev\DotAccessData\Util;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Storage;
 
 /**
- *  @method saveImageToAsset($content,$path)
+ *  
  */
 
 
@@ -77,6 +75,13 @@ class Utility{
         
     }
 
+    public function imagePreview(string $filename,$boxSize=100):string
+    {
+        $imageTool = new ImageTool;
+
+        return $imageTool->resizeImage($filename,$boxSize);
+    }
+
     public function imageThumbnail(string $filename):string
     {
         $imageTool = new ImageTool;
@@ -84,12 +89,25 @@ class Utility{
         return $imageTool->cropThumbnail($filename);
     }
 
+    /***
+     * 
+     * Modifikasi gambar hanya meneyesuaikan widthnya saja
+     * 
+     * 
+     */
+
     public function imageResizeWidth(string $filename,int $size=1200):string|false
     {
         $imageTool = new ImageTool;
 
         return $imageTool->resizeWidth($filename,$size);
     }
+
+    /**
+     * 
+     * sama imageResizeWidth sumbernya dari assets
+     * 
+     */
 
     /**
      * @param string $filename
@@ -119,6 +137,13 @@ class Utility{
         
     }
 
+    /**
+     * 
+     *  sama imageResizeWidth sumbernya dari upload file
+     * 
+     * 
+     */
+
     public function fixImageWidthRequest(UploadedFile $uploadedFile,string $path,int $maxWidth=1200) :string|false
     {
         [$width]=$uploadedFile->dimensions();
@@ -143,9 +168,14 @@ class Utility{
             ];
     }
 
-    public function convertDate($date)
+    public function indoUtc($date):string
     {
         return Carbon::createFromFormat('d-m-Y', $date)->format('Y-m-d');
+    }
+
+    public function utcIndo($date):string
+    {
+        return Carbon::createFromFormat('Y-m-d',$date)->format('d-m-Y');
     }
 
 }

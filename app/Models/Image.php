@@ -14,6 +14,9 @@ class Image extends Model
     /** @use HasFactory<\Database\Factories\ImageFactory> */
     use HasFactory,HasUlids;
 
+    public const THUMBNAIL ='thumb-';
+    public const PREVIEW ='preview-';
+
     protected $guarded = [];
 
     protected static function boot()
@@ -31,7 +34,6 @@ class Image extends Model
             {
                 $model->upload_by = Auth::user()->id;
             }
-
         });
     }
 
@@ -43,6 +45,16 @@ class Image extends Model
     }
 
     /**Function */
+
+    public static function setPreview($name):string
+    {
+        return self::PREVIEW.$name;
+    }
+
+    public function setThumbnail($name):string
+    {
+        return self::THUMBNAIL.$name;
+    }
 
     public function renameImage(string $filename) :bool
     {
@@ -125,13 +137,23 @@ class Image extends Model
         return Image::disk()->url($this->path);
     }
 
-    public function getThumbnailAttribute()
+    public function getUrlPreviewAttribute()
     {
-        $name = 'thumb-'.basename($this->path);
+        return Image::disk()->url($this->previewPath);
+    }
 
-        /** @var App\Models\User $user */
-        $user = Auth::user();
+    public function getUrlThumbnailAttribute()
+    {
+        return Image::disk()->url($this->thumbnailPath);
+    }
 
-        return Image::disk()->url($user->imagePath()."/$name");
+    public function getThumbnailPathAttribute()
+    {
+        return dirname($this->path).DIRECTORY_SEPARATOR.self::THUMBNAIL.basename($this->path);
+    }
+
+    public function getPreviewPathAttribute()
+    {
+        return dirname($this->path).DIRECTORY_SEPARATOR.self::PREVIEW.basename($this->path);
     }
 }

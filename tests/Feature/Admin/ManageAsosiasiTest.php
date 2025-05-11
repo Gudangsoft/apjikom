@@ -54,7 +54,7 @@ class ManageAsosiasiTest extends TestCase
             'image'=>UploadedFile::fake()->image('logo.jpg',250,250)
         ];
 
-        $response = $this->postJson(route('admin.update-logo',[$asosiasi->id]),$data);
+        $response = $this->postJson(route('admin.upload-logo',[$asosiasi->id]),$data);
 
         $response->assertStatus(202);
 
@@ -70,7 +70,7 @@ class ManageAsosiasiTest extends TestCase
 
         $data['image']=UploadedFile::fake()->image('logoBaru.png',250,250);
 
-        $timpa = $this->postJson(route('admin.update-logo',[$asosiasi->id]),$data);
+        $timpa = $this->postJson(route('admin.upload-logo',[$asosiasi->id]),$data);
 
         $this->assertDatabaseCount('images',1);
 

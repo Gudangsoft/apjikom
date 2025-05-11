@@ -17,6 +17,17 @@ class ImageToolTest extends TestCase
 {
 
     use RefreshDatabase;
+
+    public function test_tool_bisa_buat_image_preview()
+    {
+        $file = UploadedFile::fake()->image('photo.jpg',1200,900);
+
+        $resize = Utils::imagePreview($file->getRealPath(),600);
+
+        [$width,$height]=getimagesizefromstring($resize);
+
+        $this->assertTrue($width==600||$height==600);
+    }
     
     public function test_modifikasi_file_image_ke_storage()
     {

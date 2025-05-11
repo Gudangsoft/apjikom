@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Contracts\ActionablePermission;
+use App\Traits\HasActionablePermission;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;

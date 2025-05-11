@@ -2,18 +2,18 @@
 
 namespace App\Models;
 
-use App\Contracts\HasActivityRecordInterface;
-use App\Contracts\HasImage;
+use App\Contracts\ActivityRecordable;
+use App\Contracts\Imageable;
 use App\Facades\Utils;
-use App\Logging\HasActivityRecord;
+use App\Traits\HasActivityRecord;
 use App\Traits\HasTextEditor;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Support\Carbon;
 
-class Sempro extends Model implements HasActivityRecordInterface,HasImage
+class Sempro extends Model implements ActivityRecordable,Imageable
 {
     use HasUlids,HasActivityRecord,HasFactory,HasTextEditor;
 
@@ -21,7 +21,7 @@ class Sempro extends Model implements HasActivityRecordInterface,HasImage
 
     protected $guarded=[];
 
-    protected $hidden = ['asosiasi','created_at','updated_at'];
+    protected $hidden = ['takeBrosur','asosiasi','created_at','updated_at','deleted_at'];
 
     protected static $logEvents=['created','updated'];
 
@@ -42,7 +42,45 @@ class Sempro extends Model implements HasActivityRecordInterface,HasImage
         return $this->morphMany(Image::class,'imageable');
     }
 
+    public function takeBrosur(): HasOne
+    {
+        return $this->hasOne(Image::class,'id','brosur');
+    }
+
     /** Function */
+
+    public function updateBrosur($image):?string
+    {
+        if($oldBrosur = $this->takeBrosur()->first())
+        {
+            Image::disk()->delete($oldBrosur->path);
+        
+            Image::disk()->delete($oldBrosur->previewPath);
+
+            $oldBrosur->delete();
+        }
+
+        $preview = Utils::imagePreview($image->getRealPath(),600);
+
+        $savedImage = utils::saveImageToAsset($image,$this->imagePath());
+
+        $savedPreview = Utils::saveImageToAsset($preview,$this->imagePath(),Image::setPreview($image->hashName()));
+
+        if($savedImage && $savedPreview)
+        {
+            $saved = $this->image()->create([
+                'category'=>'brosur',
+                'path'=>$savedImage,
+            ]);
+
+            $updated = $this->update([
+                'brosur'=>$saved->id
+            ]);
+
+            return $saved->exists && $updated ? Image::disk()->url($savedImage) : null;
+        }
+        
+    }
 
     public function imagePath(): string
     {
@@ -71,28 +109,30 @@ class Sempro extends Model implements HasActivityRecordInterface,HasImage
 
     /** Accessor & Mutators */
 
-    public function getAsosiasiDataAttribute()
+    public function getAsosiasiLabelAttribute()
     {
-        return $this->asosiasi()->select('id','nama')->first();
+        $asosiasi = $this->asosiasi;
+
+        return !$asosiasi ? null : $asosiasi->nama;
     }
 
     public function getTglBukaAttribute($value)
     {
-        return $this->tgl_buka = Carbon::createFromFormat('Y-m-d',$value)->format('d-m-Y');
+        return $this->tgl_buka = Utils::utcIndo($value);
     }
 
     public function getTglSelesaiAttribute($value)
     {
-        return $this->tgl_selesai = Carbon::createFromFormat('Y-m-d',$value)->format('d-m-Y');
+        return $this->tgl_selesai = Utils::utcIndo($value);
     }
 
-    public function setTglBukaAttribute($value)
+    public function setTglBukaAttribute($value):void
     {
-        $this->attributes['tgl_buka'] = Carbon::createFromFormat('d-m-Y', $value)->format('Y-m-d');
+        $this->attributes['tgl_buka'] = Utils::indoUtc($value);
     }
 
-    public function setTglSelesaiAttribute($value)
+    public function setTglSelesaiAttribute($value):void
     {
-        $this->attributes['tgl_selesai'] = Carbon::createFromFormat('d-m-Y', $value)->format('Y-m-d');
+        $this->attributes['tgl_selesai'] = Utils::indoUtc($value);
     }
 }

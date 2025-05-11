@@ -375,7 +375,7 @@ document.addEventListener('alpine:init',()=>{
                 "admin.texteditor-upload":"/api/admin/texteditor-upload",
                 "admin.texteditor-copy":"/api/admin/texteditor-copy",
                 "admin.asosiasi.update":"/api/admin/asosiasi",
-                "admin.asosiasi-update-logo":"/api/admin/asosiasi-update-logo",
+                "admin.asosiasi-upload-logo":"/api/admin/asosiasi-upload-logo",
                 "admin.asosiasi-status":"/api/admin/asosiasi-status"
             },
             initVar(key)
@@ -442,7 +442,7 @@ document.addEventListener('alpine:init',()=>{
                 formData.append('image', file, 'cropped-image.png');
 
                 this.load.toggle('uploadLogo')
-                api.post(this.routes['admin.asosiasi-update-logo']+"/"+this.editAsosiasi.id,formData,{
+                api.post(this.routes['admin.asosiasi-upload-logo']+"/"+this.editAsosiasi.id,formData,{
                     headers:{
                         'Content-Type': 'multipart/form-data'
                     },

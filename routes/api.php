@@ -8,7 +8,8 @@ use App\Http\Controllers\Admin\Asosiasi\TipeAsosiasiController;
 use App\Http\Controllers\Admin\Asosiasi\UpdateStatus;
 use App\Http\Controllers\Admin\Image\TextEditorCopy;
 use App\Http\Controllers\Admin\Image\TextEditorUpload;
-use App\Http\Controllers\Admin\Image\UpdateLogoAsosiasi;
+use App\Http\Controllers\Admin\Image\UploadLogoAsosiasi;
+use App\Http\Controllers\Admin\Image\UploadBrosurSempro;
 use App\Http\Controllers\Admin\LibrariesController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageSemproController;
@@ -106,7 +107,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('asosiasi-tipe',TipeAsosiasiController::class)->name('asosiasi-tipe');
 
-        Route::post('asosiasi-update-logo/{asosiasi}',UpdateLogoAsosiasi::class)->name('update-logo');
+        Route::post('asosiasi-upload-logo/{asosiasi}',UploadLogoAsosiasi::class)->name('upload-logo');
 
         Route::apiResource('libraries',LibrariesController::class)->only(['index']);
 
@@ -126,6 +127,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::get('sempro-asosiasi',AsosiasiController::class)->name('sempro-asosiasi');
 
         Route::apiResource('sempro',ManageSemproController::class)->only(['index','store','update']);
+
+        Route::post('sempro-upload-brosur/{sempro}',UploadBrosurSempro::class)->name('sempro-upload-brosur');
 
     });
 });

@@ -8,7 +8,7 @@ use App\Http\Requests\ImageRequest;
 use App\Models\Asosiasi;
 use Illuminate\Http\Request;
 
-class UpdateLogoAsosiasi extends Controller
+class UploadLogoAsosiasi extends Controller
 {
     /**
      * Handle the incoming request.

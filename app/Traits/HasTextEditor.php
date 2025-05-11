@@ -3,7 +3,6 @@
 namespace App\Traits;
 
 use App\Models\Image;
-use Illuminate\Support\Facades\Auth;
 
 trait HasTextEditor{
 

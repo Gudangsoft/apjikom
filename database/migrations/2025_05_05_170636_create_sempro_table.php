@@ -19,6 +19,7 @@ return new class extends Migration
             $table->integer('jenis');
             $table->date('tgl_buka');
             $table->date('tgl_selesai');
+            $table->foreignUlid('brosur')->nullable();
             $table->string('lokasi')->nullable();
             $table->string('kontak')->nullable();
             $table->string('narahubung')->nullable();

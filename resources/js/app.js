@@ -1,13 +1,12 @@
 import './bootstrap';
-// import.meta.glob([
-//     '../images/**',
-//   ]);
 import Alpine from 'alpinejs';
 import i18next from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import {z,setErrorMap,ZodIssueCode} from 'zod';
 import _o from 'lodash/object';
 import MarkdownIt from 'markdown-it';
+import en from '../locales/en'
+import id from '../locales/id'
 
 window._o = _o
 
@@ -34,317 +33,45 @@ window.md = md
 
 i18next.use(LanguageDetector).init({
   detection:{
-    order:['htmlTag']
+    order:['htmlTag'],
+    caches:[]
   },
   debug:false,
   fallbackLng:['en','id'],
   supportedLngs:['en','id'],
   resources:{
     en:{
-      translation:{
-        "hello":"Hello",
-        "create":"Create",
-        "add":"Add",
-        "save":"Save",
-        "edit":"Edit",
-        "update":"Update",
-        "delete":"Delete",
-        "cancel":"Cancel",
-        "all":"All",
-        "repeat":"Repeat",
-        "sent":"Send it",
-        "upload":"Upload",
-        "galery":"Galery",
-        "image":"Image",
-        "back":"Back",
-        "active":"Active",
-        "deactivated":"Deactivated",
-        "list":"List",
-        "crop":"Crop",
-        "schedule":"Schedule",
-        "filter":"Filter",
-        "apply":"Apply",
-        "type":{
-          "success":"Success",
-          "alert":"Alert",
-          "warning":"Warning"
-        },
-        "asosiasi":"Association",
-        form:{
-          field:{
-            "username":"Username",
-            "name":"Full Name",
-            "email":"Email",
-            "password":"Password",
-            "captcha":"Captcha",
-            "password_confirmation":"Password Confirmation",
-            "nama":"Name",
-            "pemilik":"Owner",
-            "kontak":"Contact",
-            "tipe_asosiasi_id":"Type of Association",
-            "narahubung":"Contact Person",
-            "website":"Website",
-            "deskripsi":"Description",
-            "image":"Image"
-          },
-          password:{
-            "lowercase":"Must include a lowercase letter",
-            "uppercase":"Must include an uppercase letter",
-            "number": "Must include a number",
-            "symbol": "Must include a symbol",
-            "length": "At least 8 characters",
-            "short": "Password must be at least 8 characters and include uppercase, lowercase, number, and symbol",
-          },
-          "empty":"Opps!! data not found",
-          "search":"Search",
-          "clear":"Clear",
-          "too_many_request":"Too many request, please try again later",
-          "sign_in":"Sign in",
-          "sign_out":"Sign Out",
-          "register":"Register",
-        },
-        pagination:{
-          "previous":"Previous",
-          "next":"Next",
-          "nav_show":"Showing {{from}} to {{to}} of {{total}} results.",
-        },
-        register:{
-          "title":"Create your account now!",
-          "subtitle":"Already has account ?",
-          "option":"Or continue with",
-          "disclaimer":"Use your Google account",
-          "disclaimer_desc":"Quick and easy no need to verify email or create a new password."
-        },
-        login:{
-          "title":"Sign in using account",
-          "subtitle":"Dont have account ? ",
-          "option":"Or continue using",
-          "register_now":"Register Now",
-          "remember_me":"Remember me",
-          "forgot_password":"Forgot password?",
-          "info":"If you have got any trouble, please call Administrator "
-        },
-        profile:{
-          "_":"Profile",
-          "desc":"{{action}} Administrator account"
-        },
-        forgot_password:{
-          "title":"Forgot your Password !",
-          "subtitle":"Enter the email associated with your account we'll send you password reset instruction"
-        },
-        reset_password:{
-          "title":"Reset your Password !",
-          "subtitle":"Use strong Password for authentication",
-          "reset":"Reset password",
-        },
-        verify_email:{
-          "notification":"Please verify your email address or",
-          "link":"Send again"
-        },
-        zod:{
-          "invalid_type_received_undefined":"required.",
-          "alphaDash":"field must only contain letters, numbers, dashes, and underscores.",
-          "alphaSpace":"field only contain letter and space allowed",
-          "fullName":"only letter and space allowed.",
-          "fullNameTitle":"only letter and space allowed comma(,) and period (.).",
-          "password_confirmation":"Pasword do not macth",
-          "allowed_image_type":"File must be an image (jpg, jpeg, or png)",
-          "max_image_size":"Image must be less than {{size}} MB"
-        },
-        "validation_error":"Check your submitted data again!",
-        "created_success":"Data {{name}} has been successfully added to the database.",
-        "delete_success":"Data successfully deleted.",
-        "updated_data":"Data successfully updated.",
-        "action_failed":"An error occurred while saving data. Please try again.",
-        "permission":"Permission",
-        "configuration":"Configuration",
-        "restriction":"Restriction",
-        "account_created":"Account successfully created !",
-        "account_greeting":"Now you can sign in with your account",
-        "account_updated":"Account successfully updated !",
-        "return_to":"Return to",
-        "email_sended":"Email was sended",
-        "check_email":"Please check your email, we send you link for verify",
-        "markdown_char_alert":"only {{char}} allowed",
-        "croppie_caption_image":"Drag & drop files here or click to browse.Image with size {{width}}x{{height}} px."
-      }
+      translation:en
     },
     id:{
-      translation:{
-        "string.empty":"{{field}} tidak boleh kosong",
-        'hello':'Halo',
-        "create":"Buat",
-        "add":"Tambah",
-        "save":"Simpan",
-        "edit":"Ubah",
-        "update":"Perbarui",
-        "delete":"Hapus",
-        "cancel":"Batal",
-        "all":"Semua",
-        "repeat":"Ulangi",
-        "sent":"Kirim",
-        "upload":"Unggah",
-        "galery":"Galeri",
-        "image":"Gambar",
-        "back":"Kembali",
-        "active":"Aktif",
-        "deactivated":"Nonaktif",
-        "list":"Daftar",
-        "crop":"Ambil",
-        "schedule":"Jadwal",
-        "filter":"Kriteria",
-        "apply":"Terapkan",
-        "type":{
-          "success":"Sukses",
-          "alert":"Terjadi kesalahan",
-          "warning":"Perhatian !"
-        },
-        "asosiasi":"Asosiasi",
-        form:{
-          field:{
-            "username":"Username",
-            "name":"Nama Lengkap",
-            "email":"Email",
-            "password":"Password",
-            "captcha":"Captcha",
-            "password_confirmation":"Ulangi password",
-            "nama":"Nama",
-            "pemilik":"Pemilik",
-            "kontak":"Telepon/Handphone/Whatsapp",
-            "tipe_asosiasi_id":"Jenis Asosiasi",
-            "narahubung":"Narahubung/Kontak Person",
-            "website":"Website",
-            "deskripsi":"Deskripsi",
-            "image":"Gambar",
-            "judul":"Judul",
-            "jenis":"Jenis",
-            "asosiasi_id":"Asosiasi dan Penyelenggara",
-            "tgl_buka":"Tanggal buka",
-            "tgl_selesai":"Tanggal selesai",
-            "lokasi":"Lokasi",
-            "kontak":"Kontak",
-            "narahubung":"Narahubung",
-            "rekening":"Rekening",
-            "pemakalah_dosen":"Pemakalah umum",
-            "pemakalah_mahasiswa":"Pemakalah mahasiswa",
-            "pemakalah_umum":"Pemakalah umum",
-            "peserta":"Biaya Peserta (Non-Pemakalah)",
-            "url_panduan":"URL Panduan",
-            "url_template":"URL template",
-            "url_grup_wa":"URL grup WA",
-            "url_terbit_jurnal":"URL terbitkan di jurnal"
-          },
-          password:{
-            "lowercase": "Harus mengandung huruf kecil",
-            "uppercase": "Harus mengandung huruf besar",
-            "number": "Harus mengandung angka",
-            "symbol": "Harus mengandung simbol",
-            "length": "Minimal 8 karakter",
-            "short":"Password harus minimal 8 karakter dan mengandung huruf besar, huruf kecil, angka, dan simbol."
-          },
-          "empty":"Opps!! Data tidak ditemukan",
-          "search":"Cari",
-          "clear":"Bersihkan",
-          "too_many_request":"Terlalu banyak permintaan, coba lagi dengan jeda waktu",
-          "sign_in":"Masuk",
-          "sign_out":"Keluar",
-          "register":"Registrasi"
-        },
-        pagination:{
-          "previous":"Sebelumnya",
-          "next":"Selanjutnya",
-          "nav_show":"Menampilkan {{from}} hingga {{to}} dari {{total}} hasil.",
-        },
-        register:{
-          "title":"Buat akun anda sekarang!",
-          "subtitle":"Sudah punya akun ?",
-          "option":"Atau buat akun dengan",
-          "disclaimer":" Gunakan akun Google",
-          "disclaimer_desc":"Mudah dan cepat tidak perlu verifikasi email atau membuat kata sandi baru."
-        },
-        login:{
-          "title":"Masuk ke sistem dengan Akun",
-          "subtitle":"Tidak punya akun ? ",
-          "option":"Atau masuk dengan",
-          "register_now":"Daftar Sekarang",
-          "remember_me":"Ingat saya",
-          "forgot_password":"Lupa password?",
-          "info":"Jika terkendala dengan akun anda, segera hubungi Administrator "
-        },
-        profile:{
-          "_":"Profil",
-          "desc":"{{action}} akun Administrator"
-        },
-        forgot_password:{
-          "title":"Lupa password Anda !",
-          "subtitle":"Masukan email yang terkait dengan akun anda, kami akan kirimkan instruksi link reset password",
-        },
-        reset_password:{
-          "title":"Atur ulang Password !",
-          "subtitle":"Gunakan karakter unik untuk Password",
-          "reset":"Ubah password",        
-        },
-        verify_email:{
-          "notification":"Silahkan verifikasi email anda atau",
-          "link":"Kirim ulang"
-        },
-        zod:{
-          "password_confirmation":"Pasword tidak sama, silahkan coba lagi",
-          "invalid_type_received_undefined":"tidak boleh kosong.",
-          "invalid_string":{
-            "email":"Format {{validation}} tidak valid"
-          },
-          "too_small":{
-            "string":{
-              "not_inclusive":"minimal {{minimum}} karakter."
-            }
-          },
-          "too_big":{
-            "string":{
-              "not_inclusive":"tidak boleh lebih dari {{maximum}} karakter."
-            }
-          },
-          "alphaDash":"Hanya boleh huruf, angka, dash(-), dan underscore(_).",
-          "alphaSpace":"Hanya diperbolehkan karakter huruf dan spasi",
-          "fullName":"Data hanya huruf dan spasi yang diperbolehkan.",
-          "fullNameTitle":"Data hanya huruf dan spasi yang diperbolehkan koma (,) dan titik(.).",
-          "allowed_image_type":"File hanya diperbolehkan (jpg, jpeg, atau png)",
-          "max_image_size":"Ukuran gambar tidak boleh melebihi {{size}} MB"
-        },
-        "validation_error":"Periksa isian anda kembali",
-        "created_success":"Data {{name}} berhasil ditambahkan ke database.",
-        "deleted_success":"Data berhasil dihapus.",
-        "updated_data":"Data berhasil diperbarui.",
-        "action_failed":"Terjadi kesalahan saat menyimpan data. Silakan coba lagi.",
-        "permission":"Perizinan",
-        "configuration":"Konfigurasi",
-        "restriction":"Penangguhan",
-        "account_created":"Akun berhasil dibuat",
-        "account_greeting":"Sekarang anda bisa login dengan akun anda",
-        "account_updated":"Akun berhasil diperbarui !",
-        "return_to":"Kembali ke",
-        "email_sended":"Email sudah terkirim",
-        "check_email":"Silahkan cek email untuk verifikasi akun anda",
-        "markdown_char_alert":"hanya {{char}} karakter yang diperbolehkan",
-        "croppie_caption_image":"Letakkan file Anda di sini atau klik untuk unggah.Gambar dengan ukuran {{width}}x{{height}} px."
-      }
+      translation:id
     }
   }
 })
 
-window.__ = (word,option={})=>i18next.t(word,option)
+window.__ = (word,option={})=>i18next.t(word,option);
+
 
 function concate(arr)
 {
   const str = arr.map(e=>{
+    if(!/[a-zA-Z0-9]$/.test(e))
+    {
+      return e;
+    }
     return __(e)
   })
 
-  return __(str.join(" "))
+  return str.join(" ")
   
 }
 
 window.___ =(arr)=>concate(arr)
+
+
+window.lang = i18next
+
+
 /** FORM VALIDATION */
 
 setErrorMap((issue, ctx) => {
@@ -1010,6 +737,41 @@ window.Loader = (loader)=>new LoadingControl(loader)
 window.truncate = (text,length)=>{  
   if(text==undefined)return '';
   return text.length > length ? text.substring(0, length) + '...' : text;
+}
+
+/** PROMPTER */
+
+Alpine.store('prompter',{
+  show:false,
+  value:null,
+  _resolve: null,
+  _reject: null,
+  agree(){
+    this.value = true
+    this.show = false
+    this._resolve?.(true)
+    this._cleanup()
+  },
+  cancel(){
+    this.value = false
+    this.show = false
+    this._resolve?.(false)
+    this._cleanup()
+  },
+  _cleanup() {
+    this._resolve = null
+    this._reject = null
+    dialog.toggle()
+  }
+})
+
+window.prompter = ()=>{
+  Alpine.store('prompter').show = true
+  dialog.toggle()
+  return new Promise((resolve, reject) => {
+    Alpine.store('prompter')._resolve = resolve
+    Alpine.store('prompter')._reject = reject
+  })
 }
 
 window.up =()=>{

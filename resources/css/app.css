@@ -214,7 +214,7 @@ input:checked + .slider:before {
   }
 
   .button-primary {
-    @apply inline-flex items-center rounded-md bg-white shadow-sm border-1 border-gray-300 gap-x-1 text-sm font-semibold px-3 py-2.5 text-gray-800 hover:shadow-md hover:cursor-pointer focus:outline-1 disabled:cursor-auto  disabled:bg-gray-200/50 disabled:shadow-none disabled:text-gray-600
+    @apply inline-flex justify-center items-center rounded-md bg-white shadow-sm border-1 border-gray-300 gap-x-1 text-sm font-semibold px-3 py-2.5 text-gray-800 hover:shadow-md hover:cursor-pointer focus:border-gray-300  disabled:cursor-auto  disabled:bg-gray-200/50 disabled:shadow-none disabled:text-gray-600
   }
 
   .button-primary-indigo{

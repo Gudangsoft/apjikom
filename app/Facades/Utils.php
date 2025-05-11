@@ -18,6 +18,10 @@ use Illuminate\Support\Facades\Facade;
  * fix image antar disk copy
  * @method static void checkImageDeskripsi(Model $model,string $deskripsi)
  * @method static string codeGenerator(null|string $prefix)
+ * @method static string imagePreview(string $filename,int $boxSize=100)
+ * @method static string indoUtc(string $date)
+ * @method static string utcIndo(string $date)
+ * 
  * 
  */
 

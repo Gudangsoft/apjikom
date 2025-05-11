@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Contracts\ActionablePermission;
 use App\Facades\Utils;
 use App\Http\Requests\AdminRequest;
+use App\Traits\HasActionablePermission;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -97,7 +98,7 @@ class User extends Authenticatable implements ActionablePermission
 
         $thumbnail = Utils::imageThumbnail($disk->path($path));
 
-        return Utils::saveImageToAsset($thumbnail,$this->imagePath(),"thumb-".$fileName)
+        return Utils::saveImageToAsset($thumbnail,$this->imagePath(),Image::THUMBNAIL.$fileName)
                     ? $this->savedImage($fullImagePath,'user_upload')
                     : null;
     }

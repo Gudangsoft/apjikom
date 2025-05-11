@@ -2,17 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Actions\Executors\AdminManageSeminar;
-use App\Facades\Action;
 use App\Facades\Utils;
-use App\Http\Controllers\Controller;
 use App\Http\Requests\FilterRequest;
-use App\Http\Requests\SearchRequest;
 use App\Http\Requests\SemproRequest;
 use App\Models\Sempro;
-use App\Models\User;
-use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 
 class ManageSemproController extends AdminRoot
 {
@@ -28,26 +21,27 @@ class ManageSemproController extends AdminRoot
 
         if($filterDate)
         {
-            $startDate = Utils::convertDate($request->validated('startDate'));
-            $endDate = Utils::convertDate($request->validated('endDate'));   
+            $startDate = Utils::indoUtc($request->validated('startDate'));
+            $endDate = Utils::indoUtc($request->validated('endDate'));   
         }
         /** @var \Illuminate\Pagination\LengthAwarePaginator $data */
         $data = Sempro::query()
                 ->when($request->filled('search'),fn($q)=>$q->search($request->search))
                 ->when($filterDate,fn($q)=>$q->filterDate($startDate,$endDate))
-                ->with(['asosiasi'])
+                ->with(['asosiasi:id,nama','takeBrosur:id,path'])
                 ->latest()
                 ->paginate($request->limitPage());
 
         $data->getCollection()->transform(function($data){
-            $data->asosiasi_label = $data->asosiasiData?->nama;
+            $data->asosiasi_label = $data->asosiasi_label;
             $data->jenis_label = $data->jenis==1 ? 'Seminar' : 'Prosiding';
+            $data->brosur = $data->takeBrosur?->url;
+            $data->brosur_preview = $data->takeBrosur?->url_preview;
             return $data;
         });
 
         return response()->json($data);
     }
-
 
     public function update(Sempro $sempro,SemproRequest $request)
     {

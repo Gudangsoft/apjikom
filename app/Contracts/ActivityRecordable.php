@@ -4,7 +4,7 @@ namespace App\Contracts;
 
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-interface HasActivityRecordInterface
+interface ActivityRecordable
 {
     public function log():MorphMany;
 }

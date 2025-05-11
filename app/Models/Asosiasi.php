@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-use App\Contracts\HasActivityRecordInterface;
-use App\Contracts\HasImage;
+use App\Contracts\ActivityRecordable;
+use App\Contracts\Imageable;
 use App\Facades\Utils;
-use App\Logging\HasActivityRecord;
+use App\Traits\HasActivityRecord;
 use App\Traits\HasTextEditor;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,9 +13,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Support\Facades\Auth;
 
-class Asosiasi extends Model implements HasActivityRecordInterface,HasImage
+class Asosiasi extends Model implements ActivityRecordable,Imageable
 {
     /** @use HasFactory<\Database\Factories\AsosiasiFactory> */
     use HasFactory,HasUlids,HasActivityRecord,HasTextEditor;
@@ -39,11 +38,6 @@ class Asosiasi extends Model implements HasActivityRecordInterface,HasImage
     public function log(): MorphMany
     {
         return $this->morphMany(ActivityRecord::class,'subject');
-    }
-
-    public function user() :BelongsTo
-    {
-        return $this->belongsTo(User::class,'created_by');
     }
 
     public function image():MorphMany
@@ -73,9 +67,6 @@ class Asosiasi extends Model implements HasActivityRecordInterface,HasImage
     public function updateLogo($image):?string
     {
         $disk = Image::disk();
-        
-        /** @var App\Models\User $user */
-        $user= Auth::user();
 
         if($oldLogo=$this->takeLogo()->first())
         {
@@ -93,7 +84,7 @@ class Asosiasi extends Model implements HasActivityRecordInterface,HasImage
             'path'=>$path,
         ]);
 
-        if(!$saved)return null;
+        if(!$saved->exists)return null;
 
         $update = $this->update([
             'logo'=>$saved->id

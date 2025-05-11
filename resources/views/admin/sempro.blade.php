@@ -19,7 +19,7 @@
     <div>            
         <!--Create-->
         <template x-teleport="#dialog-content">
-            <div x-show="dialogs.content=='filter'" x-transition class="relative bg-white rounded-lg w-full">
+            <div x-show="dialogs.content=='filter'" x-transition class="relative bg-white rounded-lg sm:max-w-lg">
                 
                 <!--Content placeholder-->
                 <div class="p-2">
@@ -120,7 +120,7 @@
 
                 <!--Title-->
                 <div @title_action="resetPage">
-                    <x-themes.basic.pages.title title="___(['list','Seminar & Prosiding'])" />
+                    <x-themes.basic.pages.title title="___(['list','sempro'])" />
                 </div>
 
                 <!--Navigation-->
@@ -352,9 +352,9 @@
                             <!--Brosur-->
                             <div>
                                 <label>Brosur</label>
-                                <input type="file" hidden>
+                                <input @change="uploadBrosur" type="file" x-ref="brosurInput" hidden>
                                 <img :src="semproEdit.brosur||'/assets/placeholder.png'" alt="">
-                                <button class="button-primary">Upload</button>
+                                <button @click.prevent="$refs.brosurInput.click()" class="button-primary">Upload</button>
                             </div>
 
                             <!--Deskripsi-->
@@ -404,7 +404,8 @@
                 "admin.sempro-asosiasi":"/api/admin/sempro-asosiasi",
                 "admin.sempro.index":"/api/admin/sempro",
                 "admin.sempro.store":"/api/admin/sempro",
-                "admin.sempro.update":"/api/admin/sempro"
+                "admin.sempro.update":"/api/admin/sempro",
+                "admin.sempro-upload-brosur":"/api/admin/sempro-upload-brosur"
             },
             initVar(key)
             {
@@ -426,6 +427,21 @@
             dialogs:{
                 content:'',
             },
+            uploadBrosur(el)
+            {
+                file = el.target.files[0]
+
+                const formData = new FormData();
+                formData.append('image', file, 'brosur.jpg');
+                api.post(this.routes['admin.sempro-upload-brosur']+"/"+this.semproEdit.id,formData,{
+                    headers:{
+                        'Content-Type': 'multipart/form-data'
+                    },
+                })
+                
+                console.log(el);
+                
+            },  
             filterDialog()
             {
                 this.dialogs.content = this.dialogs.content=='' ? 'filter' : '';

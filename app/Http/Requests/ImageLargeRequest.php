@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class AkunPeserta extends FormRequest
+class ImageLargeRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,8 +22,7 @@ class AkunPeserta extends FormRequest
     public function rules(): array
     {
         return [
-            'name'=>['required','max:255'],
-            'email'=>['required','max:255']
+            'image'=>['required','image','mimes:png,jpg,jpeg','max:5120']
         ];
     }
 }

@@ -13,7 +13,70 @@ class ImageTool{
      * -jpg or jpeg
      * -png
      * 
+     * $filename adalah fullpath dari lokasi file/gambar
+     * 
      */
+
+    public function resizeImage(string $filename,int $boxSize=100):string|false
+    {
+        [$originalWidth, $originalHeight, $imageType] = getimagesize($filename);
+
+        $aspectRatio = $originalWidth/$originalHeight;
+
+        if($originalWidth <= $boxSize && $originalHeight <=$boxSize)
+        {
+            $newWidth = $originalWidth;
+            $newHeight = $originalHeight;
+        }else{
+            
+            if($originalWidth > $originalHeight)
+            {
+                $newWidth =$boxSize;
+                $newHeight = $boxSize/$aspectRatio;
+            }else{
+                $newHeight = $boxSize;
+                $newWidth = $boxSize*$aspectRatio;
+            }
+
+            if($newWidth > $boxSize)
+            {
+                $newWidth=$boxSize;
+                $newHeight = $boxSize/$aspectRatio;
+            }
+            
+            if($newHeight>$boxSize)
+            {
+                $newHeight = $boxSize;
+                $newWidth = $boxSize*$aspectRatio;
+            }
+        }
+
+        // Create new blank canvas
+        $newImage = imagecreatetruecolor($newWidth, $newHeight);
+
+        $sourceImage = $this->createFrom($filename);
+        
+        // Center the resized image on canvas
+        $x = $originalWidth < $newWidth ? ($newWidth-$originalWidth)/2:0;
+        $y = $originalHeight < $newHeight ? ($newHeight-$originalHeight)/2:0;
+
+        imagecopyresampled(
+            $newImage,
+            $sourceImage,
+            $x, $y, 0, 0,
+            $newWidth,
+            $newHeight,
+            $originalWidth,
+            $originalHeight
+        );
+
+        $result = $this->imageToString($newImage,$imageType);
+
+        imagedestroy($sourceImage);
+        imagedestroy($newImage);
+
+        return $result;
+    }
 
     public function resizeWidth(string $filename,int $maxWidth=1200) : string|false
     {
@@ -30,6 +93,10 @@ class ImageTool{
 
         // Create new blank canvas
         $newImage = imagecreatetruecolor($newWidth, $newHeight);
+
+        // Always fill with white first
+        $white = imagecolorallocate($newImage, 255, 255, 255);
+        imagefill($newImage, 0, 0, $white);
 
         $sourceImage = $this->createFrom($filename);
 
