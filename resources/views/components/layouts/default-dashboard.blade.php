@@ -21,5 +21,8 @@
 
     <!--Prompter-->
     <x-themes.basic.prompter/>
+
+    <!--Magnify-->
+    <x-themes.basic.magnify/>
 </body>
 </html>

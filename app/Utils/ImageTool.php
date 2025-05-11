@@ -54,6 +54,20 @@ class ImageTool{
         // Create new blank canvas
         $newImage = imagecreatetruecolor($newWidth, $newHeight);
 
+        if($imageType==='png')
+        {
+            // Enable transparency
+            imagealphablending($newImage, false);
+            imagesavealpha($newImage, true);
+            
+            // Fill with transparent background
+            $transparent = imagecolorallocatealpha($newImage, 0, 0, 0, 127);
+            imagefill($newImage, 0, 0, $transparent);
+        }else{
+            $white = imagecolorallocate($newImage, 255, 255, 255);
+            imagefill($newImage, 0, 0, $white);
+        }
+
         $sourceImage = $this->createFrom($filename);
         
         // Center the resized image on canvas

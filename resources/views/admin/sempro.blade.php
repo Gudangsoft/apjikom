@@ -350,11 +350,22 @@
                         <div x-cloak x-show="formGroup.page(4)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
                             
                             <!--Brosur-->
-                            <div>
+                            <div class="sm:col-span-5 pt-0 px-2" >
                                 <label>Brosur</label>
                                 <input @change="uploadBrosur" type="file" x-ref="brosurInput" hidden>
-                                <img :src="semproEdit.brosur||'/assets/placeholder.png'" alt="">
-                                <button @click.prevent="$refs.brosurInput.click()" class="button-primary">Upload</button>
+                                <div class="flex flex-col relative my-3">
+                                    <div x-cloak x-show="load.loadingBrosur">
+                                        <x-themes.basic.forms.upload-progress :upload="'uploader'"/>
+                                    </div>
+                                    <div class="flex items-center justify-center border rounded-lg border-gray-300 h-80 p-2">
+                                        <img @click="magnify(semproEdit?.brosur||'/assets/camera.svg')" class="max-h-full max-w-full object-contain hover:cursor-zoom-in" :src="semproEdit?.brosur_preview||'/assets/camera.svg'" alt="">
+                                    </div>
+                                    <button @click.prevent="$refs.brosurInput.click()" class="absolute bottom-0 right-0 m-2 p-3 rounded-full bg-indigo-500 text-white hover:cursor-pointer">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                                          </svg>
+                                    </button>
+                                </div>
                             </div>
 
                             <!--Deskripsi-->
@@ -422,25 +433,51 @@
                 this.editorConfig = TextEditor(this.routes['admin.libraries.index'])
                 this.editorConfig.reset()
 
-                this.fetchSempro(true)    
+                this.fetchSempro(true)  
+            
             },
             dialogs:{
                 content:'',
             },
+            uploader:uploadInit(),
             uploadBrosur(el)
             {
                 file = el.target.files[0]
 
+                const schema =z.object({
+                    image:savedSchema.imageLargeSchema
+                });
+
+                const result = this.semproForm.checkSchema(schema,{image:file})
+
+                const {success,data} =result
+
+                if(!success){
+                    return notification(__('image'),data.value,'alert')
+                }
+                
                 const formData = new FormData();
                 formData.append('image', file, 'brosur.jpg');
+                this.load.toggle('loadingBrosur')
                 api.post(this.routes['admin.sempro-upload-brosur']+"/"+this.semproEdit.id,formData,{
                     headers:{
                         'Content-Type': 'multipart/form-data'
                     },
+                    onUploadProgress:e=>this.uploader.percentage(e),
+                    signal:this.uploader.signal()
                 })
-                
-                console.log(el);
-                
+                .then(Res.statusCode(202,(e)=>{
+                    const message = e.data['message']                                      
+                    this.semproEdit.brosur = message
+                    this.semproEdit.brosur_preview = Str.imageUrl(message,app.image.preview)  
+                }))
+                .catch(e=>{
+                    if(axios.isCancel(e))
+                    {
+                        this.uploader.init()                        
+                    }                      
+                })
+                .finally(()=>this.load.toggle('loadingBrosur'))
             },  
             filterDialog()
             {
@@ -492,7 +529,7 @@
             {
                 this.views = view
             },
-            load:Loader(['actionSempro','initial','sempro.index']),
+            load:Loader(['actionSempro','initial','sempro.index','loadingBrosur']),
             backActionGroup()
             {
                 this.formGroup.dec()

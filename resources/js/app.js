@@ -14,9 +14,14 @@ window._o = _o
 
 const app ={
       maxWordMarkdown:10000,
-      maxImageFile:20,
+      maxImageFile:2,
+      maxImageLarge:5,
       organisationImage:"/assets/organisation.png",
-      timezone:"Asia/Jakarta"
+      timezone:"Asia/Jakarta",
+      image:{
+        thumbnail:"thumb-",
+        preview:"preview-"
+      }
 }
 
 window.app = app;
@@ -50,7 +55,6 @@ i18next.use(LanguageDetector).init({
 })
 
 window.__ = (word,option={})=>i18next.t(word,option);
-
 
 function concate(arr)
 {
@@ -173,6 +177,14 @@ window.savedSchema  = {
   .refine(file => file.size <= app.maxImageFile * 1024 * 1024, {
       message: __('zod.max_image_size',{size:app.maxImageFile}),
   }),
+  imageLargeSchema: z
+  .instanceof(File)
+  .refine(file => ['image/jpeg', 'image/png', 'image/jpg'].includes(file.type), {
+      message: __('zod.allowed_image_type'),
+  })
+  .refine(file => file.size <= app.maxImageLarge * 1024 * 1024, {
+      message: __('zod.max_image_size',{size:app.maxImageLarge}),
+  }),
   amountLimit:(min,max)=>z.coerce.number()
   .optional()
   .refine(val => {
@@ -235,9 +247,20 @@ window.Str = {
       const [day,month,year]=str.split('-').map(Number);
 
       return new Date(year,month-1,day)
+    },
+    imageUrl:(str,prefix)=>{
+      const url = new URL(str)
+      const segments = url.pathname.split("/");
+      const filename = segments.pop();
+      const newFilename = `${prefix}${filename}`;
+      
+      segments.push(newFilename);
+      
+      const newPathname = segments.join("/");
+      return `${url.origin}${newPathname}`;
+      
     }
 }
-
 /** Actionable for group */
 
 const Actionable = (actions,key)=>key!==undefined && key.length
@@ -315,6 +338,33 @@ class FormsRequest{
     const result = schema.safeParse(fieldTest)
 
     return result.success
+  }
+  checkSchema(schema,field)
+  {
+    const result = schema.safeParse(field)
+
+    if(!result.success)                        
+    {
+      let err = {
+        success:false,
+        data:{
+          key:'',
+          value:''
+        }
+      }
+
+      const  r = result.error.flatten().fieldErrors
+
+      _o.keys(r).forEach(e=>{
+        err.data.key=e
+        err.data.value=r[e][0]
+      })
+
+      return err
+    }
+
+    return result;
+
   }
   group(field)
   {
@@ -839,5 +889,25 @@ Alpine.store('realtimeValidation',{
 window.notification = (title,message,type)=>Alpine.store('notification').action(title,message,type)
 
 window.dialog = Alpine.store('dialog')
+
+Alpine.store('magnify',{
+  show:false,
+  url:'',
+  action(url)
+  {
+    this.show = true
+    this.url=url
+    dialog.toggle()
+  },
+  close(){
+    this.show=false
+    this.url=''
+    dialog.toggle()
+  }
+})
+
+window.magnify =(url)=>{
+  Alpine.store('magnify').action(url)
+}
 
 Alpine.start()

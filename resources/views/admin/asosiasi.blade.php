@@ -438,6 +438,18 @@ document.addEventListener('alpine:init',()=>{
             },
             uploadLogo(file)
             {
+                const schema =z.object({
+                    image:savedSchema.imageSchema
+                });
+
+                const result = this.asosiasiForms.checkSchema(schema,{image:file})
+
+                const {success,data} =result
+
+                if(!success){
+                    return notification(__('image'),data.value,'alert')
+                }
+
                 const formData = new FormData();
                 formData.append('image', file, 'cropped-image.png');
 
