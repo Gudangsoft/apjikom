@@ -94,7 +94,7 @@
                                 </div>
 
                                 <div x-cloak x-show="magnify.zoom" class="relative">
-                                    <button @click="magnify.zoom=false;magnify.link=''" class="fixed left-4 m-2 p-1 px-2 bg-gray-400/80 text-white border border-gray-300 text-lg rounded-lg">
+                                    <button @click="magnify.zoom=false;magnify.link=''" class="absolute left-4 m-2 p-1 px-2 bg-gray-400/80 text-white border border-gray-300 text-lg rounded-lg">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
                                           </svg>                                          

@@ -17,6 +17,7 @@ const app ={
       maxImageFile:2,
       maxImageLarge:5,
       organisationImage:"/assets/organisation.png",
+      defaultCamera:"/assets/camera.svg",
       timezone:"Asia/Jakarta",
       image:{
         thumbnail:"thumb-",
@@ -259,6 +260,10 @@ window.Str = {
       const newPathname = segments.join("/");
       return `${url.origin}${newPathname}`;
       
+    },
+    more(str)
+    {
+      // retu
     }
 }
 /** Actionable for group */

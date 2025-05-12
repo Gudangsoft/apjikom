@@ -10,6 +10,7 @@
 <script src="{{asset('assets/js/dayjs/utc.min.js')}}"></script>
 <script src="{{asset('assets/js/dayjs/timezone.min.js')}}"></script>
 <script src="{{asset('assets/js/dayjs/relativeTime.min.js')}}"></script>
+<script src="{{asset('assets/js/dayjs/customParseFormat.min.js')}}"></script>
 @endpush
 @endonce
 <x-themes.basic.dashboard :menu="$menu">
@@ -107,7 +108,7 @@
     </nav>
 
     <!--Content-dashboard-->
-    <section :class="[!load.initial && 'content-dashboard p-0! sm:p-6! relative']">
+    <section :class="[!load.initial && 'content-dashboard  p-0! sm:p-6! relative']">
 
         <!--Loading-asosiasi.index-->
         <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
@@ -155,14 +156,54 @@
                 </div>
 
                 <!--Content-->
-                <div x-cloak x-show="(!load['sempro.index'] && !load.initial ) && semproData?.data?.data?.length" class="rounded-lg col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div x-cloak x-show="(!load['sempro.index'] && !load.initial ) && semproData?.data?.data?.length" class="rounded-lg col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
                     <template x-for="data in semproData?.data?.data">
-                        <div class="col-span-1 border border-gray-300 rounded flex flex-col gap-4">
-                            <a href="#" @click.prevent="editSempro(data)" x-text="data.judul"></a>
-                            <p x-text="data.asosiasi_label"></p>
-                            <p x-text="data.jenis_label"></p>
-                            <p x-text="data.tgl_buka"></p>
-                            <p x-text="data.tgl_selesai"></p>
+                        <div class="col-span-1 md:col-span-1 border border-gray-300 rounded flex flex-col">
+
+                            <!--brosur-->
+                            <div class="h-56 lg:h-80 border-b border-gray-300 flex items-start justify-center">
+                                <img class="object-contain py-2 max-h-full max-w-full rounded" :src="data.brosur_preview||app.defaultCamera">
+                            </div>
+
+                            <!--label-->
+                            <div class="relative p-2">
+                                <p class="bg-indigo-600 text-white absolute right-0 -top-6 p-2" x-text="data.jenis_label"></p>
+                            </div>
+
+                            <!--Detail-->
+                            <div class="p-2 flex flex-col gap-2">
+                                <a class="font-semibold text-gray-600 hover:underline" href="#" @click.prevent="detailSempro(data)" x-text="Str.limit(data.judul,100)"></a>
+                                <div class="flex gap-1 text-gray-600">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+                                          </svg>                                          
+                                    </span>
+                                    <p x-text="data.asosiasi_label"></p>
+                                </div>
+                                <div class="flex gap-1 text-gray-600">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
+                                        </svg>
+                                    </span>
+                                    <p x-text="dayjs(data.tgl_buka,'DD-MM-YYYY').format('DD MMMM YYYY')"></p>
+                                    <span>-</span>
+                                    <p x-text="dayjs(data.tgl_selesai,'DD-MM-YYYY').format('DD MMMM YYYY')"></p>
+                                </div>
+                            </div>
+
+                            <div class="flex-grow flex place-items-end ">
+                                <div class="p-2 w-full bg-gray-100 p-2 gap-1 flex rounded-b">
+                                    <button class="button-primary" @click="editSempro(data)">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                            <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z" />
+                                            <path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z" />
+                                        </svg>
+                                        <span  x-text="__('edit')"></span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </template>
                 </div>
@@ -358,7 +399,7 @@
                                         <x-themes.basic.forms.upload-progress :upload="'uploader'"/>
                                     </div>
                                     <div class="flex items-center justify-center border rounded-lg border-gray-300 h-80 p-2">
-                                        <img @click="magnify(semproEdit?.brosur||'/assets/camera.svg')" class="max-h-full max-w-full object-contain hover:cursor-zoom-in" :src="semproEdit?.brosur_preview||'/assets/camera.svg'" alt="">
+                                        <img @click="magnify(semproEdit?.brosur||app.defaultCamera)" class="max-h-full max-w-full object-contain hover:cursor-zoom-in" :src="semproEdit?.brosur_preview||app.defaultCamera" alt="">
                                     </div>
                                     <button @click.prevent="$refs.brosurInput.click()" class="absolute bottom-0 right-0 m-2 p-3 rounded-full bg-indigo-500 text-white hover:cursor-pointer">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -395,12 +436,29 @@
 
             </form>
         </div> 
+
+        <!--Detail-->
+        <div class="p-0!" x-cloak x-show="views=='detail'" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+            <!--Back-->
+            <button @click="showPage" class="p-4 sm:p-0 sm:mb-6">
+                <x-themes.basic.forms.back-button/>
+            </button>
+
+            <div class="bg-gray-100 flex justify-end rounded-b-lg">
+                <!--Back-->
+                <button class="" @click="switchView('show')">
+                    <x-themes.basic.forms.back-button/>
+                </button>            
+            </div>
+            
+        </div>
     </section>
 </div>
 </x-themes.basic.dashboard>
 <script>
     dayjs.extend(window.dayjs_plugin_utc)
     dayjs.extend(window.dayjs_plugin_timezone)
+    dayjs.extend(window.dayjs_plugin_customParseFormat)
     dayjs.tz.setDefault('Asia/Jakarta')
     const df = ()=>dayjs().tz()
     window.df = df
@@ -530,6 +588,11 @@
                 this.views = view
             },
             load:Loader(['actionSempro','initial','sempro.index','loadingBrosur']),
+            detailSempro(sempro)
+            {
+                this.views = 'detail';
+                this.semproEdit = sempro;
+            },
             backActionGroup()
             {
                 this.formGroup.dec()
