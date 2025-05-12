@@ -205,12 +205,60 @@ input:checked + .slider:before {
     @apply mb-16
   }
 
+  .edges{
+    @apply shadow-lg shadow-gray-300/50
+  }
+
   .content-dashboard{
-    @apply bg-white my-4 border border-gray-300 rounded-lg  p-6
+    @apply bg-white my-4 shadow-lg shadow-gray-300/50 rounded-lg
+  }
+
+  .ds-show{
+    @apply p-2 sm:px-6 sm:py-4
+  }
+
+  .ds-form{
+    @apply sm:p-6 
   }
 
   .lock-form{
     @apply absolute inset-0 bg-gray-400/20
+  }
+
+  .main-form{
+    @apply border border-gray-300 rounded-b sm:rounded-lg
+  }
+
+  .form-header{
+    @apply  pb-6  border-b-1 border-gray-300  p-4
+  }
+
+  .form-control{
+    @apply my-6 grid  grid-cols-1  sm:grid-cols-5 gap-6 px-4
+  }
+
+  .form-group{
+    @apply col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12
+  }
+
+  .form-control label{
+    @apply text-gray-600
+  }
+
+  .form-navigation{
+    @apply px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg
+  }
+
+  .errorForm{
+    @apply outline-red-300
+  }
+
+  .card{
+    @apply border border-gray-200 shadow-lg shadow-gray-300/50 rounded
+  }
+
+  .card-navigation{
+    @apply bg-gray-100 py-4 px-3 gap-1 flex rounded-b
   }
 
   .button-primary {
@@ -261,30 +309,6 @@ input:checked + .slider:before {
 
   .input-label{
     @apply block text-sm/6 font-medium text-gray-600
-  }
-
-  .main-form{
-    @apply sm:border sm:border-gray-300 sm:rounded-lg
-  }
-
-  .form-header{
-    @apply  pb-6  border-b-1 border-gray-300  p-4
-  }
-
-  .form-control{
-    @apply my-6 grid  grid-cols-1  sm:grid-cols-5 gap-6 px-4
-  }
-
-  .form-control label{
-    @apply text-gray-600
-  }
-
-  .form-navigation{
-    @apply px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg
-  }
-
-  .errorForm{
-    @apply outline-red-300
   }
 
   .circle{

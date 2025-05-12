@@ -144,7 +144,7 @@ class Image extends Model
 
     public function getUrlThumbnailAttribute()
     {
-        return $this->thumbnailPath;
+        return Image::disk()->url($this->thumbnailPath);
     }
 
     public function getThumbnailPathAttribute()

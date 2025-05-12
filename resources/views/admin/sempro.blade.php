@@ -23,7 +23,7 @@
             <div x-show="dialogs.content=='filter'" x-transition class="relative bg-white rounded-lg sm:max-w-lg">
                 
                 <!--Content placeholder-->
-                <div class="p-2">
+                <div>
 
                     <!--Header-->
                     <div class="flex p-4 border-b border-gray-300 justify-between items-center w-full">
@@ -47,10 +47,10 @@
                     </div>
 
                     <!--Filter-->
-                    <div class="flex flex-col my-6 gap-1">
+                    <div class="flex flex-col mt-6 gap-1">
                         
                         <!--Content-->
-                        <div class="flex gap-2">
+                        <div class="flex gap-2 px-2">
                             <div class="flex gap-x-1 flex-col">
                                 <label class="text-gray-600 text-sm flex gap-1 py-1">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
@@ -76,8 +76,8 @@
                         </div>
 
                         <!--Action-->
-                        <div class="flex justify-end my-4"> 
-                            <button @click="filterData" class="button-primary-indigo flex items-center justify-center border">
+                        <div class="flex bg-gray-100 px-3 py-2 rounded-b justify-end mt-4"> 
+                            <button @click="filterData" class="button-primary flex items-center justify-center">
                                 <div class="flex gap-1 items-center">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
                                         <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
@@ -99,7 +99,7 @@
     <nav class="flex gap-3">
         <a href="#" class="button-primary" x-cloak x-show="views=='show'" @click.prevent="switchView('add')" >
             
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5 text-gray-500">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
             </svg>
             
@@ -107,340 +107,397 @@
         </a>
     </nav>
 
+    <!--Loading-initial-->
+    <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
+    
     <!--Content-dashboard-->
-    <section :class="[!load.initial && 'content-dashboard  p-0! sm:p-6! relative']">
-
-        <!--Loading-asosiasi.index-->
-        <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
+    <section x-cloak x-show="!load.initial" class="content-dashboard">
 
         <!--List Sempro-->
-        <div x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-cloak x-show="views=='show'" class="p-4">
+        <div x-cloak x-show="views=='show'" class="flex flex-col gap-2 relative ds-show" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
 
-            <!--lists-->
-            <div x-cloak x-show="(!load['sempro.index'] && !load.initial )" class="flex flex-col gap-2" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+            <!--Loading-index-->
+            <div x-cloak x-show="load['sempro.index']"><x-themes.basic.loading-content/></div>
 
-                <!--Title-->
-                <div @title_action="resetPage">
-                    <x-themes.basic.pages.title title="___(['list','sempro'])" />
-                </div>
+            <!--Title-->
+            <div @title_action="resetPage">
+                <x-themes.basic.pages.title title="___(['list','sempro'])" />
+            </div>
 
-                <!--Navigation-->
-                <div  class="flex flex-col gap-2 my-2">
-                    <!--Search-->
-                    <div class="flex gap-3 bg-gray-100 p-2 rounded-lg border-gray-300 border">
-                        <div @search="search($event.detail)">
-                            <x-themes.basic.forms.searchbar/>
-                        </div>
+            <!--Navigation-->
+            <div  class="flex flex-col gap-2 my-2">
+
+                <!--Search-->
+                <div class="flex gap-3 bg-gray-100 p-2 rounded-lg">
+                    <div class="lg:w-96" @search="search($event.detail)">
+                        <x-themes.basic.forms.searchbar/>
                     </div>
+                </div>
+                
+                <!--Filter-button-dialog-->
+                <div class="flex gap-1">
 
-                    <!--Filter-button-dialog-->
-                    <div class="flex gap-1 items-center justify-end">
+                    <button @click="filterDialog" class="button-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
+                          </svg>
+                          
                         <p class="text-gray-600 font-semibold">Filter</p>
-                        <button @click="filterDialog" class="button-primary-indigo">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 0 1 .628.74v2.288a2.25 2.25 0 0 1-.659 1.59l-4.682 4.683a2.25 2.25 0 0 0-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 0 1 8 18.25v-5.757a2.25 2.25 0 0 0-.659-1.591L2.659 6.22A2.25 2.25 0 0 1 2 4.629V2.34a.75.75 0 0 1 .628-.74Z" clip-rule="evenodd" />
-                              </svg>
-                              
-                        </button>
-                    </div>
-                    <!--Filter-page-->
-                    <div @refresh="fetchSempro">
-                        <x-themes.basic.forms.filter-view :query="'query'"/>
-                    </div>
-
+                    </button>
                 </div>
 
-                <!--Empty list-->
-                <div x-cloak x-show="!load['sempro.index'] && !load.initial && !semproData?.data?.data?.length">
-                    <x-themes.basic.empty-state/>
+                <!--Filter-page-->
+                <div @refresh="fetchSempro">
+                    <x-themes.basic.forms.filter-view :query="'query'"/>
                 </div>
+                
+            </div>
 
-                <!--Content-->
-                <div x-cloak x-show="(!load['sempro.index'] && !load.initial ) && semproData?.data?.data?.length" class="rounded-lg col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <template x-for="data in semproData?.data?.data">
-                        <div class="col-span-1 md:col-span-1 border border-gray-300 rounded flex flex-col">
+            <!--Empty list-->
+            <div x-cloak x-show="!semproData?.data?.data?.length">
+                <x-themes.basic.empty-state/>
+            </div>
 
-                            <!--brosur-->
-                            <div class="h-56 lg:h-80 border-b border-gray-300 flex items-start justify-center">
-                                <img class="object-contain py-2 max-h-full max-w-full rounded" :src="data.brosur_preview||app.defaultCamera">
-                            </div>
+            <!--Content-->
+            <div x-cloak x-show="semproData?.data?.data?.length" class="rounded-lg col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <template x-for="data in semproData?.data?.data">
+                    <div class="col-span-1 md:col-span-1 card flex flex-col ">
+                        
 
-                            <!--label-->
-                            <div class="relative p-2">
-                                <p class="bg-indigo-600 text-white absolute right-0 -top-6 p-2" x-text="data.jenis_label"></p>
-                            </div>
+                        <!--brosur-->
+                        <div :class="data.brosur_preview?'bg-cover bg-center':'items-center'" :style="`background-image:url(${data.brosur_preview?data.brosur_preview:''})`" class="h-56 relative lg:h-80 border-b border-gray-300 flex justify-center">
+                            <img x-cloak x-show="!data.brosur_preview" :src="app.defaultCamera" class="w-16" alt="">
 
-                            <!--Detail-->
-                            <div class="p-2 flex flex-col gap-2">
-                                <a class="font-semibold text-gray-600 hover:underline" href="#" @click.prevent="detailSempro(data)" x-text="Str.limit(data.judul,100)"></a>
-                                <div class="flex gap-1 text-gray-600">
-                                    <span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
-                                          </svg>                                          
-                                    </span>
+                            <div x-data="{status:reader(data)}" class="bottom-0 w-full rounded-tr absolute">
+
+                                <div
+                                :class="[
+                                status === 'upcoming' ? 'text-indigo-950 bg-indigo-50' :
+                                status === 'ongoing' ? 'text-green-900 bg-green-50' :
+                                'text-red-900 bg-red-50'
+                                ]"
+                                class="flex items-center justify-end gap-1 p-2">
+                                        <svg
+                                        :class="[
+                                        status === 'upcoming' ? 'text-indigo-400/60' :
+                                        status === 'ongoing' ? 'text-green-400/60' :
+                                        'text-red-400/60'
+                                        ]" 
+                                        class="w-3 h-3 fill-current"
+                                        viewBox="0 0 8 8"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        >
+                                        <circle cx="4" cy="4" r="4" />
+                                        </svg>
+                                    <p  x-text="__(status)" ></p>
+                                </div>
+
+                        </div>
+                        </div>
+                        
+                        <!--label-->
+                        <div class="relative p-2">
+                            <p class="bg-gray-500 rounded-r-full font-semibold text-white absolute left-0 -top-6 p-2 px-6" x-text="data.jenis_label"></p>
+                        </div>
+                        
+                        <!--Detail-->
+                        <div class="p-2 flex flex-col gap-2">
+                            <a class="font-semibold text-gray-600 hover:underline" href="#" @click.prevent="detailSempro(data)" x-text="Str.limit(data.judul,100)"></a>
+                            <div class="flex flex-col gap-1 text-gray-500">
+                                <div class="flex gap-1" :class="data.asosiasi_label.length<100?'items-center':'items-start'">
+                                    <x-themes.basic.avatar :image="'data.asosiasi_logo?data.asosiasi_logo:app.organisationImage'"/>
                                     <p x-text="data.asosiasi_label"></p>
                                 </div>
-                                <div class="flex gap-1 text-gray-600">
-                                    <span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
-                                        </svg>
-                                    </span>
-                                    <p x-text="dayjs(data.tgl_buka,'DD-MM-YYYY').format('DD MMMM YYYY')"></p>
-                                    <span>-</span>
-                                    <p x-text="dayjs(data.tgl_selesai,'DD-MM-YYYY').format('DD MMMM YYYY')"></p>
-                                </div>
-                            </div>
 
-                            <div class="flex-grow flex place-items-end ">
-                                <div class="p-2 w-full bg-gray-100 p-2 gap-1 flex rounded-b">
-                                    <button class="button-primary" @click="editSempro(data)">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                            <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z" />
-                                            <path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z" />
-                                        </svg>
-                                        <span  x-text="__('edit')"></span>
-                                    </button>
+                                <div class="flex flex-col  gap-1 mx-10">
+                                    <div class="flex gap-1 items-center">
+                                        <span class="text-indigo-950">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
+                                            </svg>
+                                        </span>
+                                        <div class="text-sm font-semibold flex items-center gap-2 py-1.5 text-indigo-950">
+                                            <p x-text="dayjs(data.tgl_buka,'DD-MM-YYYY').format('DD MMMM YYYY')"></p>
+                                            <span>-</span>
+                                            <p x-text="dayjs(data.tgl_selesai,'DD-MM-YYYY').format('DD MMMM YYYY')"></p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-1 items-center">
+                                        <span class="text-indigo-950">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+                                            </svg>
+                                            
+                                        </span>
+                                        <div class="text-sm font-semibold">
+                                            20 orang
+                                        </div>
+                                    </div>
                                 </div>
+
                             </div>
                         </div>
-                    </template>
-                </div>
+                        
+                        <div class="flex-grow flex place-items-end ">
+                            <div class="card-navigation w-full gap-1 flex ">
+                                <button class="button-primary" @click="editSempro(data)">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                        <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z" />
+                                        <path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z" />
+                                    </svg>
+                                    <span  x-text="__('edit')"></span>
+                                </button>
+                                <button class="button-primary" @click="editSempro(data)">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                        <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z" />
+                                        <path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z" />
+                                    </svg>
+                                    <span  x-text="__('configure')"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
 
-                <!--Pagination-->
-                <div class="border-t border-gray-300 my-2">
-                    <x-themes.basic.pagination :data="'semproData.data'" :nav="'userNav'"/>
-                </div>
+            <!--Pagination-->
+            <div class="border-t border-gray-300 my-2">
+                <x-themes.basic.pagination :data="'semproData.data'" :nav="'userNav'"/>
             </div>
 
         </div>
 
         <!--Create||Update-->
-        <div x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-cloak x-show="views=='add'||views=='update'">
-            
+        <div x-cloak x-show="views=='add'||views=='update'" class="ds-form">
+
             <!--Back-->
             <button @click="showPage" class="p-4 sm:p-0 sm:mb-6">
                 <x-themes.basic.forms.back-button/>
             </button>
 
-            <!--Form-->
-            <form x-ref="semproFormRef" class="main-form relative">
-                
-                <!--Loading-actionAsosiasi-->
-                <div  x-cloak x-show="load['actionSempro']">
-                    <x-themes.basic.loading-content/>
-                </div>
+            <!--Form-area-->
+            <div class="flex items-center justify-center ">
 
-                <!--Form-content-->
-                <div>     
+                <!--Form-->
+                <form x-ref="semproFormRef" class="main-form w-full md:w-3xl relative">
                     
-                    <!--Header-->
-                    <div class="form-header flex items-center gap-2">
-                        <div class="bg-gray-100 p-2 rounded-lg text-gray-600">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                <path fill-rule="evenodd" d="M1 2.75A.75.75 0 0 1 1.75 2h16.5a.75.75 0 0 1 0 1.5H18v8.75A2.75 2.75 0 0 1 15.25 15h-1.072l.798 3.06a.75.75 0 0 1-1.452.38L13.41 18H6.59l-.114.44a.75.75 0 0 1-1.452-.38L5.823 15H4.75A2.75 2.75 0 0 1 2 12.25V3.5h-.25A.75.75 0 0 1 1 2.75ZM7.373 15l-.391 1.5h6.037l-.392-1.5H7.373Zm7.49-8.931a.75.75 0 0 1-.175 1.046 19.326 19.326 0 0 0-3.398 3.098.75.75 0 0 1-1.097.04L8.5 8.561l-2.22 2.22A.75.75 0 1 1 5.22 9.72l2.75-2.75a.75.75 0 0 1 1.06 0l1.664 1.663a20.786 20.786 0 0 1 3.122-2.74.75.75 0 0 1 1.046.176Z" clip-rule="evenodd" />
-                              </svg>                              
-                        </div>
-                        <div class="flex flex-col">
-                            <h2 class="font-semibold text-base/7 text-gray-600" x-text="(views=='add'?__('form.register'):__('update'))+' Seminar & Prosiding'"></h2>
-                            <p class="text-xs text-gray-400" x-text="semproEdit.kode || semproEdit?.kode "></p>
+                    <!--Loading-actionAsosiasi-->
+                    <div  x-cloak x-show="load['actionSempro']">
+                        <x-themes.basic.loading-content/>
+                    </div>
+                    
+                    <!--Form-content-->
+                    <div>     
+                        
+                        <!--Header-->
+                        <div class="form-header flex items-center gap-2">
+                            <div class="bg-gray-100 p-2 rounded-lg text-gray-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                    <path fill-rule="evenodd" d="M1 2.75A.75.75 0 0 1 1.75 2h16.5a.75.75 0 0 1 0 1.5H18v8.75A2.75 2.75 0 0 1 15.25 15h-1.072l.798 3.06a.75.75 0 0 1-1.452.38L13.41 18H6.59l-.114.44a.75.75 0 0 1-1.452-.38L5.823 15H4.75A2.75 2.75 0 0 1 2 12.25V3.5h-.25A.75.75 0 0 1 1 2.75ZM7.373 15l-.391 1.5h6.037l-.392-1.5H7.373Zm7.49-8.931a.75.75 0 0 1-.175 1.046 19.326 19.326 0 0 0-3.398 3.098.75.75 0 0 1-1.097.04L8.5 8.561l-2.22 2.22A.75.75 0 1 1 5.22 9.72l2.75-2.75a.75.75 0 0 1 1.06 0l1.664 1.663a20.786 20.786 0 0 1 3.122-2.74.75.75 0 0 1 1.046.176Z" clip-rule="evenodd" />
+                                </svg>                              
+                            </div>
+                            <div class="flex flex-col">
+                                <h2 class="font-semibold text-base/7 text-gray-600" x-text="(views=='add'?__('form.register'):__('update'))+' Seminar & Prosiding'"></h2>
+                                <p class="text-xs text-gray-400" x-text="semproEdit.kode || semproEdit?.kode "></p>
+                            </div>
+                            
                         </div>
                         
-                    </div>
-   
-                    <!--Form-control-->
-                    <div class="form-control m-0! p-2! ">
-
-                        <!--Group pagination-->
-                        <div class="col-span-5">
-                            <x-themes.basic.forms.group-form-pagination :groups="'formGroup'"/>
-                        </div>
-    
-                        <!--Group-1-->
-                        <div x-cloak x-show="formGroup.page(1)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
-                            <div class="col-span-1 lg:col-span-4">
-                                <h2 class="font-semibold text-lg text-gray-600">Rincian</h2>
+                        <!--Form-control-->
+                        <div class="form-control">
+                            
+                            <!--Group pagination-->
+                            <div class="col-span-5">
+                                <x-themes.basic.forms.group-form-pagination :groups="'formGroup'"/>
                             </div>
-
-                            <div class="col-span-1 lg:col-span-4">
-                                <label x-text="___(['form.field.judul','*'])"></label>
-                                <div class="mt-2">
-                                    <textarea class="input" x-model="semproForm.field.judul" id="judul"></textarea>
+                            
+                            <!--Group-1-->
+                            <div x-cloak x-show="formGroup.page(1)" class="form-group" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+                                <div class="col-span-1 lg:col-span-4">
+                                    <h2 class="font-semibold text-lg text-gray-600">Rincian</h2>
                                 </div>
-                            </div>
-
-                            <div class="col-span-1 lg:col-span-2" >         
-                                <label x-text="___(['form.field.asosiasi_id','*'])"></label>
-                                <div class="mt-2 input rounded p-2 " id="asosiasi_id">
-                                    <x-themes.basic.comboboxes  :combo="'comboData'"/>
+                                
+                                <div class="col-span-1 lg:col-span-4">
+                                    <label x-text="___(['form.field.judul','*'])"></label>
+                                    <div class="mt-2">
+                                        <textarea class="input h-30" x-model="semproForm.field.judul" id="judul"></textarea>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-span-1 lg:col-span-2" >         
+                                    <label x-text="___(['form.field.asosiasi_id','*'])"></label>
+                                    <div class="mt-2 input rounded p-2 " id="asosiasi_id">
+                                        <x-themes.basic.comboboxes  :combo="'comboData'"/>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-span-1 lg:col-span-2">         
+                                    <label x-text="___(['form.field.jenis','*'])"></label>
+                                    <div class="mt-2">
+                                        <select class="input" x-model="semproForm.field.jenis" id="jenis">
+                                            <option>Seminar & Prosiding</option>
+                                            <option value="1">Prosiding</option>
+                                            <option value="2">Seminar</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label x-text="___(['form.field.tgl_buka','*'])"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.tgl_buka" type="text" id="tgl_buka" class="input">
+                                    </div>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label x-text="___(['form.field.tgl_selesai','*'])"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.tgl_selesai" type="text" id="tgl_selesai" class="input">
+                                    </div>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label x-text="___(['form.field.lokasi'])"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.lokasi" type="text" id="lokasi" class="input">
+                                    </div>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label x-text="__('form.field.kontak')"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.kontak" type="text" id="kontak" class="input">
+                                    </div>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label x-text="__('form.field.narahubung')"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.narahubung" type="text" id="narahubung" class="input">
+                                    </div>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label x-text="__('form.field.rekening')"></label>
+                                    <div class="mt-2">
+                                        <textarea x-model="semproForm.field.rekening" type="text" id="rekening" class="input h-20"></textarea>
+                                    </div>
                                 </div>
                             </div>
                             
-                            <div class="col-span-1 lg:col-span-2">         
-                                <label x-text="___(['form.field.jenis','*'])"></label>
-                                <div class="mt-2">
-                                    <select class="input" x-model="semproForm.field.jenis" id="jenis">
-                                        <option>Seminar & Prosiding</option>
-                                        <option value="1">Prosiding</option>
-                                        <option value="2">Seminar</option>
-                                    </select>
+                            <!--Group-2-->
+                            <div x-cloak x-show="formGroup.page(2)" class="form-group" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+                                <div class="col-span-1 lg:col-span-4">
+                                    <h2 class="font-semibold text-lg text-gray-600">Biaya</h2>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label x-text="__('form.field.pemakalah_dosen')"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.pemakalah_dosen" type="text" id="pemakalah_dosen" class="input">
+                                    </div>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label  x-text="__('form.field.pemakalah_mahasiswa')"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.pemakalah_mahasiswa" type="text" id="pemakalah_mahasiswa" class="input">
+                                    </div>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label  x-text="__('form.field.pemakalah_umum')"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.pemakalah_umum" type="text" id="pemakalah_umum" class="input">
+                                    </div>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label  x-text="__('form.field.peserta')"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.peserta" type="text" id="peserta" class="input">
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label x-text="___(['form.field.tgl_buka','*'])"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.tgl_buka" type="text" id="tgl_buka" class="input">
-                                </div>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label x-text="___(['form.field.tgl_selesai','*'])"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.tgl_selesai" type="text" id="tgl_selesai" class="input">
-                                </div>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label x-text="___(['form.field.lokasi'])"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.lokasi" type="text" id="lokasi" class="input">
-                                </div>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label x-text="__('form.field.kontak')"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.kontak" type="text" id="kontak" class="input">
-                                </div>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label x-text="__('form.field.narahubung')"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.narahubung" type="text" id="narahubung" class="input">
-                                </div>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label x-text="__('form.field.rekening')"></label>
-                                <div class="mt-2">
-                                    <textarea x-model="semproForm.field.rekening" type="text" id="rekening" class="input"></textarea>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!--Group-2-->
-                        <div x-cloak x-show="formGroup.page(2)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
-                            <div class="col-span-1 lg:col-span-4">
-                                <h2 class="font-semibold text-lg text-gray-600">Biaya</h2>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label x-text="__('form.field.pemakalah_dosen')"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.pemakalah_dosen" type="text" id="pemakalah_dosen" class="input">
-                                </div>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label  x-text="__('form.field.pemakalah_mahasiswa')"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.pemakalah_mahasiswa" type="text" id="pemakalah_mahasiswa" class="input">
-                                </div>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label  x-text="__('form.field.pemakalah_umum')"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.pemakalah_umum" type="text" id="pemakalah_umum" class="input">
-                                </div>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label  x-text="__('form.field.peserta')"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.peserta" type="text" id="peserta" class="input">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!--Group-3-->
-                        <div x-cloak x-show="formGroup.page(3)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
-                            <div class="col-span-1 lg:col-span-4">
-                                <h2 class="font-semibold text-lg text-gray-600">Bantuan</h2>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label x-text="__('form.field.url_panduan')"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.url_panduan" type="text" id="url_panduan" class="input">
-                                </div>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label  x-text="__('form.field.url_template')"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.url_template" type="text" id="url_template" class="input">
-                                </div>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label  x-text="__('form.field.url_grup_wa')"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.url_grup_wa" type="text" id="url_grup_wa" class="input">
-                                </div>
-                            </div>
-                            <div class="col-span-1 lg:col-span-2">
-                                <label  x-text="__('form.field.url_terbit_jurnal')"></label>
-                                <div class="mt-2">
-                                    <input x-model="semproForm.field.url_terbit_jurnal" type="text" id="url_terbit_jurnal" class="input">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!--Group-4-->
-                        <div x-cloak x-show="formGroup.page(4)" class="col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
                             
-                            <!--Brosur-->
-                            <div class="sm:col-span-5 pt-0 px-2" >
-                                <label>Brosur</label>
-                                <input @change="uploadBrosur" type="file" x-ref="brosurInput" hidden>
-                                <div class="flex flex-col relative my-3">
-                                    <div x-cloak x-show="load.loadingBrosur">
-                                        <x-themes.basic.forms.upload-progress :upload="'uploader'"/>
+                            <!--Group-3-->
+                            <div x-cloak x-show="formGroup.page(3)" class="form-group" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+                                <div class="col-span-1 lg:col-span-4">
+                                    <h2 class="font-semibold text-lg text-gray-600">Bantuan</h2>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label x-text="__('form.field.url_panduan')"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.url_panduan" type="text" id="url_panduan" class="input">
                                     </div>
-                                    <div class="flex items-center justify-center border rounded-lg border-gray-300 h-80 p-2">
-                                        <img @click="magnify(semproEdit?.brosur||app.defaultCamera)" class="max-h-full max-w-full object-contain hover:cursor-zoom-in" :src="semproEdit?.brosur_preview||app.defaultCamera" alt="">
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label  x-text="__('form.field.url_template')"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.url_template" type="text" id="url_template" class="input">
                                     </div>
-                                    <button @click.prevent="$refs.brosurInput.click()" class="absolute bottom-0 right-0 m-2 p-3 rounded-full bg-indigo-500 text-white hover:cursor-pointer">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-                                          </svg>
-                                    </button>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label  x-text="__('form.field.url_grup_wa')"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.url_grup_wa" type="text" id="url_grup_wa" class="input">
+                                    </div>
+                                </div>
+                                <div class="col-span-1 lg:col-span-2">
+                                    <label  x-text="__('form.field.url_terbit_jurnal')"></label>
+                                    <div class="mt-2">
+                                        <input x-model="semproForm.field.url_terbit_jurnal" type="text" id="url_terbit_jurnal" class="input">
+                                    </div>
                                 </div>
                             </div>
-
-                            <!--Deskripsi-->
-                            <div class="sm:col-span-5 pt-0 px-2" x-cloak x-show="true">
-                                <label x-text="__('form.field.deskripsi')"></label>
-                                <x-themes.basic.forms.text-editor :editor="'editorConfig'"/>
+                            
+                            <!--Group-4-->
+                            <div x-cloak x-show="formGroup.page(4)" class="form-group" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+                                
+                                <!--Brosur-->
+                                <div class="sm:col-span-5 pt-0 px-2" >
+                                    <label>Brosur</label>
+                                    <input @change="uploadBrosur" type="file" x-ref="brosurInput" hidden>
+                                    <div class="flex flex-col relative my-3">
+                                        <div x-cloak x-show="load.loadingBrosur">
+                                            <x-themes.basic.forms.upload-progress :upload="'uploader'"/>
+                                        </div>
+                                        <div class="flex items-center justify-center border rounded-lg border-gray-300 h-80 p-2">
+                                            <img @click="magnify(semproEdit?.brosur||app.defaultCamera)" class="max-h-full max-w-full object-contain hover:cursor-zoom-in" :src="semproEdit?.brosur_preview||app.defaultCamera" alt="">
+                                        </div>
+                                        <button @click.prevent="$refs.brosurInput.click()" class="absolute bottom-0 right-0 m-2 p-3 rounded-full bg-indigo-500 text-white hover:cursor-pointer">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!--Deskripsi-->
+                                <div class="sm:col-span-5 pt-0 px-2" x-cloak x-show="true">
+                                    <label x-text="__('form.field.deskripsi')"></label>
+                                    <x-themes.basic.forms.text-editor :editor="'editorConfig'"/>
+                                </div>
                             </div>
                         </div>
+                        
+                        <!--Alert-->
+                        <div x-cloak x-show="semproForm.errorForm">
+                            <x-themes.basic.alert-form :form="'semproForm.errorForm'"></x-themes.basic.alert-form>
+                        </div>
                     </div>
-
-                    <!--Alert-->
-                    <div x-cloak x-show="semproForm.errorForm">
-                        <x-themes.basic.alert-form :form="'semproForm.errorForm'"></x-themes.basic.alert-form>
+                    
+                    <!--Form-navigation-->
+                    <div class="form-navigation flex justify-between">
+                        <div>
+                            <button x-cloak x-show="formGroup.isFirst()" @click.prevent="backActionGroup" class="button-primary" x-text="__('pagination.previous')"></button>
+                        </div>
+                        <div class="flex gap-2">
+                            <button @click.prevent="showPage" x-text="__('cancel')" class="button-optional"></button>
+                            <button @click.prevent="actionGroupForm" x-text="formGroup.isLast()?__('pagination.next'):views=='add'?__('save'):__(views)" class="button-primary"></button>
+                        </div>
                     </div>
-                </div>
-
-                <!--Form-navigation-->
-                <div class="form-navigation flex justify-between">
-                    <div>
-                        <button x-cloak x-show="formGroup.isFirst()" @click.prevent="backActionGroup" class="button-primary" x-text="__('pagination.previous')"></button>
-                    </div>
-                    <div class="flex gap-2">
-                        <button @click.prevent="showPage" x-text="__('cancel')" class="button-optional"></button>
-                        <button @click.prevent="actionGroupForm" x-text="formGroup.isLast()?__('pagination.next'):views=='add'?__('save'):__(views)" class="button-primary"></button>
-                    </div>
-                </div>
-
-            </form>
-        </div> 
+                    
+                </form>
+                
+            </div>
+            
+        </div>
 
         <!--Detail-->
-        <div class="p-0!" x-cloak x-show="views=='detail'" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
-            <!--Back-->
-            <button @click="showPage" class="p-4 sm:p-0 sm:mb-6">
+        <div x-cloak x-show="views=='detail'">
+              <!--Back-->
+              <button @click="showPage" class="p-4 sm:p-0 sm:mb-6">
                 <x-themes.basic.forms.back-button/>
             </button>
 
@@ -450,8 +507,8 @@
                     <x-themes.basic.forms.back-button/>
                 </button>            
             </div>
-            
         </div>
+
     </section>
 </div>
 </x-themes.basic.dashboard>
@@ -490,7 +547,6 @@
                 this.comboData = ComboBox(this.routes['admin.sempro-asosiasi'],'id','nama')
                 this.editorConfig = TextEditor(this.routes['admin.libraries.index'])
                 this.editorConfig.reset()
-
                 this.fetchSempro(true)  
             
             },
@@ -548,6 +604,10 @@
 
                 dialog.toggle()
             },
+            reader(data)
+            {
+                return util.eventis(dayjs(data.tgl_buka,'DD-MM-YYYY'),dayjs(data.tgl_selesai,'DD-MM-YYYY'))
+            },
             formGroup:FormGroup([
                 ['judul','jenis','tgl_buka','tgl_selesai','lokasi','rekening','asosiasi_id','kontak','narahubung'],
                 ['pemakalah_dosen','pemakalah_mahasiswa','pemakalah_umum','peserta'],
@@ -557,7 +617,7 @@
             search(query){
                 this.page.init('sempro')
                 this.searchKey=query
-                this.fetchSempro(true)
+                this.fetchSempro()
             },
             searchKey:'',
             filterData()
@@ -573,13 +633,10 @@
                     }
                     
                     this.query.setRange('date',{startDate,endDate})
-
                 }
-
                 this.page.init('sempro')
-                this.fetchSempro(true)
+                this.fetchSempro()
                 this.filterDialog()
-
             },
             configEditor:{},
             views:'show',
@@ -712,17 +769,17 @@
 
                  this.query.valued().forEach(e=>{
                    params.append(e.key,e.value) 
-                })
+                }) 
 
-                this.load.init(initial,'sempro.index')
-                api.get(`${this.routes['admin.sempro.index']}?${params}`)
-                .then(Res.statusCode(200,e=>this.semproData = e))
+                 this.load.init(initial,'sempro.index')
+                 api.get(`${this.routes['admin.sempro.index']}?${params}`)
+                 .then(Res.statusCode(200,e=>this.semproData = e))
                 .finally(()=>this.load.init(initial,'sempro.index'))
             },
             resetPage(){
                 this.query.reset()
                 this.page.init('sempro')
-                this.fetchSempro(true)
+                this.fetchSempro()
             },
             syncForm(data)
             {

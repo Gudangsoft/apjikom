@@ -24,6 +24,9 @@ export default {
     "apply":"Terapkan",
     "show":"Show",
     "sempro":"Seminar & Prosiding",
+    "upcoming":"Akan datang",
+    "ongoing":"Sedang berlangsung",
+    "expired":"Sudah selesai",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",

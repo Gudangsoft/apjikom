@@ -6,6 +6,7 @@ use App\Facades\Utils;
 use App\Http\Requests\FilterRequest;
 use App\Http\Requests\SemproRequest;
 use App\Models\Sempro;
+use Illuminate\Support\Facades\DB;
 
 class ManageSemproController extends AdminRoot
 {
@@ -24,15 +25,18 @@ class ManageSemproController extends AdminRoot
             $startDate = Utils::indoUtc($request->validated('startDate'));
             $endDate = Utils::indoUtc($request->validated('endDate'));   
         }
+
         /** @var \Illuminate\Pagination\LengthAwarePaginator $data */
         $data = Sempro::query()
                 ->when($request->filled('search'),fn($q)=>$q->search($request->search))
                 ->when($filterDate,fn($q)=>$q->filterDate($startDate,$endDate))
-                ->with(['asosiasi:id,nama','takeBrosur:id,path'])
+                ->with(['asosiasi:id,nama,logo','takeBrosur:id,path','asosiasi.takeLogo:id,path'])
                 ->latest()
                 ->paginate($request->limitPage());
 
         $data->getCollection()->transform(function($data){
+            
+            $data->asosiasi_logo =  $data->asosiasi->takeLogo?->url;
             $data->asosiasi_label = $data->asosiasi_label;
             $data->jenis_label = $data->jenis==1 ? 'Seminar' : 'Prosiding';
             $data->brosur = $data->takeBrosur?->url;

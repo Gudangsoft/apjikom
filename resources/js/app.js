@@ -794,6 +794,26 @@ window.truncate = (text,length)=>{
   return text.length > length ? text.substring(0, length) + '...' : text;
 }
 
+window.util = {
+  eventis:(start,end)=>
+  {
+    let status = '';
+    
+    if (end.isBefore(Date(), 'day')) {
+      status = 'expired';
+    } else if (start.isAfter(Date(), 'day')) {
+      status = 'upcoming';
+    } else {
+      status = 'ongoing';
+    }
+
+    return status;
+    
+  }
+}
+
+
+
 /** PROMPTER */
 
 Alpine.store('prompter',{

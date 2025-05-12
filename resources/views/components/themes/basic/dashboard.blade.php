@@ -103,15 +103,15 @@
             <!-- Static sidebar for desktop -->
             <div class="hidden lg:fixed lg:inset-y-0 lg:z-9 lg:flex lg:w-72 lg:flex-col">
                 <!-- Sidebar component, swap this element with another sidebar if you like -->
-                <div class="flex grow flex-col gap-y-2 overflow-y-auto border-r border-gray-200 bg-white px-6">
-                    <div class="flex h-16 shrink-0  items-center">
+                <div class="flex grow flex-col gap-y-2 overflow-y-auto edges bg-white">
+                    <div class="flex h-16 shrink-0 px-6  items-center">
                         <a href="/">
                             <img class="h-8 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
                         </a>
                     </div>
                     <nav class="flex flex-1 flex-col">
                         <ul role="list" class="flex flex-1 flex-col gap-y-7">
-                            <li class="flex items-center">
+                            <li class="flex px-6 items-center">
                                 <a href="{{auth()->user()->profilePath}}" class="flex items-center gap-x-4 flex-grow py-3 text-sm/6 font-semibold text-gray-900 hover:underline">
                                     <img class="size-8 rounded-full bg-gray-50" src="{{asset('/assets/avatar.png')}}" alt="">
                                     <span class="sr-only">Your profile</span>
@@ -130,7 +130,7 @@
                                 </div>
                             </li>
                             <div class="border border-gray-100"></div>
-                            <li>
+                            <li class="px-6">
                                 <x-themes.basic.dropdown-icon :menu="$menu"></x-themes.basic.dropdown-icon>
                             </li>
                         </ul>
