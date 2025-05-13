@@ -281,12 +281,12 @@
         <div x-cloak x-show="views=='profile' && _o.keys(editAsosiasi).length" class="relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
             
             <!--Back-->
-            <button class="p-4 mb-4 sm:p-6 sm:pb-4" @click="switchView('show')">
+            <button class="back-button-content" @click="switchView('show')">
                 <x-themes.basic.forms.back-button/>
             </button>
             
             <!--Header-->
-            <div class="p-4 border-y sm:p-6 bg-gray-50 flex flex-col gap-1 border-gray-300">
+            <div class="detail-header">
                 <!--Title-->
                 <div class="flex flex-col sm:flex-row justify-between">
                     <div class=" order-2 sm:order-1">
@@ -364,9 +364,9 @@
 
             </div>
             
-            <div class="py-6 bg-gray-100 flex justify-end rounded-b-lg">
+            <div class="back-button-nav">
                 <!--Back-->
-                <button class="p-4 mb-4 sm:p-6 sm:pb-4" @click="switchView('show')">
+                <button class="back-button-content" @click="switchView('show')">
                     <x-themes.basic.forms.back-button/>
                 </button>            
             </div>

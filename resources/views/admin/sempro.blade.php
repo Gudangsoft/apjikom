@@ -163,20 +163,19 @@
                 <template x-for="data in semproData?.data?.data">
                     <div class="col-span-1 md:col-span-1 card flex flex-col ">
                         
-
                         <!--brosur-->
-                        <div :class="data.brosur_preview?'bg-cover bg-center':'items-center'" :style="`background-image:url(${data.brosur_preview?data.brosur_preview:''})`" class="h-56 relative lg:h-80 border-b border-gray-300 flex justify-center">
+                        <div  @click.prevent="detailSempro(data)" :class="data.brosur_preview?'bg-cover bg-center':'items-center'" :style="`background-image:url(${data.brosur_preview?data.brosur_preview:''})`" class="h-56 relative lg:h-80 hover:cursor-pointer flex justify-center">
                             <img x-cloak x-show="!data.brosur_preview" :src="app.defaultCamera" class="w-16" alt="">
 
-                            <div x-data="{status:reader(data)}" class="bottom-0 w-full rounded-tr absolute">
+                            <div x-data="{status:reader(data)}" class="bottom-0 w-full shadow absolute">
 
                                 <div
                                 :class="[
-                                status === 'upcoming' ? 'text-indigo-950 bg-indigo-50' :
-                                status === 'ongoing' ? 'text-green-900 bg-green-50' :
-                                'text-red-900 bg-red-50'
+                                status === 'upcoming' ? 'text-indigo-950 bg-indigo-100' :
+                                status === 'ongoing' ? 'text-green-900 bg-green-100' :
+                                'text-red-900 bg-red-100'
                                 ]"
-                                class="flex items-center justify-end gap-1 p-2">
+                                class="flex items-center justify-end gap-1 p-3">
                                         <svg
                                         :class="[
                                         status === 'upcoming' ? 'text-indigo-400/60' :
@@ -189,15 +188,15 @@
                                         >
                                         <circle cx="4" cy="4" r="4" />
                                         </svg>
-                                    <p  x-text="__(status)" ></p>
+                                    <p class="text-sm "  x-text="__(status)" ></p>
                                 </div>
 
                         </div>
                         </div>
                         
                         <!--label-->
-                        <div class="relative p-2">
-                            <p class="bg-gray-500 rounded-r-full font-semibold text-white absolute left-0 -top-6 p-2 px-6" x-text="data.jenis_label"></p>
+                        <div x-data="{status:reader(data)}" class="relative p-2">
+                            <p class="bg-white rounded-r-full text-gray-600 shadow  font-semibold absolute left-0 -top-6 p-2 px-6" x-text="data.jenis_label"></p>
                         </div>
                         
                         <!--Detail-->
@@ -211,27 +210,30 @@
 
                                 <div class="flex flex-col  gap-1 mx-10">
                                     <div class="flex gap-1 items-center">
-                                        <span class="text-indigo-950">
+                                        <span class="text-gray-400">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
                                             </svg>
                                         </span>
-                                        <div class="text-sm font-semibold flex items-center gap-2 py-1.5 text-indigo-950">
+                                        <div class="text-sm font-semibold flex items-center gap-2 py-1.5">
                                             <p x-text="dayjs(data.tgl_buka,'DD-MM-YYYY').format('DD MMMM YYYY')"></p>
                                             <span>-</span>
                                             <p x-text="dayjs(data.tgl_selesai,'DD-MM-YYYY').format('DD MMMM YYYY')"></p>
                                         </div>
                                     </div>
                                     <div class="flex gap-1 items-center">
-                                        <span class="text-indigo-950">
+                                        <span class="text-gray-400">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
                                             </svg>
                                             
                                         </span>
                                         <div class="text-sm font-semibold">
-                                            20 orang
+                                            0 orang
                                         </div>
+                                    </div>
+                                    <div>
+                                        <p class="p-1 px-2 border w-fit">Unlocked</p>
                                     </div>
                                 </div>
 
@@ -248,10 +250,11 @@
                                     <span  x-text="__('edit')"></span>
                                 </button>
                                 <button class="button-primary" @click="editSempro(data)">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                        <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z" />
-                                        <path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z" />
-                                    </svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                      </svg>
+                                      
                                     <span  x-text="__('configure')"></span>
                                 </button>
                             </div>
@@ -271,7 +274,7 @@
         <div x-cloak x-show="views=='add'||views=='update'" class="ds-form">
 
             <!--Back-->
-            <button @click="showPage" class="p-4 sm:p-0 sm:mb-6">
+            <button @click="showPage" class="back-button-content">
                 <x-themes.basic.forms.back-button/>
             </button>
 
@@ -314,7 +317,7 @@
                             <!--Group-1-->
                             <div x-cloak x-show="formGroup.page(1)" class="form-group" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
                                 <div class="col-span-1 lg:col-span-4">
-                                    <h2 class="font-semibold text-lg text-gray-600">Rincian</h2>
+                                    <h2 class="font-semibold text-lg text-gray-600" x-text="__('detail')"></h2>
                                 </div>
                                 
                                 <div class="col-span-1 lg:col-span-4">
@@ -382,7 +385,7 @@
                             <!--Group-2-->
                             <div x-cloak x-show="formGroup.page(2)" class="form-group" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
                                 <div class="col-span-1 lg:col-span-4">
-                                    <h2 class="font-semibold text-lg text-gray-600">Biaya</h2>
+                                    <h2 class="font-semibold text-lg text-gray-600" x-text="__('pricing')"></h2>
                                 </div>
                                 <div class="col-span-1 lg:col-span-2">
                                     <label x-text="__('form.field.pemakalah_dosen')"></label>
@@ -413,7 +416,7 @@
                             <!--Group-3-->
                             <div x-cloak x-show="formGroup.page(3)" class="form-group" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
                                 <div class="col-span-1 lg:col-span-4">
-                                    <h2 class="font-semibold text-lg text-gray-600">Bantuan</h2>
+                                    <h2 class="font-semibold text-lg text-gray-600" x-text="__('guide')"></h2>
                                 </div>
                                 <div class="col-span-1 lg:col-span-2">
                                     <label x-text="__('form.field.url_panduan')"></label>
@@ -495,15 +498,136 @@
         </div>
 
         <!--Detail-->
-        <div x-cloak x-show="views=='detail'">
+        <div x-cloak x-show="views=='detail' && _o.keys(semproEdit).length">
+
               <!--Back-->
-              <button @click="showPage" class="p-4 sm:p-0 sm:mb-6">
+              <button @click="showPage" class="back-button-content">
                 <x-themes.basic.forms.back-button/>
             </button>
 
-            <div class="bg-gray-100 flex justify-end rounded-b-lg">
+            <!--Header-->
+            <div class="detail-header">
+                <!--Title-->
+                <div class="flex flex-col">
+                    <!--Group-1-->
+                    <div class="flex flex-col">
+                        <h2 class="text-3xl font-bold text-gray-800" x-text="Str.capitalize(semproEdit?.judul)"></h2>
+                        <div class="flex gap-2 my-2">
+                            <p x-text="semproEdit.kode" class="px-2 py-1 bg-gray-900 text-sm font-semibold text-white w-fit"></p>
+                            <p x-text="semproEdit.jenis_label"></p>
+                        </div>
+                        <div class="flex gap-1 text-gray-600 my-2" :class="semproEdit?.asosiasi_label?.length<100?'items-center':'items-start'">
+                            <x-themes.basic.avatar :image="'semproEdit.asosiasi_logo?semproEdit.asosiasi_logo:app.organisationImage'"/>
+                            <p x-text="semproEdit.asosiasi_label"></p>
+                        </div>
+                        <div class="flex mx-2 gap-1 text-gray-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
+                              </svg>                              
+                            <span class="flex gap-2 px-2 bg-indigo-900 text-white font-semibold">
+                                <p x-text="Str.dateIndo(semproEdit.tgl_buka)"></p>
+                                <p>-</p>
+                                <p x-text="Str.dateIndo(semproEdit.tgl_selesai)"></p>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!--Group-2-->
+                    <div class="my-4 flex flex-col gap-1 lg:max-w-2xl"> 
+                        <!--C-1-->
+                        <div class="">
+                            <p class="font-semibold text-gray-600" x-text="__('detail')"></p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 mx-2 my-1">
+                                <div class="sm:col-span-1 flex gap-1 text-gray-500/80">
+                                    <p class="font-semibold" x-text="__('form.field.lokasi')"></p>
+                                    <p class="" x-text="semproEdit.lokasi"></p>  
+                                </div>
+                                <div class="sm:col-span-1 flex gap-1 text-gray-500/80">
+                                    <p class="font-semibold" x-text="__('form.field.kontak')"></p>
+                                    <p class="" x-text="semproEdit.kontak"></p>  
+                                </div>
+                                <div class="sm:col-span-1 flex gap-1 text-gray-500/80">
+                                    <p class="font-semibold" x-text="__('form.field.narahubung')"></p>
+                                    <p class="" x-text="semproEdit.narahubung"></p>  
+                                </div>
+                                <div class="sm:col-span-1 flex gap-1 text-gray-500/80">
+                                    <p class="font-semibold" x-text="__('form.field.rekening')"></p>
+                                    <p class="" x-text="semproEdit.rekening"></p>  
+                                </div>
+                            </div>
+                        </div>
+                        <!--C-2-->
+                        <div class="">
+                            <p class="font-semibold text-gray-600" x-text="__('pricing')"></p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 mx-2 my-1">
+                                <div class="sm:col-span-1 flex gap-1 text-gray-500/80">
+                                    <p class="font-semibold" x-text="__('form.field.pemakalah_dosen')"></p>
+                                    <p class="" x-text="semproEdit.pemakalah_dosen"></p>  
+                                </div>
+                                <div class="sm:col-span-1 flex gap-1 text-gray-500/80">
+                                    <p class="font-semibold" x-text="__('form.field.pemakalah_mahasiswa')"></p>
+                                    <p class="" x-text="semproEdit.pemakalah_mahasiswa"></p>  
+                                </div>
+                                <div class="sm:col-span-1 flex gap-1 text-gray-500/80">
+                                    <p class="font-semibold" x-text="__('form.field.pemakalah_umum')"></p>
+                                    <p class="" x-text="semproEdit.pemakalah_umum"></p>  
+                                </div>
+                                <div class="sm:col-span-1 flex gap-1 text-gray-500/80">
+                                    <p class="font-semibold" x-text="__('form.field.peserta')"></p>
+                                    <p class="" x-text="semproEdit.peserta"></p>  
+                                </div>
+                            </div>
+                        </div>
+                        <!--C-3-->
+                        <div class="">
+                            <p class="font-semibold text-gray-600" x-text="__('guide')"></p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2  gap-1 mx-2 my-1">
+                                <div class="sm:col-span-1 flex gap-1 text-gray-500/80">
+                                    <p class="font-semibold" x-text="__('form.field.url_panduan')"></p>
+                                    <p class="" x-text="semproEdit.url_panduan"></p>  
+                                </div>
+                                <div class="sm:col-span-1 flex gap-1 text-gray-500/80">
+                                    <p class="font-semibold" x-text="__('form.field.url_template')"></p>
+                                    <p class="" x-text="semproEdit.url_template"></p>  
+                                </div>
+                                <div class="sm:col-span-1 flex gap-1 text-gray-500/80">
+                                    <p class="font-semibold" x-text="__('form.field.url_grup_wa')"></p>
+                                    <p class="" x-text="semproEdit.url_grup_wa"></p>  
+                                </div>
+                                <div class="sm:col-span-1 flex gap-1 text-gray-500/80">
+                                    <p class="font-semibold" x-text="__('form.field.url_terbit_jurnal')"></p>
+                                    <p class="" x-text="semproEdit.url_terbit_jurnal"></p>  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!--Detail-->
+            <div class="my-2 p-2">
+                <div class="flex items-center justify-center">
+                    <img class="w-32" x-cloak x-show="!semproEdit.brosur_preview" :src="app.defaultCamera" alt="" srcset="">
+                    <img class="hover:cursor-pointer" @click="magnify(semproEdit.brosur)" :src="semproEdit.brosur_preview" alt="" srcset="">
+                </div>
+
+                <div class="my-4 p-4 sm:p-6">
+
+                    <div x-cloak x-show="semproEdit.deskripsi">
+                        <x-themes.basic.markdown-viewer :data="'semproEdit.deskripsi'"/>
+                    </div>
+    
+                    <!--Empty-list-->
+                    <div x-cloak x-show="semproEdit.deskripsi==null">
+                        <x-themes.basic.empty-state/>
+                    </div>
+    
+                </div>
+            </div>
+
+            <div class="back-button-nav">
                 <!--Back-->
-                <button class="" @click="switchView('show')">
+                <button class="back-button-content" @click="switchView('show')">
                     <x-themes.basic.forms.back-button/>
                 </button>            
             </div>
@@ -773,7 +897,8 @@
 
                  this.load.init(initial,'sempro.index')
                  api.get(`${this.routes['admin.sempro.index']}?${params}`)
-                 .then(Res.statusCode(200,e=>this.semproData = e))
+                 .then(Res.statusCode(200,e=>{this.semproData = e             
+                 }))
                 .finally(()=>this.load.init(initial,'sempro.index'))
             },
             resetPage(){

@@ -213,6 +213,18 @@ input:checked + .slider:before {
     @apply bg-white my-4 shadow-lg shadow-gray-300/50 rounded-lg
   }
 
+  .back-button-content{
+    @apply p-4 mb-4 sm:p-6 sm:pb-4
+  }
+
+  .back-button-nav{
+    @apply py-6 bg-gray-100 flex justify-end rounded-b-lg
+  }
+
+  .detail-header{
+    @apply p-4 border-y sm:p-6 bg-gray-50 flex flex-col gap-1 border-gray-300
+  }
+
   .ds-show{
     @apply p-2 sm:px-6 sm:py-4
   }

@@ -261,9 +261,14 @@ window.Str = {
       return `${url.origin}${newPathname}`;
       
     },
-    more(str)
+    dateIndo(date)
     {
-      // retu
+      try{
+        return dayjs(date,'DD-MM-YYYY').format('DD MMMM YYYY')
+      }catch(e)
+      {
+        
+      }
     }
 }
 /** Actionable for group */

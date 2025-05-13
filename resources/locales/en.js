@@ -26,6 +26,9 @@ export default{
     "upcoming":"Upcoming",
     "ongoing":"Ongoing",
     "expired":"Expired",
+    "detail":"Detail",
+    "pricing":"Pricing",
+    "guide":"Guide",
     "type":{
       "success":"Success",
       "alert":"Alert",

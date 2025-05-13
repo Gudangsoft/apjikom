@@ -27,6 +27,9 @@ export default {
     "upcoming":"Akan datang",
     "ongoing":"Sedang berlangsung",
     "expired":"Sudah selesai",
+    "detail":"Rincian",
+    "pricing":"Biaya",
+    "guide":"Bantuan",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
