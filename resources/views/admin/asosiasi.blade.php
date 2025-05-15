@@ -158,9 +158,9 @@
                         </div>
 
                         <!--Form-control-->
-                        <div class="form-control mt-0! p-0!">
+                        <div class="form-control">
 
-                            <div class="col-span-5 px-2 relative">
+                            <div class="col-span-5 relative">
                                 
                                 <!--Locked-form-->
                                 <div x-cloak x-show="views=='update' && lockForm" class="absolute right-0 w-full h-full bg-gray-300/10 rounded-lg flex items-start justify-end">

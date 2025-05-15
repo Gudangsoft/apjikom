@@ -20,7 +20,7 @@
     <div>            
         <!--Create-->
         <template x-teleport="#dialog-content">
-            <div x-show="dialogs.content=='filter'" x-transition class="relative bg-white rounded-lg sm:max-w-lg">
+            <div x-show="dialogs.content=='filter'" x-transition class="relative bg-white rounded-lg w-full sm:max-w-lg">
                 
                 <!--Content placeholder-->
                 <div>
@@ -310,7 +310,7 @@
                         <div class="form-control">
                             
                             <!--Group pagination-->
-                            <div class="col-span-5">
+                            <div class="col-span-5 mt-4">
                                 <x-themes.basic.forms.group-form-pagination :groups="'formGroup'"/>
                             </div>
                             

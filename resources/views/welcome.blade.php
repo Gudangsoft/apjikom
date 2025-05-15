@@ -77,12 +77,12 @@
             <div x-cloak x-description="Mobile menu, show/hide based on menu open state." class="lg:hidden" x-ref="dialog" x-show="open" aria-modal="true">
                 <div x-description="Background backdrop, show/hide based on slide-over state." class="fixed bg-gray-500/30 inset-0 z-50"></div>
 
-                <div class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10" @click.away="open = false">
+                <div class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-2 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10" @click.away="open = false">
 
                     <div class="flex items-center justify-between">
                         <a href="#" class="-m-1.5 p-1.5">
                             <span class="sr-only">iset</span>
-                            <img class="h-8 w-auto" src="{{asset('assets/logo.jpg')}}" alt="">
+                            <img class="h-12 w-auto" src="{{asset('assets/logo.jpg')}}" alt="">
                         </a>
                         <button type="button" class="-m-2.5 rounded-md p-2.5 text-gray-700" @click="open = false">
                             <span class="sr-only">Close menu</span>
@@ -92,7 +92,7 @@
                         </button>
                     </div>
                     
-                    <div class="mt-6 flow-root divide-gray-300 divide-y">
+                    <div class="mt-2 flow-root divide-gray-300 divide-y">
                         @auth('account')
                         <a href="{{route('account.dashboard')}}" class="flex pb-4 items-center gap-x-2 ">
                             <img class="size-8 rounded-full bg-gray-50" src="{{asset('/assets/avatar.png')}}" alt="">

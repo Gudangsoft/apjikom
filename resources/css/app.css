@@ -246,7 +246,7 @@ input:checked + .slider:before {
   }
 
   .form-control{
-    @apply my-6 grid  grid-cols-1  sm:grid-cols-5 gap-6 px-4
+    @apply grid  grid-cols-1  sm:grid-cols-5 gap-6 px-2
   }
 
   .form-group{
