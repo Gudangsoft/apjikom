@@ -74,6 +74,10 @@ img {
     max-width: 100%;
 }
 
+strong{
+    color: #ee6565;
+}
+
 /* Layout */
 
 .wrapper {

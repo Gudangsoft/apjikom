@@ -26,7 +26,7 @@ class AccountAuthenticationTest extends TestCase
 
         $this->captchaBypass();
 
-        $account = Account::factory()->roleAccount()->create([
+        $account = Account::factory()->create([
             "password"=>"account"
         ]);
 
@@ -47,7 +47,7 @@ class AccountAuthenticationTest extends TestCase
 
         $this->captchaBypass();
 
-        $account = Account::factory()->roleAccount()->create([
+        $account = Account::factory()->create([
             "password"=>"account"
         ]);
 
@@ -81,7 +81,7 @@ class AccountAuthenticationTest extends TestCase
 
         $this->captchaBypass();
 
-        $peserta = Account::factory()->roleAccount()->create([
+        $peserta = Account::factory()->create([
             "password"=>"account"
         ]);
 
@@ -130,10 +130,12 @@ class AccountAuthenticationTest extends TestCase
         $this->mockSocialite();
 
         $this->get(route('google.callback'))
-            ->assertRedirect(route('account.dashboard'))
-            ->assertSessionHas('newUser',true);
+            ->assertRedirect(route('account.dashboard'));
+        
+        /** @var App\Models\Account $user */
+        $user = Auth::guard('account')->user();
 
-        $this->assertTrue(auth('account')->user()->hasVerifiedEmail());
+        $this->assertTrue($user->hasVerifiedEmail());
 
         $this->assertAuthenticated('account');
     }
@@ -142,7 +144,7 @@ class AccountAuthenticationTest extends TestCase
     {
         $googleId = "1";
 
-        $account = Account::factory()->roleAccount()->create([
+        $account = Account::factory()->create([
             'google_id'=>$googleId
         ]);
 
@@ -159,7 +161,7 @@ class AccountAuthenticationTest extends TestCase
 
     public function test_akun_login_dengan_google_account_yang_sudah_ada_akun_sebelumnya()
     {
-        $account = Account::factory()->roleAccount()->create();
+        $account = Account::factory()->unverified()->create();
 
         $this->mockSocialite([
             'email'=>$account['email'],
@@ -169,7 +171,10 @@ class AccountAuthenticationTest extends TestCase
 
         $this->get(route('google.callback'))->assertRedirect(route('account.dashboard'));
 
-        $this->assertTrue(auth('account')->user()->hasVerifiedEmail());
+        /** @var App\Models\Account $account  */
+        $account = auth('account')->user();
+
+        $this->assertTrue($account->hasVerifiedEmail());
 
     }
 
@@ -203,12 +208,16 @@ class AccountAuthenticationTest extends TestCase
 
         $this->assertAuthenticated('account');
 
-        $this->assertTrue(auth('account')->user()->hasVerifiedEmail());
+        /** @var App\Models\Account $account  */
+        $account = auth('account')->user();
+
+        $this->assertTrue($user->hasVerifiedEmail());
     }
 
     public function test_akun_logout()
     {
-        $account = Account::factory()->roleAccount()->create();
+        /** @var \Illuminate\Contracts\Auth\Authenticatable $account */
+        $account = Account::factory()->create();
 
         $this->actingAs($account,'account');
 

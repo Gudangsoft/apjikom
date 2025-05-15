@@ -25,7 +25,7 @@ class TokenAccountTest extends TestCase
             'password'=>'lo'
         ];
 
-        Account::factory()->roleAccount()->create($admin);
+        Account::factory()->create($admin);
 
         $this->postJson(route('token.account'),$admin)->assertStatus(201);
 

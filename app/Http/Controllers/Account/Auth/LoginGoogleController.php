@@ -24,7 +24,6 @@ class LoginGoogleController extends Controller
         $validUser = [
             'id'=>$user->getId(),
             'email'=>$user->getEmail(),
-            'name'=>$user->getName()
         ];
 
         $verified = $user?->user['email_verified'] ?? false;
@@ -44,15 +43,13 @@ class LoginGoogleController extends Controller
 
         $id=$user['id'];
 
-        $name=$user['name'];
-
         $accountExist = Account::where('email',$email)->first();
 
         /** User Baru */
 
         if(is_null($accountExist))
         {
-            $accountExist = (new Account())->createAccount($name,$email,fake()->password());
+            $accountExist = (new Account())->createAccount($email,fake()->password());
             
             $accountExist->updateGoogleId($id)->verified();
 
@@ -60,12 +57,10 @@ class LoginGoogleController extends Controller
 
             if(request()->wantsJson()){
 
-                request()->session()->flash('newUser',true);
-
                 return response()->json(['message'=>route('account.dashboard')],302);
             }
 
-            return redirect(route('account.dashboard'))->with('newUser',true);
+            return redirect(route('account.dashboard'));
         }
 
         /** User Lama yang sudah linked ke Google Account */

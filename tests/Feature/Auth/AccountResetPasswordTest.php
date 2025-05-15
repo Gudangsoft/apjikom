@@ -3,7 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\Account;
-use Illuminate\Auth\Notifications\ResetPassword;
+use App\Notifications\ResetPasswordAccount;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\DB;
@@ -21,11 +21,11 @@ class AccountResetPasswordTest extends TestCase
 
         $this->seed();
 
-        $account = Account::factory()->roleAccount()->create();
+        $account = Account::factory()->create();
 
         $this->post(route('account.forgot-password'),['email'=>$account->email]);
 
-        Notification::assertSentTo($account,ResetPassword::class);
+        Notification::assertSentTo($account,ResetPasswordAccount::class);
     }
 
     public function test_akun_reset_password_dengan_valid_token()
@@ -34,11 +34,11 @@ class AccountResetPasswordTest extends TestCase
 
         $this->seed();
 
-        $account = Account::factory()->roleAccount()->create();
+        $account = Account::factory()->create();
 
         $this->post(route('account.forgot-password'),['email'=>$account->email]);
 
-        Notification::assertSentTo($account,ResetPassword::class,function($notification)use($account){
+        Notification::assertSentTo($account,ResetPasswordAccount::class,function($notification)use($account){
 
             $this->postJson('/reset-password', [
                 'token' => $notification->token,
@@ -55,7 +55,8 @@ class AccountResetPasswordTest extends TestCase
     {
         $this->seed();
 
-        $account = Account::factory()->roleAccount()->create();
+        /** @var \Illuminate\Contracts\Auth\Authenticatable $account **/ 
+        $account = Account::factory()->create();
 
         $data = [
             'email'=>$account->email,
@@ -79,7 +80,8 @@ class AccountResetPasswordTest extends TestCase
     {
         $this->seed();
 
-        $account = Account::factory()->roleAccount()->create();
+        /** @var \Illuminate\Contracts\Auth\Authenticatable $account **/ 
+        $account = Account::factory()->create();
 
         $data = [
             'email'=>$account->email,

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Log;
 /**
  *  - must implements App\Contracts\ActivityRecordable
  *  - must have protected static array $logEvents
- * 
+ *  - must have logPath()
  */
 
  /**

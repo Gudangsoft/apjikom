@@ -178,6 +178,7 @@ return [
     'alpha_spaces'=>'Data :attribute hanya huruf dan spasi yang diperbolehkan',
     'captcha'=>'Captcha tidak valid',
     'too_many_request'=>'Terlalu banyak permintaan, coba lagi dengan jeda waktu',
-    'image_square'=>'Gambar hanya diperbolehkan dengan ukuran :width x :height px.'
+    'image_square'=>'Gambar hanya diperbolehkan dengan ukuran :width x :height px.',
+    'static_data'=>'pilihan :attribute tidak ada dalam daftar'
 
 ];

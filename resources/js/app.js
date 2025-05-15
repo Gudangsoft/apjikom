@@ -7,6 +7,10 @@ import _o from 'lodash/object';
 import MarkdownIt from 'markdown-it';
 import en from '../locales/en'
 import id from '../locales/id'
+import Fuse from 'fuse.js';
+import { focus } from '@alpinejs/focus';
+
+Alpine.plugin(focus);
 
 window._o = _o
 
@@ -22,10 +26,15 @@ const app ={
       image:{
         thumbnail:"thumb-",
         preview:"preview-"
-      }
+      },
+      static:"/assets/static/"
 }
 
 window.app = app;
+
+/** Searching */
+
+window.Fuse = Fuse
 
 /** MARKDOWN VIEWER */
 
@@ -145,10 +154,21 @@ window.cz = {
     "symbol":/[^a-zA-Z0-9]/,
     "length": (val) => val.length >= 8,
   },
-}
+  requiredIf:(condition, fields) =>{
+    const result = {};
+
+    for (const key in fields) {
+      result[key] = condition ? fields[key] : fields[key].optional();
+    }
+  
+    return result;
+    
+  }
+  }
 
 window.savedSchema  = {
   defaultString:z.string().min(3).max(255),
+  boolValue: z.string().transform(val=>val==1?1:0),
   usernameSchema:z.string().min(2).max(50).refine(..._o.values(cz.alphaDash)),
   nameSchema:z.string().max(100).refine(..._o.values(cz.fullName)),
   captchaSchema:z.string().max(5),
@@ -599,6 +619,46 @@ class ComboControl{
 }
 
 window.ComboBox = (url,key,value)=>new ComboControl(url,key,value)
+
+class ComboStatic{
+constructor(key){
+
+  this.store={}
+
+  key.forEach(e=>{
+    this.store[e]={
+      data:[],
+      value:''
+  }})
+}
+setData(e,arr)
+{
+  
+  if(this.exists(e))  {
+    this.store[e].data=arr
+    
+  }
+}
+exists(e)
+{
+  return _o.keys(this.store).includes(e)
+}
+getData(e)
+{
+  if(this.exists(e))
+  {
+    return this.store[e] 
+  }
+}
+getValue(e)
+{
+  if(this.exists(e))  {
+    return this.store[e].value
+  }
+}
+}
+
+window.Combo = (arr)=> new ComboStatic(arr)
 
 /** FORM TEXT EDITOR */
 

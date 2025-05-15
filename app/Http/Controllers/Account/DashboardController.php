@@ -8,6 +8,6 @@ class DashboardController extends AccountRoot
 {
     public function create()
     {
-            return view('account.dashboard')->with('menu',$this->menu());
+        return view('account.dashboard')->with('menu',$this->menu());
     }
 }

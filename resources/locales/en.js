@@ -68,6 +68,18 @@ export default{
         "url_template":"URL template",
         "url_grup_wa":"URL group WA",
         "url_terbit_jurnal":"URL publish in journal",
+        "alamat":"Address",
+        "kontak":"Contact",
+        "bidang_ilmu":"Field of study",
+        "member":"Member",
+        "url_sinta":"URL sinta",
+        "nama_institusi":"Institution name",
+        "jenis_institusi":"Institution type",
+        "email_institusi":"Email institution",
+        "alamat_institusi":"Address Institution",
+        "kota_institusi":"City institution",
+        "negara_institusi":"Country institution",
+        "referensi":"Reference"
       },
       password:{
         "lowercase":"Must include a lowercase letter",
@@ -148,6 +160,9 @@ export default{
     "email_sended":"Email was sended",
     "check_email":"Please check your email, we send you link for verify",
     "markdown_char_alert":"only {{char}} allowed",
-    "croppie_caption_image":"Drag & drop files here or click to browse.Image with size {{width}}x{{height}} px."
+    "croppie_caption_image":"Drag & drop files here or click to browse.Image with size {{width}}x{{height}} px.",
+    "information_account":"Account information",
+    "information_institution":"Institution information",
+    "complete_profile_header":"Complete your account"
 
 }

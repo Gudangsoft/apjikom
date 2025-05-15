@@ -49,6 +49,14 @@ class Sempro extends Model implements ActivityRecordable,Imageable
 
     /** Function */
 
+    public function logPath():string
+    {
+        $path = "sempro/$this->id";
+
+        return storage_path('app/logs/'.$path.'/laravel.log');
+    }
+
+
     public function updateBrosur($image):?string
     {
         if($oldBrosur = $this->takeBrosur()->first())

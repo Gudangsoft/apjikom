@@ -12,8 +12,8 @@ use App\Http\Controllers\Account\Auth\LoginGoogleController;
 use App\Http\Controllers\Account\Auth\RegisterController;
 use App\Http\Controllers\Account\Auth\ResetPasswordController;
 use App\Http\Controllers\Account\ManageProfileController as AccountManageProfileController;
+use App\Http\Controllers\Account\Profile\CompleteProfile;
 use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileController;
-use App\Http\Controllers\Account\ManageSeminarController as AccountManageSeminarController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
@@ -21,7 +21,12 @@ use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\Auth\LoginController as SuperLoginController;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManagePermissionController;
+use App\Models\Account;
+use App\Notifications\EmailVerifyAccount;
+use App\Notifications\ResetPasswordAccount;
 use App\Utils\ImageGenerator;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
 Route::get('/',[HomepageController::class,'create'])->name('home');
@@ -90,14 +95,15 @@ Route::name('account.')->group(function(){
     Route::get('login',[AccountLoginController::class,'create'])->name('login.create');
 
     Route::post('login',[AccountLoginController::class,'store'])->name('login.store');
+    
+    Route::get('complete-profile',[CompleteProfile::class,'create'])->middleware('auth:account')->name('complete-profile.create');
 
     Route::middleware(['auth:account','account'])->group(function(){
-
+        
         Route::get('dashboard',[AccountDashboardController::class,'create'])->name('dashboard');
-
+        
         Route::get('profiles',[AccountManageProfileController::class,'create'])->name('profiles');
-
-        Route::get('seminars',[AccountManageSeminarController::class,'create'])->name('seminars');
+        
     });
 
 });
@@ -125,6 +131,13 @@ Route::get('sample',function(){
 });
 
 Route::get('tes',function(){
+
+        $john = Account::first();
+
+        // event(new ResetPassword('hola'));
+
+        // return (new ResetPasswordAccount)->toMail($john);
+
         return view('samples.index');
 });
 

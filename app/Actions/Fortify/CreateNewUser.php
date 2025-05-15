@@ -2,16 +2,13 @@
 
 namespace App\Actions\Fortify;
 
+use App\Http\Requests\AccountRegisterRequest;
 use App\Models\Account;
-use App\Rules\FullName;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 class CreateNewUser implements CreatesNewUsers
 {
-    use PasswordValidationRules;
-
     /**
      * Validate and create a newly registered user.
      *
@@ -21,19 +18,12 @@ class CreateNewUser implements CreatesNewUsers
     {
 
         Validator::make($input, [
-            'name' => ['required','min:3','max:100',new FullName],
-            'email' => [
-                'required',
-                'string',
-                'email',
-                'max:255',
-                Rule::unique(Account::class),
-            ],
-            'password' => $this->passwordRules(),
+            'email' => AccountRegisterRequest::baseRules()['email'],
+            'password' => AccountRegisterRequest::baseRules()['password'],
             'captcha'=>['required','captcha']
         ])->validate();
 
-        return (new Account())->createAccount($input['name'],$input['email'],$input['password']);
+        return (new Account())->createAccount($input['email'],$input['password']);
 
     }
 }

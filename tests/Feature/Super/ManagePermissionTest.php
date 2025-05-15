@@ -199,7 +199,7 @@ class ManagePermissionTest extends TestCase
 
         $admin = User::factory()->roleAdmin()->create();
 
-        $account = Account::factory()->roleAccount()->create();
+        $account = Account::factory()->create();
 
         $group = (new GroupPermission())->groupPermissionId('user');
 
@@ -227,7 +227,7 @@ class ManagePermissionTest extends TestCase
 
         $admin = User::factory()->roleAdmin()->create();
 
-        $account = Account::factory()->roleAccount()->create();
+        $account = Account::factory()->create();
 
         $group = (new GroupPermission())->groupPermissionId('user');
 
@@ -257,7 +257,8 @@ class ManagePermissionTest extends TestCase
         
         $adminRole = User::factory()->roleAdmin()->create();
 
-        $accountRole = Account::factory()->roleAccount()->create();
+        /** @var \App\Contracts\ActionablePermission $accountRole */
+        $accountRole = Account::factory()->create();
 
         $permission =new ActionPermission();
 
@@ -302,7 +303,7 @@ class ManagePermissionTest extends TestCase
     {
         $this->as_superuser();
 
-        Account::factory(5)->roleAccount()->create();
+        Account::factory(5)->create();
 
         $this->getJson(route('super.accounts.index'))->assertJsonCount(5,'data');
     }

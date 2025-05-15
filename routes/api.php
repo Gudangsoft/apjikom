@@ -1,9 +1,11 @@
 <?php
 
 use App\Facades\Utils;
+use App\Http\Controllers\Account\Auth\RegisterController;
+use App\Http\Controllers\Account\Auth\UpdatePasswordController;
+use App\Http\Controllers\Account\Profile\CompleteProfile;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\AuthManagerController;
-use App\Http\Controllers\Account\UpdateNameController;
 use App\Http\Controllers\Admin\Asosiasi\TipeAsosiasiController;
 use App\Http\Controllers\Admin\Asosiasi\UpdateStatus;
 use App\Http\Controllers\Admin\Image\TextEditorCopy;
@@ -41,15 +43,26 @@ Route::prefix('token')->name('token.')->group(function(){
 
 Route::prefix('v1')->group(function(){
 
-    Route::middleware(['auth:sanctum','account'])->group(function(){
+    Route::prefix('account')->name('account.')->group(function(){
 
-        Route::prefix('account')->name('account.')->group(function(){
-            
-            Route::post('update-name',UpdateNameController::class)->name('update-name');
-            
+        Route::post('register',[RegisterController::class,'store'])->name('register');
+                
+        Route::middleware(['auth:sanctum','account'])->group(function(){
+
+            Route::post('update-password',UpdatePasswordController::class)->name('update-password');
+                    
             Route::post('reset-password',[PasswordResetLinkController::class,'store'])->name('reset-password');
+            
+            Route::post('completing-profile',CompleteProfile::class)->name('completing-profile');
+            
+            /**Verified User Only */
+            
+            Route::middleware('verified')->group(function(){
+                         
+            });
+            
         });
-
+        
     });
 
 });

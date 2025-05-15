@@ -3,32 +3,34 @@
 namespace App\Models;
 
 use App\Contracts\ActionablePermission;
+use App\Contracts\ActivityRecordable;
+use App\Notifications\EmailVerifyAccount;
+use App\Notifications\ResetPasswordAccount;
 use App\Traits\HasActionablePermission;
+use App\Traits\HasActivityRecord;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
-class Account extends User implements ActionablePermission,MustVerifyEmail
+class Account extends User implements ActionablePermission,MustVerifyEmail,ActivityRecordable
 {
-    use HasUlids,Notifiable,HasFactory,HasApiTokens,HasActionablePermission;
+    use HasUlids,Notifiable,HasFactory,HasApiTokens,HasActionablePermission,HasActivityRecord;
 
-    protected $fillable = [
-        'name',
-        'email',
-        'role_id',
-        'password',
-        'google_id'
-    ];
+    protected $guarded = [];
 
     protected $hidden = [
         'password',
         'remember_token',
         'email_verified_at',
+        'via',
         'created_at',
         'updated_at',
     ];
@@ -40,7 +42,14 @@ class Account extends User implements ActionablePermission,MustVerifyEmail
         ];
     }
 
+    protected static $logEvents = ['created','updated'];
+
     /** Relationship */
+
+    public function log(): MorphMany
+    {
+        return $this->morphMany(ActivityRecord::class,'subject');
+    }
 
     public function role():BelongsTo
     {
@@ -52,20 +61,53 @@ class Account extends User implements ActionablePermission,MustVerifyEmail
         return $this->role?->name == $role;
     }
 
+    public function asosiasi()
+    {
+        return $this->belongsToMany(Asosiasi::class,'member_asosiasi','asosiasi_id','account_id')
+                    ->withPivot('validate_at');
+    }
+
+    public function detail():HasOne
+    {
+       return $this->hasOne(AccountDetail::class,'id','account_id');
+    }
+
     /** Function */
+
+    public function sendEmailVerificationNotification()
+    {
+        $this->notify(new EmailVerifyAccount);
+    }
+
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new ResetPasswordAccount($token));
+    }
+
+    public function logPath():string
+    {
+        $path = "account/$this->id";
+
+        return storage_path('app/logs/'.$path.'/laravel.log');
+    }
+
+    public function hasDetail()
+    {
+        return $this->account_id!==null;
+    }
 
     public function hasGoogleAccount() : bool
     {
         return boolval($this->google_id);
     }
 
-    public function createAccount($name,$email,$password):Account
+    public function createAccount($email,$password):Account
     {
         return $this->create([
-            'name'=>$name,
             'email'=>$email,
             'role_id'=>(new Role())->roleId('account'),
-            'password'=>$password
+            'password'=>$password,
+            'via'=>request()->getSchemeAndHttpHost()
         ]);
     }
 
@@ -87,11 +129,11 @@ class Account extends User implements ActionablePermission,MustVerifyEmail
         return $this;
     }
 
-    public function updateName($name)
+    public function updatePassword(string $password)
     {
-        $this->update(['name'=>$name]);
-
-        return $this;
+        return $this->update([
+            'password'=>$password
+        ]);
     }
 
     /** Scope Query */

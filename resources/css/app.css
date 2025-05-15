@@ -230,7 +230,7 @@ input:checked + .slider:before {
   }
 
   .ds-form{
-    @apply sm:p-6 
+    @apply sm:p-6 sm:pt-0
   }
 
   .lock-form{

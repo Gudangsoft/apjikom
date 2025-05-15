@@ -55,6 +55,12 @@ class Asosiasi extends Model implements ActivityRecordable,Imageable
         return $this->hasOne(Image::class,'id','logo');
     }
 
+    public function account()
+    {
+        return $this->belongsToMany(Account::class,'member_asosiasi','account_id','asosiasi_id')
+                        ->withPivot('validate_at');
+    }
+
     /** Scope Query */
 
     public function scopeSearch($query,$key)

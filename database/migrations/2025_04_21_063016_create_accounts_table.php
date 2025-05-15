@@ -13,12 +13,14 @@ return new class extends Migration
     {
         Schema::create('accounts', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->string('name');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
+            $table->string('name')->nullable();
             $table->string('password');
+            $table->timestamp('email_verified_at')->nullable();
             $table->foreignUlid('role_id')->nullable()->index();
+            $table->foreignUlid('account_id')->nullable()->index();
             $table->string('google_id')->nullable()->unique();
+            $table->string('via');
             $table->rememberToken();
             $table->timestamps();
         });

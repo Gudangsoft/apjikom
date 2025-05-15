@@ -11,6 +11,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 use Laravel\Socialite\Two\InvalidStateException;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -38,6 +39,13 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return redirect(route('account.login.create'));
 
+        });
+
+        $exceptions->render(function(HttpException $e,Request $request){
+            if($request->wantsJson())
+            {
+                return response(['message'=>$e->getMessage()],$e->getStatusCode());
+            }
         });
 
         $exceptions->render(function(ThrottleRequestsException $e,Request $request){

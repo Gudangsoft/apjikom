@@ -22,12 +22,24 @@ class AccountFactory extends Factory
             'name'=>fake()->name(),
             'email'=>fake()->email(),
             'password' => Hash::make('password'),
+            'email_verified_at'=>now(),
+            'account_id'=>'default',
+            'role_id'=>(new Role())->roleId('account'),
+            'via'=>'localhost'
         ];
     }
 
-    public function roleAccount(){
-        return $this->state(fn($attributes)=>[
-            'role_id'=>(new Role())->roleId('account')
+    public function uncomplete()
+    {
+        return $this->state(fn (array $attributes) => [
+            'account_id' => null,
+        ]);
+    }
+
+    public function unverified(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'email_verified_at' => null,
         ]);
     }
 }

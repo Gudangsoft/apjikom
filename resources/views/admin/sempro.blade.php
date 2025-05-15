@@ -271,7 +271,7 @@
         </div>
 
         <!--Create||Update-->
-        <div x-cloak x-show="views=='add'||views=='update'" class="ds-form">
+        <div x-cloak x-show="views=='add'||views=='update'" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"  class="ds-form">
 
             <!--Back-->
             <button @click="showPage" class="back-button-content">
@@ -498,7 +498,7 @@
         </div>
 
         <!--Detail-->
-        <div x-cloak x-show="views=='detail' && _o.keys(semproEdit).length">
+        <div x-cloak x-show="views=='detail' && _o.keys(semproEdit).length" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
 
               <!--Back-->
               <button @click="showPage" class="back-button-content">

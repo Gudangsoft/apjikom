@@ -125,7 +125,7 @@
         <div x-cloak x-show="views=='add'||views=='update'" class="ds-form " x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
             
             <!--Back-->
-            <button class="p-4 sm:p-0 sm:mb-6" @click="initVar(['showPage'])">
+            <button class="back-button-content" @click="initVar(['showPage'])">
                 <x-themes.basic.forms.back-button/>
             </button>
 

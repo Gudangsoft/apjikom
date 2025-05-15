@@ -204,5 +204,6 @@ return [
     'alpha_spaces'=>'The :attribute only letter and space allowed',
     'captcha'=>'Captcha not valid',
     'too_many_request'=>'Too many requests. Please wait before retrying.',
-    'image_square'=>'Image must have size :width x :height px.'
+    'image_square'=>'Image must have size :width x :height px.',
+    'static_data'=>'The :attribute is not found in our lists'
 ];

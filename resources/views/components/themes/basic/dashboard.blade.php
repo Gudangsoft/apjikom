@@ -1,60 +1,5 @@
 <x-layouts.default-dashboard>
     <div class="bg-white">
-
-        @if(session()->has('newUser'))
-
-        <!--Dialog-->
-        <div x-data="changed_name">
-           
-            <template x-teleport="#dialog-content">
-                <div x-show="true" class="relative bg-white rounded-lg w-80 relative">
-
-                    <!--Loading-get-->
-
-                    <div x-cloak x-show="load.changedName">
-                        <x-themes.basic.loading-content></x-themes.basic.loading-content>
-                    </div>
-            
-                    <form x-ref="changedNameForm">
-
-                        <div class="p-5">
-                            <div>
-                                
-
-                                
-                                <!--Header-->
-                                <div class="flex gap-2 items-center py-2 border-b border-gray-200">
-                                    <div>
-                                        <h2 class="text-base/7 font-semibold text-gray-600" x-text="__('form.field.name')"></h2>
-                                    </div>
-                                </div>
-
-                                <input type="text" x-model="forms.field.name" id="name" class="input">
-
-                            </div>
-
-                            <!--Alert-->
-                            <div x-cloak x-show="forms.errorForm">
-                                <x-themes.basic.alert-form></x-themes.basic.alert-form>
-                            </div>
-
-                        </div>
-
-                        <!--Navigation-->
-                        <div class="flex items-center justify-end gap-x-6 px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg">
-                            <button @click.prevent="updateName" type="submit"  class="button-primary">
-                                <p  x-text="__('save')"></p>
-                            </button>
-                        </div>
-                        
-                    </form>
-
-                </div>
-            </template>
-           
-        </div>
-
-        @endif
         
         <div x-data="menu_controller" @keydown.window.escape="open = false">
             
@@ -198,48 +143,6 @@
 
 <script>
   document.addEventListener('alpine:init',()=>{
-    Alpine.data('changed_name',()=>({
-        routes:{
-            "account.update-name":"/api/v1/account/update-name"
-        },
-        init(){
-            dialog.toggle()
-            this.forms.field.name = '{{auth()->user()->name}}'
-        },
-        forms:FormRequest(['name']),
-        load:Loader(['changedName']),
-        updateName(){
-
-            this.forms.bind(this.$refs.changedNameForm)
-
-            const schema = z.object({
-                    name:z.string().min(3).max(100).refine(..._o.values(cz.fullName))
-                }).strict();
-
-            const result = schema.safeParse(this.forms.field)
-
-            if(!result.success)
-            {                                       
-                return this.forms.check(result.error.flatten().fieldErrors)
-            }              
-
-            let form = this.forms.done(result.data) 
-            
-            this.load.toggle('changedName')
-            
-            api.post(this.routes['account.update-name'],form)
-            .then(Res.statusCode(201,()=>{
-                                
-                notification('',__('account_updated'))
-
-                window.location.reload()
-                
-            }))
-            .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
-            .finally(()=>this.load.toggle('changedName'))
-
-        }
-    }))
     Alpine.data('menu_controller',()=>({
           open:false
     }))

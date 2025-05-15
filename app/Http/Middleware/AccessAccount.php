@@ -16,10 +16,22 @@ class AccessAccount
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if($request->user('account')?->hasRole('account'))
+        if($request->user()?->hasRole('account'))
         {
+            if(!$request->user()->hasDetail())
+            {
+                if(route('account.completing-profile')==$request->url())
+                {
+                    return $next($request);
+                }
 
-            Auth::shouldUse('account');
+                if($request->wantsJson())
+                {
+                    return response()->json(['message'=>'Please complete your profile'],403);
+                }
+
+                return redirect(route('account.complete-profile.create'));
+            }
 
             return $next($request);
         }

@@ -68,7 +68,19 @@ export default {
         "url_panduan":"URL Panduan",
         "url_template":"URL template",
         "url_grup_wa":"URL grup WA",
-        "url_terbit_jurnal":"URL terbitkan di jurnal"
+        "url_terbit_jurnal":"URL terbitkan di jurnal",
+        "alamat":"Alamat",
+        "kontak":"Kontak",
+        "bidang_ilmu":"Bidang ilmu",
+        "member":"Member",
+        "url_sinta":"URL sinta",
+        "nama_institusi":"Nama institusi",
+        "jenis_institusi":"Jenis institusi",
+        "email_institusi":"Email institusi",
+        "alamat_institusi":"Alamat institusi",
+        "kota_institusi":"Kota institusi",
+        "negara_institusi":"Negara institusi",
+        "referensi":"Referensi"
       },
       password:{
         "lowercase": "Harus mengandung huruf kecil",
@@ -162,6 +174,8 @@ export default {
     "email_sended":"Email sudah terkirim",
     "check_email":"Silahkan cek email untuk verifikasi akun anda",
     "markdown_char_alert":"hanya {{char}} karakter yang diperbolehkan",
-    "croppie_caption_image":"Letakkan file Anda di sini atau klik untuk unggah.Gambar dengan ukuran {{width}}x{{height}} px."
-
+    "croppie_caption_image":"Letakkan file Anda di sini atau klik untuk unggah.Gambar dengan ukuran {{width}}x{{height}} px.",
+    "information_account":"Informasi akun",
+    "information_institution":"Data institusi/Agensi",
+    "complete_profile_header":"Lengkapi profil anda"
 }

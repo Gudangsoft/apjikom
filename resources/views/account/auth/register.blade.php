@@ -60,14 +60,7 @@
                 <div x-cloak x-show="defaultRegister" class="mt-5">
 
                     <div>
-                        <form x-ref="register" class="space-y-6">
-                            <div>
-                                <label for="name" class="block text-sm/6 font-medium text-gray-900" x-text="__('form.field.name')"></label>
-                                <div class="mt-2">
-                                    <input type="text" x-model="forms.field.name" id="name"  class="input">
-                                </div>
-                            </div>
-                            
+                        <form x-ref="register" class="space-y-6">                            
                             <div>
                                 <label for="email" class="block text-sm/6 font-medium text-gray-900" x-text="__('form.field.email')"></label>
                                 <div class="mt-2">
@@ -151,7 +144,7 @@
             {
                 this.$watch('forms.field',e=>this.forms.filled=this.forms.fullFilled(e))
             },
-            forms:FormRequest(['name','email','password','password_confirmation','captcha']),
+            forms:FormRequest(['email','password','password_confirmation','captcha']),
             defaultRegister:false,
             load:Loader(['register']),
             reloadCaptcha()
@@ -163,7 +156,6 @@
                 this.forms.bind(this.$refs.register)
 
                 const schema = z.object({
-                    name:savedSchema.nameSchema,
                     email:savedSchema.emailSchema,
                     password:savedSchema.passwordSchema,
                     password_confirmation:z.string(),
@@ -182,18 +174,18 @@
                     api.post(this.routes['account.register.store'],data)
                     .then(Res.statusCode(201,()=>{
                         notification(__('account_created'),__('account_greeting'))
-                        setTimeout(() => {
+
+                        this.$nextTick(()=>{
                             window.location.replace(this.routes['account.dashboard'])
-                        }, 500);
+                        })
+
                     }))
                     .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
                     .finally(()=>{
                         this.reloadCaptcha()
                         this.load.toggle('register')
-                    })
-                    
-                })
-                               
+                    })  
+                })                 
             }
         }))
     })
