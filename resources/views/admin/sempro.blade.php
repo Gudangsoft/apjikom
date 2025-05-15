@@ -50,7 +50,7 @@
                     <div class="flex flex-col mt-6 gap-1">
                         
                         <!--Content-->
-                        <div class="flex gap-2 px-2">
+                        <div class="flex w-full gap-2 px-2">
                             <div class="flex gap-x-1 flex-col">
                                 <label class="text-gray-600 text-sm flex gap-1 py-1">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
