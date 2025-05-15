@@ -6,7 +6,7 @@
 
             <!--Create-->
             <template x-teleport="#dialog-content">
-                <div x-show="dialogs.content=='createAdmin' || dialogs.content=='updateAdmin'" class="relative bg-white rounded-lg w-80">
+                <div x-show="dialogs.content=='createAdmin' || dialogs.content=='updateAdmin'" x-trap.noscroll="dialogs.content=='createAdmin' || dialogs.content=='updateAdmin'" class="relative bg-white rounded-lg w-80">
 
                     <!--Lock-form-->
                     <div x-cloak x-show="load.modal"><x-themes.basic.loading-content/></div>

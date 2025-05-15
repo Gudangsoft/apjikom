@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Auth;
 
 class RegisterController extends Controller
 {
-    public function created()
+    public function create()
     {
         if(Auth::guard('account')->check())
         {

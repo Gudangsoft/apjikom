@@ -17,12 +17,12 @@
             <!--Desktop-->
             <div class="bg-white fixed right-0 left-0 top-0">
 
-                <div class="p-4 ">
-                    <nav class="flex items-center justify-between lg:justify-start" aria-label="Global">
+                <div class="p-1">
+                    <nav class="flex items-center px-4 justify-between lg:justify-start" aria-label="Global">
 
                         <a href="/" class="-m-1.5 p-1.5">
                             <span class="sr-only">iset</span>
-                            <img alt="Your Company" class="h-8 w-auto" src="{{asset('assets/logo.jpg')}}">
+                            <img alt="Your Company" class="h-12 rounded-md rounded w-auto" src="{{asset('assets/logo.jpg')}}">
                         </a>
 
                         <button type="button" class="-m-2.5 rounded-md p-2.5 text-gray-700 lg:hidden" @click="open = true">
@@ -32,9 +32,11 @@
                             </svg>
                         </button>
 
-                        <div x-data="{open:false}" @click.outside="open=false" class="w-full justify-between hidden lg:flex">
+                        <div x-data="{open:false}" @click.outside="open=false" class="w-full justify-between hidden lg:flex lg:items-center">
 
-                            <x-themes.basic.menu-desktop :menu="$menu"></x-themes.basic.menu-desktop>
+                            <div >
+                                <x-themes.basic.menu-desktop :menu="$menu"></x-themes.basic.menu-desktop>
+                            </div>
 
                             @guest('account')
                             <a href="{{route('account.login.create')}}" class="button-accent-indigo" x-text="__('form.sign_in')"></a>
@@ -136,7 +138,7 @@
                         <div class="mx-auto max-w-2xl lg:mx-0 lg:max-w-xl">
                             <div class="hidden sm:mb-10 sm:flex">
                                 <div class="relative rounded-full px-3 py-1 text-sm/6 text-gray-500 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
-                                    ASOSIASI PENELITI DAN PENGAJAR ILMU HUKUM INDONESIA. <a href="#" class="font-semibold whitespace-nowrap text-indigo-600"><span class="absolute inset-0" aria-hidden="true"></span>APPIHI <span aria-hidden="true">→</span></a>
+                                   INDONESIAN SOCIETY OF ENGINEERING AND TECHNOLOGY <a href="#" class="font-semibold whitespace-nowrap text-indigo-600"><span class="absolute inset-0" aria-hidden="true"></span>ISET <span aria-hidden="true">→</span></a>
                                 </div>
                             </div>
                             <h1 class="text-5xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-7xl">Data to enrich your business</h1>

@@ -29,7 +29,7 @@
                             
                             <!--Logo-->
                             <div class="flex h-16 shrink-0 items-center">
-                                <img class="h-8 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                                <img class="h-12 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
                             </div>
                             
                             <!--List-->
@@ -51,7 +51,7 @@
                 <div class="flex grow flex-col gap-y-2 overflow-y-auto edges bg-white">
                     <div class="flex h-16 shrink-0 px-6  items-center">
                         <a href="/">
-                            <img class="h-8 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                            <img class="h-12 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
                         </a>
                     </div>
                     <nav class="flex flex-1 flex-col">
@@ -84,7 +84,7 @@
             </div>
             
             <!--Menu-bar for mobile-->
-            <div class="sticky top-0 z-9 flex items-center justify-between gap-x-6 bg-white px-4 py-4 shadow-xs sm:px-6 lg:hidden">
+            <div class="sticky top-0 z-9 flex items-center justify-between gap-x-6 bg-white px-4 py-1 shadow-xs sm:px-6 lg:hidden">
 
                 <button type="button" class="-m-2.5 p-2.5 text-gray-700 lg:hidden hover:cursor-pointer" @click="open = true">
                     <span class="sr-only">Open sidebar</span>
@@ -94,7 +94,7 @@
                 </button>
 
                 <a href="/">
-                    <img class="h-8 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                    <img class="h-12 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
                 </a>                    
                 
                 <div x-data="menu_components" x-init="init()" @keydown.escape.stop="open = false; focusButton()" @click.away="onClickAway($event)" class="relative ml-3">

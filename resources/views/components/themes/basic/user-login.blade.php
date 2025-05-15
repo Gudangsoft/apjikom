@@ -1,15 +1,15 @@
 
 <div x-data="loginUser" class="flex flex-col bg-white">
     
-    <div class="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
-        <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+    <div class="flex min-h-full flex-1 flex-col justify-center px-6 lg:px-8">
+        <div class="sm:mx-auto sm:w-full my-2 sm:max-w-sm">
             <a href="/">
-                <img class="mx-auto h-10 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                <img class="mx-auto h-20 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
             </a>
-            <h2 class="mt-10 text-center text-2xl/9 font-bold tracking-tight text-gray-900" x-text="__('login.title')"></h2>
+            <h2 class="mt-2 text-center text-2xl/9 font-bold tracking-tight text-gray-900" x-text="__('login.title')"></h2>
         </div>
         
-        <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+        <div class="mt-2 sm:mx-auto sm:w-full sm:max-w-sm">
             <form x-ref="userLogin" class="space-y-6" action="{{$action}}" method="POST">
                 @csrf
                 <div>

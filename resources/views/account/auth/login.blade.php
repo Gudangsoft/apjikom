@@ -5,9 +5,9 @@
             <div class="mx-auto w-full max-w-sm lg:w-96">
                 <div>
                     <a href="/">
-                        <img class="h-10 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                        <img class="h-20 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
                     </a>
-                    <h2 class="mt-8 text-2xl/9 font-bold tracking-tight text-gray-900" x-text="__('login.title')"></h2>
+                    <h2 class="mt-2 text-2xl/9 font-bold tracking-tight text-gray-900" x-text="__('login.title')"></h2>
                     <p class="mt-2 text-sm/6 text-gray-500">
                         <span x-text="__('login.subtitle')"></span>
                         <a href="{{route('account.register.create')}}" class="font-semibold text-indigo-600 hover:text-indigo-500" x-text="__('login.register_now')"></a>
