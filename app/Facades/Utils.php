@@ -16,12 +16,13 @@ use Illuminate\Support\Facades\Facade;
  * @method static string|false fixImageWidthRequest(\Illuminate\Http\UploadedFile $uploadedFile,string $path,int $maxWidth=1200)
  * @method static string|false fixImageWidth(string $filename,string $imagePath,int $maxWidth=1200)
  * fix image antar disk copy
- * @method static void checkImageDeskripsi(Model $model,string $deskripsi)
+ * @method static void filterImageDeskripsi(Model $model,string $deskripsi)
  * @method static string codeGenerator(null|string $prefix)
  * @method static string imagePreview(string $filename,int $boxSize=100)
  * @method static string indoUtc(string $date)
  * @method static string utcIndo(string $date)
- * 
+ * @method static \Illuminate\Contracts\Filesystem\Filesystem assets()
+ * @method static string|false saveGraphicToAsset(\Illuminate\Http\UploadedFile|string $content,string $path,string|null $filename=null)
  * 
  */
 

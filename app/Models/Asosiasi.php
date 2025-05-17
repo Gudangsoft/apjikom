@@ -3,35 +3,36 @@
 namespace App\Models;
 
 use App\Contracts\ActivityRecordable;
-use App\Contracts\Imageable;
+use App\Contracts\TextEditor;
 use App\Facades\Utils;
 use App\Traits\HasActivityRecord;
+use App\Traits\HasPicture;
 use App\Traits\HasTextEditor;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Asosiasi extends Model implements ActivityRecordable,Imageable
+class Asosiasi extends Model implements ActivityRecordable,TextEditor
 {
     /** @use HasFactory<\Database\Factories\AsosiasiFactory> */
-    use HasFactory,HasUlids,HasActivityRecord,HasTextEditor;
+    use HasFactory,HasUlids,HasActivityRecord,HasTextEditor,HasPicture,SoftDeletes;
 
     protected $table = 'asosiasi';
 
     protected $guarded = [];
 
     protected $hidden = [
-        'takeLogo',
         'tipeAsosiasi',
         'created_at',
         'updated_at',
         'deleted_at'
     ];
 
-    protected static $logEvents=['created','updated'];
+    protected static $logEvents=['created','updated','deleted'];
 
     /** Relationship */
 
@@ -40,22 +41,12 @@ class Asosiasi extends Model implements ActivityRecordable,Imageable
         return $this->morphMany(ActivityRecord::class,'subject');
     }
 
-    public function image():MorphMany
-    {
-        return $this->morphMany(Image::class,'imageable');
-    }
-
     public function tipeAsosiasi() : BelongsTo
     {
         return $this->belongsTo(TipeAsosiasi::class,'tipe_asosiasi_id');
     }
 
-    public function takeLogo():HasOne
-    {
-        return $this->hasOne(Image::class,'id','logo');
-    }
-
-    public function account()
+    public function account():BelongsToMany
     {
         return $this->belongsToMany(Account::class,'member_asosiasi','account_id','asosiasi_id')
                         ->withPivot('validate_at');
@@ -72,39 +63,22 @@ class Asosiasi extends Model implements ActivityRecordable,Imageable
 
     public function updateLogo($image):?string
     {
-        $disk = Image::disk();
-
-        if($oldLogo=$this->takeLogo()->first())
-        {
-            $disk->delete($oldLogo->path);
-
-            $oldLogo->delete();
-        }
-
-        $path = Utils::saveImageToAsset($image,$this->imagePath());
-
-        if(!$path)return null;
         
-        $saved = $this->image()->create([
-            'category'=>'logo',
-            'path'=>$path,
-        ]);
+        $saved = $this->updatePicture($image,'asosiasi.logo');
 
-        if(!$saved->exists)return null;
+        if(!$saved)return null;
 
         $update = $this->update([
-            'logo'=>$saved->id
+            'logo'=>$saved->url
         ]);
 
-        return $update ? $disk->url($path) :null;
+        return $update ? $saved->url :null;
 
     }
 
     public function logPath():string
     {
-        $path = "asosiasi/$this->id";
-
-        return storage_path('app/logs/'.$path.'/laravel.log');
+        return storage_path('app/logs/'.$this->storagePath().'/laravel.log');
     }
 
     public function createAsosiasi(array $data)
@@ -114,8 +88,8 @@ class Asosiasi extends Model implements ActivityRecordable,Imageable
         return $this->create($data);
     }
 
-    public function imagePath():string
+    public function storagePath()
     {
-        return 'asosiasi/'.$this->id;
+        return 'asosiasi'.DIRECTORY_SEPARATOR.$this->id;
     }
 }

@@ -3,11 +3,12 @@
 use App\Facades\Utils;
 use App\Http\Controllers\Account\Auth\RegisterController;
 use App\Http\Controllers\Account\Auth\UpdatePasswordController;
+use App\Http\Controllers\Account\ManageProfileController;
 use App\Http\Controllers\Account\Profile\CompleteProfile;
+use App\Http\Controllers\Account\Profile\UploadAvatarImage;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Admin\Asosiasi\TipeAsosiasiController;
-use App\Http\Controllers\Admin\Asosiasi\UpdateStatus;
 use App\Http\Controllers\Admin\Image\TextEditorCopy;
 use App\Http\Controllers\Admin\Image\TextEditorUpload;
 use App\Http\Controllers\Admin\Image\UploadLogoAsosiasi;
@@ -16,6 +17,7 @@ use App\Http\Controllers\Admin\LibrariesController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\Sempro\AsosiasiController;
+use App\Http\Controllers\IdentityController;
 use App\Http\Controllers\Share\AccountController;
 use App\Http\Controllers\Super\Auth\ResetPasswordController as SuperResetPasswordController;
 use App\Http\Controllers\Super\ManageAdminUserController;
@@ -29,7 +31,9 @@ use App\Http\Controllers\Super\Permission\RestrictAccountController;
 use App\Http\Controllers\Super\Permission\RestrictUserController;
 use App\Http\Controllers\Super\Permission\RoleController;
 use App\Http\Controllers\Super\ResetPasswordAdminController;
-use App\Models\User;
+use App\Http\Controllers\Super\Trash\DeleteTrash;
+use App\Http\Controllers\Super\Trash\ListTrash;
+use App\Http\Controllers\Super\Trash\RestoreTrash;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\PasswordResetLinkController;
 
@@ -54,6 +58,10 @@ Route::prefix('v1')->group(function(){
             Route::post('reset-password',[PasswordResetLinkController::class,'store'])->name('reset-password');
             
             Route::post('completing-profile',CompleteProfile::class)->name('completing-profile');
+
+            Route::get('profile',[ManageProfileController::class,'show'])->name('profile');
+
+            Route::post('update-avatar',UploadAvatarImage::class)->name('update-avatar');
             
             /**Verified User Only */
             
@@ -71,9 +79,12 @@ Route::prefix('super')->name('super.')->group(function(){
 
     Route::middleware(['auth:sanctum','superuser'])->group(function(){
 
+        Route::apiResource('admins',ManageAdminUserController::class)->only(['index','store','update']);
+
+        /** Permission */
+
         Route::apiResource('accounts',AccountController::class)->only('index');
         
-        Route::apiResource('admins',ManageAdminUserController::class)->only(['index','store','update']);
 
         Route::apiResource('roles',RoleController::class)->only('index');
 
@@ -100,10 +111,20 @@ Route::prefix('super')->name('super.')->group(function(){
 
         Route::post('permission-restrict-account/{group}/{account}',RestrictAccountController::class)->name('permission-restrict-account');
 
+        /** Password */
+
         Route::post('reset-password',SuperResetPasswordController::class)->name('reset-password');
 
         Route::post('reset-password-user',ResetPasswordAdminController::class)->name('reset-password-user');
 
+        /** Trash */
+
+        Route::get('trash-list/{model}',ListTrash::class)->name('trash-list')
+                ->whereAlpha('model');
+
+        Route::get('trash-restore/{model}/{id}',RestoreTrash::class)->name('trash-restore')
+                ->whereAlpha('model')
+                ->whereUlid('id');
     });
 
 });
@@ -116,7 +137,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         /** Asosiasi */
 
-        Route::apiResource('asosiasi',ManageAsosiasiController::class)->only(['index','store','update']);
+        Route::apiResource('asosiasi',ManageAsosiasiController::class)->only(['index','store','update','destroy']);
 
         Route::get('asosiasi-tipe',TipeAsosiasiController::class)->name('asosiasi-tipe');
 
@@ -133,8 +154,6 @@ Route::prefix('admin')->name('admin.')->group(function(){
                 ->whereUlid('id')
                 ->whereUlid('resources');
 
-        Route::post('asosiasi-status/{asosiasi}',UpdateStatus::class)->name('asosiasi-status');
-
         /** Sempro */
 
         Route::get('sempro-asosiasi',AsosiasiController::class)->name('sempro-asosiasi');
@@ -144,6 +163,14 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::post('sempro-upload-brosur/{sempro}',UploadBrosurSempro::class)->name('sempro-upload-brosur');
 
     });
+});
+
+Route::prefix('share')->name('share.')->group(function(){
+
+    Route::middleware('auth:sanctum')->group(function(){
+        Route::get('profile',IdentityController::class)->name('profile');
+    });
+
 });
 
 Route::get('sample',function(){

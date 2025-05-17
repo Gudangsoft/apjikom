@@ -14,6 +14,12 @@ class AccountDetail extends Model
 
     protected $guarded = [];
 
+    protected $hidden = [
+        'id',
+        'created_at',
+        'updated_at'
+    ];
+
     /** Function */
 
     public function completingProfile(array $data)

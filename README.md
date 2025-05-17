@@ -37,7 +37,7 @@ Notes
 200 Success
 201 Created ( Create )
 202 Created tapi bawa data
-204 No Content ( Update,Delete )
+204 No Content ( Update,Delete,Restore )
 400 DevException check log
 401 Unauthorized
 403 Access Denied

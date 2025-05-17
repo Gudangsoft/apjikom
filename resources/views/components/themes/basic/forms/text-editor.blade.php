@@ -363,6 +363,7 @@
                     const cm = this.editor.codemirror
                     const placeholder = `![Image](${data.data.message})`
                     cm.replaceSelection(placeholder)
+                    this.fetchUserGalery()
                     this.editor.togglePreview()
 
                     this.cancelLibrary()

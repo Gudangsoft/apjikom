@@ -40,11 +40,11 @@ class RegisterController extends Controller
 
         $profile = Arr::except($data,['nama','email','password','member']);
 
-        $detail = $accountDetail->completingProfile($profile);
+        $updateDetail = $accountDetail->completingProfile($profile);
 
-        $created->update(['account_id'=>$detail->id]);
+        $created->update(['account_id'=>$updateDetail->id]);
 
-        return response()->noContent($detail->exists?201:200);
+        return response()->noContent($updateDetail->exists?201:200);
 
     }
 

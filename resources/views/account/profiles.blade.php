@@ -1,119 +1,220 @@
 <x-themes.basic.dashboard :menu="$menu">
     <div x-data="profiles">
 
-        <!--Dialog-->
-        <div>
+
+    <x-themes.basic.forms.croppie :config="'croppieConfig'"/>
+        
+    <div x-cloak x-show="load.profileLoad">
+        <x-themes.basic.loading-page/>
+    </div>
+
+    <!--Content-dashboard-->
+    <section x-cloak x-show="!load.profileLoad" class="content-dashboard m-0! mb-6!">
+
+        <!--Show-->
+        <div x-cloak x-show="profile && views=='show'" class="p-2" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
             
-            <template x-teleport="#dialog-content">
-                <div x-show="dialogs.content=='updateName'" class="relative bg-white rounded-lg w-80 relative">
+            <!--Title-->
+            <div class="flex items-center gap-1 mx-2">
+                <div class="text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                        <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clip-rule="evenodd" />
+                    </svg>                        
+                </div>
+                <div>
+                    <h2 class="text-xl font-semibold my-2 text-gray-600">Profil Anda</h2>
+                </div>
+            </div>
+            
+            <!--Information-account-->
+            <div class="my-4 flex flex-col gap-1">
+                <div class="flex gap-2 items-center">
+                    <x-themes.basic.avatar :image="'profile?.avatar||app.defaultUser'" />
+                    <p x-html="profile?.name"></p>
+                </div>
+                <div class="text-gray-600 ml-12 flex flex-col sm:flex-row sm:justify-between gap-2">
+                    <p x-text="profile?.email"></p>
+                    <div>
+                        <button @click="updateProfile" class="button-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                            </svg>
+                            
+                            <p>Perbarui data</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:items-center md:items-start md:flex-row md:justify-between bg-gray-50 border-y lg:px-6 border-gray-200 -m-2 p-4">
+                
+                <!--Detail-account-->
+                <div class="order-2 md:order-1">
+                    <template x-for="key in _o.keys(profile?.detail)">
+                        <div class="lg:flex  items-start">
+                            <p class="font-semibold shrink-0 lg:w-28 text-gray-600/70" x-text="__('form.field.'+[key])"></p>
+                            <p class="text-gray-500/80 pl-2 text-sm sm:text-base" x-text="profile.detail[key]||'-'"></p>
+                        </div>
+                    </template>
+                </div>
+                
+                <div class="h-80 w-64 self-center md:self-start edges mb-2 md:my-0 rounded-lg order-1 lg:order-2 relative">
                     
-                    <!--Loading-get-->
-                    
-                    <div x-cloak x-show="load.updateName">
-                        <x-themes.basic.loading-content></x-themes.basic.loading-content>
+                    <!--Loading-upload-->
+                    <div x-cloak x-show="load.uploadAvatar" class="absolute inset-0 flex items-center" >
+                        <x-themes.basic.forms.upload-progress :upload="'uploader'"/>
                     </div>
                     
-                    <form x-ref="updateNameForm">
-                        
-                        <div class="p-5">
-                            <div>
-                                             
-                                <!--Header-->
-                                <div class="flex gap-2 items-center py-2 border-b border-gray-200">
-                                    <div>
-                                        <h2 class="text-base/7 font-semibold text-gray-600" x-text="__('form.field.name')"></h2>
-                                    </div>
-                                </div>
-                                
-                                <input type="text" x-model="forms.field.name" id="name" class="input">
-                                
-                            </div>
-                            
-                            <!--Alert-->
-                            <div x-cloak x-show="forms.errorForm">
-                                <x-themes.basic.alert-form></x-themes.basic.alert-form>
-                            </div>
-                            
-                        </div>
-                        
-                        <!--Navigation-->
-                        <div class="flex items-center justify-end gap-x-6 px-5 py-4 border-t border-gray-200 bg-gray-100 rounded-b-lg">
-                            <button class="button-optional" @click.prevent="dialog.toggle()" x-text="__('cancel')"></button>
-                            <button @click.prevent="updateName" type="submit"  class="button-primary">
-                                <p  x-text="__('save')"></p>
-                            </button>
-                        </div>
-                        
-                    </form>
-                    
+                    <div  x-cloak x-show="profile?.avatar==null"  class="flex bg-white rounded-lg edges items-center justify-center h-full">
+                        <img class="object-contain w-20" :src="app.defaultCamera" alt="">
+                    </div>
+                    <img class="object-contain max-w-full max-h-full rounded-lg" :src="profile?.avatar" alt="">
+                    <button @click="changeAvatar" class="absolute bottom-0 right-0 m-2 p-3 rounded-full bg-indigo-500 text-white hover:cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>
+                    </button>
                 </div>
-            </template>
+                
+            </div>
+            
+            <!--Asosiation-->
+            <div class="my-4 p-2">
+                
+                <div class="flex items-center gap-2">
+                    <span class="text-gray-500 bg-gray-100 p-1 rounded">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+                        </svg>
+                    </span>
+                    
+                    <h2 class="font-semibold text-gray-600">Anggota Asosiasi</h2>
+                </div>
+                
+                <div x-cloak x-show="profile!==null && !profile.asosiasi.length">
+                    <x-themes.basic.empty-state />
+                </div>
+                
+                <div class="flex flex-col gap-3 m-4 mx-6" x-cloak x-show="profile?.asosiasi">
+                    
+                    <template x-for="data in profile?.asosiasi">
+                        <div class="flex items-center gap-2">
+                            <x-themes.basic.avatar :image="'data.avatar||app.organisationImage'"/>
+                            <p x-text="data.nama" class="text-gray-600"></p>
+                            <p class="text-xs px-1.5 rounded-full border border-green-300 text-green-900 bg-green-200 py-1" :class="data.validate_at||'border-yellow-300 text-yellow-900 bg-yellow-200'" x-text="data.validate_at ?'Approved' : 'Pending'"></p>
+                        </div>
+                    </template>
+                </div>
+                
+            </div>
             
         </div>
 
-        <div>
-            <h1 class="text-xl font-semibold text-gray-800">Profile </h1>
-        </div>
-        <div class="main-content outline-1 bg-white p-4">
-            <div class="flex gap-x-2">
-                <p>{{auth()->user()->fullName}}</p>
-                <button class="underline button" @click="wantUpdateName">e</button>
-            </div>
-            <p>{{auth()->user()->email}}</p>
-            <button :disabled="load.resetPassword" @click="resetPassword" class="button-secondary flex items-center gap-x-1">
-                <span x-text="__('reset_password.reset')"></span>
-                <div x-cloak x-show="load.resetPassword" class="loading loading-sm loading-bars"></div>
+
+        <!--Update-data-->
+        <div x-cloak x-show="views=='update'" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+            <!--Back-->
+            <button @click="showPage" class="back-button-content">
+                <x-themes.basic.forms.back-button/>
             </button>
+            
+            <x-themes.basic.pages.update-account />
         </div>
+        
+    </section>
+        
     </div>
 </x-themes.basic.dashboard>
 <script>
     document.addEventListener('alpine:init',()=>{
         Alpine.data('profiles',()=>({
             routes:{
+                "account.profile":"/api/v1/account/profile",
                 "account.reset-password":"/api/v1/account/reset-password",
-                "account.update-name":"/api/v1/account/update-name"
+                "account.update-avatar":"/api/v1/account/update-avatar"
             },
             init(){
-                this.forms.field.name = "{{auth()->user()->name}}"
+                this.fetchProfile()
+                this.$watch('croppieConfig.file',f=>{
+                    if(f!==null)
+                    {
+                        this.uploadLogo(f)
+                    }       
+                })
+            },
+            views:'show',
+            uploader:uploadInit(),
+            croppieConfig:{
+                dialogs:{
+                    content:'',
+                },
+                width:256,
+                height:320,
+                file:null,
+                extension:'png'
+            },
+            changeAvatar()
+            {
+                this.croppieConfig.dialogs.content='croppieDialog'
+                this.$nextTick(()=>{
+                    dialog.toggle()
+                })                
+                
+            },
+            editAccount:null,
+            updateProfile()
+            {
+                this.editAccount = this.profile;
+                this.views = 'update'
+            },
+            showPage()
+            {
+                this.views='show'
+                this.editAccount=null
+            },
+            uploadLogo(file)
+            {
+                const formData = new FormData();
+                formData.append('image', file, 'cropped-image.png');
+                
+                this.load.toggle('uploadAvatar')
+                api.post(this.routes['account.update-avatar'],formData,{
+                headers:{
+                    'Content-Type': 'multipart/form-data'
+                },
+                onUploadProgress:e=>this.uploader.percentage(e),
+                signal:this.uploader.signal()
+                })
+                .then(Res.statusCode(202,(e)=>{
+                    this.profile.avatar = e.data['message']
+                    users().fetchUser()
+                }))
+                .catch(e=>{
+                    if(axios.isCancel(e))
+                    {
+                        this.uploader.init()                        
+                    }                      
+                })
+                .finally(this.load.toggle('uploadAvatar'))
+                
+                
+            },
+            load:Loader(['profileLoad','uploadAvatar']),
+            profile:null,
+            fetchProfile()
+            {
+                this.load.toggle('profileLoad')
+                api.get(this.routes['account.profile'])
+                .then(Res.statusCode(200,e=>{
+                    this.profile = e.data['message']                 
+                }))
+                .finally(()=>this.load.toggle('profileLoad'))
             },
             dialogs:{
                 content:'',
             },
-            wantUpdateName(){
-                this.dialogs.content='updateName'
-                dialog.toggle();
-            },
             load:Loader(['resetPassword','updateName']),
             forms:FormRequest(['name']),
-            updateName()
-            {
-                this.forms.bind(this.$refs.updateNameForm)
-                
-                const schema = z.object({
-                    name:savedSchema.nameSchema
-                }).strict();
-
-                this.forms.bindSchema(schema);
-
-                this.forms.execute()
-                .then(data=>{
-
-                    this.load.toggle('updateName')
-
-                    api.post(this.routes['account.update-name'],data)
-                    .then(Res.statusCode(201,()=>{
-                        
-                        notification('',__('account_updated'))
-                        
-                        window.location.reload()
-                        
-                    }))
-                    .catch(Res.errorValidation((error)=>this.forms.checkResponse(error.errors)))
-                    .finally(()=>this.load.toggle('updateName'))
-                
-                })
-            },
             resetPassword(){
                 let form =new FormData;
 

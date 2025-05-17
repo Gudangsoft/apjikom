@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Contracts\ActionablePermission;
 use App\Contracts\ActivityRecordable;
+use App\Facades\Utils;
 use App\Notifications\EmailVerifyAccount;
 use App\Notifications\ResetPasswordAccount;
 use App\Traits\HasActionablePermission;
@@ -14,10 +15,10 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class Account extends User implements ActionablePermission,MustVerifyEmail,ActivityRecordable
@@ -27,6 +28,8 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
     protected $guarded = [];
 
     protected $hidden = [
+        'google_id',
+        'takeAvatar',
         'password',
         'remember_token',
         'email_verified_at',
@@ -72,7 +75,41 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
        return $this->hasOne(AccountDetail::class,'id','account_id');
     }
 
+    public function takeAvatar():MorphOne
+    {
+        return $this->morphOne(Picture::class,'picturable');
+    }
+
     /** Function */
+
+    public function updateAvatar($image):?string
+    {
+        $disk = Image::disk();
+
+        if($this->takeAvatar)
+        {
+            $disk->delete($this->takeAvatar->path);
+
+            $this->takeAvatar->delete();
+        }
+
+        $path = Utils::saveImageToAsset($image,$this->imagePath());
+
+        if(!$path)return null;
+        
+        $saved = $this->takeAvatar()->create([
+            'category'=>'avatar',
+            'path'=>$path,
+        ]);
+
+        return $saved->exists ? $disk->url($path) :null;
+
+    }
+
+    public function imagePath():string
+    {
+        return 'account/'.$this->id;
+    }
 
     public function sendEmailVerificationNotification()
     {

@@ -58,9 +58,13 @@
                         <ul role="list" class="flex flex-1 flex-col gap-y-7">
                             <li class="flex px-6 items-center">
                                 <a href="{{auth()->user()->profilePath}}" class="flex items-center gap-x-4 flex-grow py-3 text-sm/6 font-semibold text-gray-900 hover:underline">
-                                    <img class="size-8 rounded-full bg-gray-50" src="{{asset('/assets/avatar.png')}}" alt="">
+                                    
+                                    <img x-cloak x-show="!$store.users.data?.avatar" class="size-8 rounded-full bg-gray-50" :src="app.defaultUser" alt="">
+                                    <div class="flex" x-cloak x-show="$store.users.data?.avatar">
+                                        <x-themes.basic.avatar :image="'$store.users.data.avatar'" />
+                                    </div>
                                     <span class="sr-only">Your profile</span>
-                                    <span aria-hidden="true" x-text="Str.limit('{{auth()->user()->fullName}}',20)"></span>
+                                    <span aria-hidden="true" x-text="Str.limit($store.users.data?.name||'',20)"></span>
                                 </a>
                                 <div class="my-3">
                                     <form action="{{route('logout')}}" method="post">
@@ -94,16 +98,19 @@
                 </button>
 
                 <a href="/">
-                    <img class="h-12 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                    <img class="h-12 w-auto" :src="app.logo" alt="Your Company">
                 </a>                    
                 
                 <div x-data="menu_components" x-init="init()" @keydown.escape.stop="open = false; focusButton()" @click.away="onClickAway($event)" class="relative ml-3">
                     <div>
-                      <button type="button" class="relative flex rounded-full bg-white text-sm " id="user-menu-button" x-ref="button" @click="onButtonClick()" @keyup.space.prevent="onButtonEnter()" @keydown.enter.prevent="onButtonEnter()" aria-expanded="false" aria-haspopup="true" x-bind:aria-expanded="open.toString()" @keydown.arrow-up.prevent="onArrowUp()" @keydown.arrow-down.prevent="onArrowDown()">
-                        <span class="absolute -inset-1.5"></span>
-                        <span class="sr-only">Open user menu</span>
-                        <img class="size-8 rounded-full" src="{{asset('/assets/avatar.png')}}" alt="">
-                      </button>
+                        <button type="button" class="relative flex rounded-full bg-white text-sm " id="user-menu-button" x-ref="button" @click="onButtonClick()" @keyup.space.prevent="onButtonEnter()" @keydown.enter.prevent="onButtonEnter()" aria-expanded="false" aria-haspopup="true" x-bind:aria-expanded="open.toString()" @keydown.arrow-up.prevent="onArrowUp()" @keydown.arrow-down.prevent="onArrowDown()">
+                            <span class="absolute -inset-1.5"></span>
+                            <span class="sr-only">Open user menu</span>
+                            <img x-cloak x-show="!$store.users.data?.avatar" class="size-8 rounded-full bg-gray-50" :src="app.defaultUser" alt="">
+                            <div class="flex" x-cloak x-show="$store.users.data?.avatar">
+                                <x-themes.basic.avatar :image="'$store.users.data.avatar'" />
+                            </div>  
+                        </button>
                     </div>
                     
                       <div x-cloak x-show="open" x-transition:enter="transition ease-out duration-100" x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75" x-transition:leave-start="transform opacity-100 scale-100" x-transition:leave-end="transform opacity-0 scale-95" class="absolute right-0 z-9 mt-2 w-48 origin-top-right rounded-md bg-white py-1 ring-1 shadow-lg ring-black/5 focus:outline-hidden" x-ref="menu-items" x-description="Dropdown menu, show/hide based on menu state." x-bind:aria-activedescendant="activeDescendant" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1" @keydown.arrow-up.prevent="onArrowUp()" @keydown.arrow-down.prevent="onArrowDown()" @keydown.tab="open = false" @keydown.enter.prevent="open = false; focusButton()" @keyup.space.prevent="open = false; focusButton()">
@@ -143,6 +150,9 @@
 
 <script>
   document.addEventListener('alpine:init',()=>{
+
+    users().fetchUser()
+    
     Alpine.data('menu_controller',()=>({
           open:false
     }))

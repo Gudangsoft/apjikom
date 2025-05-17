@@ -39,14 +39,14 @@ class TextEditorCopy extends Controller
             ],401);
         }
 
-        $savedImage = Utils::fixImageWidth($image->path,$foundModel->imagePath());
+        $savedImage = Utils::fixImageWidth($image->path,$foundModel->storagePath());
 
         if(!$savedImage)
         {
             return response()->noContent(200);
         }
 
-        $foundModel->savedImageEditor($savedImage,'deskripsi');
+        $foundModel->savedImageEditor($savedImage);
 
         return response()->json(['message'=>$image->disk()->url($savedImage)],202);
 

@@ -30,7 +30,7 @@
                 <div class="form-control">
 
                     <!--Group pagination-->
-                    <div class="col-span-5">
+                    <div class="col-span-5 mt-4">
                         <x-themes.basic.forms.group-form-pagination :groups="'completeFormGroup'"/>
                     </div>
 
@@ -147,7 +147,7 @@
             </div>
             
             <!--Form-navigation-->
-            <div class="form-navigation">
+            <div class="form-navigation mt-2">
                 <div class="flex w-full justify-between">
                     <button x-cloak x-show="completeFormGroup.isFirst()" @click.prevent="backActionGroup" class="button-primary" x-text="__('pagination.previous')"></button>
                     <span></span>
@@ -256,7 +256,6 @@
                     })
                     
                 }
-            
                 
              }
         }))

@@ -32,7 +32,7 @@
                             <path fill-rule="evenodd" d="M2.5 5A1.5 1.5 0 0 0 1 6.5v5A1.5 1.5 0 0 0 2.5 13h11a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 13.5 5h-.879a1.5 1.5 0 0 1-1.06-.44l-1.122-1.12A1.5 1.5 0 0 0 9.38 3H6.62a1.5 1.5 0 0 0-1.06.44L4.439 4.56A1.5 1.5 0 0 1 3.38 5H2.5ZM11 8.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" clip-rule="evenodd" />
                           </svg>
                     </div>
-                    <h2 class="font-semibold text-gray-600" x-text="__('update')+' Logo'"></h2>
+                    <h2 class="font-semibold text-gray-600" x-text="___(['update','image'])"></h2>
                 </div>
                 
                 <!--Load the image-->
@@ -157,18 +157,6 @@
             },
             readFile(file)
             {
-                // Validate file
-                const schema =z.object({
-                    image:savedSchema.imageSchema
-                });
-
-                result = schema.safeParse({image:file})
-
-                if(!result.success)                        
-                {
-                    
-                    return this.croppieForm.check(result.error.flatten().fieldErrors)
-                }
 
                 //process image
 

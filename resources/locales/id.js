@@ -30,6 +30,13 @@ export default {
     "detail":"Rincian",
     "pricing":"Biaya",
     "guide":"Bantuan",
+    "delete_data":"Hapus data",
+    "save_data":"Simpan data",
+    "delete_description": "Apakah Anda yakin ingin menghapus data ini?",
+    "save_description": "Tambahkan data ke dalam database ?",
+    "yes":"Ya",
+    "no":"Tidak",
+    "continue":"Lanjutkan",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",

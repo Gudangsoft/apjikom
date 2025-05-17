@@ -28,7 +28,7 @@ class TextEditorUpload extends Controller
 
         $file = $request->validated('image');
 
-        $savedImage = Utils::fixImageWidthRequest($file,$foundModel->imagePath());
+        $savedImage = Utils::fixImageWidthRequest($file,$foundModel->storagePath());
 
         /** Simpan di galery user */
 
@@ -37,7 +37,7 @@ class TextEditorUpload extends Controller
 
         if($savedImage && $user->saveInGalery($savedImage))
         {
-            $foundModel->savedImageEditor($savedImage,'deskripsi');
+            $foundModel->savedImageEditor($savedImage);
 
             return response()->json(['message'=>Image::disk()->url($savedImage)],202); 
         }

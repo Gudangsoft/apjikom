@@ -16,6 +16,7 @@ class Image extends Model
 
     public const THUMBNAIL ='thumb-';
     public const PREVIEW ='preview-';
+    public const TEXTEDITOR='texteditor.deskripsi';
 
     protected $guarded = [];
 

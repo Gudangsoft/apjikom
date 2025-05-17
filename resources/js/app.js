@@ -20,8 +20,10 @@ const app ={
       maxWordMarkdown:10000,
       maxImageFile:2,
       maxImageLarge:5,
+      logo:"/assets/logo.jpg",
       organisationImage:"/assets/organisation.png",
       defaultCamera:"/assets/camera.svg",
+      defaultUser:"/assets/user.png",
       timezone:"Asia/Jakarta",
       image:{
         thumbnail:"thumb-",
@@ -656,6 +658,13 @@ getValue(e)
     return this.store[e].value
   }
 }
+setValue(e,value)
+{
+    if(this.exists(e))
+    {
+      this.store[e].value=value
+    }
+}
 }
 
 window.Combo = (arr)=> new ComboStatic(arr)
@@ -884,12 +893,20 @@ window.util = {
 Alpine.store('prompter',{
   show:false,
   value:null,
+  config:null,
   _resolve: null,
   _reject: null,
+  lock:false,
   agree(){
+    this.lock = true
     this.value = true
-    this.show = false
     this._resolve?.(true)
+  },
+  close()
+  {
+    this.value = false
+    this.show=false
+    this.lock = false;
     this._cleanup()
   },
   cancel(){
@@ -902,17 +919,71 @@ Alpine.store('prompter',{
     this._resolve = null
     this._reject = null
     dialog.toggle()
+  },
+  configure:{
+    save:{
+      title:__('save_data'),
+      text:__('save_description')
+    },
+    delete:{
+      title:__('delete_data'),
+      text:__('delete_description')
+    }
+  },
+  get title()
+  {
+    if(typeof this.config==='string' && _o.keys(this.configure).includes(this.config))
+    {
+      return this.configure[this.config]['title'];
+    }
+
+    return this.config?.title;
+
+  },
+  get text()
+  {
+    if(typeof this.config==='string' && _o.keys(this.configure).includes(this.config))
+      {
+        return this.configure[this.config]['text'];
+      }
+  
+      return this.config?.text;
+  },
+  get iconDanger()
+  {
+    return (this.config=='delete') 
   }
 })
 
-window.prompter = ()=>{
-  Alpine.store('prompter').show = true
-  dialog.toggle()
-  return new Promise((resolve, reject) => {
-    Alpine.store('prompter')._resolve = resolve
-    Alpine.store('prompter')._reject = reject
-  })
+window.prompter = {
+  show:(config)=>{
+    Alpine.store('prompter').show = true
+    Alpine.store('prompter').config = config
+    dialog.toggle()
+    return new Promise((resolve, reject) => {
+      Alpine.store('prompter')._resolve = resolve
+      Alpine.store('prompter')._reject = reject
+    })
+  },
+  close(){
+    Alpine.store('prompter').close()
+  },
+  lock()
+  {
+    Alpine.store('prompter').lock = true
+
+  }
 }
+
+// window.prompter = (config)=>{
+//   Alpine.store('prompter').show = true
+//   Alpine.store('prompter').config = config
+//   dialog.toggle()
+//   return new Promise((resolve, reject) => {
+//     Alpine.store('prompter')._resolve = resolve
+//     Alpine.store('prompter')._reject = reject
+//   })
+// }
 
 window.up =()=>{
   window.scrollTo({
@@ -979,6 +1050,22 @@ Alpine.store('realtimeValidation',{
 window.notification = (title,message,type)=>Alpine.store('notification').action(title,message,type)
 
 window.dialog = Alpine.store('dialog')
+
+Alpine.store('users',{
+  routes:{
+    "share.profile":"/api/share/profile"
+  },
+  data:{},
+  fetchUser()
+  {
+      api.get(this.routes['share.profile'])
+      .then(e=>{
+          this.data=e.data                
+      })
+  }
+})
+
+window.users = ()=>Alpine.store('users')
 
 Alpine.store('magnify',{
   show:false,

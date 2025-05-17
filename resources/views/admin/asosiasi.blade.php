@@ -53,7 +53,7 @@
                                 </div>
                             </button>
                             <div class="order-1 sm:order-2 flex justify-end">
-                                <p class="text-sm w-fit px-2 rounded-full border" :class="data.status?'text-indigo-900 bg-indigo-100 border-indigo-300':'text-red-900'" x-text="__(data.status==1?'active':'deactivated')"></p>
+                                <button @click="deleteAsosiasi(data?.id)" class="button-accent-red">Delete</button>
                             </div>
                         </div>
                         <!--Detail-->
@@ -293,15 +293,6 @@
                         <h2 class="text-3xl font-bold text-gray-800" x-text="Str.capitalize(editAsosiasi?.nama)"></h2>
                         <a x-cloak x-show="editAsosiasi?.website" :href="editAsosiasi?.website" class="underline text-blue-500" x-text="editAsosiasi?.website"></a>
                     </div>
-                    <div class="flex items-center gap-1 order-1 sm:order-2  justify-end my-2 sm:my-0">
-                        <p class="font-semibold text-sm px-1 text-gray-600">Status</p>
-                        <div class="relative">
-                            <div x-cloak x-show="load.updateStatus" :class="editAsosiasi?.status&&'justify-end'" class="absolute z-9 flex items-center inset-0">
-                                <div  class="loading loading-spinner text-white"></div>
-                            </div>
-                            <x-themes.basic.forms.toggle :action="'changeStatus'" :checked="'editAsosiasi?.status'"/>
-                        </div>
-                    </div>
                 </div>
                 
                 <!--Detail-->
@@ -388,7 +379,7 @@ document.addEventListener('alpine:init',()=>{
                 "admin.texteditor-copy":"/api/admin/texteditor-copy",
                 "admin.asosiasi.update":"/api/admin/asosiasi",
                 "admin.asosiasi-upload-logo":"/api/admin/asosiasi-upload-logo",
-                "admin.asosiasi-status":"/api/admin/asosiasi-status"
+                "admin.asosiasi.destroy":"/api/admin/asosiasi",
             },
             initVar(key)
             {
@@ -450,18 +441,6 @@ document.addEventListener('alpine:init',()=>{
             },
             uploadLogo(file)
             {
-                const schema =z.object({
-                    image:savedSchema.imageSchema
-                });
-
-                const result = this.asosiasiForms.checkSchema(schema,{image:file})
-
-                const {success,data} =result
-
-                if(!success){
-                    return notification(__('image'),data.value,'alert')
-                }
-
                 const formData = new FormData();
                 formData.append('image', file, 'cropped-image.png');
 
@@ -484,23 +463,6 @@ document.addEventListener('alpine:init',()=>{
                     }                      
                 })
                 .finally(this.load.toggle('uploadLogo'))
-            },
-            changeStatus()
-            {
-                let status = !this.editAsosiasi.status ? 1:0;
-
-                let form=new FormData;
-
-                form.append('status',status)
-                
-                this.load.toggle('updateStatus')
-                api.post(this.routes['admin.asosiasi-status']+`/${this.editAsosiasi.id}`,form)
-                .then(Res.statusCode(204,()=>{
-                    this.editAsosiasi.status = status
-                    this.fetchAsosiasi()
-                }))
-                .finally(this.load.toggle('updateStatus'))
-                
             },
             fetchTipeAsosiasi()
             {
@@ -627,6 +589,23 @@ document.addEventListener('alpine:init',()=>{
                 {
                     this.initVar(['lockedForm'])
                 }
+            },
+            deleteAsosiasi(id)
+            {
+                prompter.show('delete')
+                .then(e=>{
+                    
+                    if(e)
+                    {
+                        api.delete(`${this.routes['admin.asosiasi.destroy']}/${id}`)
+                            .then(Res.statusCode(204,()=>{
+                                this.fetchAsosiasi(true)
+                            }))
+                            .finally(()=>prompter.close())
+
+                    }
+                })
+                
             }
         }))
     })

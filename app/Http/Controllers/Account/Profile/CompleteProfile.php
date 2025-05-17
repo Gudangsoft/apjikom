@@ -29,11 +29,11 @@ class CompleteProfile extends Controller
         unset($data['nama']);
         unset($data['member']);
 
-        $action = $accountdetail->completingProfile($data);
+        $updateDetail = $accountdetail->completingProfile($data);
 
-        $account->update(['account_id'=>$account->id]);
+        $account->update(['account_id'=>$updateDetail->id]);
 
-        return response()->noContent($action->exists?204:200);
+        return response()->noContent($updateDetail->exists?204:200);
     }
 
     public function create()

@@ -25,6 +25,7 @@ class AsosiasiFactory extends Factory
             'pemilik'=>fake('id')->name(),
             'kontak'=>fake()->e164PhoneNumber(),
             'deskripsi'=>fake()->text(),
+            'tipe_asosiasi_id'=>'default'
         ];
     }
 

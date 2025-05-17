@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Contracts\ActionablePermission;
+use App\Contracts\UseTextEditor;
 use App\Facades\Utils;
 use App\Http\Requests\AdminRequest;
 use App\Traits\HasActionablePermission;
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
@@ -19,7 +21,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Str;
 
 
-class User extends Authenticatable implements ActionablePermission
+class User extends Authenticatable implements ActionablePermission,UseTextEditor
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable,HasUlids,HasApiTokens,HasActionablePermission;
@@ -46,6 +48,10 @@ class User extends Authenticatable implements ActionablePermission
         'remember_token',
         'created_at',
         'updated_at',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
+        'two_factor_confirmed_at',
+        'takeAvatar'
     ];
 
     /**
@@ -77,11 +83,21 @@ class User extends Authenticatable implements ActionablePermission
         return $this->morphMany(Image::class,'imageable');
     }
 
+    public function takeAvatar():MorphOne
+    {
+        return $this->morphOne(Picture::class,'picturable');
+    }
+
     /** Function */
 
     public function superuser()
     {
         return $this->query()->where(['role_id'=>(new Role())->roleId('superuser')])->first();
+    }
+
+    public function super()
+    {
+        return $this->hasRole('superuser');
     }
 
     public function saveInGalery($path)
@@ -123,6 +139,11 @@ class User extends Authenticatable implements ActionablePermission
         $this->image()->create($data);
 
         return $this;
+    }
+
+    public function storagePath():string
+    {
+        return 'user/'.$this->id;
     }
 
     /**

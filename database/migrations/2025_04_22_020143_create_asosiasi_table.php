@@ -18,10 +18,9 @@ return new class extends Migration
             $table->string('nama');
             $table->string('pemilik');
             $table->string('kontak');
-            $table->boolean('status')->default(true);
             $table->string('narahubung')->nullable();
             $table->string('website')->nullable();
-            $table->foreignUlid('logo')->nullable();
+            $table->string('logo')->nullable();
             $table->text('deskripsi')->nullable();
             $table->softDeletes();
             $table->timestamps();

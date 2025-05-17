@@ -21,12 +21,9 @@ use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\Auth\LoginController as SuperLoginController;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManagePermissionController;
+use App\Http\Controllers\Super\ManageTrashController;
 use App\Models\Account;
-use App\Notifications\EmailVerifyAccount;
-use App\Notifications\ResetPasswordAccount;
 use App\Utils\ImageGenerator;
-use Illuminate\Auth\Events\Registered;
-use Illuminate\Auth\Notifications\ResetPassword;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
 Route::get('/',[HomepageController::class,'create'])->name('home');
@@ -48,6 +45,8 @@ Route::prefix('super')->name('super.')->group(function(){
         Route::get('dashboard',[SuperDashboardController::class,'create'])->name('dashboard');
 
         Route::get('administrator',[ManageAdminUserController::class,'create'])->name('administrator');
+
+        Route::get('trash',[ManageTrashController::class,'create'])->name('trash');
 
         Route::get('permission',[ManagePermissionController::class,'create'])->name('permission');
 

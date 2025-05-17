@@ -7,6 +7,7 @@ use App\Models\Image;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 /**
  *  
@@ -15,12 +16,17 @@ use Illuminate\Support\Carbon;
 
 class Utility{
 
+    public function assets()
+    {
+        return Storage::disk('assets');
+    }
+
     public function codeGenerator(?string $prefix=null):string
     {
         return ($prefix??'default') .fake()->randomNumber(8,true);
     }
 
-    public function checkImageDeskripsi(Model $model,string $deskripsi):void
+    public function filterImageDeskripsi(Model $model,string $deskripsi):void
     {
         preg_match_all('/!\[.*?\]\((.*?)\)/', $deskripsi, $matches);
 
@@ -44,6 +50,24 @@ class Utility{
     public function defaultMarkdown():array
     {
         return ['min:10','max:10000'];
+    }
+
+    public function saveGraphicToAsset($content,string $path,?string $filename=null):string|false
+    {
+
+        if($content instanceof UploadedFile)
+        {
+            return Utils::assets()->putFileAs($path,$content,$content->hashName());
+        }
+
+        if(is_string($content))
+        {
+            $fullpath = $path.DIRECTORY_SEPARATOR.$filename;
+
+            return Utils::assets()->put($fullpath,$content) ? $fullpath :false;
+        }
+
+        return false;
     }
 
     /**

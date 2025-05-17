@@ -29,6 +29,13 @@ export default{
     "detail":"Detail",
     "pricing":"Pricing",
     "guide":"Guide",
+    "delete_data":"Delete data",
+    "save_data":"Save data",
+    "delete_description":"Are sure you want to remove data ?",
+    "save_description":"Add data to database ?",
+    "yes":"Yes",
+    "no":"Nope",
+    "continue":"Continue",
     "type":{
       "success":"Success",
       "alert":"Alert",

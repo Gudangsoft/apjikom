@@ -19,11 +19,10 @@ class LibrariesController extends Controller
             ->paginate($request->limitPage());
 
         $images->getCollection()->transform(function ($data) {
-            $data->path = $data->url;
             $data->thumbnail = $data->urlThumbnail;
+            $data->path = $data->url;
             return $data;
         });
-
         return response()->json($images);
     }
 }

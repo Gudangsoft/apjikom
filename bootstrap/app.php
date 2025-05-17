@@ -44,7 +44,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function(HttpException $e,Request $request){
             if($request->wantsJson())
             {
-                return response(['message'=>$e->getMessage()],$e->getStatusCode());
+                // dump($e->getMessage());
+                return response()->noContent(404);
             }
         });
 

@@ -83,5 +83,7 @@ class CompleteProfileTest extends TestCase
 
         $this->assertTrue($john->hasDetail());
 
+        $this->assertTrue($john->detail()->exists());
+
     }
 }

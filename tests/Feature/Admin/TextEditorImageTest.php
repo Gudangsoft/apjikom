@@ -29,7 +29,7 @@ class TextEditorImageTest extends TestCase
             'image'=>UploadedFile::fake()->image('photo.jpg',200,200)
         ];
 
-        $asosiasi = Asosiasi::factory()->withTipe()->create();
+        $asosiasi = Asosiasi::factory()->create();
 
         $this->post(route('admin.texteditor-upload',['asosiasi',Str::ulid()]),$data)->assertNotFound();
 
@@ -42,7 +42,7 @@ class TextEditorImageTest extends TestCase
 
         $this->actingAs(User::first());
 
-        $asosiasi = Asosiasi::factory()->withTipe()->create();
+        $asosiasi = Asosiasi::factory()->create();
 
         $this->getJson(route('admin.texteditor-copy',['ada',Str::ulid(),Str::ulid()]))->assertNotFound();
 
@@ -75,12 +75,12 @@ class TextEditorImageTest extends TestCase
         
         $imageLain = $adminLain->savedImage($userPathFile)->image()->first();
         
-        $asosiasi = Asosiasi::factory()->withTipe()->create();
+        $asosiasi = Asosiasi::factory()->create();
         
         $this->getJson(route('admin.texteditor-copy',['asosiasi',$asosiasi,$imageLain]))->assertStatus(401);
         
         $this->getJson(route('admin.texteditor-copy',['asosiasi',$asosiasi,$image]))->assertStatus(202);
         
-        $disk->assertExists($asosiasi->imagePath()."/$fileName");
+        $disk->assertExists($asosiasi->storagePath()."/$fileName");
     }
 }
