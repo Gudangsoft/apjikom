@@ -30,7 +30,7 @@ class ListTrash extends Controller
         $data=$modelclass::query()
                 ->onlyTrashed()
                 ->latest()
-                ->paginate(1);
+                ->paginate($request->limitPage());
 
         return response()->json($data);
                 

@@ -35,6 +35,7 @@ export default{
     "save_description":"Add data to database ?",
     "yes":"Yes",
     "no":"Nope",
+    "restore":"Restore",
     "continue":"Continue",
     "type":{
       "success":"Success",
@@ -170,6 +171,8 @@ export default{
     "croppie_caption_image":"Drag & drop files here or click to browse.Image with size {{width}}x{{height}} px.",
     "information_account":"Account information",
     "information_institution":"Institution information",
-    "complete_profile_header":"Complete your account"
+    "complete_profile_header":"Complete your account",
+    "manage_trash":"Manage Trash",
+    "choose_data":"Choose data"
 
 }

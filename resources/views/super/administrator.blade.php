@@ -31,7 +31,7 @@
                             </div>
                             
                             <!--Form-control-->
-                            <div class="form-control">
+                            <div class="form-control my-2">
                                 
                                 <div class="sm:col-span-5">
                                     <label for="username" class="input-label" x-text="__('form.field.username')+' *'"></label>
@@ -108,7 +108,7 @@
                             </div>
 
                             <!--Form-control-->
-                            <div class="form-control">
+                            <div class="form-control my-2">
                                 <div class="sm:col-span-5">
                                     <label for="password" class="input-label" x-text="__('form.field.password')+' *'"></label>
                                     <div class="mt-2">
@@ -151,7 +151,7 @@
         </nav>
 
         <!--Content-dashboard-->
-        <div :class="!load.init && 'content-dashboard p-0!'">
+        <div :class="!load.init && 'content-dashboard'">
 
             <!--Loading-init-->
             <div x-cloak x-show="load.init"><x-themes.basic.loading-page/></div>
@@ -163,8 +163,8 @@
                 <div x-cloak x-show="load.get"><x-themes.basic.loading-content/></div>
 
                 <!--Header-->
-                <div x-cloak x-show="users?.data.length || query.get('search')" class="bg-gray-100 rounded-t-lg p-2">
-                    <div @search="search($event.detail)">
+                <div x-cloak x-show="users?.data.length || query.get('search')" class="bg-gray-50 rounded-t-lg p-2">
+                    <div class="max-w-96" @search="search($event.detail)">
                         <x-themes.basic.forms.searchbar/>
                     </div>
                 </div>

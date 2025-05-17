@@ -33,9 +33,10 @@ export default {
     "delete_data":"Hapus data",
     "save_data":"Simpan data",
     "delete_description": "Apakah Anda yakin ingin menghapus data ini?",
-    "save_description": "Tambahkan data ke dalam database ?",
+    "save_description": "Apakah data sudah benar untuk disimpan ?",
     "yes":"Ya",
     "no":"Tidak",
+    "restore":"Pulihkan",
     "continue":"Lanjutkan",
     "type":{
       "success":"Sukses",
@@ -184,5 +185,7 @@ export default {
     "croppie_caption_image":"Letakkan file Anda di sini atau klik untuk unggah.Gambar dengan ukuran {{width}}x{{height}} px.",
     "information_account":"Informasi akun",
     "information_institution":"Data institusi/Agensi",
-    "complete_profile_header":"Lengkapi profil anda"
+    "complete_profile_header":"Lengkapi profil anda",
+    "manage_trash":"Kelola data terhapus",
+    "choose_data":"Pilih data"
 }

@@ -14,7 +14,7 @@
                     
                 </div>
                 <div>
-                    <h2 class="text-xl font-semibold my-2 text-gray-600">Manage Trash</h2>
+                    <h2 class="text-xl font-semibold my-2 text-gray-600" x-text="__('manage_trash')"></h2>
                 </div>
             </div>
 
@@ -25,7 +25,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m6 4.125 2.25 2.25m0 0 2.25 2.25M12 13.875l2.25-2.25M12 13.875l-2.25 2.25M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
                           </svg>
-                        <div class="pl-2 pr-6" x-text="selected||'Choose data'"></div>
+                        <div class="pl-2 pr-6" x-text="selected||__('choose_data')"></div>
                         <div class="flex flex-col">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="4" stroke="currentColor" class="size-3">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
@@ -70,7 +70,7 @@
                                 </tr>
                             </template>
                             <div class="my-2">
-                                <button @click="onRestore(data.id)" class="button-accent-indigo">Restore</button>
+                                <button @click="onRestore(data.id)" class="button-accent-indigo" x-text="__('restore')"></button>
                             </div>
                         </div>
                     </template>
@@ -92,7 +92,7 @@
         Alpine.data('trashController',()=>({
             init()
             {
-                this.onAction(0)
+        
             },
             selected:'',
             load:Loader(['index']),

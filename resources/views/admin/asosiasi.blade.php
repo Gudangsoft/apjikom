@@ -495,15 +495,21 @@ document.addEventListener('alpine:init',()=>{
                 this.asosiasiForms.execute()
                 .then(data=>{
 
-                    this.load.toggle('actionAsosiasi')
+                    prompter.show('save')
+                    .then(e=>{
+                        if(e)
+                        {
+                            api.post(this.routes['admin.asosiasi.store'],data)
+                            .then(Res.statusCode(202,(data)=>{
+                                this.actionEditAsosiasi(data.data['message'])
+                                notification('',__('created_success',{name:__('asosiasi')}))
+                                this.fetchAsosiasi()
+                            }))   
+                            .finally(()=>prompter.close())                 
+                        }
+                        
+                    })
 
-                    api.post(this.routes['admin.asosiasi.store'],data)
-                    .then(Res.statusCode(202,(data)=>{
-                        this.actionEditAsosiasi(data.data['message'])
-                        notification('',__('created_success',{name:__('asosiasi')}))
-                        this.fetchAsosiasi()
-                    }))   
-                    .finally(this.load.toggle('actionAsosiasi'))                 
                 })
             },
             actionEditAsosiasi(data)
