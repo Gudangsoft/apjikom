@@ -21,6 +21,14 @@ class Utility{
         return Storage::disk('assets');
     }
 
+    public function getPrefixUrl($url,$prefix):string
+    {
+        $dirname = dirname($url);
+        $filename = basename($url);
+        
+        return $dirname.DIRECTORY_SEPARATOR.$prefix. $filename;
+    }
+
     public function codeGenerator(?string $prefix=null):string
     {
         return ($prefix??'default') .fake()->randomNumber(8,true);
@@ -52,6 +60,15 @@ class Utility{
         return ['min:10','max:10000'];
     }
 
+    /**
+     * 
+     * @param UploadedFile|string $content
+     * @param string $path
+     *  path to storage disk asset like user/{user id} or asosiasi/{asosiasi id}
+     * @param string|null $filename
+     * 
+     */
+
     public function saveGraphicToAsset($content,string $path,?string $filename=null):string|false
     {
 
@@ -68,35 +85,6 @@ class Utility{
         }
 
         return false;
-    }
-
-    /**
-     * 
-     * @param UploadedFile|string $content
-     * @param string $path
-     *  path to storage disk asset like user/{user id} or asosiasi/{asosiasi id}
-     * @param string|null $filename
-     * 
-     */
-
-    public function saveImageToAsset($content,string $path,?string $filename=null):string|false
-    {
-        $disk=Image::disk();
-
-        if($content instanceof UploadedFile)
-        {
-            return $disk->putFileAs($path,$content,$content->hashName());
-        }
-
-        if(is_string($content))
-        {
-            $fullpath = $path.DIRECTORY_SEPARATOR.$filename;
-
-            return $disk->put($fullpath,$content) ? $fullpath :false;
-        }
-
-        return false;
-        
     }
 
     public function imagePreview(string $filename,$boxSize=100):string
@@ -152,7 +140,7 @@ class Utility{
         {
             $newImage = Utils::imageResizeWidth($realPath,$maxWidth);
 
-            return Utils::saveImageToAsset($newImage,$imagePath,basename($filename));
+            return Utils::saveGraphicToAsset($newImage,$imagePath,basename($filename));
         }
 
         $copy = $disk->copy($filename,$fullpath = $imagePath.DIRECTORY_SEPARATOR.basename($filename));
@@ -179,7 +167,7 @@ class Utility{
             $image = Utils::imageResizeWidth($uploadedFile->getRealPath(),$maxWidth);
         }
 
-        return Utils::saveImageToAsset($image?:$uploadedFile,$path,$uploadedFile->hashName());  
+        return Utils::saveGraphicToAsset($image?:$uploadedFile,$path,$uploadedFile->hashName());  
     }
 
     public function ErrorValidation($key,$message):array

@@ -23,7 +23,7 @@ class ImageTest extends TestCase
 
         $this->actingAs($user);
 
-        $fullpath = $user->imagePath().DIRECTORY_SEPARATOR.$imageFile;
+        $fullpath = $user->storagePath().DIRECTORY_SEPARATOR.$imageFile;
         
         $user->savedImage($fullpath);
         $user->savedImage($fullpath);
@@ -45,7 +45,7 @@ class ImageTest extends TestCase
 
         $asosiasi = Asosiasi::factory()->withTipe()->create();
 
-        $fullpath = $asosiasi->imagePath().DIRECTORY_SEPARATOR.$imageFile;
+        $fullpath = $asosiasi->storagePath().DIRECTORY_SEPARATOR.$imageFile;
 
         $asosiasi->savedImageEditor($fullpath,'deskripsi');
 

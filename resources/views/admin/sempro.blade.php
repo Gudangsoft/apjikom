@@ -203,9 +203,9 @@
                         <div class="p-2 flex flex-col gap-2">
                             <a class="font-semibold text-gray-600 hover:underline" href="#" @click.prevent="detailSempro(data)" x-text="Str.limit(data.judul,100)"></a>
                             <div class="flex flex-col gap-1 text-gray-500">
-                                <div class="flex gap-1" :class="data.asosiasi_label.length<100?'items-center':'items-start'">
+                                <div class="flex gap-1" :class="data?.asosiasi_label.length<100?'items-center':'items-start'">
                                     <x-themes.basic.avatar :image="'data.asosiasi_logo?data.asosiasi_logo:app.organisationImage'"/>
-                                    <p x-text="data.asosiasi_label"></p>
+                                    <p x-text="data?.asosiasi_label"></p>
                                 </div>
 
                                 <div class="flex flex-col  gap-1 mx-10">
@@ -241,22 +241,27 @@
                         </div>
                         
                         <div class="flex-grow flex place-items-end ">
-                            <div class="card-navigation w-full gap-1 flex ">
-                                <button class="button-primary" @click="editSempro(data)">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                        <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z" />
-                                        <path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z" />
-                                    </svg>
-                                    <span  x-text="__('edit')"></span>
-                                </button>
-                                <button class="button-primary" @click="editSempro(data)">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z" />
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                      </svg>
-                                      
-                                    <span  x-text="__('configure')"></span>
-                                </button>
+                            <div class="card-navigation w-full gap-1 flex justify-between">
+                                <div>
+
+                                    <button class="button-primary" @click="editSempro(data)">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                            <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z" />
+                                            <path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z" />
+                                        </svg>
+                                        <span  x-text="__('edit')"></span>
+                                    </button>
+                                    <button class="button-primary" @click="editSempro(data)">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        </svg>
+                                        
+                                        <span  x-text="__('configure')"></span>
+                                    </button>
+                                </div>
+                                
+                                <button @click="deleteSempro(data.id)" class="button-optional underline px-3" x-text="__('delete')" ></button>
                             </div>
                         </div>
                     </div>
@@ -456,7 +461,10 @@
                                             <x-themes.basic.forms.upload-progress :upload="'uploader'"/>
                                         </div>
                                         <div class="flex items-center justify-center border rounded-lg border-gray-300 h-80 p-2">
-                                            <img @click="magnify(semproEdit?.brosur||app.defaultCamera)" class="max-h-full max-w-full object-contain hover:cursor-zoom-in" :src="semproEdit?.brosur_preview||app.defaultCamera" alt="">
+                                            <div  x-cloak x-show="!semproEdit?.brosur" >
+                                                <img class="w-24 lg:w-32" :src="app.defaultCamera" alt="">
+                                            </div>
+                                            <img x-cloak x-show="semproEdit?.brosur" @click="magnify(semproEdit?.brosur)" class="max-h-full max-w-full object-contain hover:cursor-zoom-in" :src="semproEdit?.brosur_preview||app.defaultCamera" alt="">
                                         </div>
                                         <button @click.prevent="$refs.brosurInput.click()" class="absolute bottom-0 right-0 m-2 p-3 rounded-full bg-indigo-500 text-white hover:cursor-pointer">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -518,7 +526,7 @@
                         </div>
                         <div class="flex gap-1 text-gray-600 my-2" :class="semproEdit?.asosiasi_label?.length<100?'items-center':'items-start'">
                             <x-themes.basic.avatar :image="'semproEdit.asosiasi_logo?semproEdit.asosiasi_logo:app.organisationImage'"/>
-                            <p x-text="semproEdit.asosiasi_label"></p>
+                            <p x-text="semproEdit?.asosiasi_label"></p>
                         </div>
                         <div class="flex mx-2 gap-1 text-gray-600">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -655,7 +663,8 @@
                 "admin.sempro.index":"/api/admin/sempro",
                 "admin.sempro.store":"/api/admin/sempro",
                 "admin.sempro.update":"/api/admin/sempro",
-                "admin.sempro-upload-brosur":"/api/admin/sempro-upload-brosur"
+                "admin.sempro-upload-brosur":"/api/admin/sempro-upload-brosur",
+                "admin.sempro.delete":"/api/admin/sempro"
             },
             initVar(key)
             {
@@ -950,6 +959,20 @@
 
                 }
             },
+            deleteSempro(id)
+            {
+                prompter.show('delete')
+                .then(f=>{
+                    if(f)
+                    {
+                        api.delete(`${this.routes['admin.sempro.delete']}/${id}`)
+                        .then(Res.statusCode(204,()=>{
+                            prompter.close()
+                            this.fetchSempro(true)
+                        }))
+                    }
+                })
+            }
         }))
     })
 </script>

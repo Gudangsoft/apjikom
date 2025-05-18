@@ -9,6 +9,7 @@ use App\Http\Controllers\Account\Profile\UploadAvatarImage;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Admin\Asosiasi\TipeAsosiasiController;
+use App\Http\Controllers\Admin\Asosiasi\UpdateStatus;
 use App\Http\Controllers\Admin\Image\TextEditorCopy;
 use App\Http\Controllers\Admin\Image\TextEditorUpload;
 use App\Http\Controllers\Admin\Image\UploadLogoAsosiasi;
@@ -16,6 +17,8 @@ use App\Http\Controllers\Admin\Image\UploadBrosurSempro;
 use App\Http\Controllers\Admin\LibrariesController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageSemproController;
+use App\Http\Controllers\Admin\Profile\UpdateAvatarImage;
+use App\Http\Controllers\Admin\Profile\UploadAvatarImage as AdminUploadAvatarImage;
 use App\Http\Controllers\Admin\Sempro\AsosiasiController;
 use App\Http\Controllers\IdentityController;
 use App\Http\Controllers\Share\AccountController;
@@ -62,6 +65,8 @@ Route::prefix('v1')->group(function(){
             Route::get('profile',[ManageProfileController::class,'show'])->name('profile');
 
             Route::post('update-avatar',UploadAvatarImage::class)->name('update-avatar');
+
+            Route::post('update-profile',[ManageProfileController::class,'update'])->name('update-profile');
             
             /**Verified User Only */
             
@@ -135,9 +140,13 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::post('reset-password',ResetPasswordController::class)->name('reset-password');
 
+        Route::post('update-avatar',AdminUploadAvatarImage::class)->name('update-avatar');
+
         /** Asosiasi */
 
-        Route::apiResource('asosiasi',ManageAsosiasiController::class)->only(['index','store','update','destroy']);
+        Route::apiResource('asosiasi',ManageAsosiasiController::class)->only(['index','store','update']);
+
+        Route::post('asosiasi-status/{asosiasi}',UpdateStatus::class)->name('asosiasi-status');
 
         Route::get('asosiasi-tipe',TipeAsosiasiController::class)->name('asosiasi-tipe');
 

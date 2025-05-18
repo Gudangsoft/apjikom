@@ -65,11 +65,11 @@
                             </div>
                         </div>
                         <div class="col-span-1 lg:col-span-4">
-                            <label x-text="___(['form.field.member','*'])"></label>
+                            <label x-text="___(['form.field.profesi','*'])"></label>
                             <div class="mt-2">
-                                <select class="input" x-model="completeForm.field.member" id="member">
+                                <select class="input" x-model="completeForm.field.profesi" id="profesi">
                                     <option value=""></option>
-                                    <option value="1">Member Dosen/Praktisi</option>
+                                    <option value="1">Dosen/Praktisi</option>
                                     <option value="0">Reguler, Mahasiswa/Umum</option>
                                 </select>
                             </div>
@@ -180,7 +180,7 @@
                 .then(Res.statusCode(200,e=>this.comboGroup.setData('referensi',e.data.data)))
             },
             completeFormGroup:FormGroup([
-                ['nama','alamat','kontak','bidang_ilmu','member','referensi'],
+                ['nama','alamat','kontak','bidang_ilmu','profesi','referensi'],
                 ['url_sinta','nama_institusi','jenis_institusi','email_institusi','alamat_institusi','kota_institusi','negara_institusi']           
              ]),
              comboGroup:Combo(['bidang_ilmu','institusi','referensi']),
@@ -203,7 +203,7 @@
                     alamat:savedSchema.defaultString,
                     kontak:savedSchema.defaultString,
                     bidang_ilmu:savedSchema.defaultString,
-                    member:savedSchema.boolValue,
+                    profesi:savedSchema.boolValue,
                     referensi:z.string().optional()
                 }
 
@@ -225,7 +225,7 @@
                 if(this.completeFormGroup.page(2))
                 {
                     
-                    const member = this.completeForm.field.member
+                    const profesi = this.completeForm.field.profesi
 
                     const fields = {
                         nama_institusi:savedSchema.defaultString,
@@ -241,18 +241,23 @@
 
                     this.completeForm.field.referensi = this.comboGroup.getValue('referensi')
                   
-                    this.completeForm.bindSchema(schema.extend(cz.requiredIf(!!Number(member),fields)));
+                    this.completeForm.bindSchema(schema.extend(cz.requiredIf(!!Number(profesi),fields)));
 
                     this.completeForm.execute()
-                    .then(e=>{                     
+                    .then(e=>{       
                         
-                        this.load.toggle('completing')
-                        api.post(`${this.routes['account.completing-data']}`,e)   
-                        .then(Res.statusCode(204,()=>{
-                            window.location.replace(this.routes['account.dashboard'])
-                        }))                    
-                        .catch(Res.errorValidation((error)=>this.completeForm.checkResponse(error.errors)))
-                        .finally(()=>this.load.toggle('completing'))
+                        prompter.show('save')
+                        .then(o=>{
+                            if(o)
+                            {
+                                api.post(`${this.routes['account.completing-data']}`,e)   
+                                .then(Res.statusCode(204,()=>{
+                                    window.location.replace(this.routes['account.dashboard'])
+                                }))                    
+                                .catch(Res.errorValidation((error)=>this.completeForm.checkResponse(error.errors)))
+                                .finally(()=>prompter.close())
+                            }                            
+                        })
                     })
                     
                 }

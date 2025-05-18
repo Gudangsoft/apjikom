@@ -44,14 +44,14 @@ class AccountRegisterRequest extends FormRequest
             'kontak'=>['required',...Utils::defaultFormLength()],
             'bidang_ilmu'=>['required',...Utils::defaultFormLength()],
             'referensi'=>['sometimes',...Utils::defaultFormLength()],
-            'member'=>['required','boolean'],
-            'url_sinta'=>['required_if:member,true',...Utils::defaultFormLength()],
-            'nama_institusi'=>['required_if:member,true',...Utils::defaultFormLength()],
-            'jenis_institusi'=>['required_if:member,true',...Utils::defaultFormLength()],
-            'email_institusi'=>['required_if:member,true',...Utils::defaultFormLength()],
-            'alamat_institusi'=>['required_if:member,true',...Utils::defaultFormLength()],
-            'kota_institusi'=>['required_if:member,true',...Utils::defaultFormLength()],
-            'negara_institusi'=>['required_if:member,true',...Utils::defaultFormLength()]
+            'profesi'=>['required','boolean'],
+            'url_sinta'=>['required_if:profesi,true',...Utils::defaultFormLength()],
+            'nama_institusi'=>['required_if:profesi,true',...Utils::defaultFormLength()],
+            'jenis_institusi'=>['required_if:profesi,true',...Utils::defaultFormLength()],
+            'email_institusi'=>['required_if:profesi,true',...Utils::defaultFormLength()],
+            'alamat_institusi'=>['required_if:profesi,true',...Utils::defaultFormLength()],
+            'kota_institusi'=>['required_if:profesi,true',...Utils::defaultFormLength()],
+            'negara_institusi'=>['required_if:profesi,true',...Utils::defaultFormLength()]
         ]; 
     }
 }

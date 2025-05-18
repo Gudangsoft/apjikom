@@ -53,7 +53,7 @@ class AccountRegistrationTest extends TestCase
             'alamat' => 'jakarta',
             'kontak' => '0897897879',
             'bidang_ilmu' => 'Manajemen Informatika',
-            'member' => '1',
+            'profesi' => '1',
             'url_sinta' => 'http://link.com',
             'nama_institusi' => 'STIE Bina cipta',
             'jenis_institusi' => 'Universitas',
@@ -71,6 +71,8 @@ class AccountRegistrationTest extends TestCase
 
     public function test_hanya_bisa_akses_register_hanya_5_kali_sejam_berdasarkan_ip()
     {
+        // $this->withoutExceptionHandling();
+
         $this->seed();
         
         $data = Account::factory(6)->make()
@@ -86,18 +88,21 @@ class AccountRegistrationTest extends TestCase
         Validator::extend('captcha',function(){
             return true;
         });
+
         
-        foreach ($data->take(5) as $index => $payload) {
-            $this->postJson(route('account.register.store'), $payload);
-            Auth::guard(config('fortify.guard'))->logout();
-        }
-        
+            foreach ($data->take(5) as $index => $payload) {
+                $this->postJson(route('account.register.store'), $payload);
+                Auth::guard(config('fortify.guard'))->logout();
+            }
+
+            $this->assertDatabaseCount('accounts',5);
+            
         $this->postJson(route('account.register.store'),$data[5])->assertStatus(429);
         
         $this->travel(30)->minutes();
         
         $this->postJson(route('account.register.store'),$data[5])->assertStatus(429);
-
+        
         $this->travel(1)->hours();
 
         $this->postJson(route('account.register.store'),$data[5])->assertCreated();

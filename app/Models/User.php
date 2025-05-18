@@ -9,11 +9,11 @@ use App\Contracts\UseTextEditor;
 use App\Facades\Utils;
 use App\Http\Requests\AdminRequest;
 use App\Traits\HasActionablePermission;
+use App\Traits\HasPicture;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
@@ -24,7 +24,7 @@ use Illuminate\Support\Str;
 class User extends Authenticatable implements ActionablePermission,UseTextEditor
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable,HasUlids,HasApiTokens,HasActionablePermission;
+    use HasFactory, Notifiable,HasUlids,HasApiTokens,HasActionablePermission,HasPicture;
 
     /**
      * The attributes that are mass assignable.
@@ -36,6 +36,7 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
         'username',
         'role_id',
         'password',
+        'avatar'
     ];
 
     /**
@@ -51,7 +52,6 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
         'two_factor_secret',
         'two_factor_recovery_codes',
         'two_factor_confirmed_at',
-        'takeAvatar'
     ];
 
     /**
@@ -83,12 +83,22 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
         return $this->morphMany(Image::class,'imageable');
     }
 
-    public function takeAvatar():MorphOne
-    {
-        return $this->morphOne(Picture::class,'picturable');
-    }
-
     /** Function */
+
+    public function updateAvatar($image):?string
+    {
+
+        $savedAvatar = $this->updatePicture($image,'avatar');
+
+        if(!$savedAvatar->exists)return null;
+
+        $update = $this->update([
+            'avatar'=>$savedAvatar->url
+        ]);
+
+        return $update ? $savedAvatar->url : null;
+
+    }
 
     public function superuser()
     {
@@ -105,7 +115,7 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
         $disk = Image::disk();
 
         $fileName = basename($path);
-        $fullImagePath = $this->imagePath().DIRECTORY_SEPARATOR.$fileName;
+        $fullImagePath = $this->storagePath().DIRECTORY_SEPARATOR.$fileName;
 
         if(!$disk->copy($path,$fullImagePath))
         {
@@ -114,7 +124,7 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
 
         $thumbnail = Utils::imageThumbnail($disk->path($path));
 
-        return Utils::saveImageToAsset($thumbnail,$this->imagePath(),Image::THUMBNAIL.$fileName)
+        return Utils::saveGraphicToAsset($thumbnail,$this->storagePath(),Image::THUMBNAIL.$fileName)
                     ? $this->savedImage($fullImagePath,'user_upload')
                     : null;
     }
@@ -141,19 +151,14 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
         return $this;
     }
 
-    public function storagePath():string
-    {
-        return 'user/'.$this->id;
-    }
-
     /**
      * @return string
      * Fullpath of disk
      */
 
-    public function imagePath():string
+    public function storagePath():string
     {
-        return 'user/'.$this->id;
+        return 'user'.DIRECTORY_SEPARATOR.$this->id;
     }
 
     public function createdDefaultAdmin(AdminRequest $request): User

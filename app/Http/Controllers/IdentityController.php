@@ -22,11 +22,8 @@ class IdentityController extends Controller
         {
             $profile= $user->query()
                         ->where('id',$user->id)
-                        ->with(['takeAvatar'])
                         ->first();
         }
-
-        $profile->avatar = $profile?->takeAvatar?->url;
         
         return response()->json($profile);
 

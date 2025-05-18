@@ -3,20 +3,20 @@
 namespace App\Models;
 
 use App\Contracts\ActivityRecordable;
-use App\Contracts\Imageable;
+use App\Contracts\TextEditor;
 use App\Facades\Utils;
 use App\Traits\HasActivityRecord;
+use App\Traits\HasPicture;
 use App\Traits\HasTextEditor;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Sempro extends Model implements ActivityRecordable,Imageable
+class Sempro extends Model implements ActivityRecordable,TextEditor
 {
-    use HasUlids,HasActivityRecord,HasFactory,HasTextEditor,SoftDeletes;
+    use HasUlids,HasActivityRecord,HasFactory,HasTextEditor,HasPicture,SoftDeletes;
 
     protected $table = 'sempro';
 
@@ -24,7 +24,7 @@ class Sempro extends Model implements ActivityRecordable,Imageable
 
     protected $hidden = ['takeBrosur','asosiasi','created_at','updated_at','deleted_at'];
 
-    protected static $logEvents=['created','updated'];
+    protected static $logEvents=['created','updated','deleted'];
 
     /** Relationship */
 
@@ -38,16 +38,6 @@ class Sempro extends Model implements ActivityRecordable,Imageable
         return $this->belongsTo(Asosiasi::class,'asosiasi_id');
     }
 
-    public function image(): MorphMany
-    {
-        return $this->morphMany(Image::class,'imageable');
-    }
-
-    public function takeBrosur(): HasOne
-    {
-        return $this->hasOne(Image::class,'id','brosur');
-    }
-
     /** Function */
 
     public function logPath():string
@@ -57,43 +47,25 @@ class Sempro extends Model implements ActivityRecordable,Imageable
         return storage_path('app/logs/'.$path.'/laravel.log');
     }
 
-
     public function updateBrosur($image):?string
     {
-        if($oldBrosur = $this->takeBrosur()->first())
-        {
-            Image::disk()->delete($oldBrosur->path);
-        
-            Image::disk()->delete($oldBrosur->previewPath);
+        $savedBrosur = $this->updatePicture($image,'sempro.brosur',['preview']);
 
-            $oldBrosur->delete();
-        }
+        if(!$savedBrosur->exists)return null;
 
         $preview = Utils::imagePreview($image->getRealPath(),600);
 
-        $savedImage = utils::saveImageToAsset($image,$this->imagePath());
+        $savedPreview = Utils::saveGraphicToAsset($preview,$this->storagePath(),Image::setPreview($image->hashName()));
 
-        $savedPreview = Utils::saveImageToAsset($preview,$this->imagePath(),Image::setPreview($image->hashName()));
+        $savedData = $this->update(['brosur'=>$savedBrosur->url]);
 
-        if($savedImage && $savedPreview)
-        {
-            $saved = $this->image()->create([
-                'category'=>'brosur',
-                'path'=>$savedImage,
-            ]);
+        return $savedData && $savedPreview ? $savedBrosur->url :null;
 
-            $updated = $this->update([
-                'brosur'=>$saved->id
-            ]);
-
-            return $saved->exists && $updated ? Image::disk()->url($savedImage) : null;
-        }
-        
     }
 
-    public function imagePath(): string
+    public function storagePath()
     {
-        return 'sempro/'.$this->id;
+        return 'sempro'.DIRECTORY_SEPARATOR.$this->id;
     }
     
     public function createSempro(array $data)

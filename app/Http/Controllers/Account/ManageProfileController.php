@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers\Account;
 
+use App\Http\Requests\AccountRegisterRequest;
 use App\Models\Account;
+use App\Models\AccountDetail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class ManageProfileController extends AccountRoot
 {
@@ -13,22 +17,40 @@ class ManageProfileController extends AccountRoot
         return view('account.profiles')->with('menu',$this->menu());
     }
 
+    public function update(Request $request)
+    {
+        $data = Validator::make($request->input(),
+            Arr::except(AccountRegisterRequest::baseRules(),['email','password','referensi','profesi'])
+            )->validated();
+
+        /** @var App\Models\Account $account */    
+        $account = Auth::user();
+
+        $account->update([
+            'name'=>$data['nama']
+        ]);
+
+        unset($data['nama']);
+
+        $updateDetail= $account->detail->update($data);
+
+        return response()->noContent($updateDetail?204:200);
+
+    }
+
     public function show()
     {
             $data=Account::query()
                     ->where('id',Auth::user()->id)
-                    ->with(['detail','asosiasi:id,nama,logo','asosiasi.takeLogo:id,path','takeAvatar'])
+                    ->with(['detail','asosiasi:id,nama,logo','asosiasi.takeLogo:id,path'])
                     ->first();
             if($data->asosiasi)
             {
                 $data->asosiasi->map(function($data){
-                    $data->logo =  $data->takeLogo?->url;
                     $data->validate_at = $data->pivot->validate_at;
                     unset($data['pivot']);
                 });
             }
-
-            $data->avatar = $data?->takeAvatar?->url;
             
             return response()->json(['message'=>$data]);
     }

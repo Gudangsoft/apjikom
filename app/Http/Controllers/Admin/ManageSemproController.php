@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Facades\Utils;
 use App\Http\Requests\FilterRequest;
 use App\Http\Requests\SemproRequest;
+use App\Models\Picture;
 use App\Models\Sempro;
-use Illuminate\Support\Facades\DB;
 
 class ManageSemproController extends AdminRoot
 {
@@ -30,17 +30,16 @@ class ManageSemproController extends AdminRoot
         $data = Sempro::query()
                 ->when($request->filled('search'),fn($q)=>$q->search($request->search))
                 ->when($filterDate,fn($q)=>$q->filterDate($startDate,$endDate))
-                ->with(['asosiasi:id,nama,logo','takeBrosur:id,path','asosiasi.takeLogo:id,path'])
+                ->with(['asosiasi:id,nama,logo'])
                 ->latest()
                 ->paginate($request->limitPage());
 
         $data->getCollection()->transform(function($data){
-            
-            $data->asosiasi_logo =  $data->asosiasi->takeLogo?->url;
-            $data->asosiasi_label = $data->asosiasi_label;
+ 
+            $data->asosiasi_logo =  $data->asosiasi?->logo;
+            $data->asosiasi_label = $data->asosiasi->nama;
             $data->jenis_label = $data->jenis==1 ? 'Seminar' : 'Prosiding';
-            $data->brosur = $data->takeBrosur?->url;
-            $data->brosur_preview = $data->takeBrosur?->url_preview;
+            $data->brosur_preview = $data->brosur ? Utils::getPrefixUrl($data->brosur,Picture::PREVIEW) : null;
             return $data;
         });
 
@@ -55,7 +54,7 @@ class ManageSemproController extends AdminRoot
 
         if(array_key_exists('deskripsi',$data))
         {
-            Utils::checkImageDeskripsi($sempro,$data['deskripsi']);
+            Utils::filterImageDeskripsi($sempro,$data['deskripsi']);
         }
 
         return response()->noContent($sempro->update($data)?204:200);
@@ -73,5 +72,10 @@ class ManageSemproController extends AdminRoot
         return $save->exists ? response()->json(['message'=>$save->refresh()],202)
                             : response()->noContent(200);
 
+    }
+
+    public function destroy(Sempro $sempro)
+    {
+        return response()->noContent($sempro->delete()?204:200);
     }
 }

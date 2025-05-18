@@ -4,15 +4,13 @@ namespace Tests\Feature\Admin;
 
 use App\Http\Requests\SemproRequest;
 use App\Models\Asosiasi;
-use App\Models\Image;
+use App\Models\Picture;
 use App\Models\Sempro;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
 class ManageSemproTest extends TestCase
@@ -29,6 +27,15 @@ class ManageSemproTest extends TestCase
 
         $this->actingAs($admin);
     }
+
+    // public function test_admin_delete_sempro()
+    // {
+    //     $sempro = Sempro::factory()->create();
+
+    //     $this->deleteJson(route('admin.sempro.destroy',$sempro))->assertNoContent();
+
+    //     $this->assertDatabaseCount('sempro',1);
+    // }
 
     public function test_admin_upload_brosur()
     {
@@ -50,21 +57,29 @@ class ManageSemproTest extends TestCase
 
         $filename = basename($response['message']);
 
-        $preview = Image::PREVIEW.$filename;
+        $preview = Picture::PREVIEW.$filename;
 
-        $disk->assertExists($sempro->imagePath()."/$filename");
-        $disk->assertExists($sempro->imagePath()."/$preview");
+        $disk->assertExists($sempro->storagePath()."/$filename");
+        $disk->assertExists($sempro->storagePath()."/$preview");
 
-        $update = $this->postJson(route('admin.sempro-upload-brosur',[$sempro]),$data);
+        $newImage = [
+            'image'=>UploadedFile::fake()->image('newImage.jpg',800,900)
+        ];
+
+        $update = $this->postJson(route('admin.sempro-upload-brosur',[$sempro]),$newImage);
 
         $updatedImage = basename($update['message']);
 
-        $preview = Image::PREVIEW.$updatedImage;
+        $newPreview = Picture::PREVIEW.$updatedImage;
 
-        $disk->assertExists($sempro->imagePath()."/$updatedImage");
-        $disk->assertExists($sempro->imagePath()."/$preview");
+        $disk->assertMissing($sempro->storagePath()."/$filename");
+        $disk->assertMissing($sempro->storagePath()."/$preview");
+        $disk->assertExists($sempro->refresh()->storagePath()."/$updatedImage");
+        $disk->assertExists($sempro->refresh()->storagePath()."/$newPreview");
 
-        $this->assertDatabaseCount('images',1);
+        $this->assertDatabaseCount('pictures',1);
+
+        $this->assertNotNull($sempro->refresh()->brosur);
     }
 
     public function test_admin_bisa_update_sempro()
@@ -90,9 +105,14 @@ class ManageSemproTest extends TestCase
     public function test_admin_bisa_lihat_list_sempro()
     {
 
-        $this->markTestIncomplete();
+        // $this->markTestIncomplete();
 
-        $sempro = Sempro::factory(20)->create();
+        $asosiasi = Asosiasi::factory()->create();
+
+        $sempro = Sempro::factory(20)->create([
+            'asosiasi_id'=>$asosiasi->id
+        ]);
+        
 
         $this->getJson(route('admin.sempro.index'))->assertOk();
         

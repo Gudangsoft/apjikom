@@ -8,12 +8,25 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 trait HasPicture{
 
-    public function updatePicture($image,$category):Picture|null
+    public function updatePicture($image,$category,$optional =[]):Picture|null
     {
         $disk = Picture::disk();
 
+        $available = [
+            'preview'=>'previewPath',
+            'thumbnail'=>'thumbnailPath'
+        ];
+        
         if($oldLogo=$this->picture)
         {
+            foreach($optional as $data)
+            {
+                if(array_key_exists($data,$available))
+                {
+                    $disk->delete($oldLogo[$available[$data]]);
+                }
+            }
+
             $disk->delete($oldLogo->path);
 
             $oldLogo->delete();

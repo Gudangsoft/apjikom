@@ -65,9 +65,9 @@ class TextEditorImageTest extends TestCase
         /** @var App\Models\User */
         $user = Auth::user();
         
-        $userPathFile = $user->imagePath()."/$fileName";
+        $userPathFile = $user->storagePath()."/$fileName";
         
-        $disk->putFileAs($user->imagePath(),UploadedFile::fake()->image($fileName,2000,100),$fileName);
+        $disk->putFileAs($user->storagePath(),UploadedFile::fake()->image($fileName,2000,100),$fileName);
         
         $image = $user->savedImage($userPathFile)->image()->first();
         

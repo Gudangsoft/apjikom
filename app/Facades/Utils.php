@@ -5,7 +5,6 @@ namespace App\Facades;
 use Illuminate\Support\Facades\Facade;
 
 /**
- * @method static string|false saveImageToAsset(\Illuminate\Http\UploadedFile|string $content,string $path,string|null $filename=null)
  *  path to storage disk asset like user/{user id} or asosiasi/{asosiasi id}
  * @method static array defaultFormLength()
  * @method static array defaultMarkdown()
@@ -23,6 +22,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static string utcIndo(string $date)
  * @method static \Illuminate\Contracts\Filesystem\Filesystem assets()
  * @method static string|false saveGraphicToAsset(\Illuminate\Http\UploadedFile|string $content,string $path,string|null $filename=null)
+ * @method static string getPrefixUrl($url,$prefix)
  * 
  */
 

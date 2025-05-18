@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('username')->unique();
             $table->foreignUlid('role_id')->nullable()->index();
             $table->string('password');
+            $table->string('avatar',2083)->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

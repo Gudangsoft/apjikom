@@ -38,7 +38,7 @@ class RegisterController extends Controller
 
         if(!$created->exists && $updateName)return response()->noContent(200);
 
-        $profile = Arr::except($data,['nama','email','password','member']);
+        $profile = Arr::except($data,['nama','email','password','profesi']);
 
         $updateDetail = $accountDetail->completingProfile($profile);
 

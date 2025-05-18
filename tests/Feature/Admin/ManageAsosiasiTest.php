@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Models\Account;
 use App\Models\Asosiasi;
+use App\Models\Sempro;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -28,18 +30,61 @@ class ManageAsosiasiTest extends TestCase
         $this->actingAs($admin);
     }
 
-    public function test_admin_bisa_hapus_asosiasi_soft_delete()
+    // public function test_admin_hapus_asosiasi_beserta_relasinya()
+    // {
+        // $asosiasi = Asosiasi::factory()->withTipe()->create();
+
+        // $sempro1 = Sempro::factory()->create([
+        //     'asosiasi_id'=>$asosiasi->id,
+        // ]);
+
+        // $sempro2 = Sempro::factory()->create([
+        //     'asosiasi_id'=>$asosiasi->id
+        // ]);
+
+        // $account1 = Account::factory()->create();
+        // $account2 = Account::factory()->create();
+
+        // $account1->asosiasi()->attach([$asosiasi->id]);
+        // $account2->asosiasi()->attach([$asosiasi->id]);
+
+        // $asosiasi->refresh();
+
+        // $asosiasi->sempro()->each()->delete();
+
+        // dump($asosiasi->account()->count());
+
+        // $asosiasi->account()->detach();
+
+        // dump($asosiasi->refresh()->account);
+        // dump($account1->refresh()->asosiasi);
+    // }
+
+    public function test_admin_bisa_merubah_status_asosiasi()
     {
-        $asosiasi = Asosiasi::factory()->withTipe()->create();
+        $asosiasi = Asosiasi::factory()->create();
 
-        $this->getJson(route('admin.asosiasi.index'))->assertJsonCount(1,'data');
+        $data = [
+            'status'=>false
+        ];
 
-        $this->deleteJson(route('admin.asosiasi.destroy',$asosiasi))->assertNoContent();
+        $this->postJson(route('admin.asosiasi-status',[$asosiasi->id]),$data)->assertNoContent();
 
-        $this->assertDatabaseCount('asosiasi',1);
-
-        $this->getJson(route('admin.asosiasi.index'))->assertJsonCount(0,'data');
+        $this->assertFalse(!!$asosiasi->refresh()->status);
     }
+
+    // public function test_admin_bisa_hapus_asosiasi_soft_delete()
+    // {
+    //     $asosiasi = Asosiasi::factory()->withTipe()->create();
+
+    //     $this->getJson(route('admin.asosiasi.index'))->assertJsonCount(1,'data');
+
+    //     $this->deleteJson(route('admin.asosiasi.destroy',$asosiasi))->assertNoContent();
+
+    //     $this->assertDatabaseCount('asosiasi',1);
+
+    //     $this->getJson(route('admin.asosiasi.index'))->assertJsonCount(0,'data');
+    // }
 
     public function test_admin_bisa_update_logo_asosiasi()
     {

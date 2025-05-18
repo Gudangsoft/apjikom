@@ -16,10 +16,12 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('name')->nullable();
             $table->string('password');
+            $table->string('avatar',2083)->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->foreignUlid('role_id')->nullable()->index();
             $table->foreignUlid('account_id')->nullable()->index();
             $table->string('google_id')->nullable()->unique();
+            $table->boolean('status')->default(true);
             $table->string('via');
             $table->rememberToken();
             $table->timestamps();

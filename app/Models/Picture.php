@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\Auth;
 
 class Picture extends Model
 {
+    public const THUMBNAIL ='thumb-';
+    public const PREVIEW ='preview-';
+
     use HasUlids,HasFactory;
 
     protected $guarded = [];
@@ -56,5 +59,25 @@ class Picture extends Model
     public function getUrlAttribute()
     {
         return Picture::disk()->url($this->path);
+    }
+
+    public function getUrlPreviewAttribute()
+    {
+        return Picture::disk()->url($this->previewPath);
+    }
+
+    public function getUrlThumbnailAttribute()
+    {
+        return Picture::disk()->url($this->thumbnailPath);
+    }
+
+    public function getThumbnailPathAttribute()
+    {
+        return dirname($this->path).DIRECTORY_SEPARATOR.self::THUMBNAIL.basename($this->path);
+    }
+
+    public function getPreviewPathAttribute()
+    {
+        return dirname($this->path).DIRECTORY_SEPARATOR.self::PREVIEW.basename($this->path);
     }
 }

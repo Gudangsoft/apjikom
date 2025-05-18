@@ -27,7 +27,7 @@ class CompleteProfile extends Controller
         if(!$updateName) return response()->noContent(200);
         
         unset($data['nama']);
-        unset($data['member']);
+        unset($data['profesi']);
 
         $updateDetail = $accountdetail->completingProfile($data);
 

@@ -66,7 +66,7 @@
                             <template x-for="(field,index) in _o.keys(data)">
                                 <tr x-cloak x-show="field!=='deskripsi'" class="flex flex-col sm:table-row">
                                     <td class="font-semibold" x-text="field"></td>
-                                    <td class="sm:px-2"  x-text="data[field]"></td>
+                                    <td class="sm:px-2"  x-text="data[field]||'-'"></td>
                                 </tr>
                             </template>
                             <div class="my-2">

@@ -4,18 +4,18 @@ namespace App\Models;
 
 use App\Contracts\ActionablePermission;
 use App\Contracts\ActivityRecordable;
-use App\Facades\Utils;
 use App\Notifications\EmailVerifyAccount;
 use App\Notifications\ResetPasswordAccount;
 use App\Traits\HasActionablePermission;
 use App\Traits\HasActivityRecord;
+use App\Traits\HasPicture;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Notifications\Notifiable;
@@ -23,13 +23,15 @@ use Illuminate\Support\Str;
 
 class Account extends User implements ActionablePermission,MustVerifyEmail,ActivityRecordable
 {
-    use HasUlids,Notifiable,HasFactory,HasApiTokens,HasActionablePermission,HasActivityRecord;
+    public const ACTIVE = 'active';
+    public const BANNED = 'banned';
+
+    use HasUlids,Notifiable,HasFactory,HasApiTokens,HasActionablePermission,HasActivityRecord,HasPicture;
 
     protected $guarded = [];
 
     protected $hidden = [
         'google_id',
-        'takeAvatar',
         'password',
         'remember_token',
         'email_verified_at',
@@ -59,12 +61,7 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
         return $this->belongsTo(Role::class,'role_id');
     }
 
-    public function hasRole(string $role)
-    {
-        return $this->role?->name == $role;
-    }
-
-    public function asosiasi()
+    public function asosiasi():BelongsToMany
     {
         return $this->belongsToMany(Asosiasi::class,'member_asosiasi','asosiasi_id','account_id')
                     ->withPivot('validate_at');
@@ -75,40 +72,31 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
        return $this->hasOne(AccountDetail::class,'id','account_id');
     }
 
-    public function takeAvatar():MorphOne
-    {
-        return $this->morphOne(Picture::class,'picturable');
-    }
-
     /** Function */
+
+    public function hasRole(string $role)
+    {
+        return $this->role?->name == $role;
+    }
 
     public function updateAvatar($image):?string
     {
-        $disk = Image::disk();
 
-        if($this->takeAvatar)
-        {
-            $disk->delete($this->takeAvatar->path);
+        $savedAvatar = $this->updatePicture($image,'avatar');
 
-            $this->takeAvatar->delete();
-        }
+        if(!$savedAvatar->exists)return null;
 
-        $path = Utils::saveImageToAsset($image,$this->imagePath());
-
-        if(!$path)return null;
-        
-        $saved = $this->takeAvatar()->create([
-            'category'=>'avatar',
-            'path'=>$path,
+        $update = $this->update([
+            'avatar'=>$savedAvatar->url
         ]);
 
-        return $saved->exists ? $disk->url($path) :null;
+        return $update ? $savedAvatar->url : null;
 
     }
 
-    public function imagePath():string
+    public function storagePath():string
     {
-        return 'account/'.$this->id;
+        return 'account'.DIRECTORY_SEPARATOR.$this->id;
     }
 
     public function sendEmailVerificationNotification()
@@ -123,14 +111,14 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
 
     public function logPath():string
     {
-        $path = "account/$this->id";
+        $path = "account".DIRECTORY_SEPARATOR.$this->id;
 
         return storage_path('app/logs/'.$path.'/laravel.log');
     }
 
-    public function hasDetail()
+    public function hasDetail():bool
     {
-        return $this->account_id!==null;
+        return boolval($this->account_id);
     }
 
     public function hasGoogleAccount() : bool

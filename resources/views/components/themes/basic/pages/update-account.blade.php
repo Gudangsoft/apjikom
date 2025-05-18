@@ -1,5 +1,4 @@
-
-    <div x-data="completeProfile" class="h-full">
+ <div x-data="completeProfile" class="h-full">
         <div class="p-2 sm:p-6 flex items-center justify-center">
         <!--Form-->
         <form x-ref="completeFormRef" class="main-form shadow w-full relative bg-white md:w-3xl">
@@ -141,10 +140,6 @@
 <script>
     document.addEventListener('alpine:init',()=>{
         Alpine.data('completeProfile',()=>({
-            routes:{
-                "account.completing-data":"/api/v1/account/completing-profile",
-                "account.dashboard":"/dashboard"
-            },
             init(){
                 this.completeForm =  FormRequest(this.completeFormGroup.field())  
 
@@ -231,19 +226,22 @@
                     }
 
                     this.completeForm.field.jenis_institusi = this.comboGroup.getValue('institusi')
+
+                    this.completeForm.bindSchema(schema.extend(cz.requiredIf(false,fields)));                    
                   
                     this.completeForm.execute()
-                    .then(e=>{                     
+                    .then(e=>{   
                         
                         this.load.toggle('completing')
-                        api.post(`${this.routes['account.completing-data']}`,e)   
+                        return api.post(`${this.routes['account.update-profile']}`,e)   
                         .then(Res.statusCode(204,()=>{
-                            window.location.replace(this.routes['account.dashboard'])
+                            this.fetchProfile()
+                            this.showPage()
                         }))                    
                         .catch(Res.errorValidation((error)=>this.completeForm.checkResponse(error.errors)))
                         .finally(()=>this.load.toggle('completing'))
+                        
                     })
-                    
                 }
                 
              }

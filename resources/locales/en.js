@@ -37,12 +37,14 @@ export default{
     "no":"Nope",
     "restore":"Restore",
     "continue":"Continue",
+    "users":"Users",
     "type":{
       "success":"Success",
       "alert":"Alert",
       "warning":"Warning"
     },
     "asosiasi":"Association",
+    "member_of":"Member of",
     form:{
       field:{
         "username":"Username",
@@ -87,7 +89,8 @@ export default{
         "alamat_institusi":"Address Institution",
         "kota_institusi":"City institution",
         "negara_institusi":"Country institution",
-        "referensi":"Reference"
+        "referensi":"Reference",
+        "profesi":"Profesion",
       },
       password:{
         "lowercase":"Must include a lowercase letter",
@@ -173,6 +176,7 @@ export default{
     "information_institution":"Institution information",
     "complete_profile_header":"Complete your account",
     "manage_trash":"Manage Trash",
-    "choose_data":"Choose data"
+    "choose_data":"Choose data",
+    "your_profile":"Your profile"
 
 }

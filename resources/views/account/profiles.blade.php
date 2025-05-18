@@ -22,7 +22,7 @@
                     </svg>                        
                 </div>
                 <div>
-                    <h2 class="text-xl font-semibold my-2 text-gray-600">Profil Anda</h2>
+                    <h2 class="text-xl font-semibold my-2 text-gray-600" x-text="__('your_profile')"></h2>
                 </div>
             </div>
             
@@ -40,7 +40,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
                             </svg>
                             
-                            <p>Perbarui data</p>
+                            <p x-text="___(['update','data'])"></p>
                         </button>
                     </div>
                 </div>
@@ -88,7 +88,7 @@
                         </svg>
                     </span>
                     
-                    <h2 class="font-semibold text-gray-600">Anggota Asosiasi</h2>
+                    <h2 class="font-semibold text-gray-600" x-text="___(['member_of','asosiasi'])"></h2>
                 </div>
                 
                 <div x-cloak x-show="profile!==null && !profile.asosiasi.length">
@@ -118,7 +118,7 @@
                 <x-themes.basic.forms.back-button/>
             </button>
             
-            <x-themes.basic.pages.update-account />
+            <x-themes.basic.pages.update-account x-bind="fetchProfile" />
         </div>
         
     </section>
@@ -131,14 +131,15 @@
             routes:{
                 "account.profile":"/api/v1/account/profile",
                 "account.reset-password":"/api/v1/account/reset-password",
-                "account.update-avatar":"/api/v1/account/update-avatar"
+                "account.update-avatar":"/api/v1/account/update-avatar",
+                "account.update-profile":"/api/v1/account/update-profile"
             },
             init(){
                 this.fetchProfile()
                 this.$watch('croppieConfig.file',f=>{
                     if(f!==null)
                     {
-                        this.uploadLogo(f)
+                        this.updateAvatar(f)
                     }       
                 })
             },
@@ -172,7 +173,7 @@
                 this.views='show'
                 this.editAccount=null
             },
-            uploadLogo(file)
+            updateAvatar(file)
             {
                 const formData = new FormData();
                 formData.append('image', file, 'cropped-image.png');

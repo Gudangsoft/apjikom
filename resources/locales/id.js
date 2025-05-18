@@ -38,12 +38,14 @@ export default {
     "no":"Tidak",
     "restore":"Pulihkan",
     "continue":"Lanjutkan",
+    "users":"Pengguna",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
       "warning":"Perhatian !"
     },
     "asosiasi":"Asosiasi",
+    "member_of":"Anggota",
     form:{
       field:{
         "username":"Username",
@@ -88,7 +90,8 @@ export default {
         "alamat_institusi":"Alamat institusi",
         "kota_institusi":"Kota institusi",
         "negara_institusi":"Negara institusi",
-        "referensi":"Referensi"
+        "referensi":"Referensi",
+        "profesi":"Profesi",
       },
       password:{
         "lowercase": "Harus mengandung huruf kecil",
@@ -187,5 +190,6 @@ export default {
     "information_institution":"Data institusi/Agensi",
     "complete_profile_header":"Lengkapi profil anda",
     "manage_trash":"Kelola data terhapus",
-    "choose_data":"Pilih data"
+    "choose_data":"Pilih data",
+    "your_profile":"Profil anda"
 }

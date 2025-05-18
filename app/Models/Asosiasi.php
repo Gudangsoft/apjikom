@@ -5,17 +5,21 @@ namespace App\Models;
 use App\Contracts\ActivityRecordable;
 use App\Contracts\TextEditor;
 use App\Facades\Utils;
+use App\Models\Scopes\StatusScope;
 use App\Traits\HasActivityRecord;
 use App\Traits\HasPicture;
 use App\Traits\HasTextEditor;
+use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+#[ScopedBy(StatusScope::class)]
 class Asosiasi extends Model implements ActivityRecordable,TextEditor
 {
     /** @use HasFactory<\Database\Factories\AsosiasiFactory> */
@@ -50,6 +54,11 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
     {
         return $this->belongsToMany(Account::class,'member_asosiasi','account_id','asosiasi_id')
                         ->withPivot('validate_at');
+    }
+
+    public function sempro():HasMany
+    {
+        return $this->hasMany(Sempro::class,'asosiasi_id');
     }
 
     /** Scope Query */

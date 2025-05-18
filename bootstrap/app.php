@@ -41,14 +41,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
         });
 
-        $exceptions->render(function(HttpException $e,Request $request){
-            if($request->wantsJson())
-            {
-                // dump($e->getMessage());
-                return response()->noContent(404);
-            }
-        });
-
         $exceptions->render(function(ThrottleRequestsException $e,Request $request){
 
             $retry = $e->getHeaders()['Retry-After'];
@@ -58,6 +50,14 @@ return Application::configure(basePath: dirname(__DIR__))
                     'message' => __('validation.too_many_request'),
                     'retry_after' => $retry ? Carbon::now()->addSeconds($retry)->diffForHumans() : null,
                 ], 429);
+            }
+        });
+
+        $exceptions->render(function(HttpException $e,Request $request){
+            if($request->wantsJson())
+            {
+                // dump($e->getMessage());
+                return response()->noContent(404);
             }
         });
         

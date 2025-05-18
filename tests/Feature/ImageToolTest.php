@@ -45,9 +45,9 @@ class ImageToolTest extends TestCase
 
         $fileRequest = UploadedFile::fake()->image('logo.png',250,250);
 
-        $saveRequest = Utils::saveImageToAsset($fileRequest,$user->imagePath());
+        $saveRequest = Utils::saveGraphicToAsset($fileRequest,$user->storagePath());
 
-        $this->assertEquals($user->imagePath().DIRECTORY_SEPARATOR.$fileRequest->hashName(),$saveRequest);
+        $this->assertEquals($user->storagePath().DIRECTORY_SEPARATOR.$fileRequest->hashName(),$saveRequest);
 
         $disk->assertExists($saveRequest);
 
@@ -57,9 +57,9 @@ class ImageToolTest extends TestCase
 
         $crop = Utils::imageThumbnail($filename);
 
-        $saveString = Utils::saveImageToAsset($crop,$user->imagePath(),$fileRequest->hashName());
+        $saveString = Utils::saveGraphicToAsset($crop,$user->storagePath(),$fileRequest->hashName());
         
-        $this->assertEquals($user->imagePath().DIRECTORY_SEPARATOR.$fileRequest->hashName(),$saveString);
+        $this->assertEquals($user->storagePath().DIRECTORY_SEPARATOR.$fileRequest->hashName(),$saveString);
 
         $disk->assertExists($saveString);
 

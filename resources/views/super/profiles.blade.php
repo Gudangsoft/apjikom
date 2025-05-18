@@ -4,7 +4,7 @@
         <!--Dialog-->
         <div>  
             <template x-teleport="#dialog-content">
-                <div x-show="dialogs.content=='resetPassword'" class="relative bg-white rounded-lg w-80 relative">
+                <div x-show="dialogs.content=='resetPassword'" x-trap.noscroll="dialogs.content=='resetPassword'" class="relative bg-white rounded-lg w-80 relative">
                     
                     <!--Loading-resetPassword--> 
                     <div x-cloak x-show="load.resetPassword"><x-themes.basic.loading-content/></div>
@@ -28,7 +28,7 @@
                             </div>
                             
                             <!--Form-control-->
-                            <div class="form-control">
+                            <div class="form-control my-2">
                                 <div class="sm:col-span-5">
                                     <label for="password" class="input-label">Password</label>
                                     <div class="mt-2">
@@ -53,7 +53,7 @@
                         
                         <!--Navigation-->
                         <div class="form-navigation flex items-center justify-end gap-x-6">
-                            <button class="button-optional" @click.prevent="forms.reset();dialog.toggle()" x-text="__('cancel')"></button>
+                            <button class="button-optional" @click.prevent="cancelPassword" x-text="__('cancel')"></button>
                             <button :disabled="!forms.filled" @click.prevent="resetPassword" type="submit"  class="button-primary">
                                 <p  x-text="__('save')"></p>
                             </button>
@@ -67,16 +67,33 @@
         </div>
 
         <!--Content-dashboard-->
-        <div class="content-dashboard">
-            <div>
-                <h1 class="text-xl font-semibold text-gray-800">Profile </h1>
+        <div class="content-dashboard m-0! mb-6!">
+            <!--Title-->
+            <div class="flex items-center gap-1 mx-2">
+                <div class="text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                        <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clip-rule="evenodd" />
+                    </svg>                        
+                </div>
+                <div>
+                    <h2 class="text-xl font-semibold my-2 text-gray-600" x-text="__('your_profile')"></h2>
+                </div>
             </div>
-            <div class="flex gap-x-2">
-                <p>{{auth()->user()->fullName}}</p>
+
+            <!--Detail-->
+            <div class="px-8">
+                <div class="my-2 flex gap-2">
+                    <p class="border px-2 font-semibold bg-gray-600 text-white rounded border-gray-700 shadow" x-text="__('users')"></p>
+                    <h2 class="text-xl text-gray-500" x-text="Str.capitalize(users().data.name)"></h2>
+                </div>
             </div>
-            <button @click="wantResetPassword" class="button-secondary flex items-center gap-x-1">
-                <span x-text="__('reset_password.reset')"></span>
-            </button>
+
+            <!--Reset-password-->
+            <div class="p-6">
+                <button @click="wantResetPassword" class="button-secondary flex items-center gap-x-1">
+                    <span x-text="__('reset_password.reset')"></span>
+                </button>
+            </div>
         </div>
     </div>
 </x-themes.basic.dashboard>
@@ -91,6 +108,12 @@
             },
             dialogs:{
                 content:'resetPassword',
+            },
+            cancelPassword()
+            {
+                this.forms.reset()
+                dialog.toggle()
+                this.dialogs.content=''
             },
             wantResetPassword(){
                 this.dialogs.content='resetPassword'
