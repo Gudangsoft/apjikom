@@ -10,7 +10,9 @@
             <li>
                 <a href="{{$item['url']}}" class="hover:bg-gray-50 group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold" x-state:on="Current" x-state:off="Default" x-state-description="Current: &quot;bg-gray-50 text-indigo-600&quot;, Default: &quot;text-gray-700 hover:text-indigo-600 hover:bg-gray-50&quot;">
                     <img src="{{$item['icon']}}" class="size-6 shrink-0 " alt="icon">
-                    {{$item['text']}}
+                    <p class="text-gray-600">
+                        {{$item['text']}}
+                    </p>
                 </a>
             </li>
             @endif

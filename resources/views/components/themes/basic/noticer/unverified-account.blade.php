@@ -1,5 +1,5 @@
 <div x-data="verifyAccount">    
-    <div class="bg-red-100 outline-1 outline-red-200 p-3 rounded ">
+    <div class="bg-red-100/70 outline-1 outline-red-200 p-3 rounded ">
         <p class="text-red-900">
             <span x-text="__('verify_email.notification')"> </span>
             <button @click="resendVerify" class="button-optional underline text-red-900!" x-text="__('verify_email.link')"></button>

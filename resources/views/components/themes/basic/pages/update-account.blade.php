@@ -18,7 +18,7 @@
                               </svg>                              
                         </div>
                         <div class="flex flex-col">
-                            <h2 x-text="__('complete_profile_header')"></h2>
+                            <h2 x-text="__('update_your_profile')"></h2>
                         </div>
                         
                     </div>

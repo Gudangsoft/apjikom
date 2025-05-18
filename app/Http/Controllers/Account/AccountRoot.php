@@ -12,6 +12,8 @@ class AccountRoot extends Controller
     {
         return Menu::createMenu()
         ->iconMenu(asset('assets/home.svg'),route('account.dashboard'),'Home')
+        ->iconMenu(asset('assets/presentation.svg'),route('account.dashboard'),'Seminar')
+        ->iconMenu(asset('assets/sertifikat.svg'),route('account.dashboard'),'Sertifikat')
         ->getList();
     }
 }

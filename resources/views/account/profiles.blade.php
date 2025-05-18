@@ -30,7 +30,7 @@
             <div class="my-4 flex flex-col gap-1">
                 <div class="flex gap-2 items-center">
                     <x-themes.basic.avatar :image="'profile?.avatar||app.defaultUser'" />
-                    <p x-html="profile?.name"></p>
+                    <p class="text-gray-700" x-text="Str.capitalize(profile?.name)"></p>
                 </div>
                 <div class="text-gray-600 ml-12 flex flex-col sm:flex-row sm:justify-between gap-2">
                     <p x-text="profile?.email"></p>

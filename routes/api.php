@@ -1,6 +1,7 @@
 <?php
 
 use App\Facades\Utils;
+use App\Http\Controllers\Account\AsosiasiController as AccountAsosiasiController;
 use App\Http\Controllers\Account\Auth\RegisterController;
 use App\Http\Controllers\Account\Auth\UpdatePasswordController;
 use App\Http\Controllers\Account\ManageProfileController;
@@ -37,6 +38,7 @@ use App\Http\Controllers\Super\ResetPasswordAdminController;
 use App\Http\Controllers\Super\Trash\DeleteTrash;
 use App\Http\Controllers\Super\Trash\ListTrash;
 use App\Http\Controllers\Super\Trash\RestoreTrash;
+use App\Models\Asosiasi;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\PasswordResetLinkController;
 
@@ -76,6 +78,11 @@ Route::prefix('v1')->group(function(){
             
         });
         
+    });
+
+    Route::prefix('asosiasi')->name('asosiasi.')->group(function(){
+
+        Route::apiResource('/',AccountAsosiasiController::class)->only('index');
     });
 
 });

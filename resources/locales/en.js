@@ -38,6 +38,7 @@ export default{
     "restore":"Restore",
     "continue":"Continue",
     "users":"Users",
+    "available":"Available",
     "type":{
       "success":"Success",
       "alert":"Alert",
@@ -177,6 +178,8 @@ export default{
     "complete_profile_header":"Complete your account",
     "manage_trash":"Manage Trash",
     "choose_data":"Choose data",
-    "your_profile":"Your profile"
-
+    "your_profile":"Your profile",
+    "update_your_profile":"Update your profile",
+    "recomendation":"Recommended for you",
+    "latest_news":"Latest news"
 }

@@ -39,6 +39,7 @@ export default {
     "restore":"Pulihkan",
     "continue":"Lanjutkan",
     "users":"Pengguna",
+    "available":"Tersedia",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
@@ -191,5 +192,8 @@ export default {
     "complete_profile_header":"Lengkapi profil anda",
     "manage_trash":"Kelola data terhapus",
     "choose_data":"Pilih data",
-    "your_profile":"Profil anda"
+    "your_profile":"Profil anda",
+    "update_your_profile":"Perbarui profil anda",
+    "recomendation":"Rekomendasi untuk anda",
+    "latest_news":"Aktivitas terbaru"
 }
