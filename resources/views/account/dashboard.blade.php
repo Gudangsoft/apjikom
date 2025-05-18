@@ -1,12 +1,12 @@
 <x-themes.basic.dashboard :menu="$menu">
     <!--Content-dashboard-->
-    <section x-data="accountDashboard" class="content-dashboard edges h-screen content-nonav">
+    <section x-data="accountDashboard" class="content-dashboard edges content-nonav">
 
         <!--Main Area-->
-        <div class="md:flex md:justify-between lg:h-full">
+        <div class="md:flex md:justify-between ">
             
             <!--Feed-->
-            <div x-cloak x-show="views=='feed'" class="p-4">
+            <div x-cloak x-show="views=='feed'" class="p-4 h-screen">
 
                 <!--Title-->
                 <div class="flex items-center gap-2">
@@ -30,7 +30,7 @@
             </div>
 
             <!--Asosiasi-->
-            <div x-cloak x-show="views=='asosiasi'" x-trap="views=='asosiasi'" class="overflow-scroll w-full" >
+            <div x-cloak x-show="views=='asosiasi'" class="w-full" >
 
                 <!--Back-->
                 <button @click="showPage('feed')" class="back-button-content">
@@ -82,7 +82,7 @@
                                         <x-themes.basic.avatar :image="'asosiasi.logo?asosiasi.logo:app.organisationImage'"/>
                                     </div>
                                     <div class="flex" :class="asosiasi?.nama.length<100?'items-center':'items-start'">
-                                        <p  class="text-gray-500 text-sm hover:underline" x-text="Str.capitalize(asosiasi?.nama)"></p>
+                                        <p  class="text-gray-500 text-start text-sm hover:underline" x-text="Str.capitalize(asosiasi?.nama)"></p>
                                     </div>
                                 </button>
                             </template>
