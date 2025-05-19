@@ -63,7 +63,7 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
 
     public function asosiasi():BelongsToMany
     {
-        return $this->belongsToMany(Asosiasi::class,'member_asosiasi','asosiasi_id','account_id')
+        return $this->belongsToMany(Asosiasi::class,'member_asosiasi','account_id','asosiasi_id')
                     ->withPivot('validate_at');
     }
 

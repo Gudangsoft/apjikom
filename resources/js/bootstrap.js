@@ -22,7 +22,7 @@ class AxiosWrapper {
         this.instance = instance
         this.defaultErrorHandler = (error)=>{
             
-            if(error.response?.status == 401)
+            if(error.response?.status == 401|| error.response?.status==403)
             {
                 notification('',error.response.data.message,'alert')
             } 

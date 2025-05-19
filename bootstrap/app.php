@@ -56,7 +56,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function(HttpException $e,Request $request){
             if($request->wantsJson())
             {
-                // dump($e->getMessage());
+                if($e->getStatusCode()==403 && $e->getMessage()==='Your email address is not verified.')
+                {
+                    return response()->json(['message'=>__('auth.verify_your_email')],403);
+                }
+                
                 return response()->noContent(404);
             }
         });

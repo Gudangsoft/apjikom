@@ -17,6 +17,7 @@ return [
     'password' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
     'failed_login'=>'Authentication failed. Check your email and password, then try again',
-    'unauthorized'=>"Sorry, you do not have permission to perform this action."
+    'unauthorized'=>"Sorry, you do not have permission to perform this action.",
+    'verify_your_email'=>'Your email address is not verified.'
 
 ];

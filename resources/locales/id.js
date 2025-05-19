@@ -47,6 +47,8 @@ export default {
     },
     "asosiasi":"Asosiasi",
     "member_of":"Anggota",
+    "member":"Anggota",
+    "pending":"Menunggu persetujuan",
     form:{
       field:{
         "username":"Username",

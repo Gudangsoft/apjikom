@@ -42,7 +42,7 @@ class ManageProfileController extends AccountRoot
     {
             $data=Account::query()
                     ->where('id',Auth::user()->id)
-                    ->with(['detail','asosiasi:id,nama,logo','asosiasi.takeLogo:id,path'])
+                    ->with(['detail','asosiasi:id,nama,logo'])
                     ->first();
             if($data->asosiasi)
             {

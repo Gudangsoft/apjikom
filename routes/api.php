@@ -1,6 +1,7 @@
 <?php
 
 use App\Facades\Utils;
+use App\Http\Controllers\Account\Asosiasi\JoinAsosiasi;
 use App\Http\Controllers\Account\AsosiasiController as AccountAsosiasiController;
 use App\Http\Controllers\Account\Auth\RegisterController;
 use App\Http\Controllers\Account\Auth\UpdatePasswordController;
@@ -73,6 +74,8 @@ Route::prefix('v1')->group(function(){
             /**Verified User Only */
             
             Route::middleware('verified')->group(function(){
+
+                Route::get('asosiasi-join/{asosiasi}',JoinAsosiasi::class)->name('asosiasi-join');
                          
             });
             

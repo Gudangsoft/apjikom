@@ -1,22 +1,29 @@
 <!--Profile-asosiasi-->
-<div x-data x-cloak x-show="_o.keys(asosiasiDetail).length" class="relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+<div x-data="asosiasiView" x-cloak x-show="_o.keys(asosiasiDetail).length" class="relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
     
     <!--Header-->
     <div class="detail-header">
         <!--Title-->
         <div class="flex flex-col sm:flex-row justify-between">
-            <div class=" order-2 sm:order-1">
+            <div class="order-2 sm:order-1">
                 <h2 class="text-3xl font-bold text-gray-800" x-text="Str.capitalize(asosiasiDetail?.nama)"></h2>
                 <a x-cloak x-show="asosiasiDetail?.website" :href="asosiasiDetail?.website" class="underline text-blue-500" x-text="asosiasiDetail?.website"></a>
             </div>
-            <div class="flex items-center gap-1 order-1 sm:order-2  justify-end my-2 sm:my-0">
-                <button class="button-primary-indigo">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+            <div class="flex items-center gap-1 order-1 sm:order-2 justify-end my-2 sm:my-0">
+    
+                <button x-cloak x-show="!isMember" :disabled="load.joinLoading" @click.prevent="joinAsosiasi(asosiasiDetail)" class="button-primary-indigo">
+                    <div x-cloak x-show="load.joinLoading" class="loading loading-sm loading-spinner"></div>
+                    <svg x-cloak x-show="!load.joinLoading" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                      </svg>
-                       
-                    Gabung
+                    </svg>
+                    
+                    <p>Gabung</p>
                 </button>
+
+                <div >
+                    <p x-cloak x-show="isMember" :class="memberStatus||'border-yellow-300 text-yellow-900 bg-yellow-200'" class="rounded-full border border-green-300 text-green-900 bg-green-200 ml-6 text-sm px-2 py-1 border shrink-0 whitespace-nowrap" x-text="memberStatus?__('member'):__('pending')"></p>
+                </div>
+                
             </div>
         </div>
         
@@ -81,3 +88,25 @@
     </div>
     
 </div>
+<script>
+    document.addEventListener('alpine:init',()=>{
+        Alpine.data('asosiasiView',()=>({
+            get isMember()
+            {
+                return users().isMember(this.asosiasiDetail?.id)
+            },
+            get memberStatus()
+            {
+                return users().memberStatus(this.asosiasiDetail?.id)
+            },
+            load:Loader(['joinLoading']),
+            joinAsosiasi(data)
+            {
+                this.load.toggle('joinLoading')
+                api.get(`${this.routes['account.asosiasi-join']}/${data.id}`)
+                .then(e=>Res.statusCode(201,users().fetchUser()))
+                .finally(()=>this.load.toggle('joinLoading'))
+            }
+        }))
+    })
+</script>

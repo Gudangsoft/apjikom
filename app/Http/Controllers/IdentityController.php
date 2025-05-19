@@ -20,9 +20,23 @@ class IdentityController extends Controller
 
         if($user instanceof Account || $user instanceof User)
         {
+
             $profile= $user->query()
                         ->where('id',$user->id)
+                        ->when($user instanceof Account,function($q){
+                            $q->with(['asosiasi'=>function($query){
+                                $query->select(['asosiasi.id','asosiasi.nama','asosiasi.logo']);
+                            }]);
+                        })
                         ->first();
+
+            if($user instanceof Account)
+            {
+                $profile->asosiasi = $profile?->asosiasi->map(function($data){
+                        $data->validate_at = $data->pivot->validate_at;
+                        unset($data->pivot);
+                });
+            }
         }
         
         return response()->json($profile);

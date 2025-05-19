@@ -101,7 +101,7 @@
                         <div class="flex items-center gap-2">
                             <x-themes.basic.avatar :image="'data.avatar||app.organisationImage'"/>
                             <p x-text="data.nama" class="text-gray-600"></p>
-                            <p class="text-xs px-1.5 rounded-full border border-green-300 text-green-900 bg-green-200 py-1" :class="data.validate_at||'border-yellow-300 text-yellow-900 bg-yellow-200'" x-text="data.validate_at ?'Approved' : 'Pending'"></p>
+                            <p class="text-xs px-1.5 rounded-full border border-green-300 text-green-900 bg-green-200 py-1" :class="data.validate_at||'border-yellow-300 text-yellow-900 bg-yellow-200'" x-text="data.validate_at ?__('member') : __('pending')"></p>
                         </div>
                     </template>
                 </div>

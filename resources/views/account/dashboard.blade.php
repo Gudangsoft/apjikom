@@ -38,7 +38,7 @@
                 </button>
 
                 <!--detail-->
-                <div x-cloak x-show="asosiasiDetail!==null">
+                <div x-cloak x-show="asosiasiDetail!==null"  >
                     <x-themes.basic.pages.asosiasi x-bind="asosiasiDetail"/>
                 </div>
 
@@ -100,7 +100,8 @@
     document.addEventListener('alpine:init',()=>{
         Alpine.data('accountDashboard',()=>({
             routes:{
-                "asosiasi.index":"/api/v1/asosiasi"
+                "asosiasi.index":"/api/v1/asosiasi",
+                "account.asosiasi-join":"/api/v1/account/asosiasi-join"
             },
             init(){
                 this.fetchAsosiasi()

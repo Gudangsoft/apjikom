@@ -1062,6 +1062,22 @@ Alpine.store('users',{
       .then(e=>{
           this.data=e.data                
       })
+  },
+  isMember(id)
+  {
+    if(this.data?.asosiasi?.length)
+    {
+      return !!this.data?.asosiasi?.filter(e=>e.id==id).length;
+    }
+  },
+  memberStatus(id)
+  {
+    if(this.data?.asosiasi?.filter(e=>e.id==id).length)
+    {
+
+      return !!this.data?.asosiasi?.filter(e=>e.id==id)[0]['validate_at'];
+    }
+    
   }
 })
 
