@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Account\AsosiasiController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
@@ -103,6 +104,8 @@ Route::name('account.')->group(function(){
     Route::middleware(['auth:account','account'])->group(function(){
         
         Route::get('dashboard',[AccountDashboardController::class,'create'])->name('dashboard');
+
+        Route::get('asosiasi',[AsosiasiController::class,'create'])->name('asosiasi');
         
         Route::get('profiles',[AccountManageProfileController::class,'create'])->name('profiles');
         

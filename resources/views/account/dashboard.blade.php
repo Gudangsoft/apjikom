@@ -45,7 +45,7 @@
             </div>
 
             <!--Right-sidebar-->
-            <div x-data="{open:false}" @click.outside="open=false" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"  class="fixed lg:relative bg-white lg:w-1/4 shrink-0 left-0 right-0 bottom-0">
+            <div x-data="{open:false}" @click.outside="open=false" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"  class="fixed lg:relative bg-white lg:w-1/4 shrink-0 lg:h-screen left-0 right-0 bottom-0">
                 <div class="lg:hidden">
                     <button @click="open=!open" class="flex items-center gap-1 text-gray-500 border border-gray-300  font-semibold  w-full hover:cursor-pointer">
                         <div class="p-2 bg-gray-400 text-white">
@@ -70,7 +70,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
                             </svg>
                         </div>
-                        <p class="text-gray-500 font-semibold" x-text="___(['asosiasi','available'])"></p>
+                        <p class="text-gray-500 font-semibold" x-text="___(['asosiasi','latest'])"></p>
                     </div>
 
                     <!--Content-->
@@ -120,7 +120,7 @@
             },
             fetchAsosiasi()
             {
-                api.get(this.routes['asosiasi.index'])
+                api.get(`${this.routes['asosiasi.index']}?per_page=5`)
                 .then(e=>{
                     this.asosiasiData = e.data
                     

@@ -40,6 +40,7 @@ export default {
     "continue":"Lanjutkan",
     "users":"Pengguna",
     "available":"Tersedia",
+    "latest":"Terbaru",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",

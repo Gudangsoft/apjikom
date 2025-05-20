@@ -18,6 +18,18 @@
                 <x-themes.basic.pages.title title="___(['list','asosiasi'])" />
             </div>
 
+            <!--Navigation-->
+            <div  class="flex flex-col gap-2 my-2">
+                
+                <!--Search-->
+                <div class="flex gap-3 bg-gray-100 p-2 rounded-lg">
+                    <div class="lg:w-96" @search="search($event.detail)">
+                        <x-themes.basic.forms.searchbar/>
+                    </div>
+                </div>
+                
+            </div>
+
             <!--Empty-list-->
             <div x-cloak x-show="!dataAsosiasi?.data?.length">
                 <x-themes.basic.empty-state/>
@@ -93,6 +105,9 @@
                     </div>
                 </template>
             </div>
+            
+            <!--Pagination-->
+            <x-themes.basic.pagination :data="'dataAsosiasi'" :nav="'userNav'"/>
                 
         </div>
 
@@ -199,11 +214,39 @@ document.addEventListener('alpine:init',()=>{
             views:'show',
             dataAsosiasi:[],
             editAsosiasi:{},
+            page:Page(['asosiasi']),
+            userNav:{
+                prev(){
+                    this.page.dec('asosiasi')
+                    this.fetchAsosiasi()
+                },
+                next(){
+                    this.page.inc('asosiasi')
+                    this.fetchAsosiasi()                    
+                }
+            },
+            search(query)
+            {
+                this.searchKey=query
+                this.page.init('asosiasi')
+                this.fetchAsosiasi(true)         
+                
+            },
+            searchKey:'',
             load:Loader(['asosiasi.index']),
             fetchAsosiasi(initial=false)
             {
+                let params = new URLSearchParams()
+                
+                params.append('page',this.page.value('asosiasi'))
+                
+                if(this.searchKey!='')
+                {
+                    params.append('search',this.searchKey)
+                }
+
                 this.load.init(initial,'asosiasi.index')
-                api.get(this.routes['admin.asosiasi.index'])
+                api.get(`${this.routes['admin.asosiasi.index']}?${params}`)
                 .then(Res.statusCode(200,data=>this.dataAsosiasi = data.data))
                 .finally(()=>this.load.init(initial,'asosiasi.index'))
             },

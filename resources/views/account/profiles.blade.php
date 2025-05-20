@@ -1,7 +1,6 @@
 <x-themes.basic.dashboard :menu="$menu">
     <div x-data="profiles">
 
-
     <x-themes.basic.forms.croppie :config="'croppieConfig'"/>
         
     <div x-cloak x-show="load.profileLoad">

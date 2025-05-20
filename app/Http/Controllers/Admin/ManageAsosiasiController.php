@@ -2,8 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Facades\Utils;
-use App\Http\Requests\AsosiasiRequest;
+use App\Http\Requests\FilterRequest;
 use App\Models\Asosiasi;
 use Illuminate\Http\Request;
 
@@ -14,10 +13,11 @@ class ManageAsosiasiController extends AdminRoot
         return view('admin.asosiasi')->with('menu',$this->menu());
     }
 
-    public function index(Request $request)
+    public function index(FilterRequest $request)
     {
         /** @var \Illuminate\Pagination\LengthAwarePaginator $data */
         $data = Asosiasi::query()
+                ->when($request->filled('search'),fn($q)=>$q->search($request->search))
                 ->with(['tipeAsosiasi'])
                 ->latest()
                 ->paginate($request->limitPage());

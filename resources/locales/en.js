@@ -39,6 +39,7 @@ export default{
     "continue":"Continue",
     "users":"Users",
     "available":"Available",
+    "latest":"Latest",
     "type":{
       "success":"Success",
       "alert":"Alert",

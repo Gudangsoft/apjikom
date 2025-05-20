@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Super;
 use App\Facades\Utils;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AsosiasiRequest;
+use App\Http\Requests\FilterRequest;
 use App\Models\Asosiasi;
 use Illuminate\Http\Request;
 
@@ -15,10 +16,11 @@ class ManageAsosiasiController extends SuperRoot
         return view('super.asosiasi')->with('menu',$this->menu());
     }
 
-    public function index(Request $request)
+    public function index(FilterRequest $request)
     {
         /** @var \Illuminate\Pagination\LengthAwarePaginator $data */
         $data = Asosiasi::query()
+        ->when($request->filled('search'),fn($q)=>$q->search($request->search))
         ->with(['tipeAsosiasi'])
         ->latest()
         ->paginate($request->limitPage());
