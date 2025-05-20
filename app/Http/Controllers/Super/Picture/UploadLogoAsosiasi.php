@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin\Image;
+namespace App\Http\Controllers\Super\Picture;
 
 use App\Facades\Utils;
 use App\Http\Controllers\Controller;
@@ -10,9 +10,6 @@ use Illuminate\Http\Request;
 
 class UploadLogoAsosiasi extends Controller
 {
-    /**
-     * Handle the incoming request.
-     */
     public function __invoke(Asosiasi $asosiasi,ImageRequest $request)
     {
         $image = $request->validated('image');

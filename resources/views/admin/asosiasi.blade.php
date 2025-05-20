@@ -1,21 +1,6 @@
 <x-themes.basic.dashboard :menu="$menu">
 <div x-data="asosiasi" class="main-area">
 
-    <!--Croppie-dialog-->
-    <x-themes.basic.forms.croppie :config="'croppieConfig'"/>
-
-    <!--Main Navigation-->
-    <nav class="flex gap-3">
-        <a href="#" class="button-primary" x-cloak x-show="views=='show'" @click.prevent="switchView('add')" >
-            
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-            </svg>
-            
-            <p x-text="___(['add','asosiasi'])"></p>
-        </a>
-    </nav>
-
     <!--Loading-initial-->
     <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
 
@@ -52,9 +37,6 @@
                                     <h3 class="text-lg text-gray-600 xl:text-xl leading-none" x-text="Str.capitalize(data.nama)"></h3>
                                 </div>
                             </button>
-                            <div class="order-1 sm:order-2 flex justify-end">
-                                <p class="text-sm w-fit px-2 rounded-full border" :class="data.status?'text-indigo-900 bg-indigo-100 border-indigo-300':'text-red-900'" x-text="__(data.status==1?'active':'deactivated')"></p>
-                            </div>
                         </div>
                         <!--Detail-->
                         <div class="flex mx-4 h-full flex-col">
@@ -83,13 +65,6 @@
                         <!--Navigation-->
                         <div class="card-navigation">
                             <div class="flex gap-1 overflow-scroll scroll-container overflow-y-hidden">
-                                <button class="button-primary" @click="actionEditAsosiasi(data)">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                        <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z" />
-                                        <path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z" />
-                                    </svg>
-                                    <span  x-text="__('edit')"></span>
-                                </button>
                                 <button class="button-primary" @click="actionEditAsosiasi(data)">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
                                         <path fill-rule="evenodd" d="M4.5 2A1.5 1.5 0 0 0 3 3.5v13A1.5 1.5 0 0 0 4.5 18h11a1.5 1.5 0 0 0 1.5-1.5V7.621a1.5 1.5 0 0 0-.44-1.06l-4.12-4.122A1.5 1.5 0 0 0 11.378 2H4.5ZM10 8a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5v1.5a.75.75 0 0 1-1.5 0v-1.5h-1.5a.75.75 0 0 1 0-1.5h1.5v-1.5A.75.75 0 0 1 10 8Z" clip-rule="evenodd" />
@@ -121,162 +96,6 @@
                 
         </div>
 
-        <!--Create||Update-->
-        <div x-cloak x-show="views=='add'||views=='update'" class="ds-form " x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
-            
-            <!--Back-->
-            <button class="back-button-content" @click="initVar(['showPage'])">
-                <x-themes.basic.forms.back-button/>
-            </button>
-
-            <!--Form-area-->
-            <div class="flex items-center justify-center">
-                
-                <!--Form-->
-                <form x-ref="asosiasiCreateForm" class="main-form w-full md:w-3xl relative">
-
-                    <!--Loading-actionAsosiasi-->
-                    <div  x-cloak x-show="load['actionAsosiasi']">
-                        <x-themes.basic.loading-content/>
-                    </div>
-
-                    <!--Form-content-->
-                    <div>  
-
-                        <!--Header-->
-                        <div class="form-header flex items-center gap-2">
-                            <div class="bg-gray-100 p-2 rounded-lg text-gray-600">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
-                                </svg>
-                            </div>
-                            <div class="flex flex-col">
-                                <h2 class="font-semibold text-base/7 text-gray-600" x-text="__(views)+' '+__('asosiasi')"></h2>
-                                <p class="text-xs text-gray-400" x-text="editAsosiasi?.kode || __(editAsosiasi?.kode) "></p>
-                            </div>
-                            
-                        </div>
-
-                        <!--Form-control-->
-                        <div class="form-control">
-
-                            <div class="col-span-5 relative">
-                                
-                                <!--Locked-form-->
-                                <div x-cloak x-show="views=='update' && lockForm" class="absolute right-0 w-full h-full bg-gray-300/10 rounded-lg flex items-start justify-end">
-                                    <button @click.prevent="lockForm=!lockForm"  class="p-2 text-gray-700 bg-gray-200 hover:cursor-pointer">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
-                                            <path d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-8.4 8.4a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32l8.4-8.4Z" />
-                                            <path d="M5.25 5.25a3 3 0 0 0-3 3v10.5a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3V13.5a.75.75 0 0 0-1.5 0v5.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5V8.25a1.5 1.5 0 0 1 1.5-1.5h5.25a.75.75 0 0 0 0-1.5H5.25Z" />
-                                        </svg>
-                                    </button>
-                                </div>
-                                
-                                <!--Group-1-->
-                                <div class="col-span-5 col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
-                                    
-                                    <div class="sm:col-span-5 lg:col-span-2">
-                                        <label for="nama" x-text="__('form.field.nama')+'*'"></label>
-                                        <div class="mt-2">
-                                            <input x-model="asosiasiForms.field.nama" type="text" id="nama" class="input">
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="sm:col-span-5 lg:col-span-2">
-                                        <label for="pemilik" x-text="__('form.field.pemilik')+'*'"></label>
-                                        <div class="mt-2">
-                                            <input x-model="asosiasiForms.field.pemilik" type="text" id="pemilik" class="input">
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="sm:col-span-5 lg:col-span-2">
-                                        <label for="narahubung" x-text="__('form.field.narahubung')"></label>
-                                        <div class="mt-2">
-                                            <input x-model="asosiasiForms.field.narahubung" type="text" id="narahubung" class="input">
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="sm:col-span-5 lg:col-span-2">
-                                        <label for="kontak" x-text="__('form.field.kontak')+'*'"></label>
-                                        <div class="mt-2">
-                                            <input x-model="asosiasiForms.field.kontak" type="text" id="kontak" class="input">
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="sm:col-span-5 lg:col-span-2">
-                                        <label for="tipe_asosiasi_id" x-text="__('form.field.tipe_asosiasi_id')+'*'"></label>
-                                        <div class="mt-2">
-                                            <select class="input" x-model="asosiasiForms.field.tipe_asosiasi_id" id="tipe_asosiasi_id">
-                                                <option></option>
-                                                <template x-for="asosiasi in tipeAsosiasi">
-                                                    <option :value="asosiasi.id" x-text="asosiasi.nama"></option>
-                                                </template>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="sm:col-span-5 lg:col-span-2">
-                                        <label for="website" x-text="__('form.field.website')"></label>
-                                        <div class="mt-2">
-                                            <input x-model="asosiasiForms.field.website" type="text" id="website" class="input">
-                                        </div>
-                                    </div>
-                                    
-                                </div>
-                                
-                            </div>
-
-                            <!--Logo-->
-                            <div x-cloak x-show="views=='update'" class="col-span-5 px-2 md:px-6">
-                                <label for="deskripsi" class="my-2 block" x-text="'Logo '+__('asosiasi')"></label>
-                                <div class="flex flex-col sm:h-64 sm:w-64 relative">
-                                    <!--Loading-upload-->
-                                    <div x-cloak x-show="load.uploadLogo" class="absolute inset-0 flex items-center" >
-                                        <div class="w-64 h-64">
-                                            <x-themes.basic.forms.upload-progress :upload="'uploader'"/>
-                                        </div>
-                                    </div>
-                                    
-                                    <!--Button-upload-->
-                                    <button x-cloak x-show="!load.uploadLogo" @click.prevent="changeLogo" class="flex items-center ">
-                                        <div class="w-64 h-64 m-auto sm:m-0  relative rounded-lg border-red-300 flex items-center justify-center bg-gray-100">
-                                            <div class="bg-gray-400/70 rounded absolute inset-0 flex items-center justify-center">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-11 text-gray-700">
-                                                    <path d="M12 9a3.75 3.75 0 1 0 0 7.5A3.75 3.75 0 0 0 12 9Z" />
-                                                    <path fill-rule="evenodd" d="M9.344 3.071a49.52 49.52 0 0 1 5.312 0c.967.052 1.83.585 2.332 1.39l.821 1.317c.24.383.645.643 1.11.71.386.054.77.113 1.152.177 1.432.239 2.429 1.493 2.429 2.909V18a3 3 0 0 1-3 3h-15a3 3 0 0 1-3-3V9.574c0-1.416.997-2.67 2.429-2.909.382-.064.766-.123 1.151-.178a1.56 1.56 0 0 0 1.11-.71l.822-1.315a2.942 2.942 0 0 1 2.332-1.39ZM6.75 12.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Zm12-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd" />
-                                                </svg>
-                                            </div>
-                                            <img class="rounded" :src="editAsosiasi.logo" alt="">
-                                        </div>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!--Text-editor-->
-                            <div x-cloak x-show="views=='update'" class="col-span-5 px-2 md:px-6">
-                                <label for="deskripsi" x-text="__('form.field.deskripsi')+' '+__('asosiasi')"></label>
-                                <x-themes.basic.forms.text-editor :editor="'editorConfig'"/>
-                            </div>
-
-                        </div>
-
-                        <!--Alert-->
-                        <div x-cloak x-show="asosiasiForms.errorForm">
-                            <x-themes.basic.alert-form :form="'asosiasiForms.errorForm'"></x-themes.basic.alert-form>
-                        </div>
-
-                    </div>
-
-                    <!--Form-Navigation-->
-                    <div class="form-navigation flex items-center justify-end gap-x-6 ">
-                        <button class="button-optional" @click.prevent="initVar(['showPage'])" x-text="__('cancel')"></button>
-                        <input @click.prevent="actionCall" type="submit" :value="__(views)" class="button-primary">
-                    </div>
-                    
-                </form>
-            </div>
-        </div>
-
         <!--Profile-asosiasi-->
         <div x-cloak x-show="views=='profile' && _o.keys(editAsosiasi).length" class="relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
             
@@ -292,15 +111,6 @@
                     <div class=" order-2 sm:order-1">
                         <h2 class="text-3xl font-bold text-gray-800" x-text="Str.capitalize(editAsosiasi?.nama)"></h2>
                         <a x-cloak x-show="editAsosiasi?.website" :href="editAsosiasi?.website" class="underline text-blue-500" x-text="editAsosiasi?.website"></a>
-                    </div>
-                    <div class="flex items-center gap-1 order-1 sm:order-2  justify-end my-2 sm:my-0">
-                        <p class="font-semibold text-sm px-1 text-gray-600">Status</p>
-                        <div class="relative">
-                            <div x-cloak x-show="load.updateStatus" :class="editAsosiasi?.status&&'justify-end'" class="absolute z-9 flex items-center inset-0">
-                                <div  class="loading loading-spinner text-white"></div>
-                            </div>
-                            <x-themes.basic.forms.toggle :action="'changeStatus'" :checked="'editAsosiasi?.status'"/>
-                        </div>
                     </div>
                 </div>
                 
@@ -380,120 +190,16 @@
 document.addEventListener('alpine:init',()=>{
         Alpine.data('asosiasi',()=>({
             routes:{
-                "admin.asosiasi-tipe":"/api/admin/asosiasi-tipe",
-                "admin.asosiasi.store":"/api/admin/asosiasi",
                 "admin.asosiasi.index":"/api/admin/asosiasi",
-                "admin.libraries.index":"/api/admin/libraries",
-                "admin.texteditor-upload":"/api/admin/texteditor-upload",
-                "admin.texteditor-copy":"/api/admin/texteditor-copy",
-                "admin.asosiasi.update":"/api/admin/asosiasi",
-                "admin.asosiasi-upload-logo":"/api/admin/asosiasi-upload-logo",
-                "admin.asosiasi-status":"/api/admin/asosiasi-status"
-            },
-            initVar(key)
-            {
-                const actions = {
-                    emptyForm:()=>{
-                        this.asosiasiForms.reset()
-                        this.editAsosiasi={}
-                    },
-                    showPage:()=>{
-                        this.switchView('show')
-                        this.$nextTick(e=>up())                    
-                        actions.emptyForm()
-                        this.editorConfig.reset()
-                    },
-                    lockedForm:()=>{
-                        this.lockForm=true
-                    },
-                    }
-                    
-                    Actionable(actions,key)
             },
             init()
             {                        
-                this.editorConfig = TextEditor(this.routes['admin.libraries.index'])
-                this.initVar();
-                this.fetchTipeAsosiasi();
                 this.fetchAsosiasi(true);
-                this.$watch('croppieConfig.file',f=>{
-                    if(f!==null)
-                    {
-                        this.uploadLogo(f)
-                    }       
-                })
             },
             views:'show',
-            tipeAsosiasi:[],
             dataAsosiasi:[],
             editAsosiasi:{},
-            deskripsiEditor:'',
-            progress:{},
-            uploader:uploadInit(),
-            asosiasiForms:FormRequest(['nama','pemilik','narahubung','kontak','tipe_asosiasi_id','website','deskripsi']),
-            load:Loader(['asosiasi.index','actionAsosiasi','uploadLogo','updateStatus']),
-            croppieConfig:{
-                dialogs:{
-                    content:'',
-                },
-                width:250,
-                height:250,
-                file:null,
-                extension:'png'
-            },
-            editorConfig:{},
-            changeLogo()
-            {
-                this.croppieConfig.dialogs.content='croppieDialog'
-                dialog.toggle()
-        
-            },
-            uploadLogo(file)
-            {
-                const formData = new FormData();
-                formData.append('image', file, 'cropped-image.png');
-
-                this.load.toggle('uploadLogo')
-                api.post(this.routes['admin.asosiasi-upload-logo']+"/"+this.editAsosiasi.id,formData,{
-                    headers:{
-                        'Content-Type': 'multipart/form-data'
-                    },
-                    onUploadProgress:e=>this.uploader.percentage(e),
-                    signal:this.uploader.signal()
-                })
-                .then(Res.statusCode(202,(e)=>{
-                        this.editAsosiasi.logo = e.data['message']
-                        this.fetchAsosiasi()
-                }))
-                .catch(e=>{
-                    if(axios.isCancel(e))
-                    {
-                        this.uploader.init()                        
-                    }                      
-                })
-                .finally(this.load.toggle('uploadLogo'))
-            },
-            changeStatus()
-            {
-                let status = !this.editAsosiasi.status ? 1:0;
-
-                let form=new FormData;
-
-                form.append('status',status)
-                
-                this.load.toggle('updateStatus')
-                api.post(this.routes['admin.asosiasi-status']+`/${this.editAsosiasi.id}`,form)
-                .then(Res.statusCode(204,()=>{
-                    this.editAsosiasi.status = status
-                    this.fetchAsosiasi()
-                }))
-                .finally(this.load.toggle('updateStatus'))
-            },
-            fetchTipeAsosiasi()
-            {
-                api.get(this.routes['admin.asosiasi-tipe'])
-                .then(Res.statusCode(200,f=>this.tipeAsosiasi=f.data.data))
-            },
+            load:Loader(['asosiasi.index']),
             fetchAsosiasi(initial=false)
             {
                 this.load.init(initial,'asosiasi.index')
@@ -501,125 +207,14 @@ document.addEventListener('alpine:init',()=>{
                 .then(Res.statusCode(200,data=>this.dataAsosiasi = data.data))
                 .finally(()=>this.load.init(initial,'asosiasi.index'))
             },
-            addAsosiasi()
-            {
-                this.asosiasiForms.bind(this.$refs.asosiasiCreateForm)
-
-                const schema = z.object({
-                    'nama':savedSchema.defaultString.refine(..._o.values(cz.alphaSpaces)),
-                    'pemilik':savedSchema.defaultString.refine(..._o.values(cz.fullNameTitle)),
-                    'narahubung':savedSchema.defaultString.optional(),
-                    'kontak':savedSchema.defaultString,
-                    'tipe_asosiasi_id':savedSchema.defaultString,
-                    'website':savedSchema.defaultString.optional(),
-                    'deskripsi':savedSchema.markdownSchema.optional()
-                }).strict();
-
-                this.asosiasiForms.bindSchema(schema)
-
-                this.asosiasiForms.execute()
-                .then(data=>{
-
-                    prompter.show('save')
-                    .then(e=>{
-                        if(e)
-                        {
-                            api.post(this.routes['admin.asosiasi.store'],data)
-                            .then(Res.statusCode(202,(data)=>{
-                                this.actionEditAsosiasi(data.data['message'])
-                                notification('',__('created_success',{name:__('asosiasi')}))
-                                this.fetchAsosiasi()
-                            }))   
-                            .finally(()=>prompter.close())                 
-                        }
-                        
-                    })
-
-                })
-            },
-            actionEditAsosiasi(data)
-            {
-                this.switchView('update')       
-                this.editAsosiasi = data   
-                this.editorConfig.setUpload(this.routes['admin.texteditor-upload']+`/asosiasi/${this.editAsosiasi.id}`)
-                this.editorConfig.setCopy(this.routes['admin.texteditor-copy']+`/asosiasi/${this.editAsosiasi.id}`)
-                this.syncToForm(data)    
-            },
             actionProfileAsosiasi(data)
             {
                 this.switchView('profile')
                 this.editAsosiasi=data
             },
-            syncToForm(data)
-            {
-                _o.keys(this.asosiasiForms.field).map(e=>{
-
-                    this.asosiasiForms.field[e]= data[e]
-                })             
-                
-                this.editorConfig.setValue(data['deskripsi']??'')
-
-            },
-            updateAsosiasi()
-            {
-                this.asosiasiForms.bind(this.$refs.asosiasiCreateForm)
-
-                const schema = z.object({
-                    'nama':savedSchema.defaultString.refine(..._o.values(cz.alphaSpaces)),
-                    'pemilik':savedSchema.defaultString.refine(..._o.values(cz.fullNameTitle)),
-                    'narahubung':savedSchema.defaultString.optional(),
-                    'kontak':savedSchema.defaultString,
-                    'tipe_asosiasi_id':savedSchema.defaultString,
-                    'website':savedSchema.defaultString.optional(),
-                    'deskripsi':savedSchema.markdownSchema.optional()
-                }).strict();
-
-                this.asosiasiForms.bindSchema(schema)
-
-                this.asosiasiForms.field.deskripsi=this.editorConfig.getValue()
-            
-                this.asosiasiForms.execute()
-                .then(data=>{
-
-                    this.load.toggle('actionAsosiasi')
-
-                    api.put(this.routes['admin.asosiasi.update']+`/${this.editAsosiasi.id}`,data)
-                    .then(Res.statusCode(204,(data)=>{
-                        notification('',__('updated_data'))
-                        this.editorConfig.reset()
-                        this.initVar(['showPage'])
-                        this.fetchAsosiasi()
-                    }))   
-                    .finally(this.load.toggle('actionAsosiasi'))                 
-                    })
-                
-            },
-            actionCall()
-            {
-                if(this.views=='add')
-                {
-                    this.addAsosiasi()
-                    this.editorConfig.reset()
-                }
-
-                if(this.views=='update')
-                {
-                    this.updateAsosiasi()
-                }
-
-            },
             switchView(view)
             {
                 this.views = view
-                if(view=='add')
-                {
-                    this.initVar(['emptyForm'])
-                }
-
-                if(view=='update')
-                {
-                    this.initVar(['lockedForm'])
-                }
             }
         }))
     })

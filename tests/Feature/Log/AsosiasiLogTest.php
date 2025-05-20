@@ -3,7 +3,6 @@
 namespace Tests\Feature\Log;
 
 use App\Models\Asosiasi;
-use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Arr;
@@ -21,10 +20,7 @@ class AsosiasiLogTest extends TestCase
 
         $this->seed();
 
-        $admin = User::factory()->roleAdmin()->create();
-
-        $this->actingAs($admin);
-
+        $this->as_superuser();
     }
 
     protected function tearDown(): void
@@ -47,9 +43,9 @@ class AsosiasiLogTest extends TestCase
                 
         $form2 = Arr::only($asosiasi[1],['nama','pemilik','kontak','tipe_asosiasi_id']);
                 
-        $response1 =$this->postJson(route('admin.asosiasi.store'),$form1);
+        $response1 =$this->postJson(route('super.asosiasi.store'),$form1);
         
-        $response2 = $this->postJson(route('admin.asosiasi.store'),$form2);
+        $response2 = $this->postJson(route('super.asosiasi.store'),$form2);
         
         $disk->assertExists('asosiasi/'.$response1['message']['id']);
 

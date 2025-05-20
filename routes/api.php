@@ -8,38 +8,29 @@ use App\Http\Controllers\Account\Auth\UpdatePasswordController;
 use App\Http\Controllers\Account\ManageProfileController;
 use App\Http\Controllers\Account\Profile\CompleteProfile;
 use App\Http\Controllers\Account\Profile\UploadAvatarImage;
-use App\Http\Controllers\Admin\Auth\ResetPasswordController;
+use App\Http\Controllers\Admin\Auth\ResetPasswordController as AdminResetPasswordController;
+use App\Http\Controllers\Admin\Image\TextEditorCopy as AdminTextEditorCopy;
+use App\Http\Controllers\Admin\Image\TextEditorUpload as AdminTextEditorUpload;
 use App\Http\Controllers\Auth\AuthManagerController;
-use App\Http\Controllers\Admin\Asosiasi\TipeAsosiasiController;
-use App\Http\Controllers\Admin\Asosiasi\UpdateStatus;
-use App\Http\Controllers\Admin\Image\TextEditorCopy;
-use App\Http\Controllers\Admin\Image\TextEditorUpload;
-use App\Http\Controllers\Admin\Image\UploadLogoAsosiasi;
 use App\Http\Controllers\Admin\Image\UploadBrosurSempro;
-use App\Http\Controllers\Admin\LibrariesController;
-use App\Http\Controllers\Admin\ManageAsosiasiController;
+use App\Http\Controllers\Admin\LibrariesController as AdminLibrariesController;
+use App\Http\Controllers\Admin\ManageAsosiasiController as AdminManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageSemproController;
-use App\Http\Controllers\Admin\Profile\UpdateAvatarImage;
 use App\Http\Controllers\Admin\Profile\UploadAvatarImage as AdminUploadAvatarImage;
 use App\Http\Controllers\Admin\Sempro\AsosiasiController;
 use App\Http\Controllers\IdentityController;
-use App\Http\Controllers\Share\AccountController;
-use App\Http\Controllers\Super\Auth\ResetPasswordController as SuperResetPasswordController;
+use App\Http\Controllers\Super\Asosiasi\TipeAsosiasiController;
+use App\Http\Controllers\Super\Asosiasi\UpdateStatus;
+use App\Http\Controllers\Super\Auth\ResetPasswordController;
+use App\Http\Controllers\Super\Image\TextEditorCopy;
+use App\Http\Controllers\Super\Image\TextEditorUpload;
+use App\Http\Controllers\Super\LibrariesController;
 use App\Http\Controllers\Super\ManageAdminUserController;
-use App\Http\Controllers\Super\ManagePermissionController;
-use App\Http\Controllers\Super\Permission\ActionController;
-use App\Http\Controllers\Super\Permission\GroupPermissionController;
-use App\Http\Controllers\Super\Permission\ByAccountController;
-use App\Http\Controllers\Super\Permission\ByRoleController;
-use App\Http\Controllers\Super\Permission\ByUserController;
-use App\Http\Controllers\Super\Permission\RestrictAccountController;
-use App\Http\Controllers\Super\Permission\RestrictUserController;
-use App\Http\Controllers\Super\Permission\RoleController;
+use App\Http\Controllers\Super\ManageAsosiasiController;
+use App\Http\Controllers\Super\Picture\UploadLogoAsosiasi;
 use App\Http\Controllers\Super\ResetPasswordAdminController;
-use App\Http\Controllers\Super\Trash\DeleteTrash;
 use App\Http\Controllers\Super\Trash\ListTrash;
 use App\Http\Controllers\Super\Trash\RestoreTrash;
-use App\Models\Asosiasi;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\PasswordResetLinkController;
 
@@ -94,41 +85,34 @@ Route::prefix('super')->name('super.')->group(function(){
 
     Route::middleware(['auth:sanctum','superuser'])->group(function(){
 
+        /** Asosiasi */
+
+        Route::apiResource('asosiasi',ManageAsosiasiController::class)->only(['index','store','update']);
+
+        Route::post('asosiasi-status/{asosiasi}',UpdateStatus::class)->name('asosiasi-status');
+
+        Route::get('asosiasi-tipe',TipeAsosiasiController::class)->name('asosiasi-tipe');
+
+        Route::post('asosiasi-upload-logo/{asosiasi}',UploadLogoAsosiasi::class)->name('upload-logo');
+
+        Route::apiResource('libraries',LibrariesController::class)->only(['index']);
+
+        Route::post('texteditor-upload/{destination}/{id}',TextEditorUpload::class)->name('texteditor-upload')
+        ->whereAlpha('destination')
+        ->whereUlid('id');
+
+        Route::get('texteditor-copy/{destination}/{id}/{resources}',TextEditorCopy::class)->name('texteditor-copy')
+                ->whereAlpha('destination')
+                ->whereUlid('id')
+                ->whereUlid('resources');
+
+        /** Administrator */
+
         Route::apiResource('admins',ManageAdminUserController::class)->only(['index','store','update']);
-
-        /** Permission */
-
-        Route::apiResource('accounts',AccountController::class)->only('index');
-        
-
-        Route::apiResource('roles',RoleController::class)->only('index');
-
-        Route::apiResource('groups',GroupPermissionController::class)->only('index');
-
-        Route::apiResource('permissions',ManagePermissionController::class)->only('index');
-
-        Route::get('permission-actions',ActionController::class)->name('permission-actions');
-
-        Route::delete('permission-reset/{permission}',[ManagePermissionController::class,'destroy'])->name('permission.destroy');
-
-        Route::get('permission-show/{group}/{type}',[ManagePermissionController::class,'show'])
-            ->name('permission.show')
-            ->whereUlid('id')
-            ->whereUlid('type');
-
-        Route::post('permission-role/{group}/{role}',ByRoleController::class)->name('permission-role');
-
-        Route::post('permission-user/{group}/{user}',ByUserController::class)->name('permission-user');
-        
-        Route::post('permission-account/{group}/{account}',ByAccountController::class)->name('permission-account');
-
-        Route::post('permission-restrict-user/{group}/{user}',RestrictUserController::class)->name('permission-restrict-user');
-
-        Route::post('permission-restrict-account/{group}/{account}',RestrictAccountController::class)->name('permission-restrict-account');
 
         /** Password */
 
-        Route::post('reset-password',SuperResetPasswordController::class)->name('reset-password');
+        Route::post('reset-password',ResetPasswordController::class)->name('reset-password');
 
         Route::post('reset-password-user',ResetPasswordAdminController::class)->name('reset-password-user');
 
@@ -148,27 +132,21 @@ Route::prefix('admin')->name('admin.')->group(function(){
     
     Route::middleware(['auth:sanctum','administrator'])->group(function(){
 
-        Route::post('reset-password',ResetPasswordController::class)->name('reset-password');
+        Route::post('reset-password',AdminResetPasswordController::class)->name('reset-password');
 
         Route::post('update-avatar',AdminUploadAvatarImage::class)->name('update-avatar');
 
         /** Asosiasi */
 
-        Route::apiResource('asosiasi',ManageAsosiasiController::class)->only(['index','store','update']);
+        Route::apiResource('asosiasi',AdminManageAsosiasiController::class)->only(['index']);
 
-        Route::post('asosiasi-status/{asosiasi}',UpdateStatus::class)->name('asosiasi-status');
+        Route::apiResource('libraries',AdminLibrariesController::class)->only(['index']);
 
-        Route::get('asosiasi-tipe',TipeAsosiasiController::class)->name('asosiasi-tipe');
-
-        Route::post('asosiasi-upload-logo/{asosiasi}',UploadLogoAsosiasi::class)->name('upload-logo');
-
-        Route::apiResource('libraries',LibrariesController::class)->only(['index']);
-
-        Route::post('texteditor-upload/{destination}/{id}',TextEditorUpload::class)->name('texteditor-upload')
+        Route::post('texteditor-upload/{destination}/{id}',AdminTextEditorUpload::class)->name('texteditor-upload')
                 ->whereAlpha('destination')
                 ->whereUlid('id');
 
-        Route::get('texteditor-copy/{destination}/{id}/{resources}',TextEditorCopy::class)->name('texteditor-copy')
+        Route::get('texteditor-copy/{destination}/{id}/{resources}',AdminTextEditorCopy::class)->name('texteditor-copy')
                 ->whereAlpha('destination')
                 ->whereUlid('id')
                 ->whereUlid('resources');

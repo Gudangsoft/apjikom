@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin\Asosiasi;
+namespace App\Http\Controllers\Super\Asosiasi;
 
 use App\Http\Controllers\Controller;
 use App\Models\TipeAsosiasi;
@@ -16,6 +16,5 @@ class TipeAsosiasiController extends Controller
         $data = TipeAsosiasi::all();
 
         return response()->json(['data'=>$data]);
- 
     }
 }

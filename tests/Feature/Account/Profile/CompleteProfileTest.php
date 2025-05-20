@@ -40,12 +40,13 @@ class CompleteProfileTest extends TestCase
             'tipe_asosiasi_id'=>'1'
         ]);
 
-        $john->asosiasi()->attach($iset,[
+        $john->refresh()->asosiasi()->attach([$iset->id],[
             'validate_at'=>now()
         ]);
 
-        $this->assertCount(1,$john->with('asosiasi:id,nama')->first()->asosiasi);
-        $this->assertCount(1,$iset->with('account:id,name')->first()->account);
+        $this->assertTrue($john->asosiasi->contains($iset));
+        $this->assertTrue($iset->account->contains($john));
+
     }
 
     public function test_complete_profile()
@@ -64,7 +65,7 @@ class CompleteProfileTest extends TestCase
             'alamat'=>'demak',
             'kontak'=>'081224335',
             'bidang_ilmu'=>'Teknik informatika',
-            'member'=>true,
+            'profesi'=>true,
             'url_sinta'=>'http://ejournal.ubharajaya.ac.id',
             'nama_institusi'=>'STEI Bina cipta madani karawang',
             'jenis_institusi'=>'Universitas',
@@ -76,7 +77,7 @@ class CompleteProfileTest extends TestCase
 
         $this->postJson(route('account.completing-profile'),$data)->assertStatus(204);
 
-        unset($data['member']);
+        unset($data['profesi']);
         unset($data['nama']);
 
         $this->assertDatabaseHas('account_detail',$data);

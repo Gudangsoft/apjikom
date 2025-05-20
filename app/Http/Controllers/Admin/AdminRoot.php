@@ -14,7 +14,7 @@ class AdminRoot extends Controller
         ->iconMenu(asset('assets/home.svg'),route('admin.dashboard'),'Home')
         ->iconDropdownMenu(asset('assets/master.svg'),'Pustaka Data',function($dropdown){
             $dropdown->simpleMenu(route('admin.asosiasi'),'Asosiasi')
-                    ->simpleMenu('#','Member')
+                    ->simpleMenu(route('admin.member'),'Member')
                 ->simpleMenu('#','Surat Tugas');
             })
         ->iconDropdownMenu(asset('assets/seminar.svg'),'Seminar & Prosiding',function($dropdown){

@@ -12,9 +12,10 @@ class SuperRoot extends Controller
     {
         return Menu::createMenu()
         ->iconMenu(asset('assets/home.svg'),route('super.dashboard'),'Home')
+        ->iconMenu(asset('assets/asosiasi.svg'),route('super.asosiasi'),'Asosiasi')
         ->iconMenu(asset('assets/add-user.svg'),route('super.administrator'),'Administrator')
         ->iconMenu(asset('assets/trash.svg'),route('super.trash'),'Trash')
-        // ->iconMenu(asset('assets/permission.svg'),route('super.permission'),'Permission')
+        ->iconMenu(asset('assets/back-arrow.svg'),route('admin.dashboard'),'Admin Page')
         ->getList();
     }
 }

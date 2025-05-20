@@ -15,12 +15,13 @@ use App\Http\Controllers\Account\ManageProfileController as AccountManageProfile
 use App\Http\Controllers\Account\Profile\CompleteProfile;
 use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
+use App\Http\Controllers\Admin\ManageMemberController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\Auth\LoginController as SuperLoginController;
 use App\Http\Controllers\Super\ManageAdminUserController;
-use App\Http\Controllers\Super\ManagePermissionController;
+use App\Http\Controllers\Super\ManageAsosiasiController as SuperManageAsosiasiController;
 use App\Http\Controllers\Super\ManageTrashController;
 use App\Models\Account;
 use App\Utils\ImageGenerator;
@@ -44,11 +45,11 @@ Route::prefix('super')->name('super.')->group(function(){
         
         Route::get('dashboard',[SuperDashboardController::class,'create'])->name('dashboard');
 
+        Route::get('asosiasi',[SuperManageAsosiasiController::class,'create'])->name('asosiasi');
+
         Route::get('administrator',[ManageAdminUserController::class,'create'])->name('administrator');
 
         Route::get('trash',[ManageTrashController::class,'create'])->name('trash');
-
-        Route::get('permission',[ManagePermissionController::class,'create'])->name('permission');
 
         Route::get('profiles',[SuperManageProfileController::class,'create'])->name('profiles');
     });
@@ -76,6 +77,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::get('asosiasi',[ManageAsosiasiController::class,'create'])->name('asosiasi');
 
         Route::get('sempro',[ManageSemproController::class,'create'])->name('sempro');
+
+        Route::get('member',[ManageMemberController::class,'create'])->name('member');
 
     });
 

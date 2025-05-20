@@ -52,7 +52,7 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
 
     public function account():BelongsToMany
     {
-        return $this->belongsToMany(Account::class,'member_asosiasi','account_id','asosiasi_id')
+        return $this->belongsToMany(Account::class,'member_asosiasi','asosiasi_id','account_id')
                         ->withPivot('validate_at');
     }
 

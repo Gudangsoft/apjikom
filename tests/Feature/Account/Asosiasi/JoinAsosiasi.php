@@ -6,6 +6,7 @@ use App\Models\Account;
 use App\Models\Asosiasi;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class JoinAsosiasi extends TestCase
@@ -14,6 +15,7 @@ class JoinAsosiasi extends TestCase
 
     public function test_account_gabung_member()
     {
+
         $this->seed();
 
         /** @var \Illuminate\Contracts\Auth\Authenticatable  **/ 
