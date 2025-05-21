@@ -178,6 +178,8 @@ export default {
     "created_success":"Data {{name}} berhasil ditambahkan ke database.",
     "deleted_success":"Data berhasil dihapus.",
     "updated_data":"Data berhasil diperbarui.",
+    "data_already":"Data sudah ada di database",
+    "data_added":"Data berhasil disimpan",
     "action_failed":"Terjadi kesalahan saat menyimpan data. Silakan coba lagi.",
     "permission":"Perizinan",
     "configuration":"Konfigurasi",

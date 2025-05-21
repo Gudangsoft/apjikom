@@ -25,6 +25,7 @@ use App\Http\Controllers\Super\Auth\ResetPasswordController;
 use App\Http\Controllers\Super\Image\TextEditorCopy;
 use App\Http\Controllers\Super\Image\TextEditorUpload;
 use App\Http\Controllers\Super\LibrariesController;
+use App\Http\Controllers\Super\ManageAdminAsosiasi;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManageAsosiasiController;
 use App\Http\Controllers\Super\Picture\UploadLogoAsosiasi;
@@ -105,6 +106,12 @@ Route::prefix('super')->name('super.')->group(function(){
                 ->whereAlpha('destination')
                 ->whereUlid('id')
                 ->whereUlid('resources');
+
+        Route::get('asosiasi-admin',[ManageAdminAsosiasi::class,'index'])->name('asosiasi-admin');
+
+        Route::get('asosiasi-add-admin/{asosiasi}/{user}',[ManageAdminAsosiasi::class,'store'])->name('asosiasi-add-admin');
+
+        Route::delete('asosiasi-remove-admin/{asosiasi}/{user}',[ManageAdminAsosiasi::class,'destroy'])->name('asosiasi-remove-admin');
 
         /** Administrator */
 

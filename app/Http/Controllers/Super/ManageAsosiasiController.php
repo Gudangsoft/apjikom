@@ -21,13 +21,15 @@ class ManageAsosiasiController extends SuperRoot
         /** @var \Illuminate\Pagination\LengthAwarePaginator $data */
         $data = Asosiasi::query()
         ->when($request->filled('search'),fn($q)=>$q->search($request->search))
-        ->with(['tipeAsosiasi'])
+        ->with(['tipeAsosiasi','admin:id,name,avatar'])
         ->latest()
         ->paginate($request->limitPage());
         
         $data->getCollection()->transform(function($data){
             
             $data->tipe_asosiasi_label=$data->tipeAsosiasi->nama;
+            
+            $data->admin->makeHidden('pivot');
             
             return $data;
         });

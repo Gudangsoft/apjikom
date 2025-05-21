@@ -269,7 +269,7 @@
             </div>
 
             <!--Pagination-->
-            <div class="border-t border-gray-300 my-2">
+            <div x-cloak x-show="semproData?.data?.data?.length"  class="border-t border-gray-300 my-2">
                 <x-themes.basic.pagination :data="'semproData.data'" :nav="'userNav'"/>
             </div>
 

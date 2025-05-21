@@ -18,6 +18,7 @@ class ManageAdminUserController extends SuperRoot
         $data = $user->query()
             ->roleAdmin()
             ->when($request->filled('search'),fn($q)=>$q->search($request->search))
+            ->with(['asosiasi:id,nama,logo'])
             ->latest()
             ->paginate($request->limitPage());
         return response()->json($data);

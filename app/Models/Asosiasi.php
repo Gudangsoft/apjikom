@@ -56,6 +56,12 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
                         ->withPivot('validate_at');
     }
 
+    public function admin():BelongsToMany
+    {
+        return $this->belongsToMany(User::class,'admin_asosiasi','asosiasi_id','user_id')
+                    ->withTimestamps();
+    }
+
     public function sempro():HasMany
     {
         return $this->hasMany(Sempro::class,'asosiasi_id');
@@ -69,6 +75,11 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
     }
 
     /** Function */
+
+    public function hasAdmin($id):bool
+    {
+        return $this->admin()->where('user_id',$id)->exists();
+    }
 
     public function updateLogo($image):?string
     {

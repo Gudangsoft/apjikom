@@ -164,6 +164,8 @@ export default{
     "created_success":"Data {{name}} has been successfully added to the database.",
     "delete_success":"Data successfully deleted.",
     "updated_data":"Data successfully updated.",
+    "data_already":"Data has already in database",
+    "data_added":"Data has been added",
     "action_failed":"An error occurred while saving data. Please try again.",
     "permission":"Permission",
     "configuration":"Configuration",

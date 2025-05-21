@@ -13,6 +13,7 @@ use App\Traits\HasPicture;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -81,6 +82,11 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
     public function image():MorphMany
     {
         return $this->morphMany(Image::class,'imageable');
+    }
+
+    public function asosiasi():BelongsToMany
+    {
+        return $this->belongsToMany(Asosiasi::class,'admin_asosiasi','user_id','asosiasi_id');
     }
 
     /** Function */
@@ -197,6 +203,16 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
     }
 
     /** Accessors & Mutators */
+
+    public function setUsernameAttribute($value)
+    {
+        return $this->attributes['username'] = strtolower($value);
+    }
+
+    public function setNameAttribute($value)
+    {
+        return $this->attributes['name'] = strtolower($value);
+    }
 
     public function getFullNameAttribute()
     {

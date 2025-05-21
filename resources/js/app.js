@@ -1049,6 +1049,19 @@ Alpine.store('realtimeValidation',{
 
 window.notification = (title,message,type)=>Alpine.store('notification').action(title,message,type)
 
+window.notif ={
+  success(message){
+    notification('',message)
+  },
+  warning(message){
+    notification('',message,'warning')
+  },
+  alert(message)
+  {
+    notification('',message,'alert')
+  }
+}
+
 window.dialog = Alpine.store('dialog')
 
 Alpine.store('users',{
@@ -1096,6 +1109,38 @@ Alpine.store('magnify',{
     this.show=false
     this.url=''
     dialog.toggle()
+  }
+})
+
+Alpine.store('comboButton',{
+  search:'',
+  combo:[],
+  load:Loader(['fetching']),
+  selectData(url)
+  {
+    
+    let query = ''
+    
+    if(this.search!=='')
+      {
+      
+      query = `?q=${this.search}`
+      
+      this.load.toggle('fetching')
+      api.get(`${url}${query}`)
+      .then(Res.statusCode(200,e=>{
+        
+        this.combo = e.data
+        
+      }))
+      .finally(()=>this.load.toggle('fetching')) 
+    }     
+    
+  },
+  reset()
+  {
+    this.search=''
+    this.combo=[]
   }
 })
 

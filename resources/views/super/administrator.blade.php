@@ -73,7 +73,6 @@
                         <div class="form-navigation flex items-center justify-end gap-x-6">
                             <button type="button"  @click="cancelCreate" class="button-optional" x-text="__('cancel')"></button>
                             <button type="submit" :disabled="dialogs.inAction=='update' && getChanged || !forms.filled" class="button-primary">
-                                <div x-cloak x-show="load.modal" class="loading loading-sm loading-bars"></div>
                                 <p  x-text="__(dialogs.inAction)"></p>
                             </button>
                         </div>
@@ -181,8 +180,24 @@
                                         </svg>
                                         
                                         <div class="flex flex-col items-start">
-                                            <p class="font-bold text-gray-800 text-start" x-text="Str.limit(user.name,25)"></p>
+                                            <p class="font-bold text-gray-800 text-start" x-text="Str.capitalize(user.name)"></p>
                                             <p class="text-gray-600 text-sm" x-text="'@'+user.username"></p>
+                                            
+                                            <div x-cloak x-show="user?.asosiasi" class="my-1">
+                                                <div class="flex flex-col gap-1 lg:grid lg:grid-cols-4 items-start">
+                                                    <template x-for="asosiasi in user?.asosiasi">
+                                                        <div class="flex gap-1 lg:col-span-2 text-gray-600">
+                                                            <div class="bg-gray-100 rounded flex h-fit p-1">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+                                                                </svg>
+                                                            </div>
+                                                    
+                                                            <p class="text-start text-sm" x-text="asosiasi.nama"></p>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div>

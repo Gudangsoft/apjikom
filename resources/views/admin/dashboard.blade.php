@@ -22,7 +22,6 @@
     
 </div>
 
-<button @click="popup">Popup</button>
 </div>
 
 </x-themes.basic.dashboard>
