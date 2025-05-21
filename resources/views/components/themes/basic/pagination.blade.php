@@ -6,8 +6,8 @@
         </div>
         <div class="flex flex-1 justify-between sm:justify-end">
             <span x-cloak x-show="{{$data}}?.current_page==1"></span>
-            <a href="#" x-show="{{$data}}?.current_page!==1" @click.prevent="{{$nav}}.prev" class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.previous')"></a>
-            <a href="#" x-show="{{$data}}?.current_page<{{$data}}?.last_page" @click.prevent="{{$nav}}.next" class="relative ml-3 inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-offset-0" x-text="__('pagination.next')"></a>
+            <a href="#" x-show="{{$data}}?.current_page!==1" @click.prevent="{{$nav}}.prev" class="button-primary" x-text="__('pagination.previous')"></a>
+            <a href="#" x-show="{{$data}}?.current_page<{{$data}}?.last_page" @click.prevent="{{$nav}}.next" class="button-primary" x-text="__('pagination.next')"></a>
         </div>
     </nav>            
 </div>

@@ -1,6 +1,5 @@
 <?php
 
-use App\Facades\Utils;
 use App\Http\Controllers\Account\Asosiasi\JoinAsosiasi;
 use App\Http\Controllers\Account\AsosiasiController as AccountAsosiasiController;
 use App\Http\Controllers\Account\Auth\RegisterController;
@@ -175,10 +174,6 @@ Route::prefix('share')->name('share.')->group(function(){
         Route::get('profile',IdentityController::class)->name('profile');
     });
 
-});
-
-Route::get('sample',function(){
-    return response()->json(Utils::ErrorValidation('tgl_buka','asasassas'),422);
 });
 
 Route::get('unauthenticated',function(){

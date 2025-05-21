@@ -97,10 +97,14 @@
                 <div class="flex flex-col gap-3 m-4 mx-6" x-cloak x-show="profile?.asosiasi">
                     
                     <template x-for="data in profile?.asosiasi">
-                        <div class="flex items-center gap-2">
-                            <x-themes.basic.avatar :image="'data.avatar||app.organisationImage'"/>
-                            <p x-text="data.nama" class="text-gray-600"></p>
-                            <p class="text-xs px-1.5 rounded-full border border-green-300 text-green-900 bg-green-200 py-1" :class="data.validate_at||'border-yellow-300 text-yellow-900 bg-yellow-200'" x-text="data.validate_at ?__('member') : __('pending')"></p>
+                        <div class="flex flex-col sm:justify-start sm:flex-row sm:items-start gap-2">
+                            <div class="flex gap-1">
+                                <x-themes.basic.avatar :image="'data.avatar||app.organisationImage'"/>
+                                <p x-text="data.nama" class="text-gray-600"></p>
+                            </div>
+                            <div class="w-min">
+                                <p class="text-xs px-1.5 whitespace-nowrap rounded-full border border-green-300 text-green-900 bg-green-200 py-1" :class="data.validate_at||'border-yellow-300 text-yellow-900 bg-yellow-200'" x-text="data.validate_at ?__('member') : __('pending')"></p>
+                            </div>
                         </div>
                     </template>
                 </div>

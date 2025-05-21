@@ -72,7 +72,7 @@
                         <div class="flex mx-4 h-full flex-col">
                             <div class="flex justify-between">
                                 <p class="text-sm px-2 bg-gray-800 my-1 border font-semibold text-white w-fit" x-text="data.kode"></p>
-                                <a x-cloak x-show="data.website"  :href="data.website" class="flex items-center gap-1">
+                                <a x-cloak x-show="data.website" target="_blank"  :href="data.website" class="flex items-center gap-1">
                                     <span class="underline text-blue-500" x-text="data.website">
                                     </span>
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
@@ -94,23 +94,29 @@
 
                             <!--Admins-->
                             <div>
-                                <div class="w-fit relative">
-                                    <x-themes.basic.forms.combo-button :title="'Admin'" :comboData="'admins'" :url="'routes[\'super.asosiasi-admin\']'" :id="'data.id'" />
-                                    <div x-cloak x-show="data.id==admins.id && load.addAdmin" class="absolute inset-0 flex justify-end px-1">
+
+                                <!--Select-admin-->
+                                <div class="w-fit relative" >
+                                    <div @select-data="selectAdmin(data.id,$event.detail)">
+                                        <x-themes.basic.forms.combo-button :title="'Admin'" :url="'routes[\'super.asosiasi-admin\']'" :key="'comboAdminKey'" />
+                                    </div>
+                                    <div x-cloak x-show="data.id==selectedAsosiasi && load.addAdmin" class="absolute inset-0 flex text-gray-800 justify-end px-1">
                                         <div class="loading loading-spinner"></div>
                                     </div>
                                 </div>
-                                <div class="text-sm text-gray-700 my-2 flex flex-wrap gap-1">
 
-                                    <template x-for="admin in data?.admin">
-                                        <button x-data="{asosiasiId:null}" :disabled="load.removeAdmin" @click.stop="deleteAdmin(data.id,admin),asosiasiId=data.id" class="flex relative border-gray-200 hover:cursor-pointer hover:border-gray-900 border rounded-full px-2 p-1 items-center gap-1 whitespace-nowrap">
+                                <!--List-admin-->
+                                <div  class="text-sm text-gray-700 my-2 flex flex-wrap gap-1">
+
+                                    <template x-for="(admin,index) in data?.admin">
+                                        <button :disabled="selectedAsosiasi==data.id+admin.id && load.removeAdmin" @click.stop="deleteAdmin(data.id,admin.id)" class="flex relative border-gray-200 hover:cursor-pointer hover:border-gray-900 border rounded-full px-2 p-1 items-center gap-1 whitespace-nowrap">
                                             <p x-text="admin.name"></p>
                                             <div>
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
                                                     <path fill-rule="evenodd" d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm2.78-4.22a.75.75 0 0 1-1.06 0L8 9.06l-1.72 1.72a.75.75 0 1 1-1.06-1.06L6.94 8 5.22 6.28a.75.75 0 0 1 1.06-1.06L8 6.94l1.72-1.72a.75.75 0 1 1 1.06 1.06L9.06 8l1.72 1.72a.75.75 0 0 1 0 1.06Z" clip-rule="evenodd" />
                                                 </svg>
                                             </div>
-                                            <div x-cloak x-show="asosiasiId==data.id && admins.data.id ==admin.id && load.removeAdmin" class="absolute inset-0 flex justify-end px-1">
+                                            <div x-cloak x-show="selectedAsosiasi==data.id+admin.id && load.removeAdmin" class="absolute inset-0  flex justify-end px-1">
                                                 <div class="loading loading-spinner"></div>
                                             </div>
                                         </button>
@@ -465,13 +471,6 @@ document.addEventListener('alpine:init',()=>{
                     lockedForm:()=>{
                         this.lockForm=true
                     },
-                    emptyAdmins:()=>{
-                        this.admins={
-                            id:null,
-                            key:'name',
-                            data:{}
-                        }
-                    }
                     }
                     
                     Actionable(actions,key)
@@ -488,25 +487,26 @@ document.addEventListener('alpine:init',()=>{
                         this.uploadLogo(f)
                     }       
                 })
-                this.$watch('admins',e=>{
-                    if(e.id!=null && e.data?.id)
-                    {                        
-                        this.load.toggle('addAdmin')
-                        api.get(`${this.routes['super.asosiasi-add-admin']}/${e.id}/${e.data.id}`)
-                        .then(e=>{
-                            const messages = {
-                                201: () => {notif.success(__('data_added')),this.fetchAsosiasi(true)},
-                                204: () => notif.warning(__('data_already')),
-                            };
-                            
-                            messages[e.status]?.();
-
-                        })
-                        .finally(()=>{this.load.toggle('addAdmin')
-                            this.admins.id=null
-                        })                        
-                    }                    
+            },
+            comboAdminKey:'name',
+            selectedAsosiasi:null,
+            selectAdmin(asosiasi,admin)
+            {
+                this.selectedAsosiasi=asosiasi
+                this.load.toggle('addAdmin')
+                api.get(`${this.routes['super.asosiasi-add-admin']}/${asosiasi}/${admin}`)
+                .then(e=>{
+                    const messages = {
+                        201: () => {notif.success(__('data_added')),this.fetchAsosiasi(true)},
+                        204: () => notif.warning(__('data_already')),
+                    };
+                    
+                    messages[e.status]?.();
                 })
+                .finally(()=>{
+                    this.load.toggle('addAdmin')
+                    this.selectedAsosiasi=null
+                })   
             },
             views:'show',
             admins:{},
@@ -735,17 +735,19 @@ document.addEventListener('alpine:init',()=>{
                     this.initVar(['lockedForm'])
                 }
             },
-            deleteAdmin(asosiasi,data)
+            deleteAdmin(asosiasi,admin)
             {   
-    
-                this.admins.data.id = data.id
+                this.selectedAsosiasi = asosiasi+admin
                 this.load.toggle('removeAdmin')
-                api.delete(`${this.routes['super.asosiasi-remove-admin']}/${asosiasi}/${data.id}`)
+                api.delete(`${this.routes['super.asosiasi-remove-admin']}/${asosiasi}/${admin}`)
                 .then(Res.statusCode(204,()=>{
                     notif.success(__('delete_success'))
                     this.fetchAsosiasi(true)
                 }))
-                .finally(()=>this.load.toggle('removeAdmin'))
+                .finally(()=>{
+                    this.load.toggle('removeAdmin')
+                    this.selectedAsosiasi=null
+                })
             }
         }))
     })

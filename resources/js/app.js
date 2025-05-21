@@ -975,16 +975,6 @@ window.prompter = {
   }
 }
 
-// window.prompter = (config)=>{
-//   Alpine.store('prompter').show = true
-//   Alpine.store('prompter').config = config
-//   dialog.toggle()
-//   return new Promise((resolve, reject) => {
-//     Alpine.store('prompter')._resolve = resolve
-//     Alpine.store('prompter')._reject = reject
-//   })
-// }
-
 window.up =()=>{
   window.scrollTo({
     top: 0,
@@ -1064,6 +1054,38 @@ window.notif ={
 
 window.dialog = Alpine.store('dialog')
 
+Alpine.store('sample',{
+  async select(url)
+  {
+    return (await api.get(url)).data;
+  },
+  reset()
+  {
+    return {open:false,search:'',combo:null}
+  }
+})
+
+Alpine.store('comboButton',{
+  select(url,search)
+  {
+      let query = ''
+      
+      if(search!=='')
+        {
+        
+        query = `?q=${search}`
+        
+        return api.get(`${url}${query}`);
+      }    
+
+      return Promise.reject();
+  },
+  reset()
+  {
+    return {open:false,search:'',combo:null}
+  }
+})
+
 Alpine.store('users',{
   routes:{
     "share.profile":"/api/share/profile"
@@ -1109,38 +1131,6 @@ Alpine.store('magnify',{
     this.show=false
     this.url=''
     dialog.toggle()
-  }
-})
-
-Alpine.store('comboButton',{
-  search:'',
-  combo:[],
-  load:Loader(['fetching']),
-  selectData(url)
-  {
-    
-    let query = ''
-    
-    if(this.search!=='')
-      {
-      
-      query = `?q=${this.search}`
-      
-      this.load.toggle('fetching')
-      api.get(`${url}${query}`)
-      .then(Res.statusCode(200,e=>{
-        
-        this.combo = e.data
-        
-      }))
-      .finally(()=>this.load.toggle('fetching')) 
-    }     
-    
-  },
-  reset()
-  {
-    this.search=''
-    this.combo=[]
   }
 })
 

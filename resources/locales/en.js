@@ -48,7 +48,7 @@ export default{
     "asosiasi":"Association",
     "member_of":"Member of",
     "member":"Member",
-    "Pending":"Pending",
+    "pending":"Pending",
     form:{
       field:{
         "username":"Username",
