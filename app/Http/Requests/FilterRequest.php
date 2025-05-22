@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Enum\MemberStatus;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class FilterRequest extends FormRequest
 {
@@ -22,10 +24,11 @@ class FilterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'search' => 'nullable|string|max:100', // Max length 100
-            'page' => 'nullable|integer|min:1', // Ensure page is a number
+            'search' => 'sometimes|string|max:100', // Max length 100
+            'page' => 'sometimes|integer|min:1', // Ensure page is a number
             'startDate'=>['nullable','date_format:d-m-Y','required_with:endDate'],
-            'endDate'=>['nullable','date_format:d-m-Y','required_with:startDate','after_or_equal:startDate']
+            'endDate'=>['nullable','date_format:d-m-Y','required_with:startDate','after_or_equal:startDate'],
+            'memberStatus'=>['sometimes',Rule::enum(MemberStatus::class)]
         ];
     }
 

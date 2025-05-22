@@ -74,6 +74,13 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
         return $query->where('nama','like','%'.$key.'%');
     }
 
+    public function scopeAdminArea($query,$userId)
+    {
+        return $query->whereHas('admin',function($q)use($userId){
+            $q->where('user_id',$userId);
+        });
+    }
+
     /** Function */
 
     public function hasAdmin($id):bool

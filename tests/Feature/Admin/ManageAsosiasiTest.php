@@ -2,17 +2,12 @@
 
 namespace Tests\Feature\Admin;
 
-use App\Models\Account;
+
 use App\Models\Asosiasi;
-use App\Models\Sempro;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class ManageAsosiasiTest extends TestCase
@@ -30,13 +25,17 @@ class ManageAsosiasiTest extends TestCase
         $this->actingAs($admin);
     }
 
-    public function test_admin_bisa_list_asosiasi()
+    public function test_admin_bisa_list_asosiasi_yang_dikelolanya()
     {
-        Asosiasi::factory(20)->withTipe()->create();
+        Asosiasi::factory(2)->withTipe()->create();
 
-        $this->getJson(route('admin.asosiasi.index'))->assertJsonCount(10,'data');
+        $asosiasi = Asosiasi::first();
 
-        $this->getJson(route('admin.asosiasi.index').'?per_page=20')->assertJsonCount(20,'data');
+        $admin  = Auth::user();
+
+        $asosiasi->admin()->attach([$admin->id]);
+
+        $this->getJson(route('admin.asosiasi.index'))->assertJsonCount(1,'data');
 
     }
 }

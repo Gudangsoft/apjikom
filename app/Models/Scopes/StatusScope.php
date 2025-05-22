@@ -18,7 +18,7 @@ class StatusScope implements Scope
 
         $user = Auth::user();
 
-        if(!Auth::check() || $user->hasRole('account'))
+        if(!Auth::check() || $user->hasRole('account') || $user->hasRole('administrator'))
         {
             $builder->where('status',true);
         }

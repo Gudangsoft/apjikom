@@ -11,7 +11,7 @@
         <div class="loading loading-spinner"></div>
     </button>
 
-    <ul x-cloak x-show="dataOption.length && show" class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base ring-1 shadow-lg ring-black/5 focus:outline-hidden sm:text-sm"  role="listbox">
+    <ul x-cloak x-show="dataOption?.length && show" class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base ring-1 shadow-lg ring-black/5 focus:outline-hidden sm:text-sm"  role="listbox">
 
     <template x-for="data in dataOption">
         <li  class="relative block text-gray-900  flex gap-2 block" role="option" tabindex="-1">

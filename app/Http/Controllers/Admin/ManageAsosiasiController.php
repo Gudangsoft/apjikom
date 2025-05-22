@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Requests\FilterRequest;
 use App\Models\Asosiasi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ManageAsosiasiController extends AdminRoot
 {
@@ -15,9 +16,12 @@ class ManageAsosiasiController extends AdminRoot
 
     public function index(FilterRequest $request)
     {
+        $user = $request->user();
+
         /** @var \Illuminate\Pagination\LengthAwarePaginator $data */
         $data = Asosiasi::query()
                 ->when($request->filled('search'),fn($q)=>$q->search($request->search))
+                ->when(!$user->super(),fn($q)=>$q->adminArea($user->id))
                 ->with(['tipeAsosiasi'])
                 ->latest()
                 ->paginate($request->limitPage());

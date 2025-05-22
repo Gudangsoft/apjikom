@@ -4,7 +4,7 @@
         <div class="hidden sm:block">
             <p class="text-sm text-gray-700" x-text="__('pagination.nav_show',{from:{{$data}}?.from,to:{{$data}}?.to,total:{{$data}}?.total})"></p>
         </div>
-        <div class="flex flex-1 justify-between sm:justify-end">
+        <div class="flex flex-1 gap-2 justify-between sm:justify-end">
             <span x-cloak x-show="{{$data}}?.current_page==1"></span>
             <a href="#" x-show="{{$data}}?.current_page!==1" @click.prevent="{{$nav}}.prev" class="button-primary" x-text="__('pagination.previous')"></a>
             <a href="#" x-show="{{$data}}?.current_page<{{$data}}?.last_page" @click.prevent="{{$nav}}.next" class="button-primary" x-text="__('pagination.next')"></a>

@@ -14,9 +14,11 @@ use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Admin\Image\UploadBrosurSempro;
 use App\Http\Controllers\Admin\LibrariesController as AdminLibrariesController;
 use App\Http\Controllers\Admin\ManageAsosiasiController as AdminManageAsosiasiController;
+use App\Http\Controllers\Admin\ManageMemberController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\Profile\UploadAvatarImage as AdminUploadAvatarImage;
 use App\Http\Controllers\Admin\Sempro\AsosiasiController;
+use App\Http\Controllers\Admin\ShareAsosiasiController;
 use App\Http\Controllers\IdentityController;
 use App\Http\Controllers\Super\Asosiasi\TipeAsosiasiController;
 use App\Http\Controllers\Super\Asosiasi\UpdateStatus;
@@ -142,6 +144,10 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::post('update-avatar',AdminUploadAvatarImage::class)->name('update-avatar');
 
+        /** Share Asosiasi */
+
+        Route::get('share-asosiasi',ShareAsosiasiController::class)->name('share-asosiasi');
+
         /** Asosiasi */
 
         Route::apiResource('asosiasi',AdminManageAsosiasiController::class)->only(['index']);
@@ -156,6 +162,10 @@ Route::prefix('admin')->name('admin.')->group(function(){
                 ->whereAlpha('destination')
                 ->whereUlid('id')
                 ->whereUlid('resources');
+
+        /** Members */
+
+        Route::get('member/{asosiasi}',[ManageMemberController::class,'index'])->name('members');
 
         /** Sempro */
 

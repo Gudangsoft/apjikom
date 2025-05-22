@@ -571,8 +571,13 @@ class QueryBuilder{
     let result=[]
 
     if(val.length)
-    {
-      val.forEach(e=>result.push(e))
+    { 
+      val.forEach(e=>{
+        if(e.value!='')
+        {
+          result.push(e)
+        }
+      })
     }
 
     if(range.length)

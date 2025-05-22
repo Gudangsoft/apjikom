@@ -5,7 +5,7 @@
     <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
 
     <!--Content-dashboard-->
-    <section x-cloak x-show="!load.initial" class="content-dashboard">
+    <section x-cloak x-show="!load.initial" class="content-dashboard content-nonav">
 
         <!--List-asosiasi-->
         <div  x-cloak x-show="views=='show'" class="ds-show relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >

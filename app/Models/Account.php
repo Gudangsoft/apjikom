@@ -4,11 +4,13 @@ namespace App\Models;
 
 use App\Contracts\ActionablePermission;
 use App\Contracts\ActivityRecordable;
+use App\Enum\MemberStatus;
 use App\Notifications\EmailVerifyAccount;
 use App\Notifications\ResetPasswordAccount;
 use App\Traits\HasActionablePermission;
 use App\Traits\HasActivityRecord;
 use App\Traits\HasPicture;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -175,6 +177,24 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
         return $query->where('email','like','%'.$key.'%')
                     ->orWhere('name','like','%'.$key.'%');
     }
+
+    public function scopeFilterMemberStatus($query, $status)
+    {
+        return $query->whereHas('asosiasi',function($query)use($status){
+
+            $today = Carbon::today();
+
+            match($status)
+            {
+                MemberStatus::ACTIVE->value=>$query->whereNotNull('validate_at')
+                                                    ->where('validate_at','>=',$today),
+                MemberStatus::PENDING->value=>$query->whereNull('validate_at'),
+                MemberStatus::EXPIRED->value=>$query->whereNotNull('validate_at')
+                                                        ->where('validate_at','<=',$today),
+                default=>$query
+            };
+        });
+    }
     
     public function scopeVerifiedAccount($query)
     {
@@ -186,7 +206,6 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
     public function getFullNameAttribute()
     {
         return Str::headline($this->name);
-
     }
 
     public function getProfilePathAttribute()

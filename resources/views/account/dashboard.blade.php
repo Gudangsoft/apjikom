@@ -45,7 +45,7 @@
             </div>
 
             <!--Right-sidebar-->
-            <div x-data="{open:false}" @click.outside="open=false" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"  class="fixed lg:relative bg-white lg:w-1/4 shrink-0 lg:h-screen left-0 right-0 bottom-0">
+            <div x-data="{open:false}" class="fixed lg:relative bg-white lg:w-1/4 shrink-0 lg:h-screen left-0 right-0 bottom-0" @click.outside="open=false" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
                 <div class="lg:hidden">
                     <button @click="open=!open" class="flex items-center gap-1 text-gray-500 border border-gray-300  font-semibold  w-full hover:cursor-pointer">
                         <div class="p-2 bg-gray-400 text-white">
