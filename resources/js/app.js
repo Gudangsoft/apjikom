@@ -794,6 +794,21 @@ class Uploader{
 
 window.uploadInit =()=>new Uploader()
 
+/** PANELS */
+
+window.Panels = {
+  views:'show',
+  is(view)
+  {
+    return this.views==view
+  },
+  to(view)
+  {
+    this.views=view
+  }
+}
+
+
 /** PAGINATION */
 
 class Pagination{
@@ -1115,7 +1130,7 @@ Alpine.store('users',{
     if(this.data?.asosiasi?.filter(e=>e.id==id).length)
     {
 
-      return !!this.data?.asosiasi?.filter(e=>e.id==id)[0]['validate_at'];
+      return this.data?.asosiasi?.filter(e=>e.id==id)[0]['member_status_label'];
     }
     
   }

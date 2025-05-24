@@ -7,21 +7,33 @@
         <div class="flex flex-col sm:flex-row justify-between">
             <div class="order-2 sm:order-1">
                 <h2 class="text-3xl font-bold text-gray-800" x-text="Str.capitalize(asosiasiDetail?.nama)"></h2>
-                <a x-cloak x-show="asosiasiDetail?.website" :href="asosiasiDetail?.website" class="underline text-blue-500" x-text="asosiasiDetail?.website"></a>
+                <a x-cloak x-show="asosiasiDetail?.website" target="_blank" :href="asosiasiDetail?.website" class="underline text-blue-500" x-text="asosiasiDetail?.website"></a>
             </div>
             <div class="flex items-center gap-1 order-1 sm:order-2 justify-end my-2 sm:my-0">
     
-                <button x-cloak x-show="!isMember" :disabled="load.joinLoading" @click.prevent="joinAsosiasi(asosiasiDetail)" class="button-primary-indigo">
-                    <div x-cloak x-show="load.joinLoading" class="loading loading-sm loading-spinner"></div>
-                    <svg x-cloak x-show="!load.joinLoading" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                    </svg>
-                    
-                    <p>Gabung</p>
-                </button>
+                <div>
+                    <button x-cloak x-show="!isMember" :disabled="load.joinLoading" @click.prevent="joinAsosiasi(asosiasiDetail)" class="button-primary-indigo">
+                        <div x-cloak x-show="load.joinLoading" class="loading loading-sm loading-spinner"></div>
+                        <svg x-cloak x-show="!load.joinLoading" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        
+                        <p x-text="__('join')"></p>
+                    </button>
+                </div>
 
-                <div >
-                    <p x-cloak x-show="isMember" :class="memberStatus||'border-yellow-300 text-yellow-900 bg-yellow-200'" class="rounded-full border border-green-300 text-green-900 bg-green-200 ml-6 text-sm px-2 py-1 border shrink-0 whitespace-nowrap" x-text="memberStatus?__('member'):__('pending')"></p>
+                <!--Member-status-->
+                <div x-cloak x-show="isMember" class="flex flex-col gap-1 items-center">
+                    <x-themes.basic.pages.status-member :status="'memberStatus'"/>
+                    <button x-clok x-show="memberStatus=='expired'" class="button-primary-indigo" :disabled="load.reactivate" @click.prevent="reactivateMember(asosiasiDetail)">
+                        <div x-cloak x-show="load.reactivate" class="loading loading-sm loading-spinner"></div>
+                        <svg x-cloak x-show="!load.reactivate" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 0 0-3.7-3.7 48.678 48.678 0 0 0-7.324 0 4.006 4.006 0 0 0-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 0 0 3.7 3.7 48.656 48.656 0 0 0 7.324 0 4.006 4.006 0 0 0 3.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3-3 3" />
+                        </svg>
+                          
+                        
+                        <p x-text="__('revalidate')"></p>
+                    </button>
                 </div>
                 
             </div>
@@ -99,7 +111,15 @@
             {
                 return users().memberStatus(this.asosiasiDetail?.id)
             },
-            load:Loader(['joinLoading']),
+            load:Loader(['joinLoading','reactivate']),
+            reactivateMember(data)
+            {
+                this.load.toggle('reactivate')
+                setTimeout(() => {
+                    
+                    this.load.toggle('reactivate')
+                }, 2000);
+            },
             joinAsosiasi(data)
             {
                 this.load.toggle('joinLoading')

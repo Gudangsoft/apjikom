@@ -38,23 +38,33 @@
                 <!--Content-->
                 <div x-cloak x-show="dataAsosiasi?.data?.length" class="rounded-lg col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-2 my-2 gap-4">
                     <template x-for="data in dataAsosiasi?.data">
-                        <div class="col-span-1 card flex flex-col gap-4">
+                        <div class="col-span-1 card flex flex-col gap-2">
                             <!--Title-asosiasi-->
                             <div class="flex mx-4 mt-4 flex-col sm:flex-row sm:items-center gap-1 justify-between">
                                 <button  @click="actionProfileAsosiasi(data)" class="flex items-center order-2 sm:order-1 gap-1 min-h-12 hover:cursor-pointer hover:underline">
-                                    <div class="w-12 h-12 shrink-0 border border-gray-200 shadow rounded-full"> 
-                                        <img class="w-12 h-12 p-1 bg-white rounded-full object-cover" :src="data?.logo||app.organisationImage" alt="">
-                                    </div>
-                                    <div class="text-start">
-                                        <h3 class="text-lg text-gray-600 xl:text-xl leading-none" x-text="Str.capitalize(data.nama)"></h3>
-                                    </div>
+                                    <x-themes.basic.pages.avatar-default :image="'data.logo'" :default="'app.organisationImage'" :title="'data.nama'">
+                                        @slot('content')
+                                            <div>
+                                                <p  class="text-gray-600 text-start  xl:text-xl hover:underline leading-none" x-text="Str.capitalize(data.nama)"></p>
+                                            </div>
+                                        @endslot
+                                    </x-themes.basic.pages.avatar-default>
                                 </button>
+
+                                <div class="flex items-center gap-1 order-1 sm:order-2 justify-end my-2 sm:my-0">
+                                    
+                                    <!--Member-status-->
+                                    <div x-cloak x-show="users().isMember(data?.id)">
+                                        <x-themes.basic.pages.status-member :status="'users().memberStatus(data?.id)'"/>
+                                    </div>
+                                    
+                                </div>
                             </div>
                             <!--Detail-->
                             <div class="flex mx-4 h-full flex-col">
                                 <div class="flex justify-between">
                                     <p class="text-sm px-2 bg-gray-800 my-1 border font-semibold text-white w-fit" x-text="data.kode"></p>
-                                    <a x-cloak x-show="data.website"  :href="data.website" class="flex items-center gap-1">
+                                    <a x-cloak x-show="data.website" target="_blank" :href="data.website" class="flex items-center gap-1">
                                         <span class="underline text-blue-500" x-text="data.website">
                                         </span>
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">

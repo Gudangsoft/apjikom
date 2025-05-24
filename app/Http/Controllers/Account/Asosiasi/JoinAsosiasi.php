@@ -24,6 +24,11 @@ class JoinAsosiasi extends Controller
 
         $join = $account->asosiasi()->syncWithoutDetaching([$asosiasi->id]);
 
+        $asosiasi->memberActivity()->create([
+            'account_id'=>$account->id,
+            'action'=>'join'
+        ]);
+
         return response()->noContent(!!count($join['attached'])?201:200);
     }
 

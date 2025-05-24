@@ -43,6 +43,23 @@ trait HasActivityRecord {
         }
     }
 
+    public static function logCustom($model,$actor,$action,$context=null)
+    {
+        $data = [
+            'action'=>$action,
+            'actor_id'=>$actor?->id,
+            'actor_type'=>get_class($actor)
+        ];
+
+        if($context)
+        {
+            $data['context']=json_encode($context);
+        }
+        
+        $model->log()->create($data);
+        
+    }
+
     protected static function channelsName($data)
     {
         $channel = 'activity.'.$data['id'];

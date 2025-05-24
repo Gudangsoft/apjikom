@@ -22,7 +22,7 @@ class SearchRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'search' => 'nullable|string|max:100', // Max length 100
+            'search' => 'nullable|string|max:1000', // Max length 100
             'page' => 'nullable|integer|min:1', // Ensure page is a number
         ];
     }

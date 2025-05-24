@@ -14,8 +14,10 @@ return new class extends Migration
         Schema::create('member_asosiasi', function (Blueprint $table) {
             $table->foreignUlid('account_id');
             $table->foreignUlid('asosiasi_id');
+            $table->date('joined_at')->nullable();
+            $table->date('revalidate_at')->nullable();
             $table->date('validate_at')->nullable();
-            $table->timestamps();
+            $table->date('valid_until')->nullable();
         });
     }
 

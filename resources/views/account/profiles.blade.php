@@ -28,8 +28,7 @@
             <!--Information-account-->
             <div class="my-4 flex flex-col gap-1">
                 <div class="flex gap-2 items-center">
-                    <x-themes.basic.avatar :image="'profile?.avatar||app.defaultUser'" />
-                    <p class="text-gray-700" x-text="Str.capitalize(profile?.name)"></p>
+                    <x-themes.basic.pages.avatar-default :image="'profile?.avatar'" :title="'profile?.name'" :default="'app.defaultUser'"/>
                 </div>
                 <div class="text-gray-600 ml-12 flex flex-col sm:flex-row sm:justify-between gap-2">
                     <p x-text="profile?.email"></p>
@@ -99,11 +98,14 @@
                     <template x-for="data in profile?.asosiasi">
                         <div class="flex flex-col sm:justify-start sm:flex-row sm:items-start gap-2">
                             <div class="flex gap-1">
-                                <x-themes.basic.avatar :image="'data.avatar||app.organisationImage'"/>
-                                <div class="flex flex-col sm:flex-row sm:gap-2">
-                                    <p x-text="data.nama" class="text-gray-600"></p>
-                                    <x-themes.basic.pages.status-member :status="'data.validate_at'" />
-                                </div>
+                                <x-themes.basic.pages.avatar-default :image="'data?.logo'" :default="'app.organisationImage'" :title="'data?.nama'">
+                                    @slot('content')
+                                    <div class="flex flex-col gap-1">
+                                        <p  class="text-gray-600 text-sm sm:text-base text-start leading-none" x-text="Str.capitalize(data?.nama)"></p>
+                                        <x-themes.basic.pages.status-member :status="'data?.member_status_label'" />
+                                    </div>
+                                    @endslot
+                                </x-themes.basic.pages.avatar-default>
                             </div>
                         </div>
                     </template>

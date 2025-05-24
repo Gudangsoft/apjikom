@@ -41,6 +41,12 @@ export default {
     "users":"Pengguna",
     "available":"Tersedia",
     "latest":"Terbaru",
+    "month":"Bulan",
+    "approve":"Setujui",
+    "join":"Gabung",
+    "revalidate":"Minta Perpanjangan",
+    "extend":"Perpanjangan",
+    "membership":"Keanggotaan",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
@@ -96,6 +102,7 @@ export default {
         "negara_institusi":"Negara institusi",
         "referensi":"Referensi",
         "profesi":"Profesi",
+        "keanggotaan":"Keanggotaan"
       },
       password:{
         "lowercase": "Harus mengandung huruf kecil",
@@ -174,6 +181,12 @@ export default {
       "allowed_image_type":"File hanya diperbolehkan (jpg, jpeg, atau png)",
       "max_image_size":"Ukuran gambar tidak boleh melebihi {{size}} MB"
     },
+    member:{
+      "active":"Anggota",
+      "pending":"Menunggu verifikasi",
+      "expired":"Keanggotaan kadalwarsa",
+      "revalidate":"Menunggu verifikasi perpanjangan"
+    },
     "validation_error":"Periksa isian anda kembali",
     "created_success":"Data {{name}} berhasil ditambahkan ke database.",
     "deleted_success":"Data berhasil dihapus.",
@@ -181,6 +194,8 @@ export default {
     "data_already":"Data sudah ada di database",
     "data_added":"Data berhasil disimpan",
     "action_failed":"Terjadi kesalahan saat menyimpan data. Silakan coba lagi.",
+    "action_failure":"Terjadi kesalahan saat menyimpan data.",
+    "action_success":"Perubahan berhasil disimpan.",
     "permission":"Perizinan",
     "configuration":"Konfigurasi",
     "restriction":"Penangguhan",

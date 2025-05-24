@@ -63,7 +63,6 @@
                                     <div class="flex" x-cloak x-show="$store.users.data?.avatar">
                                         <x-themes.basic.avatar :image="'$store.users.data.avatar'" />
                                     </div>
-                                    <span class="sr-only">Your profile</span>
                                     <span aria-hidden="true" class="text-gray-600" x-text="Str.capitalize(Str.limit($store.users.data?.name||'',20))"></span>
                                 </a>
                                 <div class="my-3">

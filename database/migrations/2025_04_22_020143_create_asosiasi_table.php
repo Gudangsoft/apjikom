@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('pemilik');
             $table->string('kontak');
             $table->boolean('status')->default(true);
+            $table->integer('keanggotaan')->default(12);
             $table->string('narahubung')->nullable();
             $table->string('website')->nullable();
             $table->string('logo',2083)->nullable();

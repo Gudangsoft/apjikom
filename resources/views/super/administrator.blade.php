@@ -174,26 +174,31 @@
                         <button @click="actionUser('update',user)" class="flex flex-col my-2 w-full hover:cursor-pointer hover:shadow-sm rounded border-b px-2  border-gray-200 ">
                             <div class="flex justify-between w-full items-center">
                                 <div class="flex flex-col items-start py-4 gap-2 ">
-                                    <div class="flex">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 w-10 text-gray-700 ">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                        </svg>
-                                        
-                                        <div class="flex flex-col items-start">
-                                            <p class="font-bold text-gray-800 text-start" x-text="Str.capitalize(user.name)"></p>
-                                            <p class="text-gray-600 text-sm" x-text="'@'+user.username"></p>
-                                            
-                                            <div x-cloak x-show="user?.asosiasi" class="my-1">
+                                    <div class="flex flex-col gap-2">
+                                        <div>
+                                            <x-themes.basic.pages.avatar-default :image="'user.avatar'" :default="'app.defaultUser'" :title="'user.name'">
+                                                @slot('content')
+                                                <div class="flex flex-col items-start ">
+                                                    <p  class="text-gray-600 text-start hover:underline leading-none" x-text="Str.capitalize(user.name)"></p>
+                                                    <p class="font-semibold text-sm text-gray-500" x-text="'@'+user.username"></p>
+                                                </div>
+                                                @endslot
+                                            </x-themes.basic.pages.avatar-default>
+                                        </div>
+                                        <div>
+                                            <div x-cloak x-show="user?.asosiasi.length" class="my-1 flex flex-col gap-1 items-start">
+                                                <div class="flex gap-1 items-center w-full border text-gray-500 border-l-4 border-gray-200 bg-gray-50 px-2 mb-2">
+                                                    <div class="flex h-fit p-1">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+                                                        </svg>
+                                                    </div>
+                                                    <h2 class="font-semibold">Asosiasi</h2>
+                                                </div>
                                                 <div class="flex flex-col gap-1 lg:grid lg:grid-cols-4 items-start">
                                                     <template x-for="asosiasi in user?.asosiasi">
-                                                        <div class="flex gap-1 lg:col-span-2 text-gray-600">
-                                                            <div class="bg-gray-100 rounded flex h-fit p-1">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
-                                                                </svg>
-                                                            </div>
-                                                    
-                                                            <p class="text-start text-sm" x-text="asosiasi.nama"></p>
+                                                        <div class="lg:col-span-2">
+                                                            <x-themes.basic.pages.avatar-default :image="'asosiasi.logo'" :default="'app.organisationImage'" :title="'asosiasi.nama'"/>
                                                         </div>
                                                     </template>
                                                 </div>
@@ -203,11 +208,6 @@
                                     <div>
                                         <a class="button-secondary" href="#" @click.prevent.stop="actionReset(user)" x-text="__('reset_password.reset')"></a>
                                     </div>
-                                </div>
-                                <div class="text-gray-500">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-                                    </svg>     
                                 </div>
                             </div>
                         </button>

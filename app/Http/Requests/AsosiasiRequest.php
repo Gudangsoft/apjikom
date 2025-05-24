@@ -32,6 +32,7 @@ class AsosiasiRequest extends FormRequest
             'narahubung'=>['sometimes',...Utils::defaultFormLength()],
             'website'=>['sometimes',...Utils::defaultFormLength()],
             'deskripsi'=>['sometimes',...Utils::defaultMarkdown()],
+            'keanggotaan'=>['sometimes','integer','between:1,9999']
         ];
     }
 

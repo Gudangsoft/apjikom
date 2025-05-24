@@ -6,7 +6,7 @@
 
     <!--Main Navigation-->
     <nav class="flex gap-3">
-        <a href="#" class="button-primary" x-cloak x-show="views=='show'" @click.prevent="switchView('add')" >
+        <a href="#" class="button-primary" x-cloak x-show="panel.is('show')" @click.prevent="switchView('add')" >
             
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -23,7 +23,7 @@
     <section x-cloak x-show="!load.initial" class="content-dashboard">
 
         <!--List-asosiasi-->
-        <div  x-cloak x-show="views=='show'" class="ds-show relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+        <div  x-cloak x-show="panel.is('show')" class="ds-show relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
 
             <!--Loading-index-->
             <div x-cloak x-show="load['asosiasi.index']"><x-themes.basic.loading-content/></div>
@@ -57,12 +57,11 @@
                         <!--Title-asosiasi-->
                         <div class="flex mx-4 mt-4 flex-col sm:flex-row sm:items-center gap-1 justify-between">
                             <button  @click="actionProfileAsosiasi(data)" class="flex items-center order-2 sm:order-1 gap-1 min-h-12 hover:cursor-pointer hover:underline">
-                                <div class="w-12 h-12 shrink-0 border border-gray-200 shadow rounded-full"> 
-                                    <img class="w-12 h-12 p-1 bg-white rounded-full object-cover" :src="data?.logo||app.organisationImage" alt="">
-                                </div>
-                                <div class="text-start">
-                                    <h3 class="text-lg text-gray-600 xl:text-xl leading-none" x-text="Str.capitalize(data.nama)"></h3>
-                                </div>
+                                <x-themes.basic.pages.avatar-default :image="'data.logo'" :default="'app.organisationImage'" :title="'data.nama'">
+                                    @slot('content')
+                                        <p  class="text-gray-600 text-start  xl:text-xl hover:underline leading-none" x-text="Str.capitalize(data.nama)"></p>
+                                    @endslot
+                                </x-themes.basic.pages.avatar-default>
                             </button>
                             <div class="order-1 sm:order-2 flex justify-end">
                                 <p class="text-sm w-fit px-2 rounded-full border" :class="data.status?'text-indigo-900 bg-indigo-100 border-indigo-300':'text-red-900'" x-text="__(data.status==1?'active':'deactivated')"></p>
@@ -135,28 +134,6 @@
                                     </svg>
                                     <span  x-text="__('edit')"></span>
                                 </button>
-                                <button class="button-primary" @click="actionEditAsosiasi(data)">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                        <path fill-rule="evenodd" d="M4.5 2A1.5 1.5 0 0 0 3 3.5v13A1.5 1.5 0 0 0 4.5 18h11a1.5 1.5 0 0 0 1.5-1.5V7.621a1.5 1.5 0 0 0-.44-1.06l-4.12-4.122A1.5 1.5 0 0 0 11.378 2H4.5ZM10 8a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5v1.5a.75.75 0 0 1-1.5 0v-1.5h-1.5a.75.75 0 0 1 0-1.5h1.5v-1.5A.75.75 0 0 1 10 8Z" clip-rule="evenodd" />
-                                    </svg>
-                                    
-                                    
-                                    <span  >Artikel</span>
-                                </button>
-                                <button class="button-primary" @click="actionEditAsosiasi(data)">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                        <path d="M10 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM1.49 15.326a.78.78 0 0 1-.358-.442 3 3 0 0 1 4.308-3.516 6.484 6.484 0 0 0-1.905 3.959c-.023.222-.014.442.025.654a4.97 4.97 0 0 1-2.07-.655ZM16.44 15.98a4.97 4.97 0 0 0 2.07-.654.78.78 0 0 0 .357-.442 3 3 0 0 0-4.308-3.517 6.484 6.484 0 0 1 1.907 3.96 2.32 2.32 0 0 1-.026.654ZM18 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM5.304 16.19a.844.844 0 0 1-.277-.71 5 5 0 0 1 9.947 0 .843.843 0 0 1-.277.71A6.975 6.975 0 0 1 10 18a6.974 6.974 0 0 1-4.696-1.81Z" />
-                                    </svg>
-                                    
-                                    <span class="whitespace-nowrap">Kerjasama Kampus</span>
-                                </button>
-                                <button class="button-primary" @click="actionEditAsosiasi(data)">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                        <path d="M10.75 16.82A7.462 7.462 0 0 1 15 15.5c.71 0 1.396.098 2.046.282A.75.75 0 0 0 18 15.06v-11a.75.75 0 0 0-.546-.721A9.006 9.006 0 0 0 15 3a8.963 8.963 0 0 0-4.25 1.065V16.82ZM9.25 4.065A8.963 8.963 0 0 0 5 3c-.85 0-1.673.118-2.454.339A.75.75 0 0 0 2 4.06v11a.75.75 0 0 0 .954.721A7.506 7.506 0 0 1 5 15.5c1.579 0 3.042.487 4.25 1.32V4.065Z" />
-                                    </svg>
-                                    
-                                    <span>Jurnal</span>
-                                </button>
                             </div>
                             
                         </div>
@@ -170,7 +147,7 @@
         </div>
 
         <!--Create||Update-->
-        <div x-cloak x-show="views=='add'||views=='update'" class="ds-form " x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+        <div x-cloak x-show="panel.is('add') || panel.is('update')" class="ds-form " x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
             
             <!--Back-->
             <button class="back-button-content" @click="initVar(['showPage'])">
@@ -199,7 +176,7 @@
                                 </svg>
                             </div>
                             <div class="flex flex-col">
-                                <h2 class="font-semibold text-base/7 text-gray-600" x-text="__(views)+' '+__('asosiasi')"></h2>
+                                <h2 class="font-semibold text-base/7 text-gray-600" x-text="__(panel.views)+' '+__('asosiasi')"></h2>
                                 <p class="text-xs text-gray-400" x-text="editAsosiasi?.kode || __(editAsosiasi?.kode) "></p>
                             </div>
                             
@@ -211,7 +188,7 @@
                             <div class="col-span-5 relative">
                                 
                                 <!--Locked-form-->
-                                <div x-cloak x-show="views=='update' && lockForm" class="absolute right-0 w-full h-full bg-gray-300/10 rounded-lg flex items-start justify-end">
+                                <div x-cloak x-show="panel.is('update') && lockForm" class="absolute right-0 w-full h-full bg-gray-300/10 rounded-lg flex items-start justify-end">
                                     <button @click.prevent="lockForm=!lockForm"  class="p-2 text-gray-700 bg-gray-200 hover:cursor-pointer">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
                                             <path d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-8.4 8.4a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32l8.4-8.4Z" />
@@ -221,7 +198,7 @@
                                 </div>
                                 
                                 <!--Group-1-->
-                                <div class="col-span-5 col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
+                                <div class="col-span-5 my-2 col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
                                     
                                     <div class="sm:col-span-5 lg:col-span-2">
                                         <label for="nama" x-text="__('form.field.nama')+'*'"></label>
@@ -232,6 +209,7 @@
                                     
                                     <div class="sm:col-span-5 lg:col-span-2">
                                         <label for="pemilik" x-text="__('form.field.pemilik')+'*'"></label>
+                                        <x-themes.basic.labels.nametitle/>
                                         <div class="mt-2">
                                             <input x-model="asosiasiForms.field.pemilik" type="text" id="pemilik" class="input">
                                         </div>
@@ -246,6 +224,7 @@
                                     
                                     <div class="sm:col-span-5 lg:col-span-2">
                                         <label for="kontak" x-text="__('form.field.kontak')+'*'"></label>
+                                        <p class="label-caption">Contoh : (021) 1234-5678 / 0812-1231-1313</p>
                                         <div class="mt-2">
                                             <input x-model="asosiasiForms.field.kontak" type="text" id="kontak" class="input">
                                         </div>
@@ -265,8 +244,18 @@
                                     
                                     <div class="sm:col-span-5 lg:col-span-2">
                                         <label for="website" x-text="__('form.field.website')"></label>
+                                        <p class="label-caption">Link lengkap contoh: https://website.com</p>
                                         <div class="mt-2">
                                             <input x-model="asosiasiForms.field.website" type="text" id="website" class="input">
+                                        </div>
+                                    </div>
+
+                                    <div class="sm:col-span-5 lg:col-span-2">
+                                        <label for="keanggotaan" x-text="__('form.field.keanggotaan')"></label>
+                                        <p class="label-caption text-red-500!">Masa keanggotaan dalam satuan bulan, default 12 bulan ( 1 tahun ) jika tidak diisi.</p>
+                                        <div class="mt-2 flex gap-1 items-center">
+                                            <input maxlength="4" @input="asosiasiForms.field.keanggotaan = asosiasiForms.field.keanggotaan.replace(/[^0-9]/g, '')" x-model="asosiasiForms.field.keanggotaan" type="text" id="keanggotaan" class="input w-16!">
+                                            <p class="text-gray-600" x-text="__('month')"></p>
                                         </div>
                                     </div>
                                     
@@ -275,7 +264,7 @@
                             </div>
 
                             <!--Logo-->
-                            <div x-cloak x-show="views=='update'" class="col-span-5 px-2 md:px-6">
+                            <div x-cloak x-show="panel.is('update')" class="col-span-5 px-2 md:px-6">
                                 <label for="deskripsi" class="my-2 block" x-text="'Logo '+__('asosiasi')"></label>
                                 <div class="flex flex-col sm:h-64 sm:w-64 relative">
                                     <!--Loading-upload-->
@@ -301,7 +290,7 @@
                             </div>
 
                             <!--Text-editor-->
-                            <div x-cloak x-show="views=='update'" class="col-span-5 px-2 md:px-6">
+                            <div x-cloak x-show="panel.is('update')" class="col-span-5 px-2 md:px-6">
                                 <label for="deskripsi" x-text="__('form.field.deskripsi')+' '+__('asosiasi')"></label>
                                 <x-themes.basic.forms.text-editor :editor="'editorConfig'"/>
                             </div>
@@ -318,7 +307,7 @@
                     <!--Form-Navigation-->
                     <div class="form-navigation flex items-center justify-end gap-x-6 ">
                         <button class="button-optional" @click.prevent="initVar(['showPage'])" x-text="__('cancel')"></button>
-                        <input @click.prevent="actionCall" type="submit" :value="__(views)" class="button-primary">
+                        <input @click.prevent="actionCall" type="submit" :value="__(panel.views)" class="button-primary">
                     </div>
                     
                 </form>
@@ -326,7 +315,7 @@
         </div>
 
         <!--Profile-asosiasi-->
-        <div x-cloak x-show="views=='profile' && _o.keys(editAsosiasi).length" class="relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+        <div x-cloak x-show="panel.is('profile') && _o.keys(editAsosiasi).length" class="relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
             
             <!--Back-->
             <button class="back-button-content" @click="switchView('show')">
@@ -463,7 +452,8 @@ document.addEventListener('alpine:init',()=>{
                         this.editAsosiasi={}
                     },
                     showPage:()=>{
-                        this.switchView('show')
+                        // this.switchView('show')
+                        this.panel.to('show')
                         this.$nextTick(e=>up())                    
                         actions.emptyForm()
                         this.editorConfig.reset()
@@ -508,7 +498,7 @@ document.addEventListener('alpine:init',()=>{
                     this.selectedAsosiasi=null
                 })   
             },
-            views:'show',
+            panel:Panels,
             admins:{},
             tipeAsosiasi:[],
             dataAsosiasi:[],
@@ -516,7 +506,7 @@ document.addEventListener('alpine:init',()=>{
             deskripsiEditor:'',
             progress:{},
             uploader:uploadInit(),
-            asosiasiForms:FormRequest(['nama','pemilik','narahubung','kontak','tipe_asosiasi_id','website','deskripsi']),
+            asosiasiForms:FormRequest(['nama','pemilik','narahubung','kontak','tipe_asosiasi_id','website','deskripsi','keanggotaan']),
             load:Loader(['asosiasi.index','actionAsosiasi','uploadLogo','updateStatus','addAdmin','removeAdmin']),
             croppieConfig:{
                 dialogs:{
@@ -626,7 +616,8 @@ document.addEventListener('alpine:init',()=>{
                     'kontak':savedSchema.defaultString,
                     'tipe_asosiasi_id':savedSchema.defaultString,
                     'website':savedSchema.defaultString.optional(),
-                    'deskripsi':savedSchema.markdownSchema.optional()
+                    'deskripsi':savedSchema.markdownSchema.optional(),
+                    'keanggotaan':z.coerce.number().min(1).max(9999).optional()
                 }).strict();
 
                 this.asosiasiForms.bindSchema(schema)
@@ -685,7 +676,8 @@ document.addEventListener('alpine:init',()=>{
                     'kontak':savedSchema.defaultString,
                     'tipe_asosiasi_id':savedSchema.defaultString,
                     'website':savedSchema.defaultString.optional(),
-                    'deskripsi':savedSchema.markdownSchema.optional()
+                    'deskripsi':savedSchema.markdownSchema.optional(),
+                    'keanggotaan':z.coerce.number().min(1).max(9999).optional()
                 }).strict();
 
                 this.asosiasiForms.bindSchema(schema)
@@ -710,13 +702,13 @@ document.addEventListener('alpine:init',()=>{
             },
             actionCall()
             {
-                if(this.views=='add')
+                if(this.panel.is('add'))
                 {
                     this.addAsosiasi()
                     this.editorConfig.reset()
                 }
 
-                if(this.views=='update')
+                if(this.panel.is('update'))
                 {
                     this.updateAsosiasi()
                 }
@@ -724,7 +716,7 @@ document.addEventListener('alpine:init',()=>{
             },
             switchView(view)
             {
-                this.views = view
+                this.panel.to(view)
                 if(view=='add')
                 {
                     this.initVar(['emptyForm'])

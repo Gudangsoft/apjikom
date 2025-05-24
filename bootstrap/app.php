@@ -54,8 +54,14 @@ return Application::configure(basePath: dirname(__DIR__))
         });
 
         $exceptions->render(function(HttpException $e,Request $request){
+
             if($request->wantsJson())
             {
+                if($e->getStatusCode()==401)
+                {
+                    return response(['message'=>$e->getMessage()],401);
+                }
+
                 if($e->getStatusCode()==403 && $e->getMessage()==='Your email address is not verified.')
                 {
                     return response()->json(['message'=>__('auth.verify_your_email')],403);
@@ -64,7 +70,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 return response()->noContent(404);
             }
         });
-        
+
         $exceptions->render(function(AuthenticationException $e,Request $request){
             
             if($request->expectsJson()){
@@ -72,4 +78,5 @@ return Application::configure(basePath: dirname(__DIR__))
                 return response(['message'=>__('auth.failed')],401);
             }
         });
+        
     })->create();

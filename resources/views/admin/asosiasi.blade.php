@@ -8,7 +8,7 @@
     <section x-cloak x-show="!load.initial" class="content-dashboard content-nonav">
 
         <!--List-asosiasi-->
-        <div  x-cloak x-show="views=='show'" class="ds-show relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+        <div  x-cloak x-show="panel.is('show')" class="ds-show relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
 
             <!--Loading-index-->
             <div x-cloak x-show="load['asosiasi.index']"><x-themes.basic.loading-content/></div>
@@ -38,23 +38,22 @@
             <!--Content-->
             <div x-cloak x-show="dataAsosiasi?.data?.length" class="rounded-lg col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-2 my-2 gap-4">
                 <template x-for="data in dataAsosiasi?.data">
-                    <div class="col-span-1 card flex flex-col gap-4">
+                    <div class="col-span-1 card flex flex-col gap-2">
                         <!--Title-asosiasi-->
                         <div class="flex mx-4 mt-4 flex-col sm:flex-row sm:items-center gap-1 justify-between">
                             <button  @click="actionProfileAsosiasi(data)" class="flex items-center order-2 sm:order-1 gap-1 min-h-12 hover:cursor-pointer hover:underline">
-                                <div class="w-12 h-12 shrink-0 border border-gray-200 shadow rounded-full"> 
-                                    <img class="w-12 h-12 p-1 bg-white rounded-full object-cover" :src="data?.logo||app.organisationImage" alt="">
-                                </div>
-                                <div class="text-start">
-                                    <h3 class="text-lg text-gray-600 xl:text-xl leading-none" x-text="Str.capitalize(data.nama)"></h3>
-                                </div>
+                                <x-themes.basic.pages.avatar-default :image="'data.logo'" :default="'app.organisationImage'" :title="'data.nama'">
+                                    @slot('content')
+                                        <p  class="text-gray-600 text-start  xl:text-xl hover:underline leading-none" x-text="Str.capitalize(data.nama)"></p>
+                                    @endslot
+                                </x-themes.basic.pages.avatar-default>
                             </button>
                         </div>
                         <!--Detail-->
                         <div class="flex mx-4 h-full flex-col">
                             <div class="flex justify-between">
                                 <p class="text-sm px-2 bg-gray-800 my-1 border font-semibold text-white w-fit" x-text="data.kode"></p>
-                                <a x-cloak x-show="data.website"  :href="data.website" class="flex items-center gap-1">
+                                <a x-cloak x-show="data.website" target="_blank"  :href="data.website" class="flex items-center gap-1">
                                     <span class="underline text-blue-500" x-text="data.website">
                                     </span>
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
@@ -112,10 +111,10 @@
         </div>
 
         <!--Profile-asosiasi-->
-        <div x-cloak x-show="views=='profile' && _o.keys(editAsosiasi).length" class="relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+        <div x-cloak x-show="panel.is('profile') && _o.keys(editAsosiasi).length" class="relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
             
             <!--Back-->
-            <button class="back-button-content" @click="switchView('show')">
+            <button class="back-button-content" @click="panel.to('show')">
                 <x-themes.basic.forms.back-button/>
             </button>
             
@@ -125,7 +124,7 @@
                 <div class="flex flex-col sm:flex-row justify-between">
                     <div class=" order-2 sm:order-1">
                         <h2 class="text-3xl font-bold text-gray-800" x-text="Str.capitalize(editAsosiasi?.nama)"></h2>
-                        <a x-cloak x-show="editAsosiasi?.website" :href="editAsosiasi?.website" class="underline text-blue-500" x-text="editAsosiasi?.website"></a>
+                        <a x-cloak x-show="editAsosiasi?.website" target="_blank" :href="editAsosiasi?.website" class="underline text-blue-500" x-text="editAsosiasi?.website"></a>
                     </div>
                 </div>
                 
@@ -191,7 +190,7 @@
             
             <div class="back-button-nav">
                 <!--Back-->
-                <button class="back-button-content" @click="switchView('show')">
+                <button class="back-button-content" @click="panel.to('show')">
                     <x-themes.basic.forms.back-button/>
                 </button>            
             </div>
@@ -211,7 +210,7 @@ document.addEventListener('alpine:init',()=>{
             {                        
                 this.fetchAsosiasi(true);
             },
-            views:'show',
+            panel:Panels,
             dataAsosiasi:[],
             editAsosiasi:{},
             page:Page(['asosiasi']),
@@ -252,12 +251,8 @@ document.addEventListener('alpine:init',()=>{
             },
             actionProfileAsosiasi(data)
             {
-                this.switchView('profile')
+                this.panel.to('profile')
                 this.editAsosiasi=data
-            },
-            switchView(view)
-            {
-                this.views = view
             }
         }))
     })

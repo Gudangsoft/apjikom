@@ -32,9 +32,9 @@
                 </div>
                 
                 <!--Navigation-->
-                <div class="bg-indigo-50 p-2 rounded-b-lg gap-2 flex flex-col sm:grid sm:grid-cols-4">
-                    <button @click="$store.prompter.cancel()" class="button-secondary sm:col-span-1 sm:col-start-3" x-text="__('no')"></button>
-                    <button @click="$store.prompter.agree()" :class="$store.prompter.iconDanger?'button-accent-red':'button-primary'" class="sm:col-span-1 sm:col-start-4" x-text="__('yes')"></button>
+                <div class="bg-indigo-50 p-2 rounded-b-lg gap-2 grid grid-cols-4 px-8 py-4 sm:grid sm:grid-cols-4">
+                    <button @click="$store.prompter.cancel()" class="button-secondary col-span-2 sm:col-span-1 sm:col-start-3" x-text="__('no')"></button>
+                    <button @click="$store.prompter.agree()"  class="col-span-2 sm:col-span-1 sm:col-start-4"  :class="$store.prompter.iconDanger?'button-accent-red':'button-primary'" x-text="__('yes')"></button>
                     
                 </div>
             </div>

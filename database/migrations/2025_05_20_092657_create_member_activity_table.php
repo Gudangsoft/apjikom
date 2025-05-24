@@ -15,8 +15,7 @@ return new class extends Migration
             $table->ulid('id')->primary();
             $table->ulidMorphs('subject');
             $table->string('action');
-            $table->ulid('actor_id');
-            $table->string('actor_type');
+            $table->ulid('account_id');
             $table->text('context')->nullable();
             $table->timestamps();
         });

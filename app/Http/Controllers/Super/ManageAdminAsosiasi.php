@@ -31,7 +31,7 @@ class ManageAdminAsosiasi extends Controller
 
     public function store(Asosiasi $asosiasi,User $user)
     {
-        if($asosiasi->hasAdmin($user->id))
+        if($asosiasi->admin()->wherePivot('user_id',$user->id)->exists())
         {
             return response()->noContent(204);
         }

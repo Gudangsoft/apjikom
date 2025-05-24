@@ -25,6 +25,6 @@ class AccessAdministrator
             return $next($request);
         }
         
-        abort(404);
+        abort(404,__('auth.unauthorized'));
     }
 }

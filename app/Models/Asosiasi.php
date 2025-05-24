@@ -7,6 +7,7 @@ use App\Contracts\TextEditor;
 use App\Facades\Utils;
 use App\Models\Scopes\StatusScope;
 use App\Traits\HasActivityRecord;
+use App\Traits\HasMemberAsosiasi;
 use App\Traits\HasPicture;
 use App\Traits\HasTextEditor;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
@@ -23,7 +24,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Asosiasi extends Model implements ActivityRecordable,TextEditor
 {
     /** @use HasFactory<\Database\Factories\AsosiasiFactory> */
-    use HasFactory,HasUlids,HasActivityRecord,HasTextEditor,HasPicture,SoftDeletes;
+    use HasFactory,HasUlids,HasActivityRecord,HasTextEditor,HasPicture,SoftDeletes,HasMemberAsosiasi;
 
     protected $table = 'asosiasi';
 
@@ -40,6 +41,11 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
 
     /** Relationship */
 
+    public function memberActivity()
+    {
+        return $this->morphMany(MemberActivity::class,'subject');
+    }
+
     public function log(): MorphMany
     {
         return $this->morphMany(ActivityRecord::class,'subject');
@@ -53,7 +59,7 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
     public function account():BelongsToMany
     {
         return $this->belongsToMany(Account::class,'member_asosiasi','asosiasi_id','account_id')
-                        ->withPivot('validate_at');
+                    ->withPivot(['joined_at','validate_at','valid_until','revalidate_at']);
     }
 
     public function admin():BelongsToMany
@@ -83,9 +89,30 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
 
     /** Function */
 
-    public function hasAdmin($id):bool
+    public function alreadyJoined($account):bool
     {
-        return $this->admin()->where('user_id',$id)->exists();
+        return $this->account()
+                    ->wherePivot('account_id',$account->id)
+                    ->wherePivotNotNull('validate_at')
+                    ->wherePivotNotNull('valid_until')
+                    ->exists();
+    }
+
+    public function memberActive()
+    {
+        return $this->account()
+                    ->wherePivotNotNull('validate_at')
+                    ->wherePivot('valid_until','>=',today());
+    }
+
+    public function hasAdmin($user)
+    {
+        if($user->super())return;
+
+        if(!$this->admin()->where('user_id',$user->id)->exists())
+        {
+            abort(401,__('auth.unauthorized'));
+        }
     }
 
     public function updateLogo($image):?string

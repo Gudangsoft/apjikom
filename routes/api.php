@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Account\Asosiasi\JoinAsosiasi;
+use App\Http\Controllers\Account\Asosiasi\ReactivateMember;
 use App\Http\Controllers\Account\AsosiasiController as AccountAsosiasiController;
 use App\Http\Controllers\Account\Auth\RegisterController;
 use App\Http\Controllers\Account\Auth\UpdatePasswordController;
@@ -16,6 +17,8 @@ use App\Http\Controllers\Admin\LibrariesController as AdminLibrariesController;
 use App\Http\Controllers\Admin\ManageAsosiasiController as AdminManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageMemberController;
 use App\Http\Controllers\Admin\ManageSemproController;
+use App\Http\Controllers\Admin\Member\ApproveMember;
+use App\Http\Controllers\Admin\Member\ApproveReactivate;
 use App\Http\Controllers\Admin\Profile\UploadAvatarImage as AdminUploadAvatarImage;
 use App\Http\Controllers\Admin\Sempro\AsosiasiController;
 use App\Http\Controllers\Admin\ShareAsosiasiController;
@@ -69,6 +72,8 @@ Route::prefix('v1')->group(function(){
             Route::middleware('verified')->group(function(){
 
                 Route::get('asosiasi-join/{asosiasi}',JoinAsosiasi::class)->name('asosiasi-join');
+
+                Route::get('asosiasi-reactivate/{asosiasi}',ReactivateMember::class)->name('asosiasi-reactivate');
                          
             });
             
@@ -167,6 +172,10 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('member/{asosiasi}',[ManageMemberController::class,'index'])->name('members');
 
+        Route::get('member-approve/{asosiasi}/{account}',ApproveMember::class)->name('member-approve');
+
+        Route::get('member-approve-reactivate/{asosiasi}/{account}',ApproveReactivate::class)->name('member-approve-reactivate');
+
         /** Sempro */
 
         Route::get('sempro-asosiasi',AsosiasiController::class)->name('sempro-asosiasi');
@@ -184,6 +193,10 @@ Route::prefix('share')->name('share.')->group(function(){
         Route::get('profile',IdentityController::class)->name('profile');
     });
 
+});
+
+Route::get('sample',function(){
+    return response()->json(['message'=>'hello'],202);
 });
 
 Route::get('unauthenticated',function(){

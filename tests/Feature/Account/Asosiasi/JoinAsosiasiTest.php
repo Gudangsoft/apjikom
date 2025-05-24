@@ -4,12 +4,12 @@ namespace Tests\Feature\Account\Asosiasi;
 
 use App\Models\Account;
 use App\Models\Asosiasi;
+use App\Models\MemberActivity;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
-class JoinAsosiasi extends TestCase
+class JoinAsosiasiTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -36,6 +36,8 @@ class JoinAsosiasi extends TestCase
         $response2->assertStatus(204);
 
         $this->assertCount(1,$account->asosiasi);
+
+        $this->assertDatabaseHas('member_activity',['account_id'=>$account->id]);
 
     }
     

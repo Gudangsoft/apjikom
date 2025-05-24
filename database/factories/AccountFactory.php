@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\AccountDetail;
 use App\Models\Role;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -27,6 +28,17 @@ class AccountFactory extends Factory
             'role_id'=>(new Role())->roleId('account'),
             'via'=>'localhost'
         ];
+    }
+
+    public function withDetail()
+    {
+        return $this->state(fn (array $attributes) => [
+            'account_id' => AccountDetail::create([
+                'alamat'=>fake()->address(),
+                'kontak'=>fake()->e164PhoneNumber(),
+                'bidang_ilmu'=>'Manajemen informatika'
+            ]),
+        ]);
     }
 
     public function uncomplete()

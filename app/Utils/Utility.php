@@ -9,11 +9,6 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
-/**
- *  
- */
-
-
 class Utility{
 
     public function assets()

@@ -40,6 +40,12 @@ export default{
     "users":"Users",
     "available":"Available",
     "latest":"Latest",
+    "month":"Month",
+    "approve":"Approve",
+    "join":"Join",
+    "revalidate":"Reactivate",
+    "extend":"Extend",
+    "membership":"Membership",
     "type":{
       "success":"Success",
       "alert":"Alert",
@@ -95,6 +101,7 @@ export default{
         "negara_institusi":"Country institution",
         "referensi":"Reference",
         "profesi":"Profesion",
+        "keanggotaan":"Membership"
       },
       password:{
         "lowercase":"Must include a lowercase letter",
@@ -160,6 +167,12 @@ export default{
       "allowed_image_type":"File must be an image (jpg, jpeg, or png)",
       "max_image_size":"Image must be less than {{size}} MB"
     },
+    member:{
+      "active":"Member",
+      "pending":"Pending request",
+      "expired":"Expired membership",
+      "revalidate":"Pending reactivate"
+    },
     "validation_error":"Check your submitted data again!",
     "created_success":"Data {{name}} has been successfully added to the database.",
     "delete_success":"Data successfully deleted.",
@@ -167,6 +180,8 @@ export default{
     "data_already":"Data has already in database",
     "data_added":"Data has been added",
     "action_failed":"An error occurred while saving data. Please try again.",
+    "action_failure":"An error occurred while saving data.",
+    "action_success":"Your changes have been saved.",
     "permission":"Permission",
     "configuration":"Configuration",
     "restriction":"Restriction",

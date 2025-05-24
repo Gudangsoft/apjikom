@@ -47,8 +47,12 @@ class ManageProfileController extends AccountRoot
             if($data->asosiasi)
             {
                 $data->asosiasi->map(function($data){
-                    $data->validate_at = $data->pivot->validate_at;
-                    unset($data['pivot']);
+
+                    $data->pivotMemberAsosiasi($data);
+                    
+                    $data->member_status_label= $data->getMemberStatus();
+
+                    $data->makeHidden('pivot');
                 });
             }
             

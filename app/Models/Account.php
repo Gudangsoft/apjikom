@@ -9,6 +9,7 @@ use App\Notifications\EmailVerifyAccount;
 use App\Notifications\ResetPasswordAccount;
 use App\Traits\HasActionablePermission;
 use App\Traits\HasActivityRecord;
+use App\Traits\HasMemberAsosiasi;
 use App\Traits\HasPicture;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -28,7 +29,7 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
     public const ACTIVE = 'active';
     public const BANNED = 'banned';
 
-    use HasUlids,Notifiable,HasFactory,HasApiTokens,HasActionablePermission,HasActivityRecord,HasPicture;
+    use HasUlids,Notifiable,HasFactory,HasApiTokens,HasActionablePermission,HasActivityRecord,HasPicture,HasMemberAsosiasi;
 
     protected $guarded = [];
 
@@ -66,7 +67,7 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
     public function asosiasi():BelongsToMany
     {
         return $this->belongsToMany(Asosiasi::class,'member_asosiasi','account_id','asosiasi_id')
-                    ->withPivot('validate_at');
+                    ->withPivot(['joined_at','validate_at','valid_until','revalidate_at']);
     }
 
     public function detail():HasOne
@@ -83,7 +84,6 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
 
     public function updateAvatar($image):?string
     {
-
         $savedAvatar = $this->updatePicture($image,'avatar');
 
         if(!$savedAvatar->exists)return null;
@@ -93,7 +93,6 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
         ]);
 
         return $update ? $savedAvatar->url : null;
-
     }
 
     public function storagePath():string
@@ -165,6 +164,27 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
 
     /** Scope Query */
 
+    public function scopeFilterMemberStatus($query, $status)
+    {
+        return $query->whereHas('asosiasi',function($query)use($status){
+
+            $today = Carbon::today();
+
+            match($status)
+            {
+                MemberStatus::ACTIVE->value=>$query->whereNotNull('validate_at')
+                                                    ->where('valid_until','>=',$today),
+                MemberStatus::PENDING->value=>$query->whereNull('validate_at'),
+                MemberStatus::EXPIRED->value=>$query->whereNotNull('validate_at')
+                                                        ->whereNotNull('valid_until')
+                                                        ->where('valid_until','<=',$today)
+                                                        ->whereNull('revalidate_at'),
+                MemberStatus::REVALIDATE->value=>$query->whereNotNull('revalidate_at'),
+                default=>$query
+            };
+        });
+    }
+
     public function scopeRoleAccount($query)
     {
         $adminId = (new Role())->roleId('account');
@@ -176,24 +196,6 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
     {
         return $query->where('email','like','%'.$key.'%')
                     ->orWhere('name','like','%'.$key.'%');
-    }
-
-    public function scopeFilterMemberStatus($query, $status)
-    {
-        return $query->whereHas('asosiasi',function($query)use($status){
-
-            $today = Carbon::today();
-
-            match($status)
-            {
-                MemberStatus::ACTIVE->value=>$query->whereNotNull('validate_at')
-                                                    ->where('validate_at','>=',$today),
-                MemberStatus::PENDING->value=>$query->whereNull('validate_at'),
-                MemberStatus::EXPIRED->value=>$query->whereNotNull('validate_at')
-                                                        ->where('validate_at','<=',$today),
-                default=>$query
-            };
-        });
     }
     
     public function scopeVerifiedAccount($query)
