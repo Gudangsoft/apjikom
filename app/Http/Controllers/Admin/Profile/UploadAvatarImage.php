@@ -19,9 +19,11 @@ class UploadAvatarImage extends Controller
 
         [$width,$height]=getimagesize($image);
 
-        if($width!==256 || $height!==320)
+        [$avatarWidth,$avatarHeight]=Utils::pictureSize('avatar');
+
+        if($width!==$avatarWidth || $height!==$avatarHeight)
         {
-            return response()->json(Utils::errorValidation('image',__('validation.image_square',['width'=>256,'height'=>320])));
+            return response()->json(Utils::errorValidation('image',__('validation.image_square',['width'=>$avatarWidth,'height'=>$avatarHeight])));
         }
 
         /** @var App\Models\User $user */

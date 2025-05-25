@@ -20,7 +20,7 @@
     <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
 
     <!--Content-dashboard-->
-    <section x-cloak x-show="!load.initial" class="content-dashboard">
+    <section x-cloak x-show="!load.initial" :class="panel.is('show') || 'content-nonav'" class="content-dashboard">
 
         <!--List-asosiasi-->
         <div  x-cloak x-show="panel.is('show')" class="ds-show relative" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
@@ -134,6 +134,13 @@
                                     </svg>
                                     <span  x-text="__('edit')"></span>
                                 </button>
+                                <button class="button-primary" @click="configureAsosiasi(data)">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                    </svg>
+                                    <span  x-text="__('configuration')"></span>
+                                </button>
                             </div>
                             
                         </div>
@@ -198,16 +205,16 @@
                                 </div>
                                 
                                 <!--Group-1-->
-                                <div class="col-span-5 my-2 col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-4 sm:mx-12">
+                                <div class="col-span-5 my-2 col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-2 sm:mx-10">
                                     
-                                    <div class="sm:col-span-5 lg:col-span-2">
+                                    <div class="sm:col-span-5 lg:col-span-2 with-label">
                                         <label for="nama" x-text="__('form.field.nama')+'*'"></label>
-                                        <div class="mt-2">
+                                        <div class="mt-2 ">
                                             <input x-model="asosiasiForms.field.nama" type="text" id="nama" class="input">
                                         </div>
                                     </div>
                                     
-                                    <div class="sm:col-span-5 lg:col-span-2">
+                                    <div class="sm:col-span-5 lg:col-span-2 with-label">
                                         <label for="pemilik" x-text="__('form.field.pemilik')+'*'"></label>
                                         <x-themes.basic.labels.nametitle/>
                                         <div class="mt-2">
@@ -215,14 +222,14 @@
                                         </div>
                                     </div>
                                     
-                                    <div class="sm:col-span-5 lg:col-span-2">
+                                    <div class="sm:col-span-5 lg:col-span-2 with-label">
                                         <label for="narahubung" x-text="__('form.field.narahubung')"></label>
                                         <div class="mt-2">
                                             <input x-model="asosiasiForms.field.narahubung" type="text" id="narahubung" class="input">
                                         </div>
                                     </div>
                                     
-                                    <div class="sm:col-span-5 lg:col-span-2">
+                                    <div class="sm:col-span-5 lg:col-span-2 with-label">
                                         <label for="kontak" x-text="__('form.field.kontak')+'*'"></label>
                                         <p class="label-caption">Contoh : (021) 1234-5678 / 0812-1231-1313</p>
                                         <div class="mt-2">
@@ -230,7 +237,7 @@
                                         </div>
                                     </div>
                                     
-                                    <div class="sm:col-span-5 lg:col-span-2">
+                                    <div class="sm:col-span-5 lg:col-span-2 with-label">
                                         <label for="tipe_asosiasi_id" x-text="__('form.field.tipe_asosiasi_id')+'*'"></label>
                                         <div class="mt-2">
                                             <select class="input" x-model="asosiasiForms.field.tipe_asosiasi_id" id="tipe_asosiasi_id">
@@ -242,7 +249,7 @@
                                         </div>
                                     </div>
                                     
-                                    <div class="sm:col-span-5 lg:col-span-2">
+                                    <div class="sm:col-span-5 lg:col-span-2 with-label">
                                         <label for="website" x-text="__('form.field.website')"></label>
                                         <p class="label-caption">Link lengkap contoh: https://website.com</p>
                                         <div class="mt-2">
@@ -250,7 +257,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="sm:col-span-5 lg:col-span-2">
+                                    <div class="sm:col-span-5 lg:col-span-2 with-label">
                                         <label for="keanggotaan" x-text="__('form.field.keanggotaan')"></label>
                                         <p class="label-caption text-red-500!">Masa keanggotaan dalam satuan bulan, default 12 bulan ( 1 tahun ) jika tidak diisi.</p>
                                         <div class="mt-2 flex gap-1 items-center">
@@ -423,6 +430,70 @@
             </div>
         </div>
 
+        <!--Configuration-->
+        <div x-cloak x-show="panel.is('configuration')" class="pb-4">
+            
+            <!--Back-->
+            <button class="back-button-content" @click="switchView('show')">
+                <x-themes.basic.forms.back-button/>
+            </button>
+            
+            <!--content-->
+            <div class="px-4 sm:px-8">
+
+                <!--Member-card-->
+                <div class="flex flex-col gap-4">
+
+                    <div class="flex items-start gap-1">
+                        <div class="text-gray-600 rounded">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Zm6-10.125a1.875 1.875 0 1 1-3.75 0 1.875 1.875 0 0 1 3.75 0Zm1.294 6.336a6.721 6.721 0 0 1-3.17.789 6.721 6.721 0 0 1-3.168-.789 3.376 3.376 0 0 1 6.338 0Z" />
+                            </svg>                                
+                        </div>
+                        <div class="flex flex-col ">
+                            <h2 class="font-semibold text-gray-600">Kartu Anggota</h2>
+                            <span class="text-xs text-gray-500 flex flex-col sm:flex-row">
+                                <p>Resolusi gambar yang diperbolehkan 1064 x 662 px. </p>
+                                <a class="italic underline hover:cursor-pointer text-indigo-700" href="{{asset('assets/placeholders/membercard.png')}}" target="_blank">Contoh Kartu anggota</a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center relative">
+
+                        <div class="w-96 h-60 flex items-center justify-center border border-gray-200 rounded relative">
+
+                            <!--Loading-upload-->
+                            <div x-cloak x-show="load.memberCard" class="absolute inset-0 flex items-center" >
+                                <x-themes.basic.forms.upload-progress :upload="'uploader'"/>
+                            </div>
+
+                            <div>
+                                <img class="object-contain" :class="editAsosiasi?.membercard||'w-20'" :src="editAsosiasi?.membercard||app.defaultCamera" alt="">
+                            </div>
+
+                            <input type="file" @change="updateMemberCard" x-ref="memberCardInput" hidden>
+                            <button @click="$refs.memberCardInput.click()" class="absolute bottom-0 right-0 m-2 p-3 rounded-full bg-indigo-500 text-white hover:cursor-pointer">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                                </svg>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div x-cloak x-show="editAsosiasi?.membercard">
+                        <button :disabled="load.membercardPreview" class="button-primary" @click="previewMembercard(editAsosiasi)">
+                            <div x-cloak x-show="load.membercardPreview" class="loading loading-sm loading-spinner"></div>    
+                            <p>Preview</p>
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+
+        </div>
+
     </section>
 
 </div>
@@ -439,6 +510,8 @@ document.addEventListener('alpine:init',()=>{
                 "super.texteditor-copy":"/api/super/texteditor-copy",
                 "super.asosiasi.update":"/api/super/asosiasi",
                 "super.asosiasi-upload-logo":"/api/super/asosiasi-upload-logo",
+                "super.asosiasi-upload-membercard":"/api/super/asosiasi-upload-membercard",
+                "super.asosiasi-preview-membercard":"/api/super/asosiasi-preview-membercard",
                 "super.asosiasi-status":"/api/super/asosiasi-status",
                 "super.asosiasi-admin":"/api/super/asosiasi-admin",
                 "super.asosiasi-add-admin":"/api/super/asosiasi-add-admin",
@@ -452,7 +525,6 @@ document.addEventListener('alpine:init',()=>{
                         this.editAsosiasi={}
                     },
                     showPage:()=>{
-                        // this.switchView('show')
                         this.panel.to('show')
                         this.$nextTick(e=>up())                    
                         actions.emptyForm()
@@ -506,8 +578,71 @@ document.addEventListener('alpine:init',()=>{
             deskripsiEditor:'',
             progress:{},
             uploader:uploadInit(),
+            uploaderMember:uploadInit(),
+            previewMembercard(data)
+            {
+                this.load.toggle('membercardPreview')
+                api.get(`${this.routes['super.asosiasi-preview-membercard']}/${data.id}`,{
+                    responseType:'blob'
+                })
+                .then(Res.statusCode(200,(e)=>{
+                        const blob = new Blob([e.data])
+                        const link = document.createElement('a')
+                        link.href=URL.createObjectURL(blob)
+                        link.download='membercard.pdf'
+                        link.click();
+                        
+                }))
+                .finally(()=>this.load.toggle('membercardPreview'))
+            },
+            updateMemberCard(e)
+            {
+                let files = e.target.files[0];
+
+                    const schema =cz.createImageSchema(1064,662,2);
+
+                    schema.safeParseAsync({image:files})
+                    .then((e)=>{
+
+                        if(!e.success){
+                           let {key,value}=this.asosiasiForms.onlyError(e)
+                           return notification(__(key),value,'warning')
+                        }
+
+                        const formData = new FormData();
+
+                        formData.append('image', files, 'membercard.png');
+                                                                        
+                        this.load.toggle('memberCard')
+                        
+                        api.post(this.routes['super.asosiasi-upload-membercard']+"/"+this.editAsosiasi.id,formData,{
+                            headers:{
+                                'Content-Type': 'multipart/form-data'
+                            },
+                            onUploadProgress:e=>this.uploaderMember.percentage(e),
+                            signal:this.uploaderMember.signal()
+                        })
+                        .then(Res.statusCode(202,(e)=>{
+                            this.editAsosiasi.membercard = e.data['message']
+                            this.fetchAsosiasi()
+                        }))
+                        .catch(e=>{
+                            if(axios.isCancel(e))
+                            {
+                                this.uploaderMember.init()                        
+                            }                      
+                        })
+                        .finally(this.load.toggle('memberCard'))
+                        
+                    })
+            },
+            configureAsosiasi(data)
+            {
+                this.editAsosiasi = data
+                this.panel.to('configuration')
+            },
             asosiasiForms:FormRequest(['nama','pemilik','narahubung','kontak','tipe_asosiasi_id','website','deskripsi','keanggotaan']),
-            load:Loader(['asosiasi.index','actionAsosiasi','uploadLogo','updateStatus','addAdmin','removeAdmin']),
+            load:Loader(['asosiasi.index','actionAsosiasi','uploadLogo','updateStatus','addAdmin','removeAdmin','memberCard','membercardPreview']),
             croppieConfig:{
                 dialogs:{
                     content:'',

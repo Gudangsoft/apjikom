@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileCont
 use App\Http\Controllers\Admin\ManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageMemberController;
 use App\Http\Controllers\Admin\ManageSemproController;
+use App\Http\Controllers\Super\Asosiasi\PreviewMembercard;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\Auth\LoginController as SuperLoginController;
@@ -25,7 +26,10 @@ use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManageAsosiasiController as SuperManageAsosiasiController;
 use App\Http\Controllers\Super\ManageTrashController;
 use App\Models\Account;
+use App\Models\Asosiasi;
+use App\Models\User;
 use App\Utils\ImageGenerator;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
 Route::get('/',[HomepageController::class,'create'])->name('home');
@@ -129,21 +133,39 @@ Route::name('google.')->group(function(){
     Route::post('/google-one-tap-login',[LoginGoogleController::class,'oneTap'])->name('one-tap');
 });
 
-Route::get('sample',function(){
+Route::get('sample',PreviewMembercard::class);
 
-    return response((new ImageGenerator)->jpegImage())->header('Content-Type','image/jpeg');
+Route::get('tes/{asosiasi}',function(Asosiasi $asosiasi){
 
-});
+        $user = Account::first();
 
-Route::get('tes',function(){
+        $dataAsosiasi = $user->asosiasi()
+                    ->wherePivot('asosiasi_id',$asosiasi->id)
+                    ->first();
 
-        $john = Account::first();
+        $dataAsosiasi->pivotMemberAsosiasi($dataAsosiasi);
 
-        // event(new ResetPassword('hola'));
+        $status = $dataAsosiasi->getMemberStatus();
 
-        // return (new ResetPasswordAccount)->toMail($john);
+        $dataAsosiasi->member_status_label= $status;
 
-        return view('samples.index');
+        $dataAsosiasi->makeHidden('pivot');
+
+        $membercard = $dataAsosiasi->kartu_anggota;
+
+        $avatar = $user->avatar;
+
+        $data =[
+            'No.Anggota'=>'SM000002323',
+            'nama'=>$user->name,
+            'Institusi'=>$user->detail->nama_institusi,
+            'Kontak'=>$user->detail->kontak,
+            'Alamat'=>$user->detail->alamat,
+            'Berlaku'=>$dataAsosiasi->validfor_label,
+            'Disahkan'=>$dataAsosiasi->join_label,
+        ];
+
+        return view('samples.index',compact('data','membercard','avatar'));
 });
 
 

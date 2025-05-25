@@ -16,6 +16,16 @@ class Utility{
         return Storage::disk('assets');
     }
 
+    public function pictureSize($image)
+    {
+        $data =[
+            'membercard'=>[1064,662],
+            'avatar'=>[256,320]
+        ];
+
+        return $data[$image];
+    }
+
     public function getPrefixUrl($url,$prefix):string
     {
         $dirname = dirname($url);

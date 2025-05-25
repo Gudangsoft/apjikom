@@ -4,7 +4,7 @@ namespace App\Traits;
 
 use App\Facades\Utils;
 use App\Models\Picture;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 trait HasPicture{
 
@@ -17,7 +17,7 @@ trait HasPicture{
             'thumbnail'=>'thumbnailPath'
         ];
         
-        if($oldLogo=$this->picture)
+        if($oldLogo=$this->picture()->where('category',$category)->get()->first())
         {
             foreach($optional as $data)
             {
@@ -45,9 +45,9 @@ trait HasPicture{
 
     }
 
-    public function picture():MorphOne
+    public function picture():MorphMany
     {
-        return $this->morphOne(Picture::class,'picturable');
+        return $this->morphMany(Picture::class,'picturable');
     }
 
 }

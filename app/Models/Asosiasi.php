@@ -31,6 +31,7 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
     protected $guarded = [];
 
     protected $hidden = [
+        'kartu_anggota',
         'tipeAsosiasi',
         'created_at',
         'updated_at',
@@ -117,13 +118,25 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
 
     public function updateLogo($image):?string
     {
-        
         $saved = $this->updatePicture($image,'asosiasi.logo');
 
         if(!$saved)return null;
 
         $update = $this->update([
             'logo'=>$saved->url
+        ]);
+
+        return $update ? $saved->url :null;
+    }
+
+    public function updateMembercard($image):?string
+    {
+        $saved = $this->updatePicture($image,'asosiasi.membercard');
+
+        if(!$saved)return null;
+
+        $update = $this->update([
+            'kartu_anggota'=>$saved->url
         ]);
 
         return $update ? $saved->url :null;

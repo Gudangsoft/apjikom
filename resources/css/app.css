@@ -281,6 +281,10 @@ input:checked + .slider:before {
     @apply text-xs italic text-gray-500
   }
 
+  .with-label{
+    @apply flex flex-col justify-between
+  }
+
   .button-primary {
     @apply inline-flex justify-center items-center rounded-md bg-white shadow-sm border-1 border-gray-300 gap-x-1 text-sm font-semibold px-3 py-2.5 text-gray-800 hover:shadow-md hover:cursor-pointer focus:border-gray-300  disabled:cursor-auto  disabled:bg-gray-200/50 disabled:shadow-none disabled:text-gray-600
   }

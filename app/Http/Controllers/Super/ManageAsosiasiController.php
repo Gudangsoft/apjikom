@@ -28,6 +28,8 @@ class ManageAsosiasiController extends SuperRoot
         $data->getCollection()->transform(function($data){
             
             $data->tipe_asosiasi_label=$data->tipeAsosiasi->nama;
+
+            $data->membercard = $data?->kartu_anggota;
             
             $data->admin->makeHidden('pivot');
             

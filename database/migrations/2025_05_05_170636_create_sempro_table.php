@@ -13,13 +13,14 @@ return new class extends Migration
     {
         Schema::create('sempro', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->string('kode');
+            $table->string('kode')->unique()->index();
             $table->text('judul');
             $table->foreignUlid('asosiasi_id');
             $table->integer('jenis');
             $table->date('tgl_buka');
             $table->date('tgl_selesai');
             $table->string('brosur',2083)->nullable();
+            $table->string('sertifikat_sempro',2083)->nullable();
             $table->string('lokasi')->nullable();
             $table->string('kontak')->nullable();
             $table->string('narahubung')->nullable();

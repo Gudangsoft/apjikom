@@ -165,7 +165,32 @@ window.cz = {
   
     return result;
     
-  }
+  },
+  createImageSchema:(width,height,size=app.maxImageLarge)=>
+  {
+    return z.object({
+      image:z
+        .instanceof(File)
+        .refine((file)=>new Promise((resolve)=>{
+            const img = new Image();
+            const objectUrl=URL.createObjectURL(file);
+            img.onload=()=>{              
+              const isValid=img.width === width && img.height=== height && file.size <= size*1024*1024;
+              URL.revokeObjectURL(objectUrl);
+              resolve(isValid)
+            };
+            img.onerror=()=>{
+              URL.revokeObjectURL(objectUrl)
+              resolve(false)
+            };
+            img.src=objectUrl
+
+        }),{
+          message:`Image must be ${width} x ${height} px or size below ${size} mb`
+        })
+    })
+    
+  },
   }
 
 window.savedSchema  = {
@@ -397,6 +422,16 @@ class FormsRequest{
 
     return result;
 
+  }
+  onlyError(schema)
+  {
+      let err = schema.error.flatten().fieldErrors;
+
+      return {
+        key:_o.keys(err)[0],
+        value:err[_o.keys(err)[0]][0]
+      }
+      
   }
   group(field)
   {

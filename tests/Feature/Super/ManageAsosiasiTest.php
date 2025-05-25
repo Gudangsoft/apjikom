@@ -152,7 +152,7 @@ class ManageAsosiasiTest extends TestCase
 
         $this->assertDatabaseHas('pictures',['picturable_id'=>$asosiasi->id]);
 
-        // /** Jika ada timpa logonya */
+        /** Jika ada timpa logonya */
 
         $data['image']=UploadedFile::fake()->image('logoBaru.png',250,250);
 

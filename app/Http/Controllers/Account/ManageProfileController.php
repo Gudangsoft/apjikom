@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Account;
 
+use App\Enum\MemberStatus;
 use App\Http\Requests\AccountRegisterRequest;
 use App\Models\Account;
 use App\Models\AccountDetail;
@@ -42,15 +43,22 @@ class ManageProfileController extends AccountRoot
     {
             $data=Account::query()
                     ->where('id',Auth::user()->id)
-                    ->with(['detail','asosiasi:id,nama,logo'])
+                    ->with(['detail','asosiasi:id,nama,logo,kartu_anggota'])
                     ->first();
             if($data->asosiasi)
             {
                 $data->asosiasi->map(function($data){
 
                     $data->pivotMemberAsosiasi($data);
+
+                    $status =  $data->getMemberStatus();
                     
-                    $data->member_status_label= $data->getMemberStatus();
+                    $data->member_status_label= $status;
+                    
+                    if($status == MemberStatus::ACTIVE)
+                    {
+                        $data->membercard = $data->kartu_anggota;
+                    }
 
                     $data->makeHidden('pivot');
                 });

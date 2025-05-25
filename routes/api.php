@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Account\Asosiasi\JoinAsosiasi;
+use App\Http\Controllers\Account\Asosiasi\MembercardDownload;
 use App\Http\Controllers\Account\Asosiasi\ReactivateMember;
 use App\Http\Controllers\Account\AsosiasiController as AccountAsosiasiController;
 use App\Http\Controllers\Account\Auth\RegisterController;
@@ -23,6 +24,7 @@ use App\Http\Controllers\Admin\Profile\UploadAvatarImage as AdminUploadAvatarIma
 use App\Http\Controllers\Admin\Sempro\AsosiasiController;
 use App\Http\Controllers\Admin\ShareAsosiasiController;
 use App\Http\Controllers\IdentityController;
+use App\Http\Controllers\Super\Asosiasi\PreviewMembercard;
 use App\Http\Controllers\Super\Asosiasi\TipeAsosiasiController;
 use App\Http\Controllers\Super\Asosiasi\UpdateStatus;
 use App\Http\Controllers\Super\Auth\ResetPasswordController;
@@ -33,6 +35,7 @@ use App\Http\Controllers\Super\ManageAdminAsosiasi;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManageAsosiasiController;
 use App\Http\Controllers\Super\Picture\UploadLogoAsosiasi;
+use App\Http\Controllers\Super\Picture\UploadMemberCard;
 use App\Http\Controllers\Super\ResetPasswordAdminController;
 use App\Http\Controllers\Super\Trash\ListTrash;
 use App\Http\Controllers\Super\Trash\RestoreTrash;
@@ -74,6 +77,8 @@ Route::prefix('v1')->group(function(){
                 Route::get('asosiasi-join/{asosiasi}',JoinAsosiasi::class)->name('asosiasi-join');
 
                 Route::get('asosiasi-reactivate/{asosiasi}',ReactivateMember::class)->name('asosiasi-reactivate');
+
+                Route::get('asosiasi-membercard-download/{asosiasi}',MembercardDownload::class)->name('asosiasi-membercard-download');
                          
             });
             
@@ -101,6 +106,10 @@ Route::prefix('super')->name('super.')->group(function(){
         Route::get('asosiasi-tipe',TipeAsosiasiController::class)->name('asosiasi-tipe');
 
         Route::post('asosiasi-upload-logo/{asosiasi}',UploadLogoAsosiasi::class)->name('upload-logo');
+
+        Route::post('asosiasi-upload-membercard/{asosiasi}',UploadMemberCard::class)->name('upload-membercard');
+
+        Route::get('asosiasi-preview-membercard/{asosiasi}',PreviewMembercard::class)->name('preview-membercard');
 
         Route::apiResource('libraries',LibrariesController::class)->only(['index']);
 

@@ -23,6 +23,9 @@ return new class extends Migration
             $table->string('narahubung')->nullable();
             $table->string('website')->nullable();
             $table->string('logo',2083)->nullable();
+            $table->string('kartu_anggota',2083)->nullable();
+            $table->string('sertifikat_asosiasi',2083)->nullable();
+            $table->string('sk_pengangkatan',2083)->nullable();
             $table->text('deskripsi')->nullable();
             $table->softDeletes();
             $table->timestamps();
