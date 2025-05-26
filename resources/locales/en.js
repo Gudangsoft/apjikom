@@ -101,7 +101,8 @@ export default{
         "negara_institusi":"Country institution",
         "referensi":"Reference",
         "profesi":"Profesion",
-        "keanggotaan":"Membership"
+        "keanggotaan":"Membership",
+        "kode":"Code ID"
       },
       password:{
         "lowercase":"Must include a lowercase letter",

@@ -102,7 +102,8 @@ export default {
         "negara_institusi":"Negara institusi",
         "referensi":"Referensi",
         "profesi":"Profesi",
-        "keanggotaan":"Keanggotaan"
+        "keanggotaan":"Keanggotaan",
+        "kode":"Kode"
       },
       password:{
         "lowercase": "Harus mengandung huruf kecil",
