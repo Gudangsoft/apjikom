@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Account\Asosiasi;
 
+use App\Enum\MemberStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Asosiasi;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -20,17 +21,33 @@ class MembercardDownload extends Controller
         $dataAsosiasi = $account->asosiasi()
                     ->wherePivot('asosiasi_id',$asosiasi->id)
                     ->first();
+                    
+        /** Jika member bukan anggota dari asosiasi */
+
+        if(!$dataAsosiasi)return response()->noContent(404);
+
+        /** Jika kartu anggota belum tersedia */
+
+        if(!$dataAsosiasi->kartu_anggota)return response()->json([
+            'message'=>'Kartu anggota belum tersedia'
+        ],202);
         
         $dataAsosiasi->pivotMemberAsosiasi($dataAsosiasi);
         
         $status = $dataAsosiasi->getMemberStatus();
+
+        /** Jika tidak aktif jangan cetak */
+
+        if($status!==MemberStatus::ACTIVE)return response()->json([
+            'message'=>'Status keanggotaan tidak aktif'
+        ],202);
         
         $dataAsosiasi->member_status_label= $status;
         
         $dataAsosiasi->makeHidden('pivot');
         
         $data =[
-            'No.Anggota'=>'SM000002323',
+            'No.Anggota'=>$account->detail->kode,
             'nama'=>$account->name,
             'Institusi'=>$account->detail->nama_institusi?:'-',
             'Kontak'=>$account->detail->kontak?:'-',

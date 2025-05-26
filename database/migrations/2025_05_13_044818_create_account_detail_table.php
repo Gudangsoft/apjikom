@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('account_detail', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->string('kode')->unique()->index();
+            $table->string('kode')->unique()->index()->nullable();
             $table->string('alamat');
             $table->string('kontak');
             $table->string('bidang_ilmu');

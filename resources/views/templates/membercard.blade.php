@@ -86,10 +86,10 @@
   </style>
 </head>
 <body>
-  <div class="card">
+  <div class="card" x-data>
     <!--avatar-->
     <div class="avatar">
-      <img  src="{{$avatar}}" alt="">
+      <img  src="{{$avatar?:asset('assets/placeholders/avatar.png')}}" alt="">
     </div>
 
     <!--Detail-member-->

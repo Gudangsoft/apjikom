@@ -21,28 +21,27 @@ class ReactivateMember extends Controller
         $membership = $asosiasi->account()->wherePivot('account_id',$account->id)
                                             ->get();
 
-        if($membership->isNotEmpty())
+        if(!$membership->isNotEmpty())return response()->noContent(404);
+
+        if($membership->first()->getMemberStatus()== MemberStatus::REVALIDATE)
         {
-            if($membership->first()->getMemberStatus()== MemberStatus::REVALIDATE)
-            {
-                return response()->noContent(204);
-            }
-
-            if($membership->first()->getMemberStatus()!== MemberStatus::EXPIRED)
-            {
-                return response()->json(['message'=>__('message.member_not_expired')],202);
-            }
-
-           $update = $asosiasi->account()->updateExistingPivot($account->id,[
-            'revalidate_at'=>now()->format('Y-m-d')
-           ]);
-
-            $asosiasi->memberActivity()->create([
-                'account_id'=>$account->id,
-                'action'=>'revalidate'
-            ]);
-
-            return response()->noContent($update?201:200);
+            return response()->noContent(204);
         }
+
+        if($membership->first()->getMemberStatus()!== MemberStatus::EXPIRED)
+        {
+            return response()->json(['message'=>__('message.member_not_expired')],202);
+        }
+
+       $update = $asosiasi->account()->updateExistingPivot($account->id,[
+        'revalidate_at'=>now()->format('Y-m-d')
+       ]);
+
+        $asosiasi->memberActivity()->create([
+            'account_id'=>$account->id,
+            'action'=>'revalidate'
+        ]);
+
+        return response()->noContent($update?201:200);
     }
 }

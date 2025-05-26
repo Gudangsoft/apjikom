@@ -117,7 +117,8 @@
         Alpine.data('asosiasiAccount',()=>({
             routes:{
                 "asosiasi.index":"/api/v1/asosiasi",
-                "account.asosiasi-join":"/api/v1/account/asosiasi-join"
+                "account.asosiasi-join":"/api/v1/account/asosiasi-join",
+                "account.asosiasi-reactivate":"/api/v1/account/asosiasi-reactivate"
             },
             init()
             {                        

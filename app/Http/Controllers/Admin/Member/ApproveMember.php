@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Member;
 
+use App\Facades\Utils;
 use App\Http\Controllers\Controller;
 use App\Models\Account;
 use App\Models\Asosiasi;
@@ -31,6 +32,11 @@ class ApproveMember extends Controller
                     'joined_at'=>now()->format('Y-m-d'),
                     'validate_at'=>now()->format('Y-m-d'),
                     'valid_until'=>now()->addMonths($asosiasi->keanggotaan)->format('Y-m-d')
+                ]);
+        
+        $account->detail()
+                ->update([
+                    'kode'=>Utils::codeGenerator('ACC')
                 ]);
 
         $activity = $asosiasi->memberActivity()
