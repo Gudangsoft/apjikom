@@ -885,7 +885,7 @@
                                 this.showPage()
                                 up()
                             }))   
-                            .finally(this.load.toggle('actionSempro'))   
+                            .finally(()=>this.load.toggle('actionSempro'))   
                         })                    
                 }
             },

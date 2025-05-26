@@ -465,7 +465,7 @@
 
                             <!--Loading-upload-->
                             <div x-cloak x-show="load.memberCard" class="absolute inset-0 flex items-center" >
-                                <x-themes.basic.forms.upload-progress :upload="'uploader'"/>
+                                <x-themes.basic.forms.upload-progress :upload="'uploaderMember'"/>
                             </div>
 
                             <div>
@@ -614,7 +614,6 @@ document.addEventListener('alpine:init',()=>{
                         formData.append('image', files, 'membercard.png');
                                                                         
                         this.load.toggle('memberCard')
-                        
                         api.post(this.routes['super.asosiasi-upload-membercard']+"/"+this.editAsosiasi.id,formData,{
                             headers:{
                                 'Content-Type': 'multipart/form-data'
@@ -632,7 +631,7 @@ document.addEventListener('alpine:init',()=>{
                                 this.uploaderMember.init()                        
                             }                      
                         })
-                        .finally(this.load.toggle('memberCard'))
+                        .finally(()=>this.load.toggle('memberCard'))
                         
                     })
             },
@@ -693,7 +692,7 @@ document.addEventListener('alpine:init',()=>{
                         this.uploader.init()                        
                     }                      
                 })
-                .finally(this.load.toggle('uploadLogo'))
+                .finally(()=>this.load.toggle('uploadLogo'))
             },
             changeStatus()
             {
@@ -709,7 +708,7 @@ document.addEventListener('alpine:init',()=>{
                     this.editAsosiasi.status = status
                     this.fetchAsosiasi()
                 }))
-                .finally(this.load.toggle('updateStatus'))
+                .finally(()=>this.load.toggle('updateStatus'))
             },
             fetchTipeAsosiasi()
             {
@@ -831,7 +830,7 @@ document.addEventListener('alpine:init',()=>{
                         this.initVar(['showPage'])
                         this.fetchAsosiasi()
                     }))   
-                    .finally(this.load.toggle('actionAsosiasi'))                 
+                    .finally(()=>this.load.toggle('actionAsosiasi'))                 
                     })
                 
             },

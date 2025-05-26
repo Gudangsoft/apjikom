@@ -450,7 +450,7 @@
                         dialog.toggle()
                     }))
                     .catch(Res.errorValidation((error)=>this.resetForms.checkResponse(error.errors)))
-                    .finally(this.load.toggle('resetPassword'))
+                    .finally(()=>this.load.toggle('resetPassword'))
                     
                 })
             },

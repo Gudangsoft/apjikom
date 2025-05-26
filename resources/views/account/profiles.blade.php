@@ -208,7 +208,7 @@
                         this.uploader.init()                        
                     }                      
                 })
-                .finally(this.load.toggle('uploadAvatar'))
+                .finally(()=>this.load.toggle('uploadAvatar'))
             },
             load:Loader(['profileLoad','uploadAvatar']),
             profile:null,

@@ -176,7 +176,7 @@
                         this.uploader.init()                        
                     }                      
                 })
-                .finally(this.load.toggle('uploadAvatar'))
+                .finally(()=>this.load.toggle('uploadAvatar'))
                 
             },
             croppieConfig:{

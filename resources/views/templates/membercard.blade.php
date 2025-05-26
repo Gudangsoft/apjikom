@@ -29,7 +29,6 @@
       src: url('{{asset("assets/fonts/AdobeClean-ExtraBold.ttf")}}');
     }
     body{
-      font-family: 'adobeclean';
       width: {{$width}}px;
       height: {{$height}}px;
       transform: scale(0.99);
@@ -75,13 +74,14 @@
       color: rgb(56, 55, 55);
       font-size: 22px;
       font-weight:700;
+      margin: 10px 0;
       padding: 0 20px;
     }
     td{
       padding: 0;
     }
     td span{
-      line-height: 0.8;
+      line-height: 0.98;
     }
   </style>
 </head>
