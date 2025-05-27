@@ -18,5 +18,7 @@ return [
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
     'failed_login'=>'Autentikasi gagal. Periksa email dan kata sandi Anda, lalu coba kembali.',
     'unauthorized'=>"Maaf, anda tidak memiliki izin untuk melakukan aksi ini.",
-    'verify_your_email'=>'Alamat email Anda belum diverifikasi.'
+    'verify_your_email'=>'Alamat email Anda belum diverifikasi.',
+    'account_active'=>'Anda punya sesi anggota akun aktif, silahkan keluar dari akun tersebut !',
+    'user_active'=>'Anda punya sesi akun administrator aktif, silahkan keluar dari akun tersebut !'
 ];

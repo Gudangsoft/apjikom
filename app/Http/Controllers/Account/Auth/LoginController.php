@@ -22,6 +22,10 @@ class LoginController extends Controller
 
     public function store(LoginAccountRequest $request,AuthManagerController $auth)
     {
+        if(Auth::guard('web')->check())
+        {
+            return  back()->withErrors(['message'=>__('auth.user_active')]);
+        }
 
         if($auth->account($request))
         {

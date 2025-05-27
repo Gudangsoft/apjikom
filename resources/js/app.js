@@ -1167,7 +1167,10 @@ Alpine.store('users',{
 
       return this.data?.asosiasi?.filter(e=>e.id==id)[0]['member_status_label'];
     }
-    
+  },
+  fetch()
+  {
+    return api.get(this.routes['share.profile']);
   }
 })
 

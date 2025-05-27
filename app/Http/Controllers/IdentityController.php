@@ -30,6 +30,22 @@ class IdentityController extends Controller
                         })
                         ->first();
 
+            if($user instanceof User && $user->hasRole('administrator'))
+            {
+                $asosiasi = $user->asosiasi()
+                                ->select(['id','user_id'])
+                                ->wherePivot('user_id',$user->id)
+                                ->oldest('asosiasi.created_at')
+                                ->get();
+
+                if($asosiasi->count())
+                {
+                    $profile->asosiasi = $asosiasi->map(function($data){
+                            return $data['id'];
+                    });
+                }
+            }
+
             if($user instanceof Account)
             {
                 $profile->asosiasi = $profile?->asosiasi->map(function($data){

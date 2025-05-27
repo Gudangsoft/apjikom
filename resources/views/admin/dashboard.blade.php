@@ -27,7 +27,9 @@
 </x-themes.basic.dashboard>
 
 <script>
+
     document.addEventListener('alpine:init',()=>{
+
         Alpine.data('adminDashboard',()=>({
             popup(){
                 prompter()
@@ -41,4 +43,5 @@
             }
         }))
     })
+
 </script>

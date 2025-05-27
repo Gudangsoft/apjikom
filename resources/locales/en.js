@@ -22,6 +22,7 @@ export default{
     "filter":"Filter",
     "apply":"Apply",
     "show":"Show",
+    "choose":"Choose",
     "sempro":"Seminar & Prosiding",
     "upcoming":"Upcoming",
     "ongoing":"Ongoing",
@@ -202,5 +203,5 @@ export default{
     "your_profile":"Your profile",
     "update_your_profile":"Update your profile",
     "recomendation":"Recommended for you",
-    "latest_news":"Latest news"
+    "latest_news":"Latest news",
 }

@@ -34,5 +34,24 @@ class ManageAsosiasiController extends AdminRoot
         });
 
         return response()->json($data);
-     }
+    }
+
+    public function show(Asosiasi $asosiasi,Request $request)
+    {
+        $user = $request->user();
+
+        $data = Asosiasi::query()
+                ->when(!$user->super(),fn($q)=>$q->adminArea($user->id))
+                ->where('id',$asosiasi->id)
+                ->with(['tipeAsosiasi'])
+                ->first();
+
+        if($data)
+        {
+            $data->tipe_asosiasi_label=$data?->tipeAsosiasi->nama;
+        }
+
+        return response()->json($data);
+        
+    }
 }

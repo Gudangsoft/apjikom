@@ -10,6 +10,7 @@ use App\Http\Controllers\Account\ManageProfileController;
 use App\Http\Controllers\Account\Profile\CompleteProfile;
 use App\Http\Controllers\Account\Profile\UploadAvatarImage;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController as AdminResetPasswordController;
+use App\Http\Controllers\Admin\Config\AdminConfiguration;
 use App\Http\Controllers\Admin\Image\TextEditorCopy as AdminTextEditorCopy;
 use App\Http\Controllers\Admin\Image\TextEditorUpload as AdminTextEditorUpload;
 use App\Http\Controllers\Auth\AuthManagerController;
@@ -162,9 +163,15 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('share-asosiasi',ShareAsosiasiController::class)->name('share-asosiasi');
 
+        /** Configuration */
+
+        Route::post('set-config',[AdminConfiguration::class,'store'])->name('set-config');
+
+        Route::get('get-config/{config}',[AdminConfiguration::class,'show'])->name('get-config');
+
         /** Asosiasi */
 
-        Route::apiResource('asosiasi',AdminManageAsosiasiController::class)->only(['index']);
+        Route::apiResource('asosiasi',AdminManageAsosiasiController::class)->only(['index','show']);
 
         Route::apiResource('libraries',AdminLibrariesController::class)->only(['index']);
 

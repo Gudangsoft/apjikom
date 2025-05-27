@@ -27,13 +27,32 @@ class ManageMemberController extends AdminRoot
 
         $data = $asosiasi
                 ->account()
-                ->with(['detail'])
+                ->with(['detail','asosiasi:id,nama,logo,kartu_anggota'])
                 ->when($request->filled('memberStatus'),fn($q)=>$q->filterMemberStatus($request->memberStatus))
                 ->when($request->filled('search'),fn($q)=>$q->search($request->search))
                 ->orderBy('accounts.name')
                 ->paginate($request->limitPage());
 
             $data->getCollection()->transform(function($data){
+
+            if($data->asosiasi)
+            {
+                $data->asosiasi->map(function($data){
+
+                    $data->pivotMemberAsosiasi($data);
+
+                    $status =  $data->getMemberStatus();
+                    
+                    $data->member_status_label= $status;
+                    
+                    if($status == MemberStatus::ACTIVE)
+                    {
+                        $data->membercard = $data->kartu_anggota;
+                    }
+
+                    $data->makeHidden('pivot');
+                });
+            }
                 
                 $data->pivotMemberAsosiasi($data);
 

@@ -23,6 +23,7 @@ export default {
     "filter":"Kriteria",
     "apply":"Terapkan",
     "show":"Show",
+    "choose":"Pilih",
     "sempro":"Seminar & Prosiding",
     "upcoming":"Akan datang",
     "ongoing":"Sedang berlangsung",

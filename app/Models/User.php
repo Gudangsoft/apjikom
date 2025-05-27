@@ -89,7 +89,34 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
         return $this->belongsToMany(Asosiasi::class,'admin_asosiasi','user_id','asosiasi_id');
     }
 
+    public function configuration()
+    {
+        return $this->hasMany(UserConfiguration::class,'user_id','id');
+    }
+
     /** Function */
+
+    public function saveConfiguration($data)
+    {
+        return $this->configuration()
+            ->updateOrCreate(
+                [
+                    'user_id'=>$this->id,
+                    'key'=>$data['key']
+                ],
+                [
+                    'value'=>$data['value']
+                ]
+                );
+    }
+
+    public function getConfiguration($key)
+    {
+        return $this->configuration()
+                    ->where('user_id',$this->id)
+                    ->where('key',$key)
+                    ->first();
+    }
 
     public function updateAvatar($image):?string
     {

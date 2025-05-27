@@ -22,6 +22,11 @@ class LoginController extends Controller
 
     public function store(LoginUserRequest $request,AuthManagerController $auth)
     {
+        if(Auth::guard('account')->check())
+        {
+            return back()->withErrors(['message'=>__('auth.account_active')])->onlyInput('username');
+        }
+
         if($auth->super($request))
         {           
             $request->session()->regenerate();

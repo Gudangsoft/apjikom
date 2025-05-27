@@ -38,7 +38,7 @@
             <!--Content-->
             <div x-cloak x-show="dataAsosiasi?.data?.length" class="rounded-lg col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-2 my-2 gap-4">
                 <template x-for="data in dataAsosiasi?.data">
-                    <div class="col-span-1 card flex flex-col gap-2">
+                    <div class="col-span-1 card flex flex-col gap-1">
                         <!--Title-asosiasi-->
                         <div class="flex mx-4 mt-4 flex-col sm:flex-row sm:items-center gap-1 justify-between">
                             <button  @click="actionProfileAsosiasi(data)" class="flex items-center order-2 sm:order-1 gap-1 min-h-12 hover:cursor-pointer hover:underline">
@@ -51,9 +51,9 @@
                         </div>
                         <!--Detail-->
                         <div class="flex mx-4 h-full flex-col">
-                            <div class="flex justify-between">
-                                <p class="text-sm px-2 bg-gray-800 my-1 border font-semibold text-white w-fit" x-text="data.kode"></p>
-                                <a x-cloak x-show="data.website" target="_blank"  :href="data.website" class="flex items-center gap-1">
+                            <div class="flex flex-col sm:flex-row justify-between">
+                                <p class="text-sm px-2 my-1 order-2 sm:order-1 font-semibold text-gray-600 w-fit" x-text="data.kode"></p>
+                                <a x-cloak x-show="data.website" target="_blank"  :href="data.website" class="flex order-1 sm:order-2 items-center gap-1">
                                     <span class="underline text-blue-500" x-text="data.website">
                                     </span>
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
@@ -63,14 +63,26 @@
                                 </a>
                             </div>
                             <p class="border w-fit rounded px-1.5 bg-green-100 border-green-300 font-semibold text-green-900/70" x-text="Str.capitalize(data.pemilik)"></p>
-                            <div class="text-gray-500 text-sm my-4">
+                            <div class="text-gray-500 text-sm my-1">
                                 <div class="flex items-center gap-1">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
-                                      </svg>
-                                    <p class="font-semibold" x-text="data.kontak"></p>
+                                    <x-themes.basic.pages.kontak :kontak="'data?.kontak'"/>
                                 </div>
                                 <p class="w-fit px-1" x-text="data.tipe_asosiasi_label"></p>
+                                <div x-cloak x-show="data.id == defaultAsosiasi" class="w-fit my-2">
+                                    <div class="flex items-center border border-indigo-300 p-1 rounded bg-indigo-100">
+                                        <div class="text-indigo-900">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+                                            </svg>
+                                        </div>
+                                        
+                                        <p class="text-indigo-900 font-semibold">Default Asosiasi</p>
+                                    </div>
+                                </div>
+                                <button :disabled="load.settingConfig" x-cloak x-show="data.id != defaultAsosiasi" @click="setDefaultAsosiasi(data.id)" class="button-optional">
+                                    <div x-cloak x-show="load.settingConfig && actionAsosiasi==data.id" class="loading loading-sm loading-spinner"></div>
+                                    Set default
+                                </button>
                             </div>
                         </div>
                         <!--Navigation-->
@@ -140,13 +152,8 @@
                         <div class="flex w-full flex-col sm:flex-row justify-between">
                             <div class="flex flex-col md:flex-row gap-2 text-gray-400 my-2">
                                 <p class="border w-fit rounded px-1.5 bg-green-100 border-green-300 font-semibold text-green-900/70" x-text="Str.capitalize(editAsosiasi?.pemilik)"></p>
-                                <span class="hidden md:block">|</span>
                                 <div class="flex items-center gap-x-1 text-gray-500">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
-                                      </svg>
-                                    
-                                    <p x-text="editAsosiasi?.kontak"></p>
+                                    <x-themes.basic.pages.kontak :kontak="'editAsosiasi?.kontak'"/>
                                 </div>
                             </div>
                         </div>
@@ -206,9 +213,21 @@ document.addEventListener('alpine:init',()=>{
             routes:{
                 "admin.asosiasi.index":"/api/admin/asosiasi",
             },
+            config:{},
             init()
             {                        
                 this.fetchAsosiasi(true);
+            },
+            defaultAsosiasi:null,
+            actionAsosiasi:null,
+            setDefaultAsosiasi(id)
+            {
+                this.actionAsosiasi =id
+                this.load.toggle('settingConfig')
+                Alpine.store('adminConfiguration')
+                    .setConfig('default_asosiasi',id)
+                    .then(Res.statusCode(201,()=>this.fetchAsosiasi(true)))
+                    .finally(()=>this.load.toggle('settingConfig'))
             },
             panel:Panels,
             dataAsosiasi:[],
@@ -232,7 +251,7 @@ document.addEventListener('alpine:init',()=>{
                 
             },
             searchKey:'',
-            load:Loader(['asosiasi.index']),
+            load:Loader(['asosiasi.index','settingConfig']),
             fetchAsosiasi(initial=false)
             {
                 let params = new URLSearchParams()
@@ -245,9 +264,14 @@ document.addEventListener('alpine:init',()=>{
                 }
 
                 this.load.init(initial,'asosiasi.index')
-                api.get(`${this.routes['admin.asosiasi.index']}?${params}`)
-                .then(Res.statusCode(200,data=>this.dataAsosiasi = data.data))
-                .finally(()=>this.load.init(initial,'asosiasi.index'))
+                Alpine.store('adminConfiguration').getConfig('default_asosiasi')
+                .then(Res.statusCode(200,(e)=>{
+                    this.defaultAsosiasi = e.data['message']
+                    api.get(`${this.routes['admin.asosiasi.index']}?${params}`)
+                    .then(Res.statusCode(200,data=>this.dataAsosiasi = data.data))
+                    .finally(()=>this.load.init(initial,'asosiasi.index'))
+                }))
+
             },
             actionProfileAsosiasi(data)
             {

@@ -151,6 +151,25 @@
   document.addEventListener('alpine:init',()=>{
 
     users().fetchUser()
+
+    Alpine.store('adminConfiguration',{
+            routes:{
+                "admin.set-config":"/api/admin/set-config",
+                "admin.get-config":"/api/admin/get-config"
+            },
+            setConfig(key,value){
+                
+                const form = new FormData();
+                form.append('key',key);
+                form.append('value',value);
+
+                return api.post(`${this.routes['admin.set-config']}`,form)
+            },
+            getConfig(key)
+            {
+                return api.get(`${this.routes['admin.get-config']}/${key}`)
+            }
+        })
     
     Alpine.data('menu_controller',()=>({
           open:false

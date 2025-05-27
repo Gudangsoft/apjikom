@@ -28,10 +28,15 @@
             <!--Information-account-->
             <div class="my-4 flex flex-col gap-1">
                 <div class="flex gap-2 items-center">
-                    <x-themes.basic.pages.avatar-default :image="'profile?.avatar'" :title="'profile?.name'" :default="'app.defaultUser'"/>
-                </div>
+                    <x-themes.basic.pages.avatar-default :image="'profile?.avatar'" :title="'profile?.name'" :default="'app.defaultUser'">
+                        @slot('content')
+                            <p  class="text-gray-600 font-semibold text-start leading-none" x-text="Str.capitalize(profile?.name)"></p>
+                        @endslot
+                    </x-themes.basic.pages.avatar-default>                </div>
                 <div class="text-gray-600 ml-12 flex flex-col sm:flex-row sm:justify-between gap-2">
-                    <p x-text="profile?.email"></p>
+                    <div class="w-fit">
+                        <x-themes.basic.pages.email :email="'profile?.email'" />
+                    </div>
                     <div>
                         <button @click="updateProfile" class="button-primary">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -49,9 +54,15 @@
                 <!--Detail-account-->
                 <div class="order-2 md:order-1">
                     <template x-for="key in _o.keys(profile?.detail)">
-                        <div class="lg:flex  items-start">
-                            <p class="font-semibold shrink-0 lg:w-28 text-gray-600/70" x-text="__('form.field.'+[key])"></p>
-                            <p class="text-gray-500/80 pl-2 text-sm sm:text-base" x-text="profile.detail[key]||'-'"></p>
+                        <div>
+                            <div x-cloak x-show="key=='kontak'" class="lg:flex my-2 items-start">
+                                <p class="font-semibold items-start shrink-0 lg:w-28 text-gray-600/70" x-text="__('form.field.'+[key])"></p>
+                                <x-themes.basic.pages.kontak :kontak="'profile?.detail[key]'"/>
+                            </div>
+                            <div  x-cloak x-show="key!='kontak'" class="lg:flex  items-start">
+                                <p class="font-semibold shrink-0 lg:w-28 text-gray-600/70" x-text="__('form.field.'+[key])"></p>
+                                <p class="text-gray-500/80 pl-2 text-sm sm:text-base" x-text="Str.capitalize(profile.detail[key]||'-')"></p>
+                            </div>
                         </div>
                     </template>
                 </div>

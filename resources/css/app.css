@@ -311,7 +311,7 @@ input:checked + .slider:before {
   }
 
   .button-optional{
-    @apply text-sm/6 hover:cursor-pointer hover:underline font-semibold text-gray-900
+    @apply text-sm/6 hover:cursor-pointer hover:underline font-semibold text-gray-900 disabled:cursor-auto 
   }
 
   .border-default{

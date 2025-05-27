@@ -40,7 +40,7 @@
       position: absolute;
       top: 220px;
       width: 100%;
-      margin: 0 8px;
+      margin: 10px 32px;
     }
     p{
       margin: 0;
@@ -59,16 +59,18 @@
     }
     .avatar{
       float: left;
+      margin-top: 30px;
     }
     .avatar-image{
         object-fit: contain;
-        width: {{$avatarWidth-20}}px;
-        height: {{$avatarHeight-20}}px;
+        width: {{$avatarWidth-70}}px;
+        height: {{$avatarHeight-70}}px;
+        border: 8px solid white;
     }
     .detail-member{
       float: left;
       width: 73%;
-      margin: 2px 0;
+      margin: 2px 16px;
     }
     .detail-field{
       color: rgb(56, 55, 55);
@@ -89,7 +91,7 @@
   <div class="card" x-data>
     <!--avatar-->
     <div class="avatar">
-      <img  src="{{$avatar?:asset('assets/placeholders/avatar.png')}}" alt="">
+      <img class="avatar-image" src="{{$avatar?:asset('assets/placeholders/avatar.png')}}" alt="">
     </div>
 
     <!--Detail-member-->
@@ -108,7 +110,7 @@
               <table>
                 <tr>
                   <td style="vertical-align: text-top"><span style="margin: 0 8px;">:</span></td>
-                  <td><span>{{$value}}</span></td>
+                  <td><span>{{ucwords($value)}}</span></td>
                 </tr>
               </table>
             </td>
