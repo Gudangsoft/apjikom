@@ -118,6 +118,14 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
                     ->first();
     }
 
+    public function removeConfiguration($key)
+    {
+        return $this->configuration()
+                        ->where('user_id',$this->id)
+                        ->where('key',$key)
+                        ->delete();
+    }
+
     public function updateAvatar($image):?string
     {
 

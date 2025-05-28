@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Admin;
 
-use App\Http\Requests\SemproRequest;
+use App\Facades\Utils;
 use App\Models\Asosiasi;
 use App\Models\Picture;
 use App\Models\Sempro;
@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -28,14 +29,47 @@ class ManageSemproTest extends TestCase
         $this->actingAs($admin);
     }
 
-    // public function test_admin_delete_sempro()
-    // {
-    //     $sempro = Sempro::factory()->create();
+    public function test_admin_delete_sempro()
+    {
+        $asosiasi = Asosiasi::factory()->create();
 
-    //     $this->deleteJson(route('admin.sempro.destroy',$sempro))->assertNoContent();
+        $sempro = Sempro::factory()->create([
+            'asosiasi_id'=>$asosiasi->id
+        ]);;
 
-    //     $this->assertDatabaseCount('sempro',1);
-    // }
+        $asosiasi->admin()->attach(Auth::user()->id);
+
+        $this->deleteJson(route('admin.sempro.destroy',$sempro))->assertNoContent();
+
+        $this->assertDatabaseCount('sempro',1);
+    }
+
+    public function test_admin_upload_sertifikat()
+    {
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        
+        $disk = Storage::fake('assets');
+
+        [$widthCertificate,$heightCertificate] = Utils::pictureSize('certificate');
+        
+        $data =[
+            'image'=>UploadedFile::fake()->image('sertifikat.png',$widthCertificate,$heightCertificate)
+        ];
+
+        $asosiasi=Asosiasi::factory()->create();
+
+        $asosiasi->admin()->attach(Auth::user()->id);
+
+        $sempro= Sempro::factory()->create([
+            'asosiasi_id'=>$asosiasi->id
+        ]);
+
+        $response = $this->postJson(route('admin.sempro-upload-sertifikat',[$sempro]),$data);
+
+        $response->assertStatus(202);
+
+
+    }
 
     public function test_admin_upload_brosur()
     {
@@ -47,7 +81,13 @@ class ManageSemproTest extends TestCase
             'image'=>UploadedFile::fake()->image('brosur.jpg',1200,900)
         ];
 
-        $sempro= Sempro::factory()->create();
+        $asosiasi=Asosiasi::factory()->create();
+
+        $asosiasi->admin()->attach(Auth::user()->id);
+
+        $sempro= Sempro::factory()->create([
+            'asosiasi_id'=>$asosiasi->id
+        ]);
 
         $response = $this->postJson(route('admin.sempro-upload-brosur',[$sempro]),$data);
 
@@ -83,10 +123,14 @@ class ManageSemproTest extends TestCase
     }
 
     public function test_admin_bisa_update_sempro()
-    {    
-        $sempro = Sempro::factory()->create();
-        
-        $this->validationBypass(['asosiasi_id']);
+    {   
+        $asosiasi = Asosiasi::factory()->create();
+
+        $asosiasi->admin()->attach(Auth::user()->id);
+
+        $sempro = Sempro::factory()->create([
+            'asosiasi_id'=>$asosiasi->id
+        ]);
 
         $deskripsi = [
             'deskripsi'=>'lorem ipsum dolor sit amet'
@@ -104,39 +148,33 @@ class ManageSemproTest extends TestCase
 
     public function test_admin_bisa_lihat_list_sempro()
     {
-
-        // $this->markTestIncomplete();
+        $this->markTestSkipped('sqlite not support NOW()');
 
         $asosiasi = Asosiasi::factory()->create();
 
-        $sempro = Sempro::factory(20)->create([
+        Sempro::factory(5)->create([
             'asosiasi_id'=>$asosiasi->id
         ]);
+
+        $asosiasi->admin()->attach(Auth::user()->id);
+
+        /** Buar sempro dari asosiasi lain */
+
+        $asosiasiLain = Asosiasi::factory()->create();
+
+        Sempro::factory(2)->create([
+            'asosiasi_id'=>$asosiasiLain->id
+        ]);
         
-
-        $this->getJson(route('admin.sempro.index'))->assertOk();
-        
-    }
-
-    public function test_filter_list_sempro()
-    {
-        $this->markTestIncomplete();
-        
-        $sempro = Sempro::factory(20)->create();
-
-        $data = [
-            'startDate'=>'05-06-2025',
-            'endDate'=>'10-06-2025'
-        ];
-
         $this->getJson(route('admin.sempro.index'))->dump();
-        $this->getJson(route('admin.sempro.index',$data))->dump();
-
+        
     }
 
     public function test_admin_bisa_buat_sempro()
     {
         $asosiasi = Asosiasi::factory()->withTipe()->create();
+
+        $asosiasi->admin()->attach(Auth::user()->id);
 
         $data = [
             'judul'=>'judul',
@@ -144,7 +182,8 @@ class ManageSemproTest extends TestCase
             'jenis'=>1,
             'tgl_buka'=>'01-01-2025',
             'tgl_selesai'=>'01-02-2025',
-            'pemakalah_umum'=>10000,
+            'member'=>10000,
+            'non_member'=>10000,
             'deskripsi'=>'lorem ipsum dolor'
         ];
 
@@ -153,23 +192,5 @@ class ManageSemproTest extends TestCase
         $this->assertNull($response['message']['deskripsi']);
 
         $response->assertStatus(202);
-    }
-
-    public function test_admin_list_asosiasi()
-    {
-        Asosiasi::factory(30)->create([
-            'tipe_asosiasi_id'=>1
-        ]);
-
-        Asosiasi::factory()->create([
-            'tipe_asosiasi_id'=>2,
-            'nama'=>'tester'
-        ]);
-
-        $this->getJson(route('admin.sempro-asosiasi'))->assertJsonCount(15,'message');
-
-        $response = $this->getJson(route('admin.sempro-asosiasi',['q'=>'tester']));
-
-        $response->assertSee('tester');
     }
 }

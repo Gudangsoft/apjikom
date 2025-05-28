@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static \Illuminate\Contracts\Filesystem\Filesystem assets()
  * @method static string|false saveGraphicToAsset(\Illuminate\Http\UploadedFile|string $content,string $path,string|null $filename=null)
  * @method static string getPrefixUrl($url,$prefix)
- * 
+ * @method static array pictureSize($image)
  */
 
 class Utils extends Facade{

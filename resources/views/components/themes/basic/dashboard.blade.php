@@ -29,7 +29,7 @@
                             
                             <!--Logo-->
                             <div class="flex h-16 shrink-0 items-center">
-                                <img class="h-12 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                                <img class="h-12 w-auto" src="{{asset('assets/logo.jpg')}}">
                             </div>
                             
                             <!--List-->
@@ -51,7 +51,7 @@
                 <div class="flex grow flex-col gap-y-2 overflow-y-auto edges bg-white">
                     <div class="flex h-16 shrink-0 px-6  items-center">
                         <a href="/">
-                            <img class="h-12 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                            <img class="h-12 w-auto" src="{{asset('assets/logo.jpg')}}">
                         </a>
                     </div>
                     <nav class="flex flex-1 flex-col">
@@ -97,7 +97,7 @@
                 </button>
 
                 <a href="/">
-                    <img class="h-12 w-auto" :src="app.logo" alt="Your Company">
+                    <img class="h-12 w-auto" :src="app.logo">
                 </a>                    
                 
                 <div x-data="menu_components" x-init="init()" @keydown.escape.stop="open = false; focusButton()" @click.away="onClickAway($event)" class="relative ml-3">

@@ -94,6 +94,7 @@ export default {
         "kontak":"Kontak",
         "bidang_ilmu":"Bidang ilmu",
         "member":"Member",
+        "non_member":"Non member",
         "url_sinta":"URL sinta",
         "nama_institusi":"Nama institusi",
         "jenis_institusi":"Jenis institusi",

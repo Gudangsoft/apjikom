@@ -4,7 +4,7 @@
         <header>
             <a href="/" class="p-1.5 block">
                 <span class="sr-only">iset</span>
-                <img alt="Your Company" class="h-20" src="{{asset('assets/logo.jpg')}}">
+                <img class="h-20" src="{{asset('assets/logo.jpg')}}">
             </a>
             <h2 class="mt-2 text-2xl/9 font-bold tracking-tight text-gray-900" x-text="__('forgot_password.title')"></h2>
             <p class="mt-2 flex">

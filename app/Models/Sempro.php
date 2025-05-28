@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Contracts\ActivityRecordable;
 use App\Contracts\TextEditor;
+use App\Enum\SemproStatus;
 use App\Facades\Utils;
 use App\Traits\HasActivityRecord;
 use App\Traits\HasPicture;
@@ -13,10 +14,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 class Sempro extends Model implements ActivityRecordable,TextEditor
 {
     use HasUlids,HasActivityRecord,HasFactory,HasTextEditor,HasPicture,SoftDeletes;
+
+    const PROSIDING = 'Prosiding';
+
+    const SEMINAR = 'Seminar';
 
     protected $table = 'sempro';
 
@@ -40,6 +46,50 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
 
     /** Function */
 
+    public function labelReader($model)
+    {
+        $model->status_label = $model->status==1 ? 'active' : 'deactivated';
+        $model->asosiasi_logo =  $model->asosiasi?->logo;
+        $model->asosiasi_label = $model->asosiasi->nama;
+        $model->jenis_label = $model->jenis==1 ? Sempro::PROSIDING : Sempro::SEMINAR;
+        $model->brosur_preview = $model->brosur ? Utils::getPrefixUrl($model->brosur,Picture::PREVIEW) : null;
+        $model->sertifikat_sempro_preview = $model->sertifikat_sempro ? Utils::getPrefixUrl($model->sertifikat_sempro,Picture::PREVIEW) : null;
+
+        $openDate = Carbon::createFromFormat('d-m-Y',$model->tgl_buka);
+        $closeDate = Carbon::createFromFormat('d-m-Y',$model->tgl_selesai);
+
+        $model->schedule = $this->checkSchedule($openDate,$closeDate);
+    }
+
+    public function checkSchedule($openDate,$closeDate)
+    {
+        $today = now();
+
+        if ($openDate->lessThanOrEqualTo($today) && $closeDate->greaterThanOrEqualTo($today)) {
+            return SemproStatus::ONGOING;
+        }
+        
+        if ($openDate->greaterThan($today)) {
+            return SemproStatus::UPCOMING;
+        }
+        
+        if($closeDate->lessThan($today))
+        {
+            return SemproStatus::EXPIRED;
+        }   
+
+    }
+
+    public function asosiasiManageBy($user)
+    {
+        if($user->super())return;
+
+        if(!$this->asosiasi()->adminArea($user->id)->exists())
+        {
+            abort(401,__('auth.unauthorized'));
+        }
+    }
+
     public function logPath():string
     {
         $path = "sempro/$this->id";
@@ -60,7 +110,21 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
         $savedData = $this->update(['brosur'=>$savedBrosur->url]);
 
         return $savedData && $savedPreview ? $savedBrosur->url :null;
+    }
 
+    public function updateSertifikat($image):?string
+    {
+        $savedSertifikat = $this->updatePicture($image,'sempro.sertifikat',['preview']);
+
+        if(!$savedSertifikat->exists)return null;
+
+        $preview = Utils::imagePreview($image->getRealPath(),300);
+
+        $savedPreview = Utils::saveGraphicToAsset($preview,$this->storagePath(),Image::setPreview($image->hashName()));
+
+        $savedData = $this->update(['sertifikat_sempro'=>$savedSertifikat->url]);
+
+        return $savedData && $savedPreview ? $savedSertifikat->url : null;
     }
 
     public function storagePath()
@@ -86,6 +150,13 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
     {
         return $query->whereBetween('tgl_buka',[$startDate,$endDate])
                 ->whereBetween('tgl_selesai',[$startDate,$endDate]);
+    }
+
+    public function scopeAsosiasiAdminArea($query,$user)
+    {
+        return $query->whereHas('asosiasi',function($q)use($user){
+            $q->adminArea($user->id);
+        });
     }
 
     /** Accessor & Mutators */

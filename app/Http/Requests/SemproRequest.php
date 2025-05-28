@@ -32,14 +32,9 @@ class SemproRequest extends FormRequest
             'kontak'=>['sometimes',...Utils::defaultFormLength()],
             'narahubung'=>['sometimes',...Utils::defaultFormLength()],
             'rekening'=>['sometimes',...Utils::defaultFormLength()],
-            'pemakalah_dosen'=>['sometimes','numeric','min:1000','max:10000000'],
-            'pemakalah_mahasiswa'=>['sometimes','numeric','min:1000','max:10000000'],
-            'pemakalah_umum'=>['sometimes','numeric','min:1000','max:10000000'],
-            'peserta'=>['sometimes','numeric','min:1000','max:10000000'],
-            'url_panduan'=>['sometimes',...Utils::defaultFormLength()],
-            'url_template'=>['sometimes',...Utils::defaultFormLength()],
+            'member'=>['sometimes','numeric','min:1000','max:10000000'],
+            'non_member'=>['sometimes','numeric','min:1000','max:10000000'],
             'url_grup_wa'=>['sometimes',...Utils::defaultFormLength()],
-            'url_terbit_jurnal'=>['sometimes',...Utils::defaultFormLength()],
             'deskripsi'=>['sometimes',...Utils::defaultMarkdown()],
         ];
     }

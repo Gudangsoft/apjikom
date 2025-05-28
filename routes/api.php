@@ -14,15 +14,18 @@ use App\Http\Controllers\Admin\Config\AdminConfiguration;
 use App\Http\Controllers\Admin\Image\TextEditorCopy as AdminTextEditorCopy;
 use App\Http\Controllers\Admin\Image\TextEditorUpload as AdminTextEditorUpload;
 use App\Http\Controllers\Auth\AuthManagerController;
-use App\Http\Controllers\Admin\Image\UploadBrosurSempro;
+use App\Http\Controllers\Admin\Picture\UploadBrosurSempro;
 use App\Http\Controllers\Admin\LibrariesController as AdminLibrariesController;
 use App\Http\Controllers\Admin\ManageAsosiasiController as AdminManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageMemberController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\Member\ApproveMember;
 use App\Http\Controllers\Admin\Member\ApproveReactivate;
+use App\Http\Controllers\Admin\Picture\UploadSertifikatSempro;
 use App\Http\Controllers\Admin\Profile\UploadAvatarImage as AdminUploadAvatarImage;
-use App\Http\Controllers\Admin\Sempro\AsosiasiController;
+use App\Http\Controllers\Admin\Sempro\LimitQuota as SemproLimitQuota;
+use App\Http\Controllers\Admin\Sempro\UpdateLock as SemproUpdateLock;
+use App\Http\Controllers\Admin\Sempro\UpdateStatus as SemproUpdateStatus;
 use App\Http\Controllers\Admin\ShareAsosiasiController;
 use App\Http\Controllers\IdentityController;
 use App\Http\Controllers\Super\Asosiasi\PreviewMembercard;
@@ -169,6 +172,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('get-config/{config}',[AdminConfiguration::class,'show'])->name('get-config');
 
+        Route::delete('remove-config/{config}',[AdminConfiguration::class,'destroy'])->name('remove-config');
+
         /** Asosiasi */
 
         Route::apiResource('asosiasi',AdminManageAsosiasiController::class)->only(['index','show']);
@@ -194,11 +199,17 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         /** Sempro */
 
-        Route::get('sempro-asosiasi',AsosiasiController::class)->name('sempro-asosiasi');
-
-        Route::apiResource('sempro',ManageSemproController::class)->only(['index','store','update']);
+        Route::apiResource('sempro',ManageSemproController::class)->only(['index','store','update','destroy']);
 
         Route::post('sempro-upload-brosur/{sempro}',UploadBrosurSempro::class)->name('sempro-upload-brosur');
+
+        Route::post('sempro-upload-sertifikat/{sempro}',UploadSertifikatSempro::class)->name('sempro-upload-sertifikat');
+
+        Route::post('sempro-status/{sempro}',SemproUpdateStatus::class)->name('sempro-status');
+
+        Route::post('sempro-lock/{sempro}',SemproUpdateLock::class)->name('sempro-lock');
+
+        Route::post('sempro-quota/{sempro}',SemproLimitQuota::class)->name('sempro-quota');
 
     });
 });

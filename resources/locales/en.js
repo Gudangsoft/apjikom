@@ -93,6 +93,7 @@ export default{
         "kontak":"Contact",
         "bidang_ilmu":"Field of study",
         "member":"Member",
+        "non_member":"Non member",
         "url_sinta":"URL sinta",
         "nama_institusi":"Institution name",
         "jenis_institusi":"Institution type",

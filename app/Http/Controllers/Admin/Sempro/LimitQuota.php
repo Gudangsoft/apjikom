@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Controllers\Admin\Sempro;
+
+use App\Http\Controllers\Controller;
+use App\Models\Sempro;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class LimitQuota extends Controller
+{
+    /**
+     * Handle the incoming request.
+     */
+    public function __invoke(Sempro $sempro,Request $request)
+    {
+        $sempro->asosiasiManageBy(Auth::user());
+
+        $data = $request->validate([
+            'limit'=>['required','integer','min:0','max:1000000']
+        ]);
+
+        $updated = $sempro->update([
+            'kouta'=>$data['limit']
+        ]);
+
+        return response()->noContent($updated?204:200);
+
+
+    }
+}

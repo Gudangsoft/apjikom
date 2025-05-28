@@ -43,6 +43,23 @@ class AdminConfiguration extends Controller
         return response()->json(['message'=>$configuration?->value]);
     }
 
+    public function destroy(string $config)
+    {
+        $data = Validator::make(
+            ['key'=>$config],
+            ['key'=>Arr::only((new ConfigurationRequest())->rules(),'key')]
+        )->validated('key');
+
+        if(!$this->allowConfig($data['key']))return response()->json(['message'=>__('config not allowed')],202);
+
+        /** @var App\Models\User $user */
+        
+        $user = Auth::user();
+
+        return response()->noContent($user->removeConfiguration($data['key'])?204:200);
+        
+    }
+
     protected function allowConfig($key)
     {
         return in_array($key,config('web.user_configuration'));

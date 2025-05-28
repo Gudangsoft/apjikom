@@ -16,11 +16,12 @@ class Utility{
         return Storage::disk('assets');
     }
 
-    public function pictureSize($image)
+    public function pictureSize($image):array
     {
         $data =[
             'membercard'=>[1064,662],
-            'avatar'=>[256,320]
+            'avatar'=>[256,320],
+            'certificate'=>[3508,2480]
         ];
 
         return $data[$image];

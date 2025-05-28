@@ -12,6 +12,25 @@ class AdminConfigurationTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_admin_hapus_konfigurasi()
+    {
+        $this->seed();
+
+        $user = User::factory()->roleAdmin()->create();
+
+        $this->actingAs($user);
+
+        $data = [
+            'key'=>'default_asosiasi',
+            'value'=>Str::ulid()
+        ];
+
+        $this->postJson(route('admin.set-config'),$data)->assertStatus(201);
+
+        $this->deleteJson(route('admin.remove-config',['config'=>'default_asosiasi']))->assertStatus(204);
+
+    }
+
     public function test_admin_simpan_konfigurasi()
     {
         $this->seed();

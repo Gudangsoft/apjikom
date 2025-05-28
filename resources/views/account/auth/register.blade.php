@@ -13,7 +13,7 @@
             <div class="mx-auto h-full w-full max-w-sm lg:w-96">
                 <div>
                     <a href="/">
-                        <img class="h-20 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                        <img class="h-20 w-auto" src="{{asset('assets/logo.jpg')}}">
                     </a>
                     <h2 class="mt-2 text-2xl/9 font-bold tracking-tight text-gray-900" x-text="__('register.title')"></h2>
                     <p class="mt-2 text-sm/6 text-gray-500">

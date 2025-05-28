@@ -5,8 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Facades\Utils;
 use App\Http\Requests\FilterRequest;
 use App\Http\Requests\SemproRequest;
-use App\Models\Picture;
+use App\Models\Asosiasi;
 use App\Models\Sempro;
+use Illuminate\Support\Facades\Auth;
 
 class ManageSemproController extends AdminRoot
 {
@@ -27,19 +28,26 @@ class ManageSemproController extends AdminRoot
         }
 
         /** @var \Illuminate\Pagination\LengthAwarePaginator $data */
-        $data = Sempro::query()
+        $data = Sempro::select('*')
+                ->selectRaw("
+                    CASE
+                        WHEN tgl_buka <= NOW() AND tgl_selesai >= NOW() THEN 1
+                        WHEN tgl_buka > NOW() THEN 2
+                        WHEN tgl_selesai < NOW() THEN 3
+                        ELSE 4
+                    END as status_order
+                ")
+                ->when(!$request->user()->super(),fn($q)=>$q->asosiasiAdminArea($request->user()))
                 ->when($request->filled('search'),fn($q)=>$q->search($request->search))
                 ->when($filterDate,fn($q)=>$q->filterDate($startDate,$endDate))
                 ->with(['asosiasi:id,nama,logo'])
-                ->latest()
+                ->orderBy('status_order')
                 ->paginate($request->limitPage());
 
         $data->getCollection()->transform(function($data){
  
-            $data->asosiasi_logo =  $data->asosiasi?->logo;
-            $data->asosiasi_label = $data->asosiasi->nama;
-            $data->jenis_label = $data->jenis==1 ? 'Seminar' : 'Prosiding';
-            $data->brosur_preview = $data->brosur ? Utils::getPrefixUrl($data->brosur,Picture::PREVIEW) : null;
+            $data->labelReader($data);
+
             return $data;
         });
 
@@ -49,6 +57,8 @@ class ManageSemproController extends AdminRoot
     public function update(Sempro $sempro,SemproRequest $request)
     {
         $data = $request->validated();
+
+        Asosiasi::findOrFail($data['asosiasi_id'])?->hasAdmin(Auth::user());
 
         /** Cek link di deskripsi */
 
@@ -65,6 +75,8 @@ class ManageSemproController extends AdminRoot
     {
         $data = $request->validated();
 
+        Asosiasi::findOrFail($data['asosiasi_id'])?->hasAdmin(Auth::user());
+
         unset($data['deskripsi']);
 
         $save = $sempro->createSempro($data);
@@ -76,6 +88,8 @@ class ManageSemproController extends AdminRoot
 
     public function destroy(Sempro $sempro)
     {
+        $sempro->asosiasiManageBy(Auth::user());
+
         return response()->noContent($sempro->delete()?204:200);
     }
 }

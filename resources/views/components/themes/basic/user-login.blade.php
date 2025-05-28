@@ -4,7 +4,7 @@
     <div class="flex min-h-full flex-1 flex-col justify-center px-6 lg:px-8">
         <div class="sm:mx-auto sm:w-full my-2 sm:max-w-sm">
             <a href="/">
-                <img class="mx-auto h-20 w-auto" src="{{asset('assets/logo.jpg')}}" alt="Your Company">
+                <img class="mx-auto h-20 w-auto" src="{{asset('assets/logo.jpg')}}">
             </a>
             <h2 class="mt-2 text-center text-2xl/9 font-bold tracking-tight text-gray-900" x-text="__('login.title')"></h2>
         </div>
@@ -21,7 +21,7 @@
                 
                 <div>
                     <div class="flex items-center justify-between">
-                        <label for="password" class="block text-sm/6 font-medium text-gray-900" x-text="__('form.field.password')"></label>
+                    <label for="password" class="block text-sm/6 font-medium text-gray-900" x-text="__('form.field.password')"></label>
                     </div>
                     <div class="mt-2">
                         <input type="password" x-model="forms.field.password" name="password" id="password" class="input">

@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Requests\FilterRequest;
 use App\Models\Asosiasi;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class ManageAsosiasiController extends AdminRoot
 {
@@ -51,7 +50,6 @@ class ManageAsosiasiController extends AdminRoot
             $data->tipe_asosiasi_label=$data?->tipeAsosiasi->nama;
         }
 
-        return response()->json($data);
-        
+        return response()->json($data); 
     }
 }

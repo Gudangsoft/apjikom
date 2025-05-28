@@ -316,6 +316,13 @@ window.Str = {
       {
         
       }
+    },
+    currency(str)
+    {
+      if(str!='' && str!=null && str!=undefined)
+      {
+        return str.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
     }
 }
 /** Actionable for group */

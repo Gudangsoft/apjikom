@@ -281,7 +281,7 @@
                         {   
                             api.get(`${this.routes['admin.asosiasi.show']}/${e.data['message']}`)
                                 .then(f=>{ //second fetch
-                                    if(f.status==200 && f.data)
+                                    if(f.status==200 && _o.keys(f.data).length)
                                     {
                                         
                                         this.selectedAsosiasi = e.data['message']
