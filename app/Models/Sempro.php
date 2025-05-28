@@ -159,6 +159,11 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
         });
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status',true);
+    }
+
     /** Accessor & Mutators */
 
     public function getAsosiasiLabelAttribute()

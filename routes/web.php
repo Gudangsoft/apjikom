@@ -13,6 +13,7 @@ use App\Http\Controllers\Account\Auth\LoginGoogleController;
 use App\Http\Controllers\Account\Auth\RegisterController;
 use App\Http\Controllers\Account\Auth\ResetPasswordController;
 use App\Http\Controllers\Account\ManageProfileController as AccountManageProfileController;
+use App\Http\Controllers\Account\SemproController as AccountSemproController;
 use App\Http\Controllers\Account\Profile\CompleteProfile;
 use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
@@ -27,9 +28,6 @@ use App\Http\Controllers\Super\ManageAsosiasiController as SuperManageAsosiasiCo
 use App\Http\Controllers\Super\ManageTrashController;
 use App\Models\Account;
 use App\Models\Asosiasi;
-use App\Models\User;
-use App\Utils\ImageGenerator;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
 Route::get('/',[HomepageController::class,'create'])->name('home');
@@ -112,6 +110,8 @@ Route::name('account.')->group(function(){
         Route::get('asosiasi',[AsosiasiController::class,'create'])->name('asosiasi');
         
         Route::get('profiles',[AccountManageProfileController::class,'create'])->name('profiles');
+
+        Route::get('sempro',[AccountSemproController::class,'create'])->name('sempro');
         
     });
 

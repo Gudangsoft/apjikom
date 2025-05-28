@@ -29,6 +29,11 @@ const app ={
         thumbnail:"thumb-",
         preview:"preview-"
       },
+      prefix:{
+        oa:"account",
+        ua:"admin",
+        su:"super"
+      },
       static:"/assets/static/"
 }
 

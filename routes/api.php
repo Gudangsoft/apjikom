@@ -9,6 +9,7 @@ use App\Http\Controllers\Account\Auth\UpdatePasswordController;
 use App\Http\Controllers\Account\ManageProfileController;
 use App\Http\Controllers\Account\Profile\CompleteProfile;
 use App\Http\Controllers\Account\Profile\UploadAvatarImage;
+use App\Http\Controllers\Account\SemproController as AccountSemproController;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController as AdminResetPasswordController;
 use App\Http\Controllers\Admin\Config\AdminConfiguration;
 use App\Http\Controllers\Admin\Image\TextEditorCopy as AdminTextEditorCopy;
@@ -88,6 +89,15 @@ Route::prefix('v1')->group(function(){
             
         });
         
+    });
+
+    Route::prefix('sempro')->name('sempro.')->group(function(){
+
+        Route::middleware(['auth:sanctum','account'])->group(function(){
+
+            Route::apiResource('/',AccountSemproController::class)->only('index');
+
+        });
     });
 
     Route::prefix('asosiasi')->name('asosiasi.')->group(function(){

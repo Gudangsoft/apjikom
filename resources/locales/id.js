@@ -33,8 +33,6 @@ export default {
     "guide":"Bantuan",
     "delete_data":"Hapus data",
     "save_data":"Simpan data",
-    "delete_description": "Apakah Anda yakin ingin menghapus data ini?",
-    "save_description": "Apakah data sudah benar untuk disimpan ?",
     "yes":"Ya",
     "no":"Tidak",
     "restore":"Pulihkan",
@@ -48,6 +46,8 @@ export default {
     "revalidate":"Minta Perpanjangan",
     "extend":"Perpanjangan",
     "membership":"Keanggotaan",
+    "participant":"Peserta",
+    "now":"Sekarang",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
@@ -218,5 +218,8 @@ export default {
     "your_profile":"Profil anda",
     "update_your_profile":"Perbarui profil anda",
     "recomendation":"Rekomendasi untuk anda",
-    "latest_news":"Aktivitas terbaru"
+    "latest_news":"Aktivitas terbaru",
+    "delete_description": "Apakah Anda yakin ingin menghapus data ini?",
+    "save_description": "Apakah data sudah benar untuk disimpan ?",
+    "only_participant":"Hanya untuk {{total}} peserta saja"
 }

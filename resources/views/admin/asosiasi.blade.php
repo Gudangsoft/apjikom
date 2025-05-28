@@ -37,8 +37,11 @@
 
             <!--Content-->
             <div x-cloak x-show="dataAsosiasi?.data?.length" class="rounded-lg col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-2 my-2 gap-4">
+
                 <template x-for="data in dataAsosiasi?.data">
+
                     <div class="col-span-1 card flex flex-col gap-1">
+
                         <!--Title-asosiasi-->
                         <div class="flex mx-4 mt-4 flex-col sm:flex-row sm:items-center gap-1 justify-between">
                             <button  @click="actionProfileAsosiasi(data)" class="flex items-center order-2 sm:order-1 gap-1 min-h-12 hover:cursor-pointer hover:underline">
@@ -49,6 +52,7 @@
                                 </x-themes.basic.pages.avatar-default>
                             </button>
                         </div>
+
                         <!--Detail-->
                         <div class="flex mx-4 h-full flex-col">
                             <div class="flex flex-col sm:flex-row justify-between">
@@ -85,6 +89,7 @@
                                 </button>
                             </div>
                         </div>
+
                         <!--Navigation-->
                         <div class="card-navigation">
                             <div class="flex gap-1 overflow-scroll scroll-container overflow-y-hidden">
@@ -113,8 +118,11 @@
                             </div>
                             
                         </div>
+
                     </div>
+                    
                 </template>
+
             </div>
             
             <!--Pagination-->

@@ -160,42 +160,44 @@
 
             <!--Content-->
             <div x-cloak x-show="semproData?.data?.data?.length" class="rounded-lg col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+
                 <template x-for="data in semproData?.data?.data">
+
                     <div class="col-span-1 md:col-span-1 card flex flex-col ">
                         
                         <!--brosur-->
                         <div  @click.prevent="detailSempro(data)" :class="data.brosur_preview?'bg-cover bg-center':'items-center'" :style="`background-image:url(${data.brosur_preview?data.brosur_preview:''})`" class="h-56 relative lg:h-80 hover:cursor-pointer flex justify-center">
                             <img x-cloak x-show="!data.brosur_preview" :src="app.defaultCamera" class="w-16" alt="">
 
-                            <div x-data="{status:reader(data)}" class="bottom-0 w-full shadow absolute">
+                            <div x-data="{status:data.schedule}" class="bottom-0 w-full shadow absolute">
 
                                 <div
-                                :class="[
-                                status === 'upcoming' ? 'text-indigo-950 bg-indigo-100' :
-                                status === 'ongoing' ? 'text-green-900 bg-green-100' :
-                                'text-red-900 bg-red-100'
-                                ]"
-                                class="flex items-center justify-end gap-1 p-3">
+                                    :class="[
+                                    status === 'upcoming' ? 'text-indigo-950 bg-indigo-100' :
+                                    status === 'ongoing' ? 'text-green-900 bg-green-100' :
+                                    'text-red-900 bg-red-100'
+                                    ]"
+                                    class="flex items-center justify-end gap-1 p-3">
                                         <svg
-                                        :class="[
-                                        status === 'upcoming' ? 'text-indigo-400/60' :
-                                        status === 'ongoing' ? 'text-green-400/60' :
-                                        'text-red-400/60'
-                                        ]" 
-                                        class="w-3 h-3 fill-current"
-                                        viewBox="0 0 8 8"
-                                        xmlns="http://www.w3.org/2000/svg"
+                                            :class="[
+                                            status === 'upcoming' ? 'text-indigo-400/60' :
+                                            status === 'ongoing' ? 'text-green-400/60' :
+                                            'text-red-400/60'
+                                            ]" 
+                                            class="w-3 h-3 fill-current"
+                                            viewBox="0 0 8 8"
+                                            xmlns="http://www.w3.org/2000/svg"
                                         >
                                         <circle cx="4" cy="4" r="4" />
                                         </svg>
                                     <p class="text-sm "  x-text="__(status)" ></p>
                                 </div>
+                            </div>
 
-                        </div>
                         </div>
                         
                         <!--label-->
-                        <div x-data="{status:reader(data)}" class="relative p-2">
+                        <div class="relative p-2">
                             <p class="bg-white rounded-r-full text-gray-600 shadow  font-semibold absolute left-0 -top-6 p-2 px-6" x-text="data.jenis_label"></p>
                         </div>
                         
@@ -205,12 +207,34 @@
                             <!--Judul-->
                             <div>
                                 <a class="font-semibold text-gray-600 hover:underline" href="#" @click.prevent="detailSempro(data)" x-text="Str.capitalize(Str.limit(data.judul,100))"></a>
-                                <div>
-                                    <p x-text="__(data?.status_label)"></p>
-                                    <p x-text="data?.schedule"></p>
-                                    <p x-text="data?.kunci_sempro"></p>
-                                    <p x-text="data?.kouta"></p>
+
+                                <div class="flex gap-1 items-center justify-end border-b  border-gray-200 py-1">
+
+                                    <div >
+                                        <p :class="data.status_label=='active'?' text-indigo-500 bg-indigo-100 p-1 px-3':' text-red-500 bg-red-100 p-1 px-3'" class="text-sm" x-text="__(data?.status_label)"></p>
+                                    </div>
+
+                                    <div class="flex items-baseline"> 
+                                        <div x-cloak x-show="!data?.kunci_sempro" class="text-white bg-gray-600 p-1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+                                                <path d="M11.5 1A3.5 3.5 0 0 0 8 4.5V7H2.5A1.5 1.5 0 0 0 1 8.5v5A1.5 1.5 0 0 0 2.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 9.5 7V4.5a2 2 0 1 1 4 0v1.75a.75.75 0 0 0 1.5 0V4.5A3.5 3.5 0 0 0 11.5 1Z" />
+                                              </svg>
+                                              
+                                        </div>
+                                        <div x-cloak x-show="data?.kunci_sempro" class="text-white bg-red-600 p-1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+                                                <path fill-rule="evenodd" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V7A1.5 1.5 0 0 0 3 8.5v5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 11.5 7V4.5A3.5 3.5 0 0 0 8 1Zm2 6V4.5a2 2 0 1 0-4 0V7h4Z" clip-rule="evenodd" />
+                                              </svg>
+                                        </div>
+                                    </div>
+
+                                    <div x-cloak x-show="data?.kouta" class="flex gap-1 items-center p-1 text-gray-600">
+                                        <p class="text-sm font-semibold" x-text="data?.kouta"></p>
+                                        <p class="text-sm" x-text="__('participant')"></p>
+                                    </div>
+
                                 </div>
+
                             </div>
             
 
@@ -300,8 +324,11 @@
                             </div>
                         </div>
                     </div>
+
                 </template>
+
             </div>
+
             <!--Pagination-->
             <div x-cloak x-show="semproData?.data?.data?.length"  class="border-t border-gray-300 my-2">
                 <x-themes.basic.pagination :data="'semproData.data'" :nav="'userNav'"/>
@@ -910,10 +937,6 @@
                 })
 
                 dialog.toggle()
-            },
-            reader(data)
-            {
-                return util.eventis(dayjs(data.tgl_buka,'DD-MM-YYYY'),dayjs(data.tgl_selesai,'DD-MM-YYYY'))
             },
             formGroup:FormGroup([
                 ['judul','jenis','tgl_buka','tgl_selesai','lokasi','rekening','asosiasi_id','kontak','narahubung'],

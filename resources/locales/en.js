@@ -32,8 +32,6 @@ export default{
     "guide":"Guide",
     "delete_data":"Delete data",
     "save_data":"Save data",
-    "delete_description":"Are sure you want to remove data ?",
-    "save_description":"Add data to database ?",
     "yes":"Yes",
     "no":"Nope",
     "restore":"Restore",
@@ -47,6 +45,8 @@ export default{
     "revalidate":"Reactivate",
     "extend":"Extend",
     "membership":"Membership",
+    "participant":"Participant",
+    "now":"Now",
     "type":{
       "success":"Success",
       "alert":"Alert",
@@ -205,4 +205,7 @@ export default{
     "update_your_profile":"Update your profile",
     "recomendation":"Recommended for you",
     "latest_news":"Latest news",
+    "delete_description":"Are sure you want to remove data ?",
+    "save_description":"Add data to database ?",
+    "only_participant":"Only {{total}} participant allowed"
 }
