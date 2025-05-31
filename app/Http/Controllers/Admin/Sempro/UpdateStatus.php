@@ -20,9 +20,7 @@ class UpdateStatus extends Controller
             'status'=>['required','boolean']
         ]);
 
-        $updated = $sempro->update([
-            'status'=>$data['status']
-        ]);
+        $updated = $sempro->update($data);
 
         return response()->noContent($updated?204:200);
     }

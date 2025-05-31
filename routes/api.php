@@ -7,8 +7,12 @@ use App\Http\Controllers\Account\AsosiasiController as AccountAsosiasiController
 use App\Http\Controllers\Account\Auth\RegisterController;
 use App\Http\Controllers\Account\Auth\UpdatePasswordController;
 use App\Http\Controllers\Account\ManageProfileController;
+use App\Http\Controllers\Account\Picture\UploadProofPayment;
 use App\Http\Controllers\Account\Profile\CompleteProfile;
 use App\Http\Controllers\Account\Profile\UploadAvatarImage;
+use App\Http\Controllers\Account\Sempro\AbsensiKehadiran;
+use App\Http\Controllers\Account\Sempro\JoinSempro;
+use App\Http\Controllers\Account\Sempro\PrintSertifikat;
 use App\Http\Controllers\Account\SemproController as AccountSemproController;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController as AdminResetPasswordController;
 use App\Http\Controllers\Admin\Config\AdminConfiguration;
@@ -19,13 +23,19 @@ use App\Http\Controllers\Admin\Picture\UploadBrosurSempro;
 use App\Http\Controllers\Admin\LibrariesController as AdminLibrariesController;
 use App\Http\Controllers\Admin\ManageAsosiasiController as AdminManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageMemberController;
+use App\Http\Controllers\Admin\ManagePesertaController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\Member\ApproveMember;
 use App\Http\Controllers\Admin\Member\ApproveReactivate;
+use App\Http\Controllers\Admin\Peserta\ApprovePeserta;
 use App\Http\Controllers\Admin\Picture\UploadSertifikatSempro;
 use App\Http\Controllers\Admin\Profile\UploadAvatarImage as AdminUploadAvatarImage;
 use App\Http\Controllers\Admin\Sempro\LimitQuota as SemproLimitQuota;
+use App\Http\Controllers\Admin\Sempro\UpdateAbsensiManual as SemproUpdateAbsensiManual;
+use App\Http\Controllers\Admin\Sempro\UpdateAbsensiOtomatis as SemproUpdateAbsensiOtomatis;
 use App\Http\Controllers\Admin\Sempro\UpdateLock as SemproUpdateLock;
+use App\Http\Controllers\Admin\Sempro\UpdatePrintSertifikat as SemproUpdatePrintSertifikat;
+use App\Http\Controllers\Admin\Sempro\UpdateSistemAbsensi as SemproUpdateSistemAbsensi;
 use App\Http\Controllers\Admin\Sempro\UpdateStatus as SemproUpdateStatus;
 use App\Http\Controllers\Admin\ShareAsosiasiController;
 use App\Http\Controllers\IdentityController;
@@ -84,6 +94,14 @@ Route::prefix('v1')->group(function(){
                 Route::get('asosiasi-reactivate/{asosiasi}',ReactivateMember::class)->name('asosiasi-reactivate');
 
                 Route::get('asosiasi-membercard-download/{asosiasi}',MembercardDownload::class)->name('asosiasi-membercard-download');
+
+                Route::get('sempro-join/{sempro}',JoinSempro::class)->name('sempro-join');
+
+                Route::post('sempro-payment-proof/{sempro}',UploadProofPayment::class)->name('sempro-payment-proof');
+
+                Route::get('sempro-sertifikat/{sempro}',PrintSertifikat::class)->name('sempro-sertifikat');
+
+                Route::get('sempro-absen/{sempro}',AbsensiKehadiran::class)->name('sempro-absen');
                          
             });
             
@@ -220,6 +238,21 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::post('sempro-lock/{sempro}',SemproUpdateLock::class)->name('sempro-lock');
 
         Route::post('sempro-quota/{sempro}',SemproLimitQuota::class)->name('sempro-quota');
+
+        Route::post('sempro-print-sertifikat/{sempro}',SemproUpdatePrintSertifikat::class)->name('sempro-print-sertifikat');
+
+        Route::post('sempro-absensi-setting/{sempro}',SemproUpdateSistemAbsensi::class)->name('sempro-absensi-setting');
+
+        Route::post('sempro-absensi-manual/{sempro}',SemproUpdateAbsensiManual::class)->name('sempro-absensi-manual');
+
+        Route::post('sempro-absensi-otomatis/{sempro}',SemproUpdateAbsensiOtomatis::class)->name('sempro-absensi-otomatis');
+
+        /** Peserta */
+
+        Route::apiResource('peserta',ManagePesertaController::class)->only(['index']);
+
+        Route::get('peserta-approve/{sempro}/{account}',ApprovePeserta::class)->name('peserta-approve');
+
 
     });
 });

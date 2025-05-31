@@ -88,6 +88,15 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
         });
     }
 
+    public function scopeHasMemberActive($query,$account)
+    {
+        return $query->whereHas('account',function($q)use($account){
+                    $q->where('member_asosiasi.account_id',$account->id)
+                        ->whereNotNull('member_asosiasi.validate_at')
+                        ->where('member_asosiasi.valid_until','>=',today());
+        });
+    }
+
     /** Function */
 
     public function alreadyJoined($account):bool
@@ -97,6 +106,16 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
                     ->wherePivotNotNull('validate_at')
                     ->wherePivotNotNull('valid_until')
                     ->exists();
+    }
+
+    public function isMemberActive($account)
+    {
+        return $this->account()
+                    ->with(['detail'])
+                    ->where('member_asosiasi.account_id',$account->id)
+                    ->wherePivotNotNull('validate_at')
+                    ->wherePivot('valid_until','>=',today())
+                    ->firstOrFail();
     }
 
     public function memberActive()

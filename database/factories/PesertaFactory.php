@@ -2,9 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Models\Role;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Hash;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Peserta>
@@ -19,16 +17,22 @@ class PesertaFactory extends Factory
     public function definition(): array
     {
         return [
-            'name'=>fake()->name(),
-            'email'=>fake()->email(),
-            'password' => Hash::make('password'),
-
+            'kode'=>'default',
+            'account_id'=>'default',
+            'sempro_id'=>'default',
+            'is_member'=>true,
+            'amount'=>1,
         ];
     }
 
-    public function rolePeserta(){
-        return $this->state(fn($attributes)=>[
-            'role_id'=>(new Role())->roleId('peserta')
+    public function verified(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'payment_at' => now(),
+            'payment_validate_at'=>now(),
+            'approve_by'=>'default'
         ]);
     }
+
+
 }

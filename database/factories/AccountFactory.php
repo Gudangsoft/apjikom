@@ -34,9 +34,13 @@ class AccountFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'account_id' => AccountDetail::create([
+                'kode'=>'default',
                 'alamat'=>fake()->address(),
                 'kontak'=>fake()->e164PhoneNumber(),
-                'bidang_ilmu'=>'Manajemen informatika'
+                'bidang_ilmu'=>'Manajemen informatika',
+                'nama_institusi'=>'default',
+                'jenis_institusi'=>'default',
+                'email_institusi'=>'default'
             ]),
         ]);
     }

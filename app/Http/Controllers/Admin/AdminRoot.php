@@ -15,12 +15,12 @@ class AdminRoot extends Controller
         ->iconDropdownMenu(asset('assets/master.svg'),'Pustaka Data',function($dropdown){
             $dropdown->simpleMenu(route('admin.asosiasi'),'Asosiasi')
                     ->simpleMenu(route('admin.member'),'Member')
-                ->simpleMenu('#','Surat Tugas');
+                    ->simpleMenu('#','Surat Tugas');
             })
         ->iconDropdownMenu(asset('assets/seminar.svg'),'Seminar & Prosiding',function($dropdown){
             $dropdown
             ->simpleMenu(route('admin.sempro'),'Sempro')
-            ->simpleMenu('#','Peserta')
+            ->simpleMenu(route('admin.peserta'),'Peserta')
             ->simpleMenu('#','Sertifikat')
             ->simpleMenu('#','Validasi tagihan');
         })

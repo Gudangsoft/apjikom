@@ -34,6 +34,10 @@ const app ={
         ua:"admin",
         su:"super"
       },
+      pesertaStatus:{
+        "notjoin":"notjoin",
+        "joined":"joined"
+      },
       static:"/assets/static/"
 }
 
@@ -302,6 +306,10 @@ window.Str = {
       return new Date(year,month-1,day)
     },
     imageUrl:(str,prefix)=>{
+      if(str ==undefined)
+      {
+        return '';
+      }
       const url = new URL(str)
       const segments = url.pathname.split("/");
       const filename = segments.pop();
@@ -322,12 +330,16 @@ window.Str = {
         
       }
     },
-    currency(str)
+    currency(str,sign=false)
     {
+      let amount = ''
+
       if(str!='' && str!=null && str!=undefined)
       {
-        return str.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        amount= str.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
       }
+
+      return sign ? 'Rp. '+amount : amount;
     }
 }
 /** Actionable for group */
@@ -1179,6 +1191,24 @@ Alpine.store('users',{
 
       return this.data?.asosiasi?.filter(e=>e.id==id)[0]['member_status_label'];
     }
+  },
+  isJoined(sempro)
+  {
+      if(!this.data.peserta.length)
+      {
+        return false
+      }
+
+     return !!this.data.peserta.find(obj=>obj.sempro_id==sempro.id);
+  },
+  sempro(sempro)
+  {
+    if(!_o.keys(this.data.peserta).length || sempro==null)
+    {
+        return false
+    }
+    
+    return this.data?.peserta.find(obj=>obj.sempro_id==sempro.id)
   },
   fetch()
   {

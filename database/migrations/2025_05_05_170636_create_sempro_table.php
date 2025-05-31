@@ -24,6 +24,11 @@ return new class extends Migration
             $table->string('sertifikat_sempro',2083)->nullable();
             $table->integer('kouta')->default(0);
             $table->boolean('kunci_sempro')->default(false);
+            $table->boolean('cetak_sertifikat')->default(false);
+            $table->boolean('absensi')->default(false);
+            $table->boolean('absensi_manual')->default(false);
+            $table->dateTime('absensi_open_at')->nullable();
+            $table->dateTime('absensi_close_at')->nullable();
             $table->string('lokasi')->nullable();
             $table->string('kontak')->nullable();
             $table->string('narahubung')->nullable();

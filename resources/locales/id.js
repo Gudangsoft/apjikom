@@ -48,6 +48,8 @@ export default {
     "membership":"Keanggotaan",
     "participant":"Peserta",
     "now":"Sekarang",
+    "payment":"Pembayaran",
+    "profiles":"Profil",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
@@ -161,6 +163,10 @@ export default {
       "notification":"Silahkan verifikasi email anda atau",
       "link":"Kirim ulang"
     },
+    document_proof:{
+      "title": "Bukti Pembayaran",
+      "subtitle": "Unggah gambar bukti pembayaran yang jelas dan valid."
+    },
     zod:{
       "password_confirmation":"Pasword tidak sama, silahkan coba lagi",
       "invalid_type_received_undefined":"tidak boleh kosong.",
@@ -189,6 +195,11 @@ export default {
       "pending":"Menunggu verifikasi",
       "expired":"Keanggotaan kadalwarsa",
       "revalidate":"Menunggu verifikasi perpanjangan"
+    },
+    peserta_status:{
+      "verified":"Terverifikasi",
+      "waiting_payment":"Menunggu pembayaran",
+      "payment_verification":"Proses pembayaran diverifikasi"
     },
     "validation_error":"Periksa isian anda kembali",
     "created_success":"Data {{name}} berhasil ditambahkan ke database.",
@@ -221,5 +232,7 @@ export default {
     "latest_news":"Aktivitas terbaru",
     "delete_description": "Apakah Anda yakin ingin menghapus data ini?",
     "save_description": "Apakah data sudah benar untuk disimpan ?",
-    "only_participant":"Hanya untuk {{total}} peserta saja"
+    "only_participant":"Hanya untuk {{total}} peserta saja",
+    "join_success":"Selamat! anda berhasil bergabung.",
+    "my_sempro":"Seminar & prosiding saya"
 }

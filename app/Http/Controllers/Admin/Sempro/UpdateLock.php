@@ -20,9 +20,9 @@ class UpdateLock extends Controller
             'lock'=>['required','boolean']
         ]);
 
-        $updated = $sempro->update([
-            'kunci_sempro'=>$data['lock']
-        ]);
+        change_key($data,'lock','kunci_sempro');
+
+        $updated = $sempro->update($data);
 
         return response()->noContent($updated?204:200);
 

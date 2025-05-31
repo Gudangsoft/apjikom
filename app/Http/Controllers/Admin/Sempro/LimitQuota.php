@@ -20,9 +20,9 @@ class LimitQuota extends Controller
             'limit'=>['required','integer','min:0','max:1000000']
         ]);
 
-        $updated = $sempro->update([
-            'kouta'=>$data['limit']
-        ]);
+        change_key($data,'limit','kouta');
+
+        $updated = $sempro->update($data);
 
         return response()->noContent($updated?204:200);
 

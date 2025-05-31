@@ -75,6 +75,11 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
        return $this->hasOne(AccountDetail::class,'id','account_id');
     }
 
+    public function peserta()
+    {
+        return $this->hasMany(Peserta::class,'account_id','id');
+    }
+
     /** Function */
 
     public function hasRole(string $role)
@@ -162,6 +167,14 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
         ]);
     }
 
+    public function pesertaFromSempro($sempro)
+    {
+        return $this->peserta()
+                    ->where('account_id',$this->id)
+                    ->where('sempro_id',$sempro->id)
+                    ->firstOrFail();
+    }
+
     /** Scope Query */
 
     public function scopeFilterMemberStatus($query, $status)
@@ -184,7 +197,7 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
             };
         });
     }
-
+    
     public function scopeRoleAccount($query)
     {
         $adminId = (new Role())->roleId('account');

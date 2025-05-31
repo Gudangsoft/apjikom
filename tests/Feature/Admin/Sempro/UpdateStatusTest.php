@@ -35,6 +35,6 @@ class UpdateStatusTest extends TestCase
 
         $this->postJson(route('admin.sempro-status',[$sempro->id]),$data)->assertNoContent();
 
-        $this->assertFalse(!!$sempro->refresh()->status);
+        $this->assertFalse((bool)$sempro->refresh()->status);
     }
 }

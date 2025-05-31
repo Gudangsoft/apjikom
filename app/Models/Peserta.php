@@ -2,130 +2,155 @@
 
 namespace App\Models;
 
-use App\Contracts\ActionablePermission;
-use App\Traits\HasActionablePermission;
+use App\Enum\PesertaStatus;
+use App\Facades\Utils;
+use App\Traits\HasPicture;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Foundation\Auth\User;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
-class Peserta extends User implements ActionablePermission,MustVerifyEmail,ShouldQueue
+class Peserta extends Model
 {
-    use HasUlids,Notifiable,HasFactory,HasApiTokens,HasActionablePermission;
+    use HasUlids,HasFactory,HasPicture;
 
     protected $table = 'peserta';
 
-    protected $fillable = [
-        'name',
-        'email',
-        'role_id',
-        'password',
-        'google_id'
-    ];
+    protected $guarded = [];
 
     protected $hidden = [
-        'password',
-        'remember_token',
-        'email_verified_at',
+        'id',
         'created_at',
         'updated_at',
+        'deleted_at',
+        'approve_by',
+        'absensi'
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'password' => 'hashed',
-        ];
-    }
 
     /** Relationship */
 
-    public function role():BelongsTo
+    public function sempro()
     {
-        return $this->belongsTo(Role::class,'role_id');
+        return $this->belongsTo(Sempro::class);
+    }
+    public function account()
+    {
+        return $this->belongsTo(Account::class);
     }
 
-    /** Function */
+    /** Scope query */
 
-    public function hasRole(string $role)
+    public function scopeManageByAdmin($query,$user,$request)
     {
-        return $this->role?->name == $role;
-    }
+        if($user->super())
+        {
+            if($request->filled('asosiasi_id'))
+            {
+                $query->whereHas('sempro',function($q)use($request){
+                    $q->where('asosiasi_id',$request->validated('asosiasi_id'));
+                });
+            }
+        }else
+        {
+            $allowed = $user->asosiasi->pluck('id')->toArray();
 
-    public function hasGoogleAccount() : bool
-    {
-        return boolval($this->google_id);
-    }
+            $query->whereHas('sempro',function($q)use($request,$allowed){
+                
+                if($request->filled('asosiasi_id'))
+                {
+                    if(in_array($request->validated('asosiasi_id'),$allowed))
+                    {
+                        $q->where('asosiasi_id',$request->validated('asosiasi_id'));
+                    }else
+                    {
+                        $q->whereRaw('0=1');
+                    }
+                    
+                }else
+                {
+                    $q->whereIn('asosiasi_id',$allowed);
 
-    public function createPeserta($name,$email,$password):Peserta
-    {
-        return $this->create([
-            'name'=>$name,
-            'email'=>$email,
-            'role_id'=>(new Role())->roleId('peserta'),
-            'password'=>$password
-        ]);
-    }
-
-    public function updateGoogleId(string $googleId)
-    {
-        $this->update(['google_id'=>$googleId]);
-
-        return $this;
-    }
-
-    public function verified()
-    {
-        $this->forceFill([
-            'email_verified_at'=>now()
-        ]);
-
-        $this->save();
-
-        return $this;
-    }
-
-    public function updateName($name)
-    {
-        $this->update(['name'=>$name]);
-
-        return $this;
-    }
-
-    /** Scope Query */
-
-    public function scopeRolePeserta($query)
-    {
-        $adminId = (new Role())->roleId('peserta');
-
-        return $query->where('role_id',$adminId);
+                }
+            });
+        }
     }
 
     public function scopeSearch($query,$key)
     {
-        return $query->where('email','like','%'.$key.'%')
-                    ->orWhere('name','like','%'.$key.'%');
-    }
-    
-    public function scopeVerifiedPeserta($query)
-    {
-        return $query->whereNotNull('email_verified_at');
+        return $query->whereHas('account',function($q)use($key){
+            $q->where('name','like','%'.$key.'%');
+        });
     }
 
-    /** Accessors & Mutators  */
-
-    public function getFullNameAttribute()
+    public function scopePesertaStatus($query,$status)
     {
-        return Str::headline($this->name);
+        match($status)
+        {
+            PesertaStatus::WAITING_PAYMENT->value=>$query->whereNull('payment_at'),
+            PesertaStatus::PAYMENT_VERIFICATION->value=>$query->whereNotNull('payment_at')
+                                                                ->whereNull('payment_validate_at'),
+            PesertaStatus::VERIFIED->value=>$query->whereNotNull('payment_validate_at'),
+            default=>$query
+        };
     }
 
-    public function getProfilePathAttribute()
+    /** functions */
+
+    public function verify()
     {
-        return route('peserta.profiles');
+        return $this->update([
+            'payment_validate_at'=>now(),
+            'approve_by'=>Auth::user()->id
+        ]);
     }
+
+    public function updateProofPayment($data)
+    {
+        $savedDocument = $this->updatePicture($data['image'],'sempro.payment',['preview']);
+
+        if(!$savedDocument->exists)return null;
+
+        $preview = Utils::imagePreview($data['image']->getRealPath(),600);
+
+        $savedPreview = Utils::saveGraphicToAsset($preview,$this->storagePath(),Image::setPreview($data['image']->hashName()));
+
+        $dataUpdate = [
+            'payment_document'=>$savedDocument->url,
+            'payment_at'=>now()
+        ];
+
+        if(isset($data['payment_detail']))
+        {
+            $dataUpdate['payment_detail']=$data['payment_detail'];
+        }
+
+        $savedData = $this->update($dataUpdate);
+
+        return $savedData && $savedPreview ? $savedDocument->url :null;
+
+    }
+
+    public function storagePath()
+    {
+        return 'peserta'.DIRECTORY_SEPARATOR.$this->id;
+    }
+
+    public function statusKepesertaan()
+    {
+        if(is_null($this->payment_at))
+        {
+            return PesertaStatus::WAITING_PAYMENT;
+        }
+        
+        if($this->payment_at && $this->payment_validate_at && $this->approve_by)
+        {
+            return PesertaStatus::VERIFIED;
+        }
+
+        if($this->payment_at)
+        {
+            return PesertaStatus::PAYMENT_VERIFICATION;
+        }
+    }
+
 }

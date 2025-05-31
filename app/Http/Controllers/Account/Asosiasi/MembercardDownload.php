@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Account\Asosiasi;
 
-use App\Enum\MemberStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Asosiasi;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -18,55 +17,34 @@ class MembercardDownload extends Controller
         /** @var App\Models\Account $account */
         $account = $request->user();
 
-        $dataAsosiasi = $account->asosiasi()
-                    ->wherePivot('asosiasi_id',$asosiasi->id)
-                    ->first();
-                    
-        /** Jika member bukan anggota dari asosiasi */
-
-        if(!$dataAsosiasi)return response()->noContent(404);
+        $member = $asosiasi->isMemberActive($account);
 
         /** Jika kartu anggota belum tersedia */
 
-        if(!$dataAsosiasi->kartu_anggota)return response()->json([
+        if(!$asosiasi->kartu_anggota)return response()->json([
             'message'=>'Kartu anggota belum tersedia'
         ],202);
         
-        $dataAsosiasi->pivotMemberAsosiasi($dataAsosiasi);
-        
-        $status = $dataAsosiasi->getMemberStatus();
+        $member->member_status_label= $member->getMemberStatus();
 
-        /** Jika tidak aktif jangan cetak */
-
-        if($status!==MemberStatus::ACTIVE)return response()->json([
-            'message'=>'Status keanggotaan tidak aktif'
-        ],202);
-        
-        $dataAsosiasi->member_status_label= $status;
-        
-        $dataAsosiasi->makeHidden('pivot');
-        
+        $member->pivotMemberAsosiasi($member);
+                
         $data =[
-            'No.Anggota'=>$account->detail->kode,
-            'nama'=>$account->name,
-            'Institusi'=>$account->detail->nama_institusi?:'-',
-            'Kontak'=>$account->detail->kontak?:'-',
-            'Alamat'=>$account->detail->alamat?:'-',
-            'Berlaku'=>$dataAsosiasi->validfor_label,
-            'Disahkan'=>$dataAsosiasi->join_label
+            'No.Anggota'=>$member->detail->kode,
+            'nama'=>$member->name,
+            'Institusi'=>$member->detail->nama_institusi?:'-',
+            'Kontak'=>$member->detail->kontak?:'-',
+            'Alamat'=>$member->detail->alamat?:'-',
+            'Berlaku'=>$member->validfor_label,
+            'Disahkan'=>$member->join_label
         ];
         
-        $membercard = $dataAsosiasi->kartu_anggota;
+        $membercard = $asosiasi->kartu_anggota;
         
         $avatar = $account->avatar;
         
-        $options = [
-            'isRemoteEnabled'=>true,
-        ];
-        
-        $pdf = Pdf::setOptions($options)
-                ->setPaper('a4','landscape')
-                ->loadView('templates.membercard',compact('data','membercard','avatar'));
+        $pdf = Pdf::setPaper('a4','landscape')
+                    ->loadView('templates.membercard',compact('data','membercard','avatar'));
 
         if($request->wantsJson())
         {

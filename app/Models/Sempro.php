@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Contracts\ActivityRecordable;
 use App\Contracts\TextEditor;
+use App\Enum\SemproRegistrant;
 use App\Enum\SemproStatus;
 use App\Facades\Utils;
 use App\Traits\HasActivityRecord;
@@ -44,7 +45,75 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
         return $this->belongsTo(Asosiasi::class,'asosiasi_id');
     }
 
+    public function peserta()
+    {
+        return $this->hasMany(Peserta::class,'sempro_id','id');
+    }
+
     /** Function */
+
+    public function isOpenAbsensi():bool
+    {
+        if (! $this->absensi) {
+            return false;
+        }
+    
+        if ($this->absensi_manual) {
+            return true;
+        }
+
+        if (is_null($this->absensi_open_at) || is_null($this->absensi_close_at)) {
+            return false;
+        }
+    
+        $open  = Carbon::parse($this->absensi_open_at);
+        $close = Carbon::parse($this->absensi_close_at);
+    
+        return now()->between($open, $close);
+    }
+
+    public function joinSempro($account)
+    {
+        $isMember = $this->asosiasi()->hasMemberActive($account)->exists();
+
+        return $this->peserta()
+                ->create([
+                    'account_id'=>$account->id,
+                    'kode'=>Utils::codeGenerator('PA'),
+                    'is_member'=>$isMember,
+                    'amount'=>$isMember?$this->member:$this->non_member,
+        ]);
+    }
+
+    public function openRegistration()
+    {
+        $openDate = Carbon::createFromFormat('d-m-Y',$this->tgl_buka);
+
+        $closeDate = Carbon::createFromFormat('d-m-Y',$this->tgl_selesai);
+
+        if($this->kunci_sempro)
+        {
+            return SemproRegistrant::LOCKED;
+        }
+
+        $status = $this->checkSchedule($openDate,$closeDate);
+
+        if($status==SemproStatus::EXPIRED)
+        {
+            return SemproRegistrant::CLOSED;
+        }
+
+        if(!$this->status || ( $status == SemproStatus::UPCOMING))
+        {
+            return SemproRegistrant::NOTAVAILABLE;
+        }
+
+        if($status==SemproStatus::ONGOING)
+        {
+            return SemproRegistrant::OPEN;
+        }
+
+    }
 
     public function labelReader($model)
     {
@@ -139,7 +208,21 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
         return $this->create($data);
     }
 
+    public function getPeserta($account)
+    {
+        return $this->peserta()
+                    ->where('account_id',$account->id)
+                    ->firstOrFail();
+    }
+
     /** Scope Query */
+
+    public function scopeHasPeserta($query,$account)
+    {
+        return $query->whereHas('peserta',function($q)use($account){
+            $q->where('account_id',$account->id);
+        });
+    }
 
     public function scopeSearch($query,$key)
     {

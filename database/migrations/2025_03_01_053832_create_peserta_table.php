@@ -13,13 +13,18 @@ return new class extends Migration
     {
         Schema::create('peserta', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->foreignUlid('role_id')->nullable()->index();
-            $table->string('google_id')->nullable()->unique();
-            $table->rememberToken();
+            $table->string('kode')->unique();
+            $table->foreignUlid('account_id');
+            $table->foreignUlid('sempro_id');
+            $table->boolean('is_member');
+            $table->unsignedInteger('amount');
+            $table->date('payment_validate_at')->nullable();
+            $table->date('payment_at')->nullable();
+            $table->string('payment_document',2083)->nullable();
+            $table->string('payment_detail')->nullable();
+            $table->dateTime('absen_at')->nullable();
+            $table->foreignUlid('approve_by')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

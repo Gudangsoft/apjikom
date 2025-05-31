@@ -47,6 +47,8 @@ export default{
     "membership":"Membership",
     "participant":"Participant",
     "now":"Now",
+    "payment":"Payment",
+    "profiles":"Profile",
     "type":{
       "success":"Success",
       "alert":"Alert",
@@ -160,6 +162,10 @@ export default{
       "notification":"Please verify your email address or",
       "link":"Send again"
     },
+    document_proof:{
+      "title":"Proof of payment",
+      "subtitle":"please use valid document image"
+    },
     zod:{
       "invalid_type_received_undefined":"required.",
       "alphaDash":"field must only contain letters, numbers, dashes, and underscores.",
@@ -175,6 +181,11 @@ export default{
       "pending":"Pending request",
       "expired":"Expired membership",
       "revalidate":"Pending reactivate"
+    },
+    peserta_status:{
+      "verified":"Verified",
+      "waiting_payment":"Waiting for payment",
+      "payment_verification":"Waiting payment verification"
     },
     "validation_error":"Check your submitted data again!",
     "created_success":"Data {{name}} has been successfully added to the database.",
@@ -207,5 +218,7 @@ export default{
     "latest_news":"Latest news",
     "delete_description":"Are sure you want to remove data ?",
     "save_description":"Add data to database ?",
-    "only_participant":"Only {{total}} participant allowed"
+    "only_participant":"Only {{total}} participant allowed",
+    "join_success":"Congratulation! You have joined successfully.",
+    "my_sempro":"My seminar & prosiding"
 }

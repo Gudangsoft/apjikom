@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enum\PesertaStatus;
 use App\Models\Account;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class IdentityController extends Controller
@@ -26,6 +28,11 @@ class IdentityController extends Controller
                         ->when($user instanceof Account,function($q){
                             $q->with(['asosiasi'=>function($query){
                                 $query->select(['asosiasi.id','asosiasi.nama','asosiasi.logo']);
+                            }])
+                            ->with(['peserta'=>function($query){
+                                $query->whereHas('sempro',function($q){
+                                    $q->whereDate('tgl_selesai','>=',now()->toDateString());
+                                });
                             }]);
                         })
                         ->first();
@@ -55,6 +62,16 @@ class IdentityController extends Controller
                         $data->member_status_label = $data->getMemberStatus();
 
                         $data->makeHidden('pivot');
+                });
+
+                $profile->peserta = $profile?->peserta->map(function($data){
+
+                    $data->status = $data->statusKepesertaan();
+
+                    if($data->status == PesertaStatus::VERIFIED)
+                    {
+                        $data->makeHidden(['payment_document','payment_detail']);
+                    }
                 });
             }
         }

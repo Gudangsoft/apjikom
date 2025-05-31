@@ -18,6 +18,7 @@ use App\Http\Controllers\Account\Profile\CompleteProfile;
 use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageMemberController;
+use App\Http\Controllers\Admin\ManagePesertaController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Super\Asosiasi\PreviewMembercard;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
@@ -82,6 +83,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::get('sempro',[ManageSemproController::class,'create'])->name('sempro');
 
         Route::get('member',[ManageMemberController::class,'create'])->name('member');
+
+        Route::get('peserta',[ManagePesertaController::class,'create'])->name('peserta');
 
     });
 
