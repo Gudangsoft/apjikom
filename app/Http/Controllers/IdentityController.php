@@ -28,11 +28,6 @@ class IdentityController extends Controller
                         ->when($user instanceof Account,function($q){
                             $q->with(['asosiasi'=>function($query){
                                 $query->select(['asosiasi.id','asosiasi.nama','asosiasi.logo']);
-                            }])
-                            ->with(['peserta'=>function($query){
-                                $query->whereHas('sempro',function($q){
-                                    $q->whereDate('tgl_selesai','>=',now()->toDateString());
-                                });
                             }]);
                         })
                         ->first();
@@ -64,15 +59,6 @@ class IdentityController extends Controller
                         $data->makeHidden('pivot');
                 });
 
-                $profile->peserta = $profile?->peserta->map(function($data){
-
-                    $data->status = $data->statusKepesertaan();
-
-                    if($data->status == PesertaStatus::VERIFIED)
-                    {
-                        $data->makeHidden(['payment_document','payment_detail']);
-                    }
-                });
             }
         }
         

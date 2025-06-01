@@ -41,7 +41,13 @@ class ManageSemproController extends AdminRoot
                 ->when($request->filled('search'),fn($q)=>$q->search($request->search))
                 ->when($filterDate,fn($q)=>$q->filterDate($startDate,$endDate))
                 ->with(['asosiasi:id,nama,logo'])
+                ->withCount(['peserta as total_peserta'=>function($query){
+                    $query->whereNotNull('payment_validate_at')
+                            ->whereNotNull('approve_by');
+                }])
                 ->orderBy('status_order')
+                ->orderBY('tgl_buka')
+                ->orderBY('tgl_selesai')
                 ->paginate($request->limitPage());
 
         $data->getCollection()->transform(function($data){

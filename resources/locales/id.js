@@ -50,6 +50,10 @@ export default {
     "now":"Sekarang",
     "payment":"Pembayaran",
     "profiles":"Profil",
+    "amounts":"Jumlah bayar",
+    "payment_at":"Dibayar",
+    "payment_validate_at":"Pembayaran diverifikasi",
+    "document":"Dokumen",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",

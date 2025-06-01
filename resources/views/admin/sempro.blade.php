@@ -169,19 +169,19 @@
                         <div  @click.prevent="detailSempro(data)" :class="data.brosur_preview?'bg-cover bg-center':'items-center'" :style="`background-image:url(${data.brosur_preview?data.brosur_preview:''})`" class="h-56 relative lg:h-80 hover:cursor-pointer flex justify-center">
                             <img x-cloak x-show="!data.brosur_preview" :src="app.defaultCamera" class="w-16" alt="">
 
-                            <div x-data="{status:data.schedule}" class="bottom-0 w-full shadow absolute">
+                            <div class="bottom-0 w-full shadow absolute">
 
                                 <div
                                     :class="[
-                                    status === 'upcoming' ? 'text-indigo-950 bg-indigo-100' :
-                                    status === 'ongoing' ? 'text-green-900 bg-green-100' :
+                                    data?.schedule === 'upcoming' ? 'text-indigo-950 bg-indigo-100' :
+                                    data?.schedule === 'ongoing' ? 'text-green-900 bg-green-100' :
                                     'text-red-900 bg-red-100'
                                     ]"
                                     class="flex items-center justify-end gap-1 p-3">
                                         <svg
                                             :class="[
-                                            status === 'upcoming' ? 'text-indigo-400/60' :
-                                            status === 'ongoing' ? 'text-green-400/60' :
+                                           data?.schedule === 'upcoming' ? 'text-indigo-400/60' :
+                                            data?.schedule === 'ongoing' ? 'text-green-400/60' :
                                             'text-red-400/60'
                                             ]" 
                                             class="w-3 h-3 fill-current"
@@ -190,7 +190,7 @@
                                         >
                                         <circle cx="4" cy="4" r="4" />
                                         </svg>
-                                    <p class="text-sm "  x-text="__(status)" ></p>
+                                    <p class="text-sm "  x-text="__(data?.schedule)" ></p>
                                 </div>
                             </div>
 
@@ -206,26 +206,21 @@
 
                             <!--Judul-->
                             <div>
-                                <a class="font-semibold text-gray-600 hover:underline" href="#" @click.prevent="detailSempro(data)" x-text="Str.capitalize(Str.limit(data.judul,100))"></a>
+                                <a :class="data?.kunci_sempro&&'text-red-700!'" class="font-semibold flex gap-1 text-gray-600 hover:underline" href="#" @click.prevent="detailSempro(data)" >
+                                    <div>
+                                        <div x-cloak x-show="data?.kunci_sempro" class="text-white bg-red-600 p-1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+                                                <path fill-rule="evenodd" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V7A1.5 1.5 0 0 0 3 8.5v5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 11.5 7V4.5A3.5 3.5 0 0 0 8 1Zm2 6V4.5a2 2 0 1 0-4 0V7h4Z" clip-rule="evenodd" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <p x-text="Str.capitalize(Str.limit(data.judul,100))"></p>
+                                </a>
 
                                 <div class="flex gap-1 items-center justify-end border-b  border-gray-200 py-1">
 
                                     <div >
                                         <p :class="data.status_label=='active'?' text-indigo-500 bg-indigo-100 p-1 px-3':' text-red-500 bg-red-100 p-1 px-3'" class="text-sm" x-text="__(data?.status_label)"></p>
-                                    </div>
-
-                                    <div class="flex items-baseline"> 
-                                        <div x-cloak x-show="!data?.kunci_sempro" class="text-white bg-gray-600 p-1">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
-                                                <path d="M11.5 1A3.5 3.5 0 0 0 8 4.5V7H2.5A1.5 1.5 0 0 0 1 8.5v5A1.5 1.5 0 0 0 2.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 9.5 7V4.5a2 2 0 1 1 4 0v1.75a.75.75 0 0 0 1.5 0V4.5A3.5 3.5 0 0 0 11.5 1Z" />
-                                              </svg>
-                                              
-                                        </div>
-                                        <div x-cloak x-show="data?.kunci_sempro" class="text-white bg-red-600 p-1">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
-                                                <path fill-rule="evenodd" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V7A1.5 1.5 0 0 0 3 8.5v5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 11.5 7V4.5A3.5 3.5 0 0 0 8 1Zm2 6V4.5a2 2 0 1 0-4 0V7h4Z" clip-rule="evenodd" />
-                                              </svg>
-                                        </div>
                                     </div>
 
                                     <div x-cloak x-show="data?.kouta" class="flex gap-1 items-center p-1 text-gray-600">
@@ -269,8 +264,9 @@
                                             </svg>
                                             
                                         </span>
-                                        <div class="text-sm font-semibold">
-                                            0 orang
+                                        <div class="text-sm font-semibold flex gap-1">
+                                            <p x-text="data?.total_peserta"></p>
+                                            <p x-text="__('participant')"></p>
                                         </div>
                                     </div>
 
@@ -282,15 +278,16 @@
                                               </svg>
                                         </span>
                                         <div class="text-sm">
-                                            <p class="font-semibold" x-text="__('pricing')"></p>
+
+                                        <p class="font-semibold" x-text="__('pricing')"></p>
                                             <div class="flex flex-col gap-1">
                                                 <div class="grid grid-cols-2 gap-1">
                                                     <p x-text="__('form.field.member')"></p>
-                                                    <p class="border border-indigo-600 bg-indigo-200 rounded p-1 font-bold text-indigo-950" x-text="Str.currency(data?.member)"></p>
+                                                    <p class="p-1 font-bold text-indigo-950" x-text="Str.currency(data?.member,true)"></p>
                                                 </div>
                                                 <div class="grid grid-cols-2 gap-1">
                                                     <p x-text="__('form.field.non_member')"></p>
-                                                    <p class="border border-indigo-600 bg-indigo-200 rounded p-1 font-bold text-indigo-950" x-text="Str.currency(data?.non_member)"></p>
+                                                    <p class="p-1 font-bold text-indigo-950" x-text="Str.currency(data?.non_member,true)"></p>
                                                 </div>
                                             </div>
                                         </div>
@@ -604,7 +601,7 @@
                                     <div class="grid grid-cols-3 md:grid-cols-6  text-gray-500/80">
                                         <p class="font-semibold col-span-1 sm:col-span-1" x-text="__('form.field.'+c_two)"></p>
                                         <div class="sm:col-span-5 ">
-                                            <p class="w-fit border border-indigo-600 bg-indigo-200 rounded p-1 font-bold text-indigo-950" x-text="Str.currency(semproEdit?.[c_two])"></p>
+                                            <p class="w-fit p-1 font-bold text-indigo-950" x-text="Str.currency(semproEdit?.[c_two],true)"></p>
                                         </div>
                                     </div>
                                 </template>
@@ -670,9 +667,9 @@
                     <div class="flex items-start gap-1">
                         <div class="text-gray-600 rounded">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                              </svg>
-                                                                                                              
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
+                            </svg>
+                                                                                           
                         </div>
                         <div class="flex flex-col ">
                             <h2 class="font-semibold text-gray-600">Atur seminar/prosiding</h2>

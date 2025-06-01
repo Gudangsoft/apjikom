@@ -25,7 +25,9 @@ class ManagePesertaController extends AdminRoot
                     ->with(['sempro','account','account.detail'])
                     ->manageByAdmin($user,$request)
                     ->when($request->filled('search'),fn($q)=>$q->search($request->validated('search')))
-                    ->when($request->filled('status'),fn($q)=>$q->pesertaStatus($request->validated('status')))
+                    ->when($request->filled('pesertaStatus'),fn($q)=>$q->pesertaStatus($request->validated('pesertaStatus')))
+                    ->orderBY('created_at','desc')
+                    ->orderBY('updated_at','desc')
                     ->orderBy('accounts.name')
                     ->paginate();
 
@@ -38,3 +40,4 @@ class ManagePesertaController extends AdminRoot
         return response()->json($data);
     }
 }
+

@@ -219,7 +219,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         /** Members */
 
-        Route::get('member/{asosiasi}',[ManageMemberController::class,'index'])->name('members');
+        Route::apiResource('member',ManageMemberController::class)->only(['index']);
 
         Route::get('member-approve/{asosiasi}/{account}',ApproveMember::class)->name('member-approve');
 

@@ -144,20 +144,20 @@
                         <!--brosur-->
                         <div  @click.prevent="detailSempro(data)" :class="data.brosur_preview?'bg-cover bg-center':'items-center'" :style="`background-image:url(${data.brosur_preview?data.brosur_preview:''})`" class="h-56 relative lg:h-80 hover:cursor-pointer flex justify-center">
                             <img x-cloak x-show="!data.brosur_preview" :src="app.defaultCamera" class="w-16" alt="">
-
-                            <div x-data="{status:data.schedule}" class="bottom-0 w-full shadow absolute">
+                            
+                            <div class="bottom-0 w-full shadow absolute">
 
                                 <div
                                     :class="[
-                                    status === 'upcoming' ? 'text-indigo-950 bg-indigo-100' :
-                                    status === 'ongoing' ? 'text-green-900 bg-green-100' :
+                                    data?.schedule === 'upcoming' ? 'text-indigo-950 bg-indigo-100' :
+                                    data?.schedule === 'ongoing' ? 'text-green-900 bg-green-100' :
                                     'text-red-900 bg-red-100'
                                     ]"
                                     class="flex items-center justify-end gap-1 p-3">
                                         <svg
                                             :class="[
-                                            status === 'upcoming' ? 'text-indigo-400/60' :
-                                            status === 'ongoing' ? 'text-green-400/60' :
+                                           data?.schedule === 'upcoming' ? 'text-indigo-400/60' :
+                                            data?.schedule === 'ongoing' ? 'text-green-400/60' :
                                             'text-red-400/60'
                                             ]" 
                                             class="w-3 h-3 fill-current"
@@ -166,7 +166,7 @@
                                         >
                                         <circle cx="4" cy="4" r="4" />
                                         </svg>
-                                    <p class="text-sm "  x-text="__(status)" ></p>
+                                    <p class="text-sm "  x-text="__(data?.schedule)" ></p>
                                 </div>
                             </div>
 
@@ -193,7 +193,6 @@
                                 </div>
                             </div>
             
-
                             <div class="flex flex-col gap-1 text-gray-500">
 
                                 <!--vendor-->
@@ -225,8 +224,9 @@
                                             </svg>
                                             
                                         </span>
-                                        <div class="text-sm font-semibold">
-                                            0 orang
+                                        <div class="text-sm font-semibold flex gap-1">
+                                            <p x-text="data?.total_peserta"></p>
+                                            <p x-text="__('participant')"></p>
                                         </div>
                                     </div>
 
@@ -260,7 +260,8 @@
                         <div class="flex items-center rounded-b px-4 justify-end h-18 bg-gray-100">
                             <div class="w-full gap-1 flex justify-end">
 
-                                <div  x-cloak x-show="data?.schedule=='ongoing' && !users().isJoined(data)">
+                                <!--Button-join-->
+                                <div  x-cloak x-show="data?.schedule=='ongoing' && !data?.datapeserta">
                                     <button :disabled="load.joinNowAction" class="button-primary-indigo" @click="joinNow(data)">
                                         <div x-cloak x-show="load.joinNowAction" class="loading loading-sm loading-spinner"></div>
                                         <span  x-text="___(['join','now'])"></span>
@@ -270,16 +271,17 @@
                                     </button>
                                 </div>
 
-                                <div x-cloak x-show="users().isJoined(data)" class="flex items-center gap-1 text-blue-600">
-                                    <svg x-cloak x-show="users().sempro(data)?.status!='verified'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <!--Label-status-->
+                                <div x-cloak x-show="data?.datapeserta" class="flex items-center gap-1 text-blue-600">
+                                    <svg x-cloak x-show="data?.datapeserta?.status!='verified'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                       </svg> 
 
-                                      <svg x-cloak x-show="users().sempro(data)?.status=='verified'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                      <svg x-cloak x-show="data?.datapeserta?.status=='verified'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                       </svg>
                                     
-                                    <p class="text-sm font-semibold " x-text="__('peserta_status.'+users().sempro(data)?.status)"></p>
+                                    <p class="text-sm font-semibold " x-text="__('peserta_status.'+data?.datapeserta?.status)"></p>
                                 </div>
 
                             </div>
@@ -385,7 +387,7 @@
 
                         <div>
  
-                            <div  x-cloak x-show="semproDetail && semproDetail.schedule=='ongoing' && !semproMatch">
+                            <div  x-cloak x-show="semproDetail && semproDetail.schedule=='ongoing' && !semproDetail?.datapeserta">
                                 <button :disabled="load.joinNowAction" class="button-primary-indigo" @click="joinNow(semproDetail)">
                                     <div x-cloak x-show="load.joinNowAction" class="loading loading-sm loading-spinner"></div>
                                     <span  x-text="___(['join','now'])"></span>
@@ -395,35 +397,35 @@
                                 </button>
                             </div>
                             
-                            <div x-cloak x-show="semproDetail && semproMatch" class="flex items-center gap-1 text-blue-600">
-                                <svg x-cloak x-show="semproDetail && semproMatch?.status!='verified'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <div x-cloak x-show="semproDetail && semproDetail?.datapeserta" class="flex items-center gap-1 text-blue-600">
+                                <svg x-cloak x-show="semproDetail && semproDetail?.datapeserta?.status!='verified'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                 </svg> 
                                 
-                                <svg x-cloak x-show="semproDetail && semproMatch?.status=='verified'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <svg x-cloak x-show="semproDetail && semproDetail?.datapeserta?.status=='verified'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                 </svg>
                                 
-                                <p class="text-sm font-semibold " x-text="__('peserta_status.'+semproMatch?.status)"></p>  
+                                <p class="text-sm font-semibold " x-text="__('peserta_status.'+semproDetail?.datapeserta?.status)"></p>  
                             </div>
                         </div>
 
                         <!--Proof-->
-                        <div x-cloak x-show="semproDetail && semproMatch?.status=='payment_verification' || semproMatch?.status=='waiting_payment'">
+                        <div x-cloak x-show="semproDetail && semproData?.datapeserta?.status=='payment_verification' || semproData?.datapeserta?.status=='waiting_payment'">
                             
                             <div>
                                 <button @click="showDialogUpload(true)" class="button-primary">Upload bukti</button>
                             </div>
                             
-                            <div class="flex flex-col gap-1" x-cloak x-show="semproDetail && semproMatch?.status=='payment_verification'" >
+                            <div class="flex flex-col gap-1" x-cloak x-show="semproDetail && semproDetail?.datapeserta?.status=='payment_verification'" >
                                 <div class="flex gap-1 flex-col">
                                     <p class="font-semibold text-gray-600" x-text="__('detail')"></p>
-                                    <p class="text-sm" x-text="semproMatch?.payment_detail||'-'"></p>
+                                    <p class="text-sm" x-text="semproDetail?.datapeserta?.payment_detail||'-'"></p>
                                 </div>
                                 <div class="flex gap-1 flex-col">
                                     <p class="font-semibold text-gray-600" x-text="__('image')"></p>
                                     <div class="border border-gray-200 rounded w-fit">
-                                        <img class="w-32" :src="Str.imageUrl(semproMatch?.payment_document,app.image.preview)" alt="">
+                                        <img class="w-32" :src="Str.imageUrl(semproDetail?.datapeserta?.payment_document,app.image.preview)" alt="">
                                     </div>
                                 </div>
                             </div>
@@ -500,7 +502,6 @@
                             },
                             201:()=>{
                                 notif.success(__('join_success'))
-                                users().fetchUser()
                                 this.fetchSempro(true)
                                 this.panel.to('show')
                             }
@@ -556,7 +557,6 @@
                     })
                     .then(Res.statusCode(201,()=>{
                         this.fetchSempro(true)
-                        users().fetchUser()
                         this.cancelUploadProof()
                         this.panel.to('show')
                     }))
@@ -568,12 +568,10 @@
             },
             page:Page(['sempro']),
             searchKey:'',
-            semproMatch:null,
             detailSempro(sempro)
             {
                 this.panel.to('detail')
                 this.semproDetail = sempro;
-                this.semproMatch = users().sempro(sempro) ? users().sempro(sempro) : null;   
             },
             documents:null,
             documentPreview:'',

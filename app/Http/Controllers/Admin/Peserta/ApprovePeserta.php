@@ -22,8 +22,8 @@ class ApprovePeserta extends Controller
 
         $sempro->asosiasiManageBy($user);
 
-        $peserta = $account->pesertaFromSempro($sempro)->firstOrFail();
-
+        $peserta = $account->pesertaFromSempro($sempro);
+        
         if($peserta->statusKepesertaan()==PesertaStatus::PAYMENT_VERIFICATION)
         {
            return response()->noContent($peserta->verify()?204:200);

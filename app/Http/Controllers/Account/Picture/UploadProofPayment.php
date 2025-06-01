@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Account\Picture;
 
+use App\Enum\PesertaStatus;
 use App\Facades\Utils;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ImageLargeRequest;
@@ -30,6 +31,11 @@ class UploadProofPayment extends Controller
         }
 
         $peserta = $sempro->getPeserta($account);
+
+        if($peserta->statusKepesertaan()==PesertaStatus::VERIFIED)
+        {
+            return response()->noContent();
+        }
 
         $url = $peserta->updateProofPayment($data);
 

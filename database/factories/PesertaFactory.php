@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Facades\Utils;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,7 @@ class PesertaFactory extends Factory
     public function definition(): array
     {
         return [
-            'kode'=>'default',
+            'kode'=>Utils::codeGenerator('PA'),
             'account_id'=>'default',
             'sempro_id'=>'default',
             'is_member'=>true,

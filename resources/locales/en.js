@@ -49,6 +49,10 @@ export default{
     "now":"Now",
     "payment":"Payment",
     "profiles":"Profile",
+    "amounts":"Amounts",
+    "payment_at":"Payment at",
+    "payment_validate_at":"Payment validate at",
+    "document":"Document",
     "type":{
       "success":"Success",
       "alert":"Alert",

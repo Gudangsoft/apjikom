@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Account;
 
+use App\Enum\PesertaStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\FilterRequest;
 use App\Models\Sempro;
@@ -29,7 +30,14 @@ class SemproController extends AccountRoot
                 ")
             ->active()
             ->when($request->filled('search'),fn($q)=>$q->search($request->search))
+            ->with('datapeserta')
+            ->withCount(['peserta as total_peserta'=>function($query){
+                $query->whereNotNull('payment_validate_at')
+                        ->whereNotNull('approve_by');
+            }])
             ->orderBy('status_order')
+            ->orderBY('tgl_buka')
+            ->orderBY('tgl_selesai')
             ->paginate($request->limitPage());
 
         $data->getCollection()->transform(function($data){
@@ -37,6 +45,17 @@ class SemproController extends AccountRoot
             $data->labelReader($data);
         
             $data->makeHidden(['sertifikat_sempro','url_grup_wa','kunci_sempro','status','sertifikat_sempro_preview']);
+
+                if($data->datapeserta)
+                {
+                    
+                    $data->datapeserta->status = $data->datapeserta->statusKepesertaan();
+                    
+                    if($data->datapeserta->status == PesertaStatus::VERIFIED)
+                    {
+                        $data->datapeserta->makeHidden(['payment_document','payment_detail']);
+                    }
+                }
 
             return $data;
         });

@@ -26,7 +26,7 @@ class FilterPesertaByAdmin extends FormRequest
         return [
             'asosiasi_id'=>['sometimes','ulid'],
             'search' => 'sometimes|string|max:100', // Max length 100
-            'status'=>['sometimes',Rule::enum(PesertaStatus::class)]
+            'pesertaStatus'=>['sometimes',Rule::enum(PesertaStatus::class)]
         ];
     }
 

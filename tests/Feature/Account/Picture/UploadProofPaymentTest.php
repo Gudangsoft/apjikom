@@ -47,4 +47,34 @@ class UploadProofPaymentTest extends TestCase
         $response->assertStatus(201);
     
     }
+
+    public function test_account_upload_bukti_pembayaran_jika_sudah_verified()
+    {
+        $this->seed();
+
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+        
+        $disk = Storage::fake('assets');
+                
+        $data =[
+            'payment_detail'=>'default',
+            'image'=>UploadedFile::fake()->image('payment.png',100,100)
+        ];
+
+        /** @var \Illuminate\Contracts\Auth\Authenticatable $account **/ 
+        $account = Account::factory()->create();
+
+        $this->actingAs($account,'account');
+
+        $sempro= Sempro::factory()->create();
+
+        Peserta::factory()->verified()->create([
+            'account_id'=>$account->id,
+            'sempro_id'=>$sempro->id,
+        ]);
+
+        $response = $this->postJson(route('account.sempro-payment-proof',[$sempro->id]),$data);
+
+        $response->assertStatus(204);
+    }
 }

@@ -79,12 +79,24 @@
                             </div>
                             <div class="flex flex-col gap-2 lg:grid lg:grid-cols-2 xl:grid-cols-3">
                                 <template x-for="member in dataMember?.data">
-                                    <button @click="detailMember(member)" class="py-2 hover:cursor-pointer hover:shadow-sm shadow-xs border border-gray-200 px-2 rounded-lg">
-                                        <div class="flex gap-2 items-center">
+                                    <button @click="detailMember(member)" class="py-2  hover:cursor-pointer hover:shadow-sm shadow-xs border border-gray-200 px-2 rounded-lg">
+                                        <div class="flex gap-2 items-start h-full">
                                             <x-themes.basic.avatar :image="'member?.avatar||app.defaultUser'" />
-                                            <div class="flex flex-col items-start">
-                                                <p class="text-gray-700" x-text="Str.capitalize(member?.name)"></p>
-                                                <x-themes.basic.pages.status-member :status="'member?.member_status_label'" />
+                                            <div class="flex flex-col py-2 items-start md:mx-4">
+                                                <p class="text-gray-700 font-semibold" x-text="Str.capitalize(member?.name)"></p>
+                                                <div class="py-2 sm:my-0"> 
+                                                    <x-themes.basic.pages.organisation-list :asosiasi="'member?.asosiasi'" :limit="'2'">
+                                                        @slot('content')
+                                                            <div class="flex flex-col gap-1">
+                                                                <p  class="text-gray-600 text-sm sm:text-base lg:truncate lg:w-48 text-start leading-none" x-text="Str.capitalize(data?.nama)"></p>
+                                                                <x-themes.basic.pages.status-member :status="'data?.member_status_label'" />
+                                                            </div>
+                                                        @endslot
+                                                    </x-themes.basic.pages.organisation-list>
+                                                    <div class="-mt-3 flex justify-end">
+                                                        <p class="w-fit border border-gray-300 rounded-lg p-1 px-3 font-semibold text-gray-700" x-cloak x-show="member?.asosiasi.length>2" x-text="member?.asosiasi.length-2+' +'"></p>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </button>
@@ -133,26 +145,6 @@
                 <div class="text-gray-600 ml-12 flex flex-col sm:flex-row sm:justify-between gap-2">
                     <div class="w-fit">
                         <x-themes.basic.pages.email :email="'memberProfile?.email'" />
-                    </div>
-                    <div class="my-2">
-                        <div  x-cloak x-show="memberProfile?.member_status_label=='pending'">
-                            <button :disabled="load.approve" @click="approveMember(memberProfile?.id)" class="button-primary-indigo">
-                                <div x-cloak x-show="load.approve" class="loading loading-sm loading-spinner"></div>
-                                <svg x-cloak x-show="!load.approve" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                </svg>
-                                <p x-text="__('approve')"></p>
-                            </button>
-                        </div>
-                        <div  x-cloak x-show="memberProfile?.member_status_label=='revalidate'">
-                            <button :disabled="load.reactivate" @click="approveReactivate(memberProfile?.id)" class="button-primary-indigo">
-                                <div x-cloak x-show="load.reactivate" class="loading loading-sm loading-spinner"></div>
-                                <svg x-cloak x-show="!load.reactivate" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                </svg>
-                                <p x-text="___(['approve','extend'])"></p>
-                            </button>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -212,6 +204,28 @@
                                     <div class="flex flex-col gap-1">
                                         <p  class="text-gray-600 text-sm sm:text-base text-start leading-none" x-text="Str.capitalize(data?.nama)"></p>
                                         <x-themes.basic.pages.status-member :status="'data?.member_status_label'" />
+
+                                        <!--Actions-->
+                                        <div class="my-1">
+                                            <div  x-cloak x-show="data?.member_status_label=='pending'">
+                                                <button :disabled="load.approve" @click="approveMember(data?.id)" class="button-primary-indigo">
+                                                    <div x-cloak x-show="load.approve" class="loading loading-sm loading-spinner"></div>
+                                                    <svg x-cloak x-show="!load.approve" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                                    </svg>
+                                                    <p x-text="__('approve')"></p>
+                                                </button>
+                                            </div>
+                                            <div  x-cloak x-show="data?.member_status_label=='revalidate'">
+                                                <button :disabled="load.reactivate" @click="approveReactivate(data?.id)" class="button-primary-indigo">
+                                                    <div x-cloak x-show="load.reactivate" class="loading loading-sm loading-spinner"></div>
+                                                    <svg x-cloak x-show="!load.reactivate" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                                    </svg>
+                                                    <p x-text="___(['approve','extend'])"></p>
+                                                </button>
+                                            </div>
+                                        </div>
                                     </div>
                                     @endslot
                                 </x-themes.basic.pages.avatar-default>
@@ -241,7 +255,7 @@
         Alpine.data('membersController',()=>({
             routes:{
                 "admin.share-asosiasi":"/api/admin/share-asosiasi",
-                "admin.members":"/api/admin/member",
+                "admin.member":"/api/admin/member",
                 "admin.member-approve":"/api/admin/member-approve",
                 "admin.asosiasi.show":"/api/admin/asosiasi",
                 "admin.member-approve-reactivate":"/api/admin/member-approve-reactivate",
@@ -251,50 +265,18 @@
 
                 this.$watch('comboData',e=>{
 
-                    if(this.isInitial)return
-                    
-                    if(e?.selected!=='')
-                    {
-                        this.dataMember=null
-                    }
+                    this.query.remove('asosiasi_id')
 
                     if(e?.selected?.id)
                     {
-                        this.selectedAsosiasi = e.selected.id
-                        this.$nextTick(()=>{
-                            this.fetchMembers(true)   
-                        })
+                        this.query.set('asosiasi_id',e.selected.id)
                     }
+                    
+                    this.fetchMembers(true)   
                 })
 
-                this.defaultAsosiasi()
+                this.fetchMembers(true)
 
-            },
-            defaultAsosiasi()
-            {
-                this.load.toggle('memberInitial')
-                
-                Alpine.store('adminConfiguration')
-                    .getConfig('default_asosiasi') //first fetch
-                    .then(e=>{
-                        if(e.data['message'])
-                        {   
-                            api.get(`${this.routes['admin.asosiasi.show']}/${e.data['message']}`)
-                                .then(f=>{ //second fetch
-                                    if(f.status==200 && _o.keys(f.data).length)
-                                    {
-                                        
-                                        this.selectedAsosiasi = e.data['message']
-
-                                        this.isInitial = true
-
-                                        this.comboData.valued(f.data.id,f.data.nama)   
-                                        
-                                        const member = this.fetchMembers(true)    //third fetch       
-                                    }
-                                })
-                            }                        
-                    }).finally(()=>this.load.toggle('memberInitial'))
             },
             searchMember(query)
             {
@@ -305,22 +287,23 @@
                 this.query.set('memberStatus',this.query.data.memberStatus)      
                 this.fetchMembers(true)          
             },
-            approveMember(id)
+            approveMember(asosiasi_id)
             {
-                    this.load.toggle('approve')
-                    api.get(`${this.routes['admin.member-approve']}/${this.selectedAsosiasi}/${id}`)
-                        .then(Res.statusCode(201,()=>{
-                            notif.success(__('action_success'))
-                            this.panel.to('show')
-                            this.fetchMembers(true)
-                        }))
-                        .finally(()=>this.load.toggle('approve'))
+                
+                this.load.toggle('approve')
+                api.get(`${this.routes['admin.member-approve']}/${asosiasi_id}/${this.memberProfile.id}`)
+                .then(Res.statusCode(201,()=>{
+                    notif.success(__('action_success'))
+                    this.panel.to('show')
+                    this.fetchMembers(true)
+                }))
+                .finally(()=>this.load.toggle('approve'))
                 
             },
-            approveReactivate(id)
+            approveReactivate(asosiasi_id)
             {
                 this.load.toggle('reactivate')
-                api.get(`${this.routes['admin.member-approve-reactivate']}/${this.selectedAsosiasi}/${id}`)
+                api.get(`${this.routes['admin.member-approve-reactivate']}/${asosiasi_id}/${this.memberProfile.id}`)
                     .then(e=>{
                         let status ={
                             201:()=>{
@@ -337,7 +320,7 @@
                     })
                     .finally(()=>this.load.toggle('reactivate'))
             },
-            query:Query(['memberStatus']),
+            query:Query(['memberStatus','asosiasi_id']),
             searchKeyMember:'',
             comboData:null,
             panel:Panels,
@@ -381,7 +364,7 @@
                 params.append('per_page',12);
     
                 this.load.toggle('member')
-                api.get(`${this.routes['admin.members']}/${this.selectedAsosiasi}?${params}`)
+                api.get(`${this.routes['admin.member']}?${params}`)
                 .then(e=>{
                     this.dataMember = e.data
                 })

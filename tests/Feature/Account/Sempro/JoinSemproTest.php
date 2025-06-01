@@ -4,6 +4,7 @@ namespace Tests\Feature\Account\Sempro;
 
 use App\Models\Account;
 use App\Models\Asosiasi;
+use App\Models\Peserta;
 use App\Models\Sempro;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -77,6 +78,27 @@ class JoinSemproTest extends TestCase
             'amount'=>50000
         ]);
         
+    }
+
+    public function test_member_join_sempro_yang_sudah_penuh()
+    {
+        $asosiasi = Asosiasi::factory()->create();
+
+        $sempro = Sempro::factory()->create([
+            'asosiasi_id'=>$asosiasi->id,
+            'tgl_buka'=>now()->format('d-m-Y'),
+            'tgl_selesai'=>now()->addMonths(5)->format('d-m-Y'),
+            'member'=>10000,
+            'non_member'=>50000,
+            'kouta'=>1
+        ]);
+
+        Peserta::factory()->verified()->create([
+            'account_id'=>Account::factory()->create()->id,
+            'sempro_id'=>$sempro->id
+        ]);
+
+        $this->getJson(route('account.sempro-join',[$sempro->id]))->assertStatus(202);
     }
 
     public function test_member_join_sempro_yang_terkunci()

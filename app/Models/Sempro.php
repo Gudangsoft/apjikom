@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class Sempro extends Model implements ActivityRecordable,TextEditor
 {
@@ -48,6 +49,11 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
     public function peserta()
     {
         return $this->hasMany(Peserta::class,'sempro_id','id');
+    }
+
+    public function datapeserta()
+    {
+        return $this->hasOne(Peserta::class,'sempro_id','id')->where('account_id',Auth::user()->id);
     }
 
     /** Function */
@@ -85,6 +91,14 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
         ]);
     }
 
+    public function totalPesertaYangTerverifikasi()
+    {
+        return $this->peserta()
+                    ->whereNotNull('payment_validate_at')
+                    ->whereNotNull('approve_by')
+                    ->count();
+    }
+
     public function openRegistration()
     {
         $openDate = Carbon::createFromFormat('d-m-Y',$this->tgl_buka);
@@ -106,6 +120,11 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
         if(!$this->status || ( $status == SemproStatus::UPCOMING))
         {
             return SemproRegistrant::NOTAVAILABLE;
+        }
+
+        if($this->kouta!==0 && $this->totalPesertaYangTerverifikasi()>=$this->kouta)
+        {
+           return SemproRegistrant::FULL;
         }
 
         if($status==SemproStatus::ONGOING)

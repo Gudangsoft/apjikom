@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Enum\SemproJenis;
 use App\Facades\Utils;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -20,13 +22,35 @@ class SemproFactory extends Factory
     {
         $defaultid = Str::ulid();
 
+        $format = 'd-m-Y';
+
+        $startDate =fake()->dateTimeBetween('now','+1 month')->format($format);
+        $endDate = fake()->dateTimeBetween('now','+1 month')->format($format);
+
+        $member = fake()->numberBetween(1000,1000000);
+        $non_member = fake()->numberBetween(1000,1000000);
+
+        if(Carbon::createFromFormat($format,$startDate)->greaterThan(Carbon::createFromFormat($format,$endDate)))
+        {
+            [$startDate,$endDate] = [$endDate,$startDate];
+        }
+
+        if($member>$non_member)
+        {
+            [$member,$non_member]=[$non_member,$member];
+        }
+
+        $jenis = SemproJenis::cases()[array_rand(SemproJenis::cases())]->value;
+
         return [
             'kode'=>Utils::codeGenerator('SM'),
             'judul'=>fake()->sentence(),
             'asosiasi_id'=>$defaultid,
-            'jenis'=>1,
-            'tgl_buka'=>$this->faker->dateTimeBetween('now','+1 month')->format('d-m-Y'),
-            'tgl_selesai'=>$this->faker->dateTimeBetween('now','+1 month')->format('d-m-Y')
+            'jenis'=>$jenis,
+            'tgl_buka'=>$startDate,
+            'tgl_selesai'=>$endDate,
+            'member'=>$member,
+            'non_member'=>$non_member
         ];
     }
 }

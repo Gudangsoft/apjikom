@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Facades\Utils;
 use App\Models\AccountDetail;
 use App\Models\Role;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -34,7 +35,7 @@ class AccountFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'account_id' => AccountDetail::create([
-                'kode'=>'default',
+                'kode'=>Utils::codeGenerator('ACC'),
                 'alamat'=>fake()->address(),
                 'kontak'=>fake()->e164PhoneNumber(),
                 'bidang_ilmu'=>'Manajemen informatika',

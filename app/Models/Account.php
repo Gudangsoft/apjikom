@@ -177,6 +177,43 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
 
     /** Scope Query */
 
+    public function scopeManageByAdmin($query,$user,$request)
+    {
+        if($user->super())
+        {
+            if($request->filled('asosiasi_id'))
+            {
+                $query->whereHas('asosiasi',function($q)use($request){
+                    $q->where('asosiasi_id',$request->validated('asosiasi_id'));
+                })->with(['asosiasi']);
+            }
+        }else
+        {
+            $allowed = $user->asosiasi->pluck('id')->toArray();
+            
+            $query->whereHas('asosiasi',function($q)use($request,$allowed){
+                
+                if($request->filled('asosiasi_id'))
+                {
+                    if(in_array($request->validated('asosiasi_id'),$allowed))
+                    {
+                        $q->where('asosiasi_id',$request->validated('asosiasi_id'));
+                    }else
+                    {
+                        $q->whereRaw('0=1');
+                    }
+                    
+                }else
+                {
+                    $q->whereIn('asosiasi_id',$allowed);
+                }
+            })
+            ->with(['asosiasi'=>function($query)use($allowed){
+                $query->whereIn('asosiasi_id',$allowed);
+            }]);
+        }
+    }
+
     public function scopeFilterMemberStatus($query, $status)
     {
         return $query->whereHas('asosiasi',function($query)use($status){
