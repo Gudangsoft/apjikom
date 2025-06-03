@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Account;
 use App\Enum\PesertaStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\FilterRequest;
+use App\Http\Requests\FilterSemproByPeserta;
 use App\Models\Sempro;
 use Illuminate\Http\Request;
 
@@ -15,7 +16,7 @@ class SemproController extends AccountRoot
         return view('account.sempro')->with('menu',$this->menu());
     }
 
-    public function index(FilterRequest $request)
+    public function index(FilterSemproByPeserta $request)
     {
         /** @var \Illuminate\Pagination\LengthAwarePaginator $data */
         $data = Sempro::query()
@@ -30,6 +31,8 @@ class SemproController extends AccountRoot
                 ")
             ->active()
             ->when($request->filled('search'),fn($q)=>$q->search($request->search))
+            ->when($request->filled('mysempro') && $request->mysempro,fn($q)=>$q->hasPeserta($request->user()))
+            ->when($request->filled('status'),fn($q)=>$q->filterSemproStatus($request->status))
             ->with('datapeserta')
             ->withCount(['peserta as total_peserta'=>function($query){
                 $query->whereNotNull('payment_validate_at')

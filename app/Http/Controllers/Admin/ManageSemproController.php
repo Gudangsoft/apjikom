@@ -39,6 +39,7 @@ class ManageSemproController extends AdminRoot
                 ")
                 ->when(!$request->user()->super(),fn($q)=>$q->asosiasiAdminArea($request->user()))
                 ->when($request->filled('search'),fn($q)=>$q->search($request->search))
+                ->when($request->filled('status'),fn($q)=>$q->filterSemproStatus($request->status))
                 ->when($filterDate,fn($q)=>$q->filterDate($startDate,$endDate))
                 ->with(['asosiasi:id,nama,logo'])
                 ->withCount(['peserta as total_peserta'=>function($query){

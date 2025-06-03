@@ -135,7 +135,7 @@
                 </div>
                 
                 <!--Filter-button-dialog-->
-                <div class="flex gap-1">
+                <div class="flex gap-1 items-center">
 
                     <button @click="filterDialog" class="button-primary">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -144,6 +144,15 @@
                           
                         <p class="text-gray-600 font-semibold">Filter</p>
                     </button>
+
+                    <div class="w-full sm:w-60">
+                        <select class="input px-2" @change="filterSemproStatus" x-model="query.data.status">
+                            <option value="" selected x-text="__('all')"></option>
+                            <option value="ongoing" x-text="__('ongoing')"></option>
+                            <option value="upcoming" x-text="__('upcoming')"></option>
+                            <option value="expired" x-text="__('expired')"></option>
+                        </select>
+                    </div>
                 </div>
 
                 <!--Filter-page-->
@@ -698,6 +707,24 @@
 
                         </div>
 
+                        <!--Print-->
+                        <div class="flex flex-col gap-2">
+                            <div class="max-w-md">
+                                <p class="font-semibold text-sm text-gray-600">Perbolehkan sertifikat dicetak</p>
+                                <p class="label-caption not-italic!">Peserta mulai diperbolehkan untuk mencetak sertifikat melalui dashboard masing-masing.<span class="font-semibold">Hanya bisa diaktifkan setelah selesai seminar/prosiding dan sudah tersedia file sertifikat</span></p>
+                            </div>
+                            
+                            <div class="flex justify-end max-w-md">
+                                <div class="relative">
+                                    <div x-cloak x-show="load.printConfigAction" :class="semproConfig?.cetak_sertifikat&&'justify-end'" class="absolute z-9 flex items-center inset-0">
+                                        <div  class="loading loading-spinner text-white"></div>
+                                    </div>
+                                    <x-themes.basic.forms.toggle :action="'printConfig'" :checked="'semproConfig?.cetak_sertifikat'"/>
+                                </div>
+                            </div>
+                            
+                        </div>
+
                         <!--Locked-->
                         <div class="flex flex-col gap-2">
                             <div class="max-w-md">
@@ -841,7 +868,9 @@
                 "admin.asosiasi.show":"/api/admin/asosiasi",
                 "admin.sempro-status":"/api/admin/sempro-status",
                 "admin.sempro-lock":"/api/admin/sempro-lock",
-                "admin.sempro-quota":"/api/admin/sempro-quota"
+                "admin.sempro-quota":"/api/admin/sempro-quota",
+                "admin.preview-sertifikat":"/api/admin/sempro-preview-sertifikat",
+                "admin.sempro-print-sertifikat":"/api/admin/sempro-print-sertifikat"
             },
             initVar(key)
             {
@@ -924,6 +953,18 @@
                 })
                 .finally(()=>this.load.toggle('loadingBrosur'))
             },  
+            filterSemproStatus()
+            {
+                if(this.query.data.status==''){
+                    
+                    this.query.remove('status')
+                }else{
+                    
+                    this.query.set('status',this.query.data.status,true)
+                } 
+                
+                this.fetchSempro(true)
+            },
             filterDialog()
             {
                 this.dialogs.content = this.dialogs.content=='' ? 'filter' : '';
@@ -1176,6 +1217,40 @@
                 }))
                 .finally(()=>this.load.toggle('lockedAction'))
             },
+            printConfig()
+            {
+                if(this.semproConfig.schedule!=app.semproStatus.expired)return;
+
+                const form = new FormData();
+                
+                const status = !this.semproConfig.cetak_sertifikat ? 1:0;
+                
+                form.append('status',status)
+
+                this.load.toggle('printConfigAction')
+                Res.statusCode(204,()=>{
+                    this.semproConfig.kunci_sempro = lock
+                    this.fetchSempro(true)
+                })
+
+                api.post(this.routes['admin.sempro-print-sertifikat']+`/${this.semproConfig.id}`,form)
+                .then(e=>{
+                    const status ={
+                        202:()=>{
+                            notif.warning(e.data['message'])
+                        },
+                        204:()=>{
+                            this.semproConfig.cetak_sertifikat = status
+                            this.fetchSempro(true)
+                        }
+                    }
+
+                    try{
+                        status[e.status]()
+                    }catch(e){}
+                })
+                .finally(()=>this.load.toggle('printConfigAction'))
+            },
             updateLimit()
             {
                 const schema = z.object({
@@ -1218,7 +1293,7 @@
             {
                 let files = e.target.files[0];
                 
-                const schema =cz.createImageSchema(3508,2480,2);
+                const schema =cz.createImageSchema(3508,2480,5);
                 
                 schema.safeParseAsync({image:files})
                 .then((e)=>{
@@ -1258,11 +1333,17 @@
             previewSertifikat(data)
             {
                 this.load.toggle('sertifikatPreviewAction')
-                
-                setTimeout(() => {
-                    this.load.toggle('sertifikatPreviewAction')
-                    
-                }, 2000);
+                api.get(`${this.routes['admin.preview-sertifikat']}/${data.id}`,{
+                    responseType:'blob'
+                })
+                .then(Res.statusCode(200,(e)=>{
+                        const blob = new Blob([e.data])
+                        const link = document.createElement('a')
+                        link.href=URL.createObjectURL(blob)
+                        link.download='sertifikat.pdf'
+                        link.click();     
+                }))
+                .finally(()=>this.load.toggle('sertifikatPreviewAction'))
             },
             deleteSempro()
             {
@@ -1277,7 +1358,7 @@
                 })
             },
             page:Page(['sempro']),
-            query:Query(['startDate','endDate']),
+            query:Query(['startDate','endDate','status','printConfigAction']),
             userNav:{
                 prev(){
                     this.page.dec('sempro')

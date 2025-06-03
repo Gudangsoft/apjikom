@@ -13,6 +13,7 @@ use App\Http\Controllers\Account\Auth\LoginGoogleController;
 use App\Http\Controllers\Account\Auth\RegisterController;
 use App\Http\Controllers\Account\Auth\ResetPasswordController;
 use App\Http\Controllers\Account\ManageProfileController as AccountManageProfileController;
+use App\Http\Controllers\Account\ManageSertifikatController as AccountManageSertifikatController;
 use App\Http\Controllers\Account\SemproController as AccountSemproController;
 use App\Http\Controllers\Account\Profile\CompleteProfile;
 use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileController;
@@ -20,6 +21,7 @@ use App\Http\Controllers\Admin\ManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageMemberController;
 use App\Http\Controllers\Admin\ManagePesertaController;
 use App\Http\Controllers\Admin\ManageSemproController;
+use App\Http\Controllers\Admin\Sempro\PreviewSertifikat;
 use App\Http\Controllers\Super\Asosiasi\PreviewMembercard;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
@@ -115,6 +117,8 @@ Route::name('account.')->group(function(){
         Route::get('profiles',[AccountManageProfileController::class,'create'])->name('profiles');
 
         Route::get('sempro',[AccountSemproController::class,'create'])->name('sempro');
+
+        Route::get('sertifikat',[AccountManageSertifikatController::class,'create'])->name('sertifikat');
         
     });
 
@@ -136,7 +140,7 @@ Route::name('google.')->group(function(){
     Route::post('/google-one-tap-login',[LoginGoogleController::class,'oneTap'])->name('one-tap');
 });
 
-Route::get('sample',PreviewMembercard::class);
+Route::get('sample',PreviewSertifikat::class);
 
 Route::get('tes/{asosiasi}',function(Asosiasi $asosiasi){
 

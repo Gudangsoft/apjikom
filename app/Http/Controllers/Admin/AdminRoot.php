@@ -21,13 +21,12 @@ class AdminRoot extends Controller
             $dropdown
             ->simpleMenu(route('admin.sempro'),'Sempro')
             ->simpleMenu(route('admin.peserta'),'Peserta')
-            ->simpleMenu('#','Sertifikat')
             ->simpleMenu('#','Validasi tagihan');
         })
-        ->iconDropdownMenu(asset('assets/posts.svg'),'Berita Kampusku',function($dropdown){
-                $dropdown->simpleMenu('#','Post berita')
-                ->simpleMenu('#','Validasi berita');
-        })
+        // ->iconDropdownMenu(asset('assets/posts.svg'),'Berita Kampusku',function($dropdown){
+        //         $dropdown->simpleMenu('#','Post berita')
+        //         ->simpleMenu('#','Validasi berita');
+        // })
         ->getList();
     }
 }

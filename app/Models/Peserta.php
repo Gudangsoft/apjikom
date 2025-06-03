@@ -19,7 +19,6 @@ class Peserta extends Model
     protected $guarded = [];
 
     protected $hidden = [
-        'id',
         'created_at',
         'updated_at',
         'deleted_at',
@@ -84,12 +83,13 @@ class Peserta extends Model
 
     public function scopePesertaStatus($query,$status)
     {
-        match($status)
+      return match($status)
         {
             PesertaStatus::WAITING_PAYMENT->value=>$query->whereNull('payment_at'),
             PesertaStatus::PAYMENT_VERIFICATION->value=>$query->whereNotNull('payment_at')
                                                                 ->whereNull('payment_validate_at'),
-            PesertaStatus::VERIFIED->value=>$query->whereNotNull('payment_validate_at'),
+            PesertaStatus::VERIFIED->value=>$query->whereNotNull('payment_validate_at')
+                                                    ->whereNotNull('approve_by'),
             default=>$query
         };
     }

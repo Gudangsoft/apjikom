@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Contracts\ActionablePermission;
 use App\Contracts\ActivityRecordable;
 use App\Enum\MemberStatus;
+use App\Enum\PesertaStatus;
 use App\Notifications\EmailVerifyAccount;
 use App\Notifications\ResetPasswordAccount;
 use App\Traits\HasActionablePermission;
@@ -81,6 +82,23 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
     }
 
     /** Function */
+
+    public function followSempro($request)
+    {
+        return $this->peserta()
+                        ->select('id','kode','account_id','sempro_id')
+                        ->pesertaStatus(PesertaStatus::VERIFIED->value)
+                        ->whereHas('sempro', function ($query) use ($request) {
+                            $query->when($request->filled('search'), function ($q) use ($request) {
+                                $q->search($request->search);
+                            });
+                        })
+                        ->with([
+                            'account:id,name,avatar',
+                            'sempro:id,judul,cetak_sertifikat,asosiasi_id,tgl_buka,tgl_selesai,brosur',
+                            'sempro.asosiasi:id,nama,logo',
+                        ]);
+    }
 
     public function hasRole(string $role)
     {
@@ -220,7 +238,7 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
 
             $today = Carbon::today();
 
-            match($status)
+            return match($status)
             {
                 MemberStatus::ACTIVE->value=>$query->whereNotNull('validate_at')
                                                     ->where('valid_until','>=',$today),

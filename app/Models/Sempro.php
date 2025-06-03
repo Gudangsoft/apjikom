@@ -58,6 +58,13 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
 
     /** Function */
 
+    public function isReadyPrintSertifikat():bool
+    {
+        $closeDate = Carbon::createFromFormat('d-m-Y',$this->tgl_selesai);
+
+        return (bool) $this->cetak_sertifikat && $closeDate->lessThan(now()) && $this->sertifikat_sempro;
+    }
+
     public function isOpenAbsensi():bool
     {
         if (! $this->absensi) {
@@ -235,6 +242,19 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
     }
 
     /** Scope Query */
+
+    public function scopeFilterSemproStatus($query, $status)
+    {
+
+        return match($status)
+        {
+            SemproStatus::ONGOING->value=>$query->whereDate('tgl_buka','<=',now())
+                                                ->whereDate('tgl_selesai','>=',now()),
+            SemproStatus::UPCOMING->value=>$query->whereDate('tgl_buka','>',now()),
+            SemproStatus::EXPIRED->value=>$query->whereDate('tgl_selesai','<',now()),
+            default=>$query
+        };
+    }
 
     public function scopeHasPeserta($query,$account)
     {

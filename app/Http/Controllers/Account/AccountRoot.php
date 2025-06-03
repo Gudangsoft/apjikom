@@ -14,7 +14,7 @@ class AccountRoot extends Controller
         ->iconMenu(asset('assets/home.svg'),route('account.dashboard'),'Home')
         ->iconMenu(asset('assets/asosiasi.svg'),route('account.asosiasi'),'Asosiasi')
         ->iconMenu(asset('assets/presentation.svg'),route('account.sempro'),'Seminar & prosiding')
-        ->iconMenu(asset('assets/sertifikat.svg'),route('account.dashboard'),'Sertifikat')
+        ->iconMenu(asset('assets/sertifikat.svg'),route('account.sertifikat'),'Sertifikat')
         ->getList();
     }
 }

@@ -53,6 +53,8 @@ export default{
     "payment_at":"Payment at",
     "payment_validate_at":"Payment validate at",
     "document":"Document",
+    "certificate":"Certificate",
+    "download":"Download",
     "type":{
       "success":"Success",
       "alert":"Alert",
@@ -191,6 +193,11 @@ export default{
       "waiting_payment":"Waiting for payment",
       "payment_verification":"Waiting payment verification"
     },
+    filters:{
+      "mysempro":"My seminar & prosiding",
+      "date":"Dates",
+      "status":"Status"
+    },
     "validation_error":"Check your submitted data again!",
     "created_success":"Data {{name}} has been successfully added to the database.",
     "delete_success":"Data successfully deleted.",
@@ -224,5 +231,7 @@ export default{
     "save_description":"Add data to database ?",
     "only_participant":"Only {{total}} participant allowed",
     "join_success":"Congratulation! You have joined successfully.",
-    "my_sempro":"My seminar & prosiding"
+    "my_sempro":"My seminar & prosiding",
+    "certificate_notavailable":"Certificate not available",
+    "my_certificate":"My certificates",
 }

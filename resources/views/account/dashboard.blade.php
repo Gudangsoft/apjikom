@@ -6,7 +6,7 @@
         <div class="md:flex md:justify-between ">
             
             <!--Feed-->
-            <div x-cloak x-show="views=='feed'" class="p-4 h-screen">
+            <div x-cloak x-show="views=='feed'" class="p-4 h-screen" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
 
                 <!--Title-->
                 <div class="flex items-center gap-2">
@@ -30,7 +30,7 @@
             </div>
 
             <!--Asosiasi-->
-            <div x-cloak x-show="views=='asosiasi'" class="w-full" >
+            <div x-cloak x-show="views=='asosiasi'" class="w-full" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
 
                 <!--Back-->
                 <button @click="showPage('feed')" class="back-button-content">

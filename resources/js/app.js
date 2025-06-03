@@ -34,6 +34,11 @@ const app ={
         ua:"admin",
         su:"super"
       },
+      semproStatus:{
+        "upcoming":"upcoming",
+        "ongoing":"ongoing",
+        "expired":"expired"
+      },
       pesertaStatus:{
         "notjoin":"notjoin",
         "joined":"joined"
@@ -539,6 +544,8 @@ class QueryBuilder{
 
     this.data={}
 
+    this.onlyKey =[]
+
     keys.forEach(e=>{
       this.data[e]=''
     })
@@ -614,7 +621,13 @@ class QueryBuilder{
     
     _o.keys(this.data).forEach(key=>this.data[key]='')
   }
-  set(key, value) {
+  set(key, value,onlyKey=false) {
+
+    if(onlyKey)
+    {
+      this.onlyKey.push(key)
+    }
+    
     const entry = this.queries.find(q => q.key === key);
     if (entry) {
       entry.value = value;

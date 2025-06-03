@@ -92,8 +92,8 @@
     </div>
 
     <!--Main Navigation-->
-    <nav class="flex gap-3">
-        <a href="#" class="button-primary" x-cloak x-show="panel.is('show')" @click.prevent="panel.to('add')" >
+    <nav x-cloak x-show="!load.initial"  class="flex gap-3">
+        <a href="#" class="button-primary" x-cloak x-show="panel.is('show')" @click.prevent="mySempro" >
             
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605" />
@@ -113,7 +113,7 @@
             <div x-cloak x-show="load['sempro.index']"><x-themes.basic.loading-content/></div>
 
             <!--Title-->
-            <div @title_action="fetchSempro()" class="col-span-2">
+            <div @title_action="resetPage" class="col-span-2">
                 <x-themes.basic.pages.title title="___(['list','sempro'])" />
             </div>
 
@@ -126,7 +126,29 @@
                         <x-themes.basic.forms.searchbar/>
                     </div>
                 </div>
-                
+
+                <!--Filter-->
+                <div class="flex items-center gap-1">
+                    <div class="bg-gray-200 p-2 shadow-xs rounded text-gray-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
+                        </svg>                              
+                    </div>
+                    <div class="w-full sm:w-60">
+                        <select class="input px-2" @change="filterSemproStatus" x-model="query.data.status">
+                            <option value="" selected x-text="__('all')"></option>
+                            <option value="ongoing" x-text="__('ongoing')"></option>
+                            <option value="upcoming" x-text="__('upcoming')"></option>
+                            <option value="expired" x-text="__('expired')"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <!--Filter-page-->
+                <div @refresh="fetchSempro">
+                    <x-themes.basic.forms.filter-view :query="'query'"/>
+                </div>
+                                
             </div>
 
             <!--Empty-list-->
@@ -411,7 +433,7 @@
                         </div>
 
                         <!--Proof-->
-                        <div x-cloak x-show="semproDetail && semproData?.datapeserta?.status=='payment_verification' || semproData?.datapeserta?.status=='waiting_payment'">
+                        <div x-cloak x-show="semproDetail && ( semproDetail?.datapeserta?.status=='payment_verification' || semproDetail?.datapeserta?.status=='waiting_payment' )">
                             
                             <div>
                                 <button @click="showDialogUpload(true)" class="button-primary">Upload bukti</button>
@@ -488,6 +510,17 @@
             init(){
                 this.fetchSempro(true)  
             },
+            mySempro()
+            {
+                this.query.set('mysempro',1,true)
+                this.fetchSempro(true)
+            },
+            resetPage()
+            {
+                this.query.reset()
+                this.page.init('sempro')
+                this.fetchSempro(true)
+            },
             load:Loader(['initial','sempro.index','joinNowAction','uploadProofAction']),
             joinNow(data){
                 this.load.toggle('joinNowAction')
@@ -515,6 +548,18 @@
             semproDetail:null,
             dialogs:{
                 content:'',
+            },
+            filterSemproStatus()
+            {
+                if(this.query.data.status==''){
+
+                    this.query.remove('status')
+                }else{
+
+                    this.query.set('status',this.query.data.status,true)
+                } 
+
+                this.fetchSempro(true)
             },
             forms:FormRequest(['payment_detail','image']),
             showDialogUpload(show=false)
@@ -563,11 +608,13 @@
                     .finally(()=>this.load.toggle('uploadProofAction'))  
                 })
             },
-            search(){
-
+            search(query){
+                this.searchKey = query
+                this.fetchSempro(true)
             },
             page:Page(['sempro']),
             searchKey:'',
+            query:Query(['mysempro','status']),
             detailSempro(sempro)
             {
                 this.panel.to('detail')
@@ -605,12 +652,21 @@
             {
                 let params = new URLSearchParams()
 
+                if(initial)
+                {   
+                    this.page.init('sempro')
+                }
+
                 params.append('page',this.page.value('sempro'))
 
                 if(this.searchKey!='')
                 {
                     params.append('search',this.searchKey)
                 }
+
+                this.query.valued().forEach(e=>{
+                   params.append(e.key,e.value) 
+                }) 
 
                  this.load.init(initial,'sempro.index')
                  api.get(`${this.routes['account.sempro.index']}?${params}`)

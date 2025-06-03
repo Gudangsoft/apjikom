@@ -16,7 +16,6 @@
 <x-themes.basic.dashboard :menu="$menu">
     <div x-data="pesertaController" class="main-area">
 
-
         <!--Loading-initial-->
         <div x-cloak x-show="load.initial"><x-themes.basic.loading-page/></div>
 
@@ -46,8 +45,7 @@
                     
                     <!--Sempro-->
                     <div class="my-2 flex flex-col gap-2">
-                        
-                        
+                           
                         <div class="flex flex-col gap-2" x-cloak x-show="dataPeserta?.data">
                             
                             <div class="flex flex-col gap-2">
@@ -153,9 +151,9 @@
                                         
                                         <option value="payment" x-text="__('payment')"></option>
                                         <option value="sempro" x-text="__('sempro')"></option>
-                                        <option value="profiles" x-text="__('profiles')"></option>
-                                        
+                                        <option value="profiles" x-text="__('profiles')"></option>                                        
                                     </select>
+                                    <button @click="downloadCertificate(detailPeserta)" class="button-primary my-3" x-text="__('certificate')"></button>
                                 </div>
                                 
                                 <!--Desktop-->
@@ -180,6 +178,14 @@
                                                 </svg>
                                                 <span x-text="__('profiles')"></span>
                                             </a>
+                                            <button :disabled="load.printCertificateAction" href="#" @click.prevent="downloadCertificate(detailPeserta)" class="border-transparent hover:cursor-pointer disabled:cursor-auto disabled:pointer-events-none text-gray-500 hover:border-gray-300 hover:text-gray-700 group inline-flex items-center border-b-2 py-4 px-1 text-sm font-medium" x-state:on="Current" x-state:off="Default" x-state-description="Current: &quot;border-indigo-500 text-indigo-600&quot;, Default: &quot;border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700&quot;">
+                                                <div x-cloak x-show="load.printCertificateAction" class="loading loading-sm loading-spinner"></div>
+                                                <svg x-cloak x-show="!load.printCertificateAction" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                                                  </svg>
+                                                  
+                                                <span x-text="__('certificate')"></span>
+                                            </button>
                                             
                                         </nav>
                                     </div>
@@ -405,7 +411,8 @@
         Alpine.data('pesertaController',()=>({
             routes:{
                 "admin.peserta.index":"/api/admin/peserta",
-                "admin.peserta-approve":"/api/admin/peserta-approve"
+                "admin.peserta-approve":"/api/admin/peserta-approve",
+                "admin.peserta-print-sertifikat":"/api/admin/peserta-print-sertifikat"
             },
             init()
             {
@@ -482,7 +489,28 @@
                 this.searchKeyPeserta=query
                 this.fetchPeserta(true) 
             },
-            load:Loader(['pesertaInitial','peserta']),
+            downloadCertificate(peserta)
+            {   
+
+                if(!!!peserta.sempro.cetak_sertifikat || peserta.status!='verified')
+                {
+                    return notif.warning(__('certificate_notavailable'))
+                }
+                
+                this.load.toggle('printCertificateAction')
+                api.get(`${this.routes['admin.peserta-print-sertifikat']}/${peserta.id}`,{
+                    responseType:'blob'
+                })
+                .then(Res.statusCode(200,(e)=>{
+                        const blob = new Blob([e.data])
+                        const link = document.createElement('a')
+                        link.href=URL.createObjectURL(blob)
+                        link.download='sertifikat.pdf'
+                        link.click();     
+                }))
+                .finally(()=>this.load.toggle('printCertificateAction'))   
+            },
+            load:Loader(['pesertaInitial','peserta','printCertificateAction']),
             userNav:{
                 prev(){
                     this.page.dec('peserta')

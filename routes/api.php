@@ -7,6 +7,7 @@ use App\Http\Controllers\Account\AsosiasiController as AccountAsosiasiController
 use App\Http\Controllers\Account\Auth\RegisterController;
 use App\Http\Controllers\Account\Auth\UpdatePasswordController;
 use App\Http\Controllers\Account\ManageProfileController;
+use App\Http\Controllers\Account\ManageSertifikatController;
 use App\Http\Controllers\Account\Picture\UploadProofPayment;
 use App\Http\Controllers\Account\Profile\CompleteProfile;
 use App\Http\Controllers\Account\Profile\UploadAvatarImage;
@@ -31,6 +32,8 @@ use App\Http\Controllers\Admin\Peserta\ApprovePeserta;
 use App\Http\Controllers\Admin\Picture\UploadSertifikatSempro;
 use App\Http\Controllers\Admin\Profile\UploadAvatarImage as AdminUploadAvatarImage;
 use App\Http\Controllers\Admin\Sempro\LimitQuota as SemproLimitQuota;
+use App\Http\Controllers\Admin\Sempro\PreviewSertifikat;
+use App\Http\Controllers\Admin\Sempro\PrintSertifikatPeserta;
 use App\Http\Controllers\Admin\Sempro\UpdateAbsensiManual as SemproUpdateAbsensiManual;
 use App\Http\Controllers\Admin\Sempro\UpdateAbsensiOtomatis as SemproUpdateAbsensiOtomatis;
 use App\Http\Controllers\Admin\Sempro\UpdateLock as SemproUpdateLock;
@@ -102,6 +105,8 @@ Route::prefix('v1')->group(function(){
                 Route::get('sempro-sertifikat/{sempro}',PrintSertifikat::class)->name('sempro-sertifikat');
 
                 Route::get('sempro-absen/{sempro}',AbsensiKehadiran::class)->name('sempro-absen');
+
+                Route::apiResource('sertifikat',ManageSertifikatController::class)->only('index');
                          
             });
             
@@ -247,12 +252,15 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::post('sempro-absensi-otomatis/{sempro}',SemproUpdateAbsensiOtomatis::class)->name('sempro-absensi-otomatis');
 
+        Route::get('sempro-preview-sertifikat/{sempro}',PreviewSertifikat::class)->name('preview-sertifikat');
+
         /** Peserta */
 
         Route::apiResource('peserta',ManagePesertaController::class)->only(['index']);
 
         Route::get('peserta-approve/{sempro}/{account}',ApprovePeserta::class)->name('peserta-approve');
 
+        Route::get('peserta-print-sertifikat/{peserta}',PrintSertifikatPeserta::class)->name('peserta-print-sertifikat');
 
     });
 });
@@ -266,7 +274,35 @@ Route::prefix('share')->name('share.')->group(function(){
 });
 
 Route::get('sample',function(){
-    return response()->json(['message'=>'hello'],202);
+
+    $data = [];
+
+    $b = ['avatar.png','kta_placeholder.png','sertifikat_placeholder.png','membercard.png'];
+
+    for($x=0;$x<20;$x++)
+    {
+        array_push($data,[
+            "id"=>1,
+            "kode"=>'default',
+            "asosiasi"=>[
+                "nama"=>fake()->paragraph(),
+                "logo"=>null
+            ],
+            "account"=>[
+                "name"=>fake()->name(),
+                "avatar"=>null
+            ],
+            "sempro"=>[
+                "judul"=>fake()->paragraph(),
+                "cetak_sertifikat"=>rand(0,1),
+                "tgl_buka"=>fake()->dateTimeBetween()->format('d-m-Y'),
+                "tgl_selesai"=>fake()->dateTimeBetween()->format('d-m-Y'),
+                "brosur"=>$b[array_rand($b,1)]
+            ]
+            ]);
+    }
+
+    return response()->json(['message'=>$data]);
 });
 
 Route::get('unauthenticated',function(){

@@ -8,7 +8,9 @@ return [
         'locked'=>'Mohon maaf, untuk permintaan data ini sedang dikunci coba lagi di lain waktu.',
         'full'=>'Mohon maaf, Kuota peserta sudah terpenuhi.'
     ],
-    'sertifikat_not_found'=>'Sertifikat tidak ditemukan, silahkan unngah sertifikat dahulu.',
+    'sertifikat_not_found'=>'Sertifikat tidak ditemukan, silahkan unggah sertifikat dahulu.',
     'sempro_closed_yet'=>'Perhatian, seminar atau prosiding belum selesai.',
-    'absensi_not_configure'=>'Sistem absensi belum dikonfigurasi, silahkan konfigurasi terlebih dahulu.'
+    'absensi_not_configure'=>'Sistem absensi belum dikonfigurasi, silahkan konfigurasi terlebih dahulu.',
+    "certificate_notavailable"=>"Sertifikat belum tersedia"
+
 ];

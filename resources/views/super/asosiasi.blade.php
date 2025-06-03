@@ -583,8 +583,7 @@ document.addEventListener('alpine:init',()=>{
                         const link = document.createElement('a')
                         link.href=URL.createObjectURL(blob)
                         link.download='membercard.pdf'
-                        link.click();
-                        
+                        link.click();     
                 }))
                 .finally(()=>this.load.toggle('membercardPreview'))
             },

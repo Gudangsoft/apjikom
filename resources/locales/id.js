@@ -54,6 +54,8 @@ export default {
     "payment_at":"Dibayar",
     "payment_validate_at":"Pembayaran diverifikasi",
     "document":"Dokumen",
+    "certificate":"Sertifikat",
+    "download":"Unduh",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
@@ -205,6 +207,11 @@ export default {
       "waiting_payment":"Menunggu pembayaran",
       "payment_verification":"Proses pembayaran diverifikasi"
     },
+    filters:{
+      "mysempro":"seminar & prosiding saya",
+      "date":"Tanggal",
+      "status":"Status"
+    },
     "validation_error":"Periksa isian anda kembali",
     "created_success":"Data {{name}} berhasil ditambahkan ke database.",
     "deleted_success":"Data berhasil dihapus.",
@@ -238,5 +245,8 @@ export default {
     "save_description": "Apakah data sudah benar untuk disimpan ?",
     "only_participant":"Hanya untuk {{total}} peserta saja",
     "join_success":"Selamat! anda berhasil bergabung.",
-    "my_sempro":"Seminar & prosiding saya"
+    "my_sempro":"Seminar & prosiding saya",
+    "certificate_notavailable":"Sertifikat belum tersedia",
+    "my_certificate":"Sertifikat saya",
+
 }

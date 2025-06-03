@@ -4,6 +4,7 @@ namespace App\Utils;
 
 use App\Facades\Utils;
 use App\Models\Image;
+use App\Models\Peserta;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
@@ -14,6 +15,36 @@ class Utility{
     public function assets()
     {
         return Storage::disk('assets');
+    }
+
+    public function codeSertifikatGenerator(Peserta $peserta):string
+    {
+        $data = $peserta->query()
+                ->select('sempro.id','peserta.kode as peserta_kode','sempro.kode as sempro_kode','asosiasi.kode as asosiasi_kode','sempro.tgl_selesai')
+                ->join('sempro','sempro.id','=','peserta.sempro_id')
+                ->join('asosiasi','sempro.asosiasi_id','=','asosiasi.id')
+                ->firstOrFail();
+
+        $tanggal = Carbon::parse($data->tgl_selesai);
+
+        $romanMonths = [
+            1 => 'I',
+            2 => 'II',
+            3 => 'III',
+            4 => 'IV',
+            5 => 'V',
+            6 => 'VI',
+            7 => 'VII',
+            8 => 'VIII',
+            9 => 'IX',
+            10 => 'X',
+            11 => 'XI',
+            12 => 'XII',
+        ];
+
+        [$romawi,$tahun]=[$romanMonths[$tanggal->month],$tanggal->year];
+
+        return $data->peserta_kode.'/'.$data->sempro_kode.'-'.$data->asosiasi_kode.'/'.$romawi.'/'.$tahun;
     }
 
     public function pictureSize($image):array
