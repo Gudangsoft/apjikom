@@ -57,11 +57,11 @@
                         <div>
                             <div x-cloak x-show="key=='kontak'" class="lg:flex my-2 items-start">
                                 <p class="font-semibold items-start shrink-0 lg:w-28 text-gray-600/70" x-text="__('form.field.'+[key])"></p>
-                                <x-themes.basic.pages.kontak :kontak="'profile?.detail[key]'"/>
+                                <x-themes.basic.pages.wa :kontak="'profile?.detail[key]'"/>
                             </div>
                             <div  x-cloak x-show="key!='kontak'" class="lg:flex  items-start">
                                 <p class="font-semibold shrink-0 lg:w-28 text-gray-600/70" x-text="__('form.field.'+[key])"></p>
-                                <p class="text-gray-500/80 pl-2 text-sm sm:text-base" x-text="Str.capitalize(profile.detail[key]||'-')"></p>
+                                <p class="text-gray-500/80 pl-2 text-sm sm:text-base" x-text="['email_institusi','url_sinta'].includes(key)?profile.detail[key]||'-':Str.capitalize(profile.detail[key]||'-')"></p>
                             </div>
                         </div>
                     </template>

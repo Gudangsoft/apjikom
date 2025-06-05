@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Sempro;
 
+use App\Enum\SemproStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Sempro;
 use Illuminate\Http\Request;
@@ -22,7 +23,10 @@ class LimitQuota extends Controller
 
         change_key($data,'limit','kouta');
         
-        /** TODO */
+        if($sempro->checkSemproStatus()!==SemproStatus::UPCOMING)
+        {
+            return response()->json(['message'=>__('message.configure_before_ongoing')],202);
+        }
 
         $updated = $sempro->update($data);
 

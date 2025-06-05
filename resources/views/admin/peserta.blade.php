@@ -199,10 +199,10 @@
                     <div>
 
                         <!--Payment-->
-                        <div class="max-w-md" x-cloak x-show="tabs.is('payment')" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
-                            <div class="flex border rounded border-gray-300 p-2 gap-2 text-gray-600 font-semibold">
+                        <div class="max-w-md flex flex-col gap-1" x-cloak x-show="tabs.is('payment')" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+                            <div class="flex border rounded border-gray-300 p-2 gap-2 text-gray-600 font-semibold max-w-xs items-center justify-between">
                                 <p x-text="__('amounts')"></p>
-                                <p class="text-indigo-900" x-text="Str.currency(detailPeserta?.amount,true)"></p>
+                                <p class="text-white bg-green-900 p-1" x-text="Str.currency(detailPeserta?.amount,true)"></p>
                             </div>
 
                             <!--Payment-detail-->
@@ -221,7 +221,7 @@
                                     <p class="font-semibold" x-text="__('detail')"></p>
                                     <p x-text="detailPeserta?.payment_detail||'-'"></p>
                                 </div>
-                                <div x-cloak x-show="detailPeserta?.status=='payment_verification'||detailPeserta?.status=='verified'">
+                                <div class="flex flex-col gap-2" x-cloak x-show="detailPeserta?.status=='payment_verification'||detailPeserta?.status=='verified'">
                                     <div>
                                         <p class="font-semibold text-gray-600" x-text="___(['document','image'])"></p>
                                         <p x-cloak x-show="!detailPeserta?.payment_document">-</p>
@@ -363,11 +363,11 @@
                                         <div>
                                             <div x-cloak x-show="key=='kontak'" class="lg:flex my-2 items-start">
                                                 <p class="font-semibold items-start shrink-0 lg:w-28 text-gray-600/70" x-text="__('form.field.'+[key])"></p>
-                                                <x-themes.basic.pages.kontak :kontak="'detailPeserta?.account?.detail[key]'"/>
+                                                <x-themes.basic.pages.wa :kontak="'detailPeserta?.account?.detail[key]'"/>
                                             </div>
                                             <div  x-cloak x-show="key!='kontak'" class="lg:flex  items-start">
                                                 <p class="font-semibold shrink-0 lg:w-28 text-gray-600/70" x-text="__('form.field.'+[key])"></p>
-                                                <p class="text-gray-500/80 pl-2 text-sm sm:text-base" x-text="Str.capitalize(detailPeserta?.account?.detail[key]||'-')"></p>
+                                                <p class="text-gray-500/80 pl-2 text-sm sm:text-base" x-text="['email_institusi','url_sinta'].includes(key)?detailPeserta?.account?.detail[key]||'-':Str.capitalize(detailPeserta?.account?.detail[key]||'-')"></p>
                                             </div>
                                         </div>
                                     </template>

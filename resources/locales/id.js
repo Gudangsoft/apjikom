@@ -248,5 +248,7 @@ export default {
     "my_sempro":"Seminar & prosiding saya",
     "certificate_notavailable":"Sertifikat belum tersedia",
     "my_certificate":"Sertifikat saya",
-
+    "copied_contact":"Kontak tersalin",
+    "total_payment":"Jumlah yang harus dibayar",
+    "proof_document":"Gambar dokumen pembayaran"
 }

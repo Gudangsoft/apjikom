@@ -32,6 +32,7 @@ class JoinSemproTest extends TestCase
         $asosiasi = Asosiasi::factory()->create();
 
         $asosiasi->account()->attach(Auth::user()->id,[
+            'validate_at'=>today(),
             'valid_until'=>today()->addMonths(1)
         ]);
 

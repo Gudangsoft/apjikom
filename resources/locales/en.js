@@ -234,4 +234,7 @@ export default{
     "my_sempro":"My seminar & prosiding",
     "certificate_notavailable":"Certificate not available",
     "my_certificate":"My certificates",
+    "copied_contact":"Contact copied",
+    "total_payment":"Total payment",
+    "proof_document":"Image proof document"
 }

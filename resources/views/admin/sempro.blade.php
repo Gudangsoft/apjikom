@@ -1269,10 +1269,22 @@
 
                     this.load.toggle('limitAction')
                     api.post(`${this.routes['admin.sempro-quota']}/${this.semproConfig.id}`,form)
-                    .then(Res.statusCode(204,()=>{
-                        this.semproConfig.kuota =  check.data.limit
-                        this.fetchSempro(true)
-                    }))
+                    .then(e=>{
+                        const status = {
+                            202:()=>{
+                                notif.warning(e.data['message'])
+                            },
+                            204:()=>{
+                                notif.success(__('action_success'))
+                                this.semproConfig.kuota =  e.data.limit
+                                this.fetchSempro(true)
+                            }
+                        }
+
+                        try{
+                            status[e.status]()
+                        }catch(e){}
+                    })
                     .finally(()=>this.load.toggle('limitAction'))    
                 }
             },
@@ -1349,12 +1361,16 @@
             {
                 prompter.show('delete')
                 .then(e=>{
-                    api.delete(`${this.routes['admin.sempro.destroy']}/${this.semproConfig.id}`)
+                    if(e)
+                    {
+                        
+                        api.delete(`${this.routes['admin.sempro.destroy']}/${this.semproConfig.id}`)
                         .then(Res.statusCode(204,()=>{
                             this.panel.to('show')
                             this.fetchSempro()
                         }))
                         .finally(()=>prompter.close())
+                    }
                 })
             },
             page:Page(['sempro']),

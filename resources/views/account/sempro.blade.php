@@ -404,8 +404,11 @@
                         
                     </div>
 
+                    <!--Separator-->
+                    <div x-cloak x-show="semproDetail?.datapeserta?.status!=null" class="my-2 border-t border-gray-200 -mx-6"></div>
+
                     <!--Joins-->
-                    <div class="flex flex-col gap-1">
+                    <div class="flex flex-col gap-1 max-w-md">
 
                         <div>
  
@@ -433,10 +436,19 @@
                         </div>
 
                         <!--Proof-->
-                        <div x-cloak x-show="semproDetail && ( semproDetail?.datapeserta?.status=='payment_verification' || semproDetail?.datapeserta?.status=='waiting_payment' )">
+                        <div class="flex flex-col gap-2" x-cloak x-show="semproDetail && ( semproDetail?.datapeserta?.status=='payment_verification' || semproDetail?.datapeserta?.status=='waiting_payment' )">
+
+
+                            <div class="border border-gray-300 rounded-lg p-2 max-w-xs bg-white">
+                                <p class="font-semibold text-gray-600" x-text="__('total_payment')"></p>
+                                <div class="flex justify-end">
+                                    <p class="p-1 font-bold text-white bg-green-900 w-fit" x-text="Str.currency(semproDetail?.datapeserta?.amount,true)"></p>
+                                </div>
+                            </div>
                             
-                            <div>
-                                <button @click="showDialogUpload(true)" class="button-primary">Upload bukti</button>
+                            <div class="flex gap-2 items-center">
+                                <button @click="showDialogUpload(true)" class="button-primary" x-text="__('upload')"></button>
+                                <p class="text-xs text-green-800" x-text="__('proof_document')"></p>
                             </div>
                             
                             <div class="flex flex-col gap-1" x-cloak x-show="semproDetail && semproDetail?.datapeserta?.status=='payment_verification'" >

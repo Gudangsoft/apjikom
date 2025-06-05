@@ -46,6 +46,13 @@ const app ={
       static:"/assets/static/"
 }
 
+
+window.copy = {
+  text:(str)=>{
+    navigator.clipboard.writeText(str).then(() => notif.success(__('copied_contact')))
+  }
+}
+
 window.app = app;
 
 /** Searching */
@@ -1113,6 +1120,8 @@ Alpine.store('dialog',{
     }
 })
 
+window.dialog = Alpine.store('dialog')
+
 Alpine.store('realtimeValidation',{
   checkRule(rule,password) {
       if (typeof rule === 'function') {
@@ -1143,8 +1152,6 @@ window.notif ={
     notification('',message,'alert')
   }
 }
-
-window.dialog = Alpine.store('dialog')
 
 Alpine.store('sample',{
   async select(url)
@@ -1240,8 +1247,8 @@ Alpine.store('magnify',{
     this.url=url
     dialog.toggle()
   },
-  close(){
-    this.show=false
+  close(){    
+    this.show = false
     this.url=''
     dialog.toggle()
   }

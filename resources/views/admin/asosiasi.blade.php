@@ -72,21 +72,8 @@
                                     <x-themes.basic.pages.kontak :kontak="'data?.kontak'"/>
                                 </div>
                                 <p class="w-fit px-1" x-text="data.tipe_asosiasi_label"></p>
-                                <div x-cloak x-show="data.id == defaultAsosiasi" class="w-fit my-2">
-                                    <div class="flex items-center border border-indigo-300 p-1 rounded bg-indigo-100">
-                                        <div class="text-indigo-900">
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
-                                            </svg>
-                                        </div>
-                                        
-                                        <p class="text-indigo-900 font-semibold">Default Asosiasi</p>
-                                    </div>
-                                </div>
-                                <button :disabled="load.settingConfig" x-cloak x-show="data.id != defaultAsosiasi" @click="setDefaultAsosiasi(data.id)" class="button-optional">
-                                    <div x-cloak x-show="load.settingConfig && actionAsosiasi==data.id" class="loading loading-sm loading-spinner"></div>
-                                    Set default
-                                </button>
+
+                                <!--Configuration-default-admin-asosiasi-->
                             </div>
                         </div>
 

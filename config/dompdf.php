@@ -281,11 +281,7 @@ return [
          *
          * @var array|null
          */
-        'allowed_remote_hosts' => [
-            'localhost',
-            '127.0.0.1',
-            'https://devmod.shop'
-        ],
+        'allowed_remote_hosts' => [],
 
         /**
          * A ratio applied to the fonts height to be more like browsers' line height

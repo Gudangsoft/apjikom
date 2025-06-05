@@ -779,7 +779,7 @@ document.addEventListener('alpine:init',()=>{
             actionProfileAsosiasi(data)
             {
                 this.switchView('profile')
-                this.editAsosiasi=data
+                this.editAsosiasi=data                
             },
             syncToForm(data)
             {

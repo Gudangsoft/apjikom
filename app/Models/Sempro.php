@@ -156,6 +156,14 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
         $model->schedule = $this->checkSchedule($openDate,$closeDate);
     }
 
+    public function checkSemproStatus()
+    {
+        $openDate = Carbon::createFromFormat('d-m-Y',$this->tgl_buka);
+        $closeDate = Carbon::createFromFormat('d-m-Y',$this->tgl_selesai);
+
+        return $this->checkSchedule($openDate,$closeDate);
+    }
+
     public function checkSchedule($openDate,$closeDate)
     {
         $today = now();
