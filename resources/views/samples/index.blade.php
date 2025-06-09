@@ -1,111 +1,149 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kartu anggota</title>
-  <style>
-    @font-face {
-      font-family: 'adobeclean';
-      font-style: normal;
-      font-weight: 500;
-      src: url('{{asset("assets/fonts/AdobeClean-Regular.ttf")}}');
-    }
-    @font-face {
-      font-family: 'adobeclean';
-      font-weight: 700;
-      src: url('{{asset("assets/fonts/AdobeClean-Bold.ttf")}}');
-    }
-    @font-face {
-      font-family: 'adobeclean';
-      font-weight: 900;
-      src: url('{{asset("assets/fonts/AdobeClean-ExtraBold.ttf")}}');
-    }
-    body{
-      font-family: 'adobeclean';
-      width: 1064px;
-      height: 662px;
-      transform: scale(0.99);
-      transform-origin: top left;
-      background-image: url('{{$membercard}}');
-      background-repeat: no-repeat;
-    }
-    .card{
-      position: absolute;
-      top: 220px;
-      width: 100%;
-      margin: 0 8px;
-    }
-    p{
-      margin: 0;
-      padding: 0;
-    }
-    .detail-header{
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 0px;
-      margin: 0px;
-      font-size: 34px;
-      font-weight: 900;
-      color: rgb(49, 49, 49);
-      line-height:0.8;
-    }
-    .avatar{
-      float: left;
-      width: 24%;
-    }
-    .detail-member{
-      float: left;
-      width: 73%;
-      margin: 2px 0;
-    }
-    .detail-field{
-      color: rgb(56, 55, 55);
-      font-size: 22px;
-      font-weight:700;
-      padding: 0 20px;
-    }
-    td{
-      padding: 0;
-    }
-    td span{
-      line-height: 0.8;
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <!--avatar-->
-    <div class="avatar">
-      <img style="width:100%;" src="{{$avatar}}" alt="">
+@once
+@push('scripts')
+<script src="{{ asset('assets/js/Sortable.min.js') }}"></script>
+@endpush
+@endonce
+<x-layouts.default>
+<div x-data="sortable">
+  <div class="max-w-md m-auto">
+    <div x-ref="rendermenu">
+
     </div>
 
-    <!--Detail-member-->
-    <div class="detail-member">
-      
-      <div>
-        <span class="detail-header">KARTU TANDA ANGGOTA</span>
-      </div>
-
-      <div class="detail-field">
-        <table>
-          @foreach($data as $key=>$value)
-          <tr>
-            <td style="vertical-align: text-top;"><span>{{$key}}</span></td>
-            <td>
-              <table>
-                <tr>
-                  <td style="vertical-align: text-top"><span style="margin: 0 8px;">:</span></td>
-                  <td><span>{{$value}}</span></td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-          @endforeach
-        </table>
-      </div>
+    <div>
+      <button class="button-primary" @click='saveOrder'> save</button>
     </div>
   </div>
-</body>
-</html>
+</div>
+</x-layouts.default>
+<script>
+  document.addEventListener('alpine:init',()=>{
+    Alpine.data('sortable',()=>({
+      routes:{
+        "admin.menu-asosiasi": "/api/admin/menu-asosiasi",
+        "admin.menu-asosiasi-reorder": "/api/admin/menu-asosiasi-reorder"
+
+      },
+      init()
+      {        
+
+        const asosiasi = '01jwzet93g4mgkjm835qherksn';
+
+        api.get(`${this.routes['admin.menu-asosiasi']}/${asosiasi}`)
+          .then(e=>{
+            this.menus=e.data.nested
+            this.$nextTick(()=>{
+              this.initSortable(this.$refs.menuList);
+            })
+          })
+        // const sortable = Sortable.create(this.$refs.items)
+      },
+      initSortable(el)
+      {
+
+        m = this.traverse(this.menus)        
+
+        this.$refs.rendermenu.appendChild(m)
+
+        for(x=1;x<this.x;x++)
+      {
+
+        Sortable.create(document.getElementById(`menu-${x}`),{
+          onEnd:()=>{
+            this.updateOrder()
+          }
+        })
+      }
+        
+
+      },
+      x:1,
+      traverse(items)
+      {
+        const ul = document.createElement('ul');
+                    ul.setAttribute('class','flex flex-col gap-2')
+                    ul.setAttribute('id',`menu-${this.x++}`)
+        
+        items.forEach(item => {
+          const li = document.createElement('li');
+          li.setAttribute('class','p-2 border hover:cursor-move')
+          li.setAttribute('data-id', item.id);
+          li.setAttribute('data-title', item.title);
+          
+          const titleDiv = document.createElement('div');
+          titleDiv.textContent = item.title;
+          
+          li.appendChild(titleDiv);
+          
+          if (Array.isArray(item.children) && item.children.length > 0) {
+            const childrenUl = this.traverse(item.children); // recursive call
+            li.appendChild(childrenUl);
+          }
+          
+          ul.appendChild(li);
+        });
+        
+        return ul;
+        
+      },
+      flattenOrder(nested, parentId = null, flat = []) {
+        nested.forEach((item, index) => {
+          const li = this.$refs.rendermenu.querySelector(`li[data-id="${item.id}"]`);
+          const title = li ? li.dataset.title : '';
+          
+          flat.push({
+            id: item.id,
+            parent_id: parentId,
+            sort_order: index,
+            title
+          });
+          
+          if (item.children?.length) {
+            this.flattenOrder(item.children, item.id, flat);
+          }
+        });
+        
+        return flat;
+      },
+      flatMenu:[],
+      updateOrder()
+      {
+        const getOrder = (ul, parentId = null) => {
+          return Array.from(ul.children)
+          .filter(el => el.tagName === 'LI')
+          .map((li, index) => {
+            const id = li.dataset.id;
+            const title = li.dataset.title
+            const childUL = li.querySelector(':scope > ul');            
+            return {
+              id,
+              title,
+              parent_id: parentId,
+              sort_order: index,
+              children: childUL ? getOrder(childUL, id) : []
+            };
+          });
+        };
+        
+        var nested = getOrder(document.getElementById('menu-1'));
+        this.flatMenu = this.flattenOrder(nested);
+
+
+        console.log(this.flatMenu);
+        
+        
+      },
+          
+      saveOrder() {
+                const asosiasi = '01jwzet93g4mgkjm835qherksn';
+    
+                api.post(`${this.routes['admin.menu-asosiasi-reorder']}/${asosiasi}`, {
+                    order: this.flatMenu
+                })
+                .then(() => alert('Menu order saved!'))
+                .catch(e => alert('Failed to save menu order: ' + e.message));
+            },
+      menus:[]
+    }))
+  })
+</script>

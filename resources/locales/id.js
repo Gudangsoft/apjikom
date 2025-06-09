@@ -113,7 +113,10 @@ export default {
         "referensi":"Referensi",
         "profesi":"Profesi",
         "keanggotaan":"Keanggotaan",
-        "kode":"Kode"
+        "kode":"Kode",
+        "title":"Judul",
+        "link":"Link",
+        "parent":"Parent",
       },
       password:{
         "lowercase": "Harus mengandung huruf kecil",

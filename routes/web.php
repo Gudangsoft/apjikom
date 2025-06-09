@@ -19,6 +19,7 @@ use App\Http\Controllers\Account\Profile\CompleteProfile;
 use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageMemberController;
+use App\Http\Controllers\Admin\ManageMenuController;
 use App\Http\Controllers\Admin\ManagePesertaController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\Sempro\PreviewSertifikat;
@@ -88,6 +89,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('peserta',[ManagePesertaController::class,'create'])->name('peserta');
 
+        Route::get('menu-builder',[ManageMenuController::class,'create'])->name('menu-builder');
+
     });
 
 });
@@ -140,7 +143,9 @@ Route::name('google.')->group(function(){
     Route::post('/google-one-tap-login',[LoginGoogleController::class,'oneTap'])->name('one-tap');
 });
 
-Route::get('sample',PreviewSertifikat::class);
+Route::get('sample',function(){
+    return view('samples.index');
+});
 
 Route::get('tes/{asosiasi}',function(Asosiasi $asosiasi){
 

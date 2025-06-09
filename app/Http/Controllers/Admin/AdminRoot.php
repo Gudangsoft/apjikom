@@ -27,6 +27,12 @@ class AdminRoot extends Controller
         //         $dropdown->simpleMenu('#','Post berita')
         //         ->simpleMenu('#','Validasi berita');
         // })
+        ->iconDropdownMenu(asset('assets/globe.svg'),'Website',function($dropdown){
+            $dropdown
+            ->simpleMenu(route('admin.menu-builder'),'Menu')
+            ->simpleMenu(route('admin.peserta'),'Page')
+            ->simpleMenu(route('admin.peserta'),'Artikel');
+        })        
         ->getList();
     }
 }

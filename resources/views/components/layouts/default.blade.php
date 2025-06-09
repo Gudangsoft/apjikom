@@ -20,5 +20,7 @@
 
     <!--Prompter-->
     <x-themes.basic.prompter/>
+    @stack('scripts')
+
 </body>
 </html>

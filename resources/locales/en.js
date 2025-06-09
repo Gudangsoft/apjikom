@@ -112,7 +112,10 @@ export default{
         "referensi":"Reference",
         "profesi":"Profesion",
         "keanggotaan":"Membership",
-        "kode":"Code ID"
+        "kode":"Code ID",
+        "title":"Title",
+        "link":"Link",
+        "parent":"Parent",
       },
       password:{
         "lowercase":"Must include a lowercase letter",

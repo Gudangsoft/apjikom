@@ -24,6 +24,7 @@ use App\Http\Controllers\Admin\Picture\UploadBrosurSempro;
 use App\Http\Controllers\Admin\LibrariesController as AdminLibrariesController;
 use App\Http\Controllers\Admin\ManageAsosiasiController as AdminManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageMemberController;
+use App\Http\Controllers\Admin\ManageMenuController;
 use App\Http\Controllers\Admin\ManagePesertaController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\Member\ApproveMember;
@@ -221,6 +222,14 @@ Route::prefix('admin')->name('admin.')->group(function(){
                 ->whereAlpha('destination')
                 ->whereUlid('id')
                 ->whereUlid('resources');
+
+        /** Menu builder for Asosiasi */
+
+        Route::get('menu-asosiasi/{asosiasi}',[ManageMenuController::class,'index'])->name('menu-asosiasi');
+
+        Route::post('menu-asosiasi/{asosiasi}',[ManageMenuController::class,'store'])->name('menu-asosiasi');
+
+        Route::post('menu-asosiasi-reorder/{asosiasi}',[ManageMenuController::class,'reorder'])->name('menu-asosiasi-reorder');
 
         /** Members */
 
