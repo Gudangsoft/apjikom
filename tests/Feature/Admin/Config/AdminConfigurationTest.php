@@ -61,8 +61,6 @@ class AdminConfigurationTest extends TestCase
 
     public function test_admin_ambil_konfigurasi()
     {
-        $this->withoutExceptionHandling();
-
         $this->seed();
 
         $user=User::factory()->roleAdmin()->create();

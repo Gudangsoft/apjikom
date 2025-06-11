@@ -23,6 +23,7 @@ use App\Http\Controllers\Admin\ManageMenuController;
 use App\Http\Controllers\Admin\ManagePesertaController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\Sempro\PreviewSertifikat;
+use App\Http\Controllers\Admin\WebsiteController;
 use App\Http\Controllers\Super\Asosiasi\PreviewMembercard;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
@@ -89,7 +90,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('peserta',[ManagePesertaController::class,'create'])->name('peserta');
 
-        Route::get('menu-builder',[ManageMenuController::class,'create'])->name('menu-builder');
+        Route::get('website',WebsiteController::class)->name('website');
 
     });
 

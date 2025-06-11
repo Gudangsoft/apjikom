@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Contracts\Accountable;
 use App\Contracts\ActionablePermission;
 use App\Contracts\ActivityRecordable;
+use App\Contracts\Identiable;
 use App\Enum\MemberStatus;
 use App\Enum\PesertaStatus;
 use App\Notifications\EmailVerifyAccount;
@@ -25,7 +27,7 @@ use Illuminate\Foundation\Auth\User;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 
-class Account extends User implements ActionablePermission,MustVerifyEmail,ActivityRecordable
+class Account extends User implements ActionablePermission,MustVerifyEmail,ActivityRecordable,Identiable
 {
     public const ACTIVE = 'active';
     public const BANNED = 'banned';
@@ -82,6 +84,13 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
     }
 
     /** Function */
+
+    public function getIdentity()
+    {
+        $this->makeHidden(['account_id','status']);
+
+        return $this;
+    }
 
     public function followSempro($request)
     {

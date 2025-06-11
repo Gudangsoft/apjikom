@@ -884,6 +884,14 @@ window.Panels = {
   to(view)
   {
     this.views=view
+  },
+  startWith(view)
+  {
+    return this.views.split('.')[0]==view
+  },
+  label()
+  {
+    return this.views.split('.')[1]
   }
 }
 

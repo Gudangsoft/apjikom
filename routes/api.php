@@ -225,11 +225,16 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         /** Menu builder for Asosiasi */
 
-        Route::get('menu-asosiasi/{asosiasi}',[ManageMenuController::class,'index'])->name('menu-asosiasi');
+        Route::get('menu-asosiasi/{asosiasi}',[ManageMenuController::class,'index'])->name('menu-asosiasi.index');
 
-        Route::post('menu-asosiasi/{asosiasi}',[ManageMenuController::class,'store'])->name('menu-asosiasi');
+        Route::post('menu-asosiasi/{asosiasi}',[ManageMenuController::class,'store'])->name('menu-asosiasi.store');
 
+        Route::put('menu-asosiasi/{asosiasi}/{menu}',[ManageMenuController::class,'update'])->name('menu-asosiasi.update');
+
+        Route::delete('menu-asosiasi/{asosiasi}/{menu}',[ManageMenuController::class,'destroy'])->name('menu-asosiasi.destroy');
+        
         Route::post('menu-asosiasi-reorder/{asosiasi}',[ManageMenuController::class,'reorder'])->name('menu-asosiasi-reorder');
+
 
         /** Members */
 

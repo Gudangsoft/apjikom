@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Contracts\ActionablePermission;
+use App\Contracts\Identiable;
 use App\Contracts\UseTextEditor;
 use App\Facades\Utils;
 use App\Http\Requests\AdminRequest;
@@ -22,7 +23,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Str;
 
 
-class User extends Authenticatable implements ActionablePermission,UseTextEditor
+class User extends Authenticatable implements ActionablePermission,UseTextEditor,Identiable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable,HasUlids,HasApiTokens,HasActionablePermission,HasPicture;
@@ -95,6 +96,27 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
     }
 
     /** Function */
+
+    public function getIdentity()
+    {
+
+        if($this->hasRole('administrator'))
+        {
+            $asosiasi = $this->asosiasi()
+                        ->select(['id','nama'])
+                        ->wherePivot('user_id',$this->id)
+                        ->oldest('asosiasi.created_at')
+                        ->get();
+
+            $asosiasi->makeHidden('pivot');
+
+            $this->asosiasi = $asosiasi;
+        }
+
+        $this->makeHidden('role');
+
+        return $this;
+    }
 
     public function saveConfiguration($data)
     {

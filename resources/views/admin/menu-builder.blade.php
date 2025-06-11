@@ -8,7 +8,7 @@
     <div x-data="menuBuilderController" class="main-area">
 
     <!--Main Navigation-->
-    <nav class="flex gap-3">
+    <!-- <nav class="flex gap-3">
         <a href="#" class="button-primary" x-cloak x-show="panel.is('show')" @click.prevent="panel.to('add')" >
             
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
@@ -17,12 +17,32 @@
             
             <p x-text="___(['add','menu'])"></p>
         </a>
-    </nav>
+    </nav> -->
 
     <!--Content-dashboard-->
-    <section  class="content-dashboard">
+    <section class="content-dashboard">
+
+        <!--Select-asosiasi-->
+        <div x-cloak x-show="panel.is('select-asosiasi')">
+            <p>Pilih asosiasi</p>
+            <select x-model="asosiasiSelected" class="input max-w-fit">
+                <option value=""></option>
+                <template x-for="asosiasi in users().data.asosiasi">
+                    <option :value="asosiasi.id" x-text="asosiasi.nama"></option>
+                </template>
+            </select>
+
+        </div>
 
 
+        <!--List-menu-->
+        <div x-cloak x-show="panel.is('show')">
+
+
+
+        </div>
+
+        <!--Create-or-update-->
         <div x-cloak x-show="panel.is('add') || panel.is('update')" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"  >
 
             <!--Back-->
@@ -31,7 +51,7 @@
             </button>
 
             <!--Form-area-->
-            <div class="flex items-center justify-center ">
+            <div class="flex items-center justify-center max-w-md m-auto py-6">
                 <!--Form-->
                 <form x-ref="menuRef" class="main-form w-full md:w-3xl relative">
                     
@@ -61,7 +81,7 @@
                         <div class="form-control my-2">
 
                             <!--Group-1-->
-                            <div class="col-span-5 my-2 col-span-5 grid grid-cols-1 lg:grid-cols-4 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-2 sm:mx-10">
+                            <div class="col-span-5 my-2 col-span-5 grid grid-cols-1 gap-2 lg:gap-y-2 lg:gap-x-4 sm:p-2 sm:mx-10">
 
                                 <div class="sm:col-span-5 lg:col-span-2 with-label">
                                     <label for="title" x-text="__('form.field.title')+'*'"></label>
@@ -131,7 +151,7 @@
             init()
             {
                 this.asosiasiSelected = '01jwzet93g4mgkjm835qherksn'
-                this.panel.to('add')
+                this.panel.to('select-asosiasi')
 
                 this.fetchMenu()
             },
@@ -139,7 +159,7 @@
             menusData:[],
             menus: [],
             flatMenu: [],
-            load:Loader(['menuAction']),
+            load:Loader(['initial','menuAction']),
             menuForm:FormRequest(['title','link','parent_id']),
             fetchMenu() {
                 const asosiasi = '01jwzet93g4mgkjm835qherksn';
