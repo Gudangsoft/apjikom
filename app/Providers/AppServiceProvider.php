@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Actions\Helper\ActionFinder;
+use App\Models\WebConfiguration;
 use App\Utils\LoginRedirector;
 use App\Utils\MenuBuilder;
 use App\Utils\NoticeBuilder;
@@ -34,6 +35,10 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton('utility',function(Application $app){
             return new Utility;
+        });
+
+        $this->app->singleton('webconfig',function(Application $app){
+            return new WebConfiguration();
         });
     }
 

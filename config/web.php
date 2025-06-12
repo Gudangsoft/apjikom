@@ -3,6 +3,11 @@
 return[
 
     'user_configuration'=>[
-        'default_asosiasi'
+        'default_asosiasi',
+    ],
+    'configuration'=>[
+        'super'=>[
+            'main_asosiasi'
+        ]
     ]
 ];

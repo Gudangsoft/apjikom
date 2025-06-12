@@ -63,6 +63,29 @@ class MenuBuilder{
         return $this;
     }
 
+    public function generateMenu($data)
+    {
+        $menu = $this->createMenu();
+
+        $this->builderMenu($data,$menu);
+
+        return $menu->getList();
+    }
+
+    protected function builderMenu($items,$menu)
+    {
+        foreach ($items as $item) {
+
+            if (!count($item['children'])) {
+                $menu->simpleMenu($item['link'] ?? '#', $item['title']);
+            } else {
+                $menu->simpleDropdownMenu($item['title'], function ($dropdown) use ($item) {
+                    $this->builderMenu($item['children'], $dropdown);
+                });
+            }
+        }   
+    }
+
     public function type(array $item,$type)
     {
         return array_key_exists('type',$item) && $item['type']==$type;

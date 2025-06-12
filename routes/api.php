@@ -53,6 +53,7 @@ use App\Http\Controllers\Super\LibrariesController;
 use App\Http\Controllers\Super\ManageAdminAsosiasi;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManageAsosiasiController;
+use App\Http\Controllers\Super\ManageWebConfiguration;
 use App\Http\Controllers\Super\Picture\UploadLogoAsosiasi;
 use App\Http\Controllers\Super\Picture\UploadMemberCard;
 use App\Http\Controllers\Super\ResetPasswordAdminController;
@@ -184,6 +185,14 @@ Route::prefix('super')->name('super.')->group(function(){
         Route::get('trash-restore/{model}/{id}',RestoreTrash::class)->name('trash-restore')
                 ->whereAlpha('model')
                 ->whereUlid('id');
+
+        /** Web configuration */
+
+        Route::post('set-webconfig',[ManageWebConfiguration::class,'store'])->name('set-webconfig');
+
+        Route::get('get-webconfig/{config}',[ManageWebConfiguration::class,'show'])->name('get-webconfig');
+
+        Route::delete('remove-webconfig/{config}',[ManageWebConfiguration::class,'destroy'])->name('remove-webconfig');
     });
 
 });

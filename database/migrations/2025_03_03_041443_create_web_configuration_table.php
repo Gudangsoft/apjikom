@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('web_configuration', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->string('key');
+            $table->string('key')->unique()->index();
             $table->text('value');
             $table->timestamps();
         });

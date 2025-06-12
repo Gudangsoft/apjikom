@@ -21,7 +21,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Str;
-
+use PhpParser\Node\Stmt\Return_;
 
 class User extends Authenticatable implements ActionablePermission,UseTextEditor,Identiable
 {
@@ -130,6 +130,11 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
                     'value'=>$data['value']
                 ]
                 );
+    }
+
+    public function saveWebConfiguration($data)
+    {
+        return WebConfiguration::upsert($data,['key']);
     }
 
     public function getConfiguration($key)

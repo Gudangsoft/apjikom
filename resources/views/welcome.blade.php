@@ -48,12 +48,12 @@
                                     <img class="size-8 rounded-full bg-gray-50" src="{{asset('/assets/avatar.png')}}" alt="">
                                     <p class="text-gray-600">{{auth('account')->user()->fullName}}</p>
                                 </a>
-                                <div x-cloak x-show="open" class="absolute flex flex-col gap-1 right-0 outline-1 outline-gray-200 py-2  my-4 rounded bg-white">
-                                    <a href="{{route('account.dashboard')}}" class="text-gray-600 font-semibold px-9 py-2 hover:bg-gray-50">Dashboard</a>
+                                <div x-cloak x-show="open" class="absolute flex flex-col gap-1 right-0 shadow-lg py-2  my-4 rounded-xl bg-white">
+                                    <a href="{{route('account.dashboard')}}" class="text-gray-600 font-semibold px-9 py-2 hover:bg-gray-200">Dashboard</a>
                                     <div>
                                         <form action="{{route('logout')}}" method="post">
                                             @csrf
-                                            <button type="submit" class="text-red-400 flex items-center w-full justify-end gap-2 px-4 py-2 hover:bg-gray-50 hover:cursor-pointer">
+                                            <button type="submit" class="text-red-400 flex items-center w-full justify-end gap-2 px-4 py-2 hover:bg-gray-200 hover:cursor-pointer">
                                                 <p class="font-semibold" x-text="__('form.sign_out')"></p>
                                                 <div class="bg-red-100 p-1 px-2 rounded">
                                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 text-red-400">

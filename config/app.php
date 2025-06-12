@@ -127,7 +127,9 @@ return [
     'aliases'=>[
         'Action'=>\App\Facades\Action::class,
         'Noticer'=>\App\Facades\Noticer::class,
-        'Utils'=>\App\Facades\Utils::class
+        'Utils'=>\App\Facades\Utils::class,
+        'WebConfig'=>\App\Facades\WebConfig::class,
+        'Str'=>\Illuminate\Support\Str::class,
     ],
 
     /**

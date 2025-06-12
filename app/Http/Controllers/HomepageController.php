@@ -3,34 +3,31 @@
 namespace App\Http\Controllers;
 
 use App\Facades\Menu;
+use App\Facades\WebConfig;
+use App\Models\Asosiasi;
+use App\Models\Menu as ModelsMenu;
 use Illuminate\Http\Request;
 
 class HomepageController extends Controller
 {
-    public function create()
+    public function create(Asosiasi $asosiasi,ModelsMenu $menuModel)
     {
-        $menu = Menu::createMenu()
-        ->simpleMenu(route('home'),'Home')
-        ->simpleDropdownMenu('Berita',function($dropdown){
-            $dropdown->simpleMenu('#','Artikel')
-            ->simpleMenu('#','Video');
-        })
-        ->simpleMenu('#','Jurnal')
-        ->simpleDropdownMenu('Seminar & Webinar',function($dropdown){
-            $dropdown->simpleMenu('#','Terjadwal')
-            ->simpleMenu('#','Selesai');
-        })
-        ->simpleDropdownMenu('Konsorsium',function($dropdown){
-            $dropdown->simpleMenu('#','Pengurus')
-            ->simpleMenu('#','Tentang');
-        })
-        ->simpleMenu('#','Kerjasama')
-        ->simpleDropdownMenu('Member',function($dropdown){
-            $dropdown->simpleMenu('#','Daftar')
-            ->simpleMenu('#','Anggota');
-        })
-        ->getList();
-        
+        $mainAsoasiasi = WebConfig::get('main_asosiasi');
+
+        if(!$mainAsoasiasi)
+        {
+            return view('welcome-default');
+        }
+
+        $menu = [];
+
+        $asosiasi = Asosiasi::find($mainAsoasiasi);
+
+        if($asosiasi)
+        {
+            $menu = Menu::generateMenu($menuModel->getMenuAsosiasi($asosiasi)->toArray());
+        }
+      
         return view('welcome',compact('menu'));
     }
 }

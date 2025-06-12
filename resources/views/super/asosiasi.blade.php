@@ -88,6 +88,25 @@
                                 <p class="w-fit px-1" x-text="data.tipe_asosiasi_label"></p>
                             </div>
 
+                            <!--Main-asosiasi-->
+                            <div>
+                                <div x-cloak x-show="mainAsosiasiConfig.default==data.id" class="w-fit my-2">
+                                    <div class="flex items-center border border-indigo-300 p-1 rounded bg-indigo-100">
+                                        <div class="text-indigo-900">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+                                            </svg>
+                                        </div>
+                                        
+                                        <p class="text-indigo-900 font-semibold">Main Asosiasi</p>
+                                    </div>
+                                </div>
+                                <button :disabled="load.webconfig" x-cloak x-show="mainAsosiasiConfig.default!==data.id" @click="setMainAsosiasi(data.id)" class="button-optional">
+                                    <div x-cloak x-show="load.webconfig && mainAsosiasiConfig.selected==data.id" class="loading loading-sm loading-spinner"></div>
+                                    Set main asosiasi
+                                </button>
+                            </div>
+
                             <!--Admins-->
                             <div>
 
@@ -384,6 +403,7 @@
                             </div>
                             <p class="italic px-6 sm:px-0 underline" x-text="Str.capitalize(editAsosiasi?.narahubung)"></p>
                         </div>
+
                         <!--Admins-->
                         <div x-cloak x-show="editAsosiasi?.admin" class="flex flex-col sm:gap-1 sm:flex-row">
                             <div class="flex gap-1 text-gray-500 ">
@@ -398,6 +418,8 @@
                                 </template>
                             </div>
                         </div>
+
+
                     </div>
                 </div>
             </div>
@@ -509,6 +531,8 @@ document.addEventListener('alpine:init',()=>{
                 "super.asosiasi-admin":"/api/super/asosiasi-admin",
                 "super.asosiasi-add-admin":"/api/super/asosiasi-add-admin",
                 "super.asosiasi-remove-admin":"/api/super/asosiasi-remove-admin",
+                "super.set-webconfig":"/api/super/set-webconfig",
+                "super.get-webconfig":"/api/super/get-webconfig"
             },
             initVar(key)
             {
@@ -526,6 +550,12 @@ document.addEventListener('alpine:init',()=>{
                     lockedForm:()=>{
                         this.lockForm=true
                     },
+                    resetMainAsosiasi:()=>{
+                        this.mainAsosiasiConfig={
+                            default:'',
+                            selected:null,
+                        }
+                    }
                     }
                     
                     Actionable(actions,key)
@@ -536,12 +566,43 @@ document.addEventListener('alpine:init',()=>{
                 this.initVar();
                 this.fetchTipeAsosiasi();
                 this.fetchAsosiasi(true);
+                this.fetchMainAsosiasi();
                 this.$watch('croppieConfig.file',f=>{
                     if(f!==null)
                     {
                         this.uploadLogo(f)
                     }       
                 })
+            },
+            mainAsosiasiConfig:null,
+            fetchMainAsosiasi()
+            {
+                api.get(`${this.routes['super.get-webconfig']}/main_asosiasi`)
+                    .then(Res.statusCode(200,f=>{
+                        if(f.data.key)
+                        {
+                           this.mainAsosiasiConfig.default = f.data.value 
+                        }
+                    }))
+                    .catch(e=>{})
+            },
+            setMainAsosiasi(data)
+            {
+                this.mainAsosiasiConfig.selected = data;
+
+                let form = new FormData;
+                
+                form.append('key','main_asosiasi')
+                form.append('value',data)
+                
+                this.load.toggle('webconfig')
+                api.post(`${this.routes['super.set-webconfig']}`,form)
+                    .then(Res.statusCode(201,()=>{
+                        notif.success(__('action_success'))
+                        this.mainAsosiasiConfig.default = data
+                    }))
+                    .finally(()=>this.load.toggle('webconfig'))
+                
             },
             comboAdminKey:'name',
             selectedAsosiasi:null,
@@ -633,7 +694,7 @@ document.addEventListener('alpine:init',()=>{
                 this.panel.to('configuration')
             },
             asosiasiForms:FormRequest(['nama','pemilik','narahubung','kontak','tipe_asosiasi_id','website','deskripsi','keanggotaan']),
-            load:Loader(['asosiasi.index','actionAsosiasi','uploadLogo','updateStatus','addAdmin','removeAdmin','memberCard','membercardPreview']),
+            load:Loader(['asosiasi.index','actionAsosiasi','uploadLogo','updateStatus','addAdmin','removeAdmin','memberCard','membercardPreview','webconfig']),
             croppieConfig:{
                 dialogs:{
                     content:'',
