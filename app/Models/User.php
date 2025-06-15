@@ -80,6 +80,11 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
         return $this->role?->name == $role;
     }
 
+    public function article()
+    {
+        return $this->morphMany(Article::class,'author');
+    }
+
     public function image():MorphMany
     {
         return $this->morphMany(Image::class,'imageable');
@@ -96,6 +101,12 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
     }
 
     /** Function */
+
+    public function createArticle($data)
+    {
+        return $this->article()
+                    ->create($data);
+    }
 
     public function getIdentity()
     {

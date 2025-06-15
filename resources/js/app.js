@@ -49,7 +49,7 @@ const app ={
 
 window.copy = {
   text:(str)=>{
-    navigator.clipboard.writeText(str).then(() => notif.success(__('copied_contact')))
+    navigator.clipboard.writeText(str).then(() => notif.success(__('copied_text')))
   }
 }
 

@@ -56,6 +56,9 @@ export default {
     "document":"Dokumen",
     "certificate":"Sertifikat",
     "download":"Unduh",
+    "content":"Konten",
+    "page":"Halaman",
+    "article":"Artikel",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
@@ -117,6 +120,7 @@ export default {
         "title":"Judul",
         "link":"Link",
         "parent":"Parent",
+        "content":"Konten",
       },
       password:{
         "lowercase": "Harus mengandung huruf kecil",
@@ -252,6 +256,7 @@ export default {
     "certificate_notavailable":"Sertifikat belum tersedia",
     "my_certificate":"Sertifikat saya",
     "copied_contact":"Kontak tersalin",
+    "copied_text":"Teks tersalin",
     "total_payment":"Jumlah yang harus dibayar",
     "proof_document":"Gambar dokumen pembayaran"
 }

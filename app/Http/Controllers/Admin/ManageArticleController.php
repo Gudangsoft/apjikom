@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Enum\ArticleStatus;
+use App\Facades\Utils;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\ArticleRequest;
+use App\Http\Requests\FilterRequest;
+use App\Models\Article;
+use App\Models\Asosiasi;
+use Illuminate\Http\Request;
+
+class ManageArticleController extends AdminRoot
+{
+    public function create(Asosiasi $asosiasi,Request $request)
+    {
+
+        $asosiasi->hasAdmin($request->user());
+
+        return view('admin.article')->with('menu',$this->menu());
+    }
+
+    public function index(Asosiasi $asosiasi,FilterRequest $request)
+    {
+
+        $asosiasi->hasAdmin($request->user());
+
+        /** @var \Illuminate\Pagination\LengthAwarePaginator $data */
+        $data  = Article::query()
+                ->with('author')
+                ->where('asosiasi_id',$asosiasi->id)
+                // ->when(!$request->user()->super(),fn($q)=>$q->asosiasiAdminArea($request->user()))
+                // ->when($request->filled('search'),fn($q)=>$q->search($request->search))
+                ->paginate($request->limitPage());
+
+                $data->getCollection()->transform(function($data)use($asosiasi){
+        
+                    $data->url = $data->link($asosiasi->website);
+
+                    return $data;
+                });
+        
+                return response()->json($data);
+    }
+
+    public function update(Article $article,ArticleRequest $request)
+    {
+        $article->isOwner();
+
+        $article->asosiasi->hasAdmin($request->user());
+
+        $data = $request->validated();
+
+        /** Cek link di deskripsi */
+
+        if(array_key_exists('deskripsi',$data))
+        {
+            Utils::filterImageDeskripsi($article,$data['deskripsi']);
+        }
+
+        return response()->noContent($article->update($data)?204:200);
+    }
+
+    public function store(Asosiasi $asosiasi,ArticleRequest $request)
+    {
+        $title = $request->validated('title');
+
+        /** @var App\Models\User $user */
+        $user = $request->user();
+
+        $asosiasi->hasAdmin($user);
+
+        $saved = $user->createArticle([
+            'title'=>$title,
+            'status'=>ArticleStatus::DRAFT,
+            'asosiasi_id'=>$asosiasi->id
+        ]);
+
+        return $saved->exists ? response()->json(['message'=>$saved->refresh()->toArray()],202) 
+                            : response()->noContent(200);
+    }
+}

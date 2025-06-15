@@ -121,96 +121,100 @@
 </div>
 
 <script>
-    const easyMDE = new EasyMDE({
-        autofocus:true,
-        element:document.querySelector('#deskripsi'),
-        spellChecker:false,
-        autoDownloadFontAwesome:false,
-        status:['words'],
-        promptURLs:true,
-        toolbar:[{
-            name: "heading",
-            className: "fa fa-header",
-            title: "Heading",
-            children: [
+
+    if(!window.easyMDE)
+    {
+        const easyMDE = new EasyMDE({
+            autofocus:true,
+            element:document.querySelector('#deskripsi'),
+            spellChecker:false,
+            autoDownloadFontAwesome:false,
+            status:['words'],
+            promptURLs:true,
+            toolbar:[{
+                name: "heading",
+                className: "fa fa-header",
+                title: "Heading",
+                children: [
+                {
+                    name: "heading-1",
+                    action: EasyMDE.toggleHeading1,
+                    className: "fa fa-header header-1",
+                    title: "heading-1",
+                },
+                {
+                    name: "heading-2",
+                    action: EasyMDE.toggleHeading2,
+                    className: "fa fa-header header-2",
+                    title: "heading-2",
+                },
+                {
+                    name: "heading-3",
+                    action: EasyMDE.toggleHeading3,
+                    className: "fa fa-header header-3",
+                    title: "heading-3",
+                },
+                ]
+            },'bold','italic',
             {
-                name: "heading-1",
-                action: EasyMDE.toggleHeading1,
-                className: "fa fa-header header-1",
-                title: "heading-1",
+                name:'library',
+                title:'Library',
+                className:"fa fa-file-image-o",
+                action:(editor)=>{
+                    
+                    const alpine = Alpine.$data(document.getElementById('textEditorComponent'))
+                    
+                    alpine.editor =editor
+                    editor.codemirror.focus()
+                    editor.codemirror.setCursor(editor.codemirror.getCursor());
+                    
+                    dialog.toggle()
+                    
+                    alpine.dialogs.content = 'textEditor'
+                    
+                }
             },
+            'link','image',
             {
-                name: "heading-2",
-                action: EasyMDE.toggleHeading2,
-                className: "fa fa-header header-2",
-                title: "heading-2",
+                name: "lists",
+                className: "fa fa-th-list",
+                title: "Lists",
+                children: [
+                {
+                    name: "ordered-list",
+                    action: EasyMDE.toggleOrderedList,
+                    className: "fa fa-list-ol",
+                    title: "Ordered List",
+                },
+                {
+                    name: "unordered-list",
+                    action: EasyMDE.toggleUnorderedList,
+                    className: "fa fa-list-ul",
+                    title: "Unordered List",
+                }
+                ]
+            },'|',
+            {
+                name:"preview",
+                className:"fa fa-eye no-disable",
+                title:"Preview",
+                action:(editor)=>{
+                    editor.codemirror.focus();
+                    const cursor = editor.codemirror.getCursor();
+                    editor.codemirror.setCursor(cursor);
+                    
+                    easyMDE.togglePreview();                
+                    const alpine = Alpine.$data(document.getElementById('textEditorComponent'))
+                    
+                    alpine.editor = editor;
+                }
             },
-            {
-                name: "heading-3",
-                action: EasyMDE.toggleHeading3,
-                className: "fa fa-header header-3",
-                title: "heading-3",
-            },
-            ]
-        },'bold','italic',
-        {
-            name:'library',
-            title:'Library',
-            className:"fa fa-file-image-o",
-            action:(editor)=>{
+            'guide'
+            ],
+        });
+        window.easyMDE = easyMDE
+    }
 
-                const alpine = Alpine.$data(document.getElementById('textEditorComponent'))
-                                
-                alpine.editor =editor
-                editor.codemirror.focus()
-                editor.codemirror.setCursor(editor.codemirror.getCursor());
-
-                dialog.toggle()
-
-                alpine.dialogs.content = 'textEditor'
-                                
-            }
-        },
-        'link','image',
-        {
-            name: "lists",
-            className: "fa fa-th-list",
-            title: "Lists",
-            children: [
-            {
-                name: "ordered-list",
-                action: EasyMDE.toggleOrderedList,
-                className: "fa fa-list-ol",
-                title: "Ordered List",
-            },
-            {
-                name: "unordered-list",
-                action: EasyMDE.toggleUnorderedList,
-                className: "fa fa-list-ul",
-                title: "Unordered List",
-            }
-            ]
-        },'|',
-        {
-            name:"preview",
-            className:"fa fa-eye no-disable",
-            title:"Preview",
-            action:(editor)=>{
-                editor.codemirror.focus();
-                const cursor = editor.codemirror.getCursor();
-                editor.codemirror.setCursor(cursor);
-                
-                easyMDE.togglePreview();                
-                const alpine = Alpine.$data(document.getElementById('textEditorComponent'))
-
-                alpine.editor = editor;
-            }
-        },
-        'guide'
-        ],
-    });
-
-    window.easyMDE = easyMDE
 
     easyMDE.codemirror.on("beforeChange",(cm,change)=>{
         cm.focus()
@@ -299,6 +303,7 @@
             },
             fetchUserGalery()
             {     
+                
                 this.load.toggle('galeryFetch')
                 api.get(`${this.configuration.routes.galery}?page=${this.galery.page}`)
                 .then(Res.statusCode(200,e=>{
@@ -307,16 +312,16 @@
                     
                     if(this.galery.images==null)
                     {
-                        this.galery.images = e.data.data
+                        this.galery.images = e?.data?.data
                         
                     }else{
-                        this.galery.images = [...this.galery.images,...e.data.data]
+                        this.galery.images = [...this.galery.images,...e?.data?.data]
                     }
                     
                     this.galery.page++
                     
                 }))
-                .then(()=>this.load.toggle('galeryFetch'))
+                .finally(()=>this.load.toggle('galeryFetch'))
             },
             cancelLibrary(){
                 dialog.toggle()

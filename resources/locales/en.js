@@ -55,6 +55,9 @@ export default{
     "document":"Document",
     "certificate":"Certificate",
     "download":"Download",
+    "content":"Content",
+    "page":"Page",
+    "article":"Article",
     "type":{
       "success":"Success",
       "alert":"Alert",
@@ -116,6 +119,7 @@ export default{
         "title":"Title",
         "link":"Link",
         "parent":"Parent",
+        "content":"Content",
       },
       password:{
         "lowercase":"Must include a lowercase letter",
@@ -238,6 +242,7 @@ export default{
     "certificate_notavailable":"Certificate not available",
     "my_certificate":"My certificates",
     "copied_contact":"Contact copied",
+    "copied_text":"Text copied",
     "total_payment":"Total payment",
     "proof_document":"Image proof document"
 }

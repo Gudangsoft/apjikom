@@ -16,14 +16,18 @@ use App\Http\Controllers\Account\ManageProfileController as AccountManageProfile
 use App\Http\Controllers\Account\ManageSertifikatController as AccountManageSertifikatController;
 use App\Http\Controllers\Account\SemproController as AccountSemproController;
 use App\Http\Controllers\Account\Profile\CompleteProfile;
+use App\Http\Controllers\Admin\ManageArticleController;
 use App\Http\Controllers\Admin\ManageProfileController as AdminManageProfileController;
 use App\Http\Controllers\Admin\ManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageMemberController;
 use App\Http\Controllers\Admin\ManageMenuController;
+use App\Http\Controllers\Admin\ManagePageController;
 use App\Http\Controllers\Admin\ManagePesertaController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\Sempro\PreviewSertifikat;
 use App\Http\Controllers\Admin\WebsiteController;
+use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\Super\Asosiasi\PreviewMembercard;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
@@ -32,6 +36,7 @@ use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManageAsosiasiController as SuperManageAsosiasiController;
 use App\Http\Controllers\Super\ManageTrashController;
 use App\Models\Account;
+use App\Models\Article;
 use App\Models\Asosiasi;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
@@ -92,6 +97,10 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('website',WebsiteController::class)->name('website');
 
+        Route::get('page-asosiasi/{asosiasi}',[ManagePageController::class,'create'])->name('page-asosiasi');
+
+        Route::get('article-asosiasi/{asosiasi}',[ManageArticleController::class,'create'])->name('article-asosiasi');
+
     });
 
 });
@@ -143,6 +152,10 @@ Route::name('google.')->group(function(){
 
     Route::post('/google-one-tap-login',[LoginGoogleController::class,'oneTap'])->name('one-tap');
 });
+
+Route::resource('pages',PageController::class)->only(['show']);
+
+Route::resource('articles',ArticleController::class)->only(['show']);
 
 Route::get('sample',function(){
     return view('samples.index');

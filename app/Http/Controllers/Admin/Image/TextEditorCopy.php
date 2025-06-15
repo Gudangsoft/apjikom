@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin\Image;
 
 use App\Facades\Utils;
 use App\Http\Controllers\Controller;
+use App\Models\Article;
 use App\Models\Asosiasi;
 use App\Models\Image;
+use App\Models\Page;
 use App\Models\Sempro;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,15 +16,24 @@ class TextEditorCopy extends Controller
 {
     public function __invoke(string $destination,string $id,string $resources)
     {
-        $allowed = ['asosiasi','sempro'];
+        $allowed = ['asosiasi','sempro','page','article'];
 
         /** Cari modelnya */
 
         $foundModel=null;
 
-        if(in_array($destination,$allowed))
+        if(!in_array($destination,$allowed))
         {
+            return response()->noContent(404);
+        }
+        else{
+
             $foundModel = $this->$destination($id);
+        }
+
+        if(is_null($foundModel))
+        {
+            return response()->noContent(404);
         }
 
         /** Cari Gambar */
@@ -60,5 +71,15 @@ class TextEditorCopy extends Controller
     protected function sempro($id)
     {
         return Sempro::findOrFail($id);
+    }
+
+    protected function page($id)
+    {
+        return Page::findOrFail($id);
+    }
+
+    protected function article($id)
+    {
+        return Article::findOrFail($id);
     }
 }

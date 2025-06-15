@@ -22,9 +22,11 @@ use App\Http\Controllers\Admin\Image\TextEditorUpload as AdminTextEditorUpload;
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Admin\Picture\UploadBrosurSempro;
 use App\Http\Controllers\Admin\LibrariesController as AdminLibrariesController;
+use App\Http\Controllers\Admin\ManageArticleController;
 use App\Http\Controllers\Admin\ManageAsosiasiController as AdminManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageMemberController;
 use App\Http\Controllers\Admin\ManageMenuController;
+use App\Http\Controllers\Admin\ManagePageController;
 use App\Http\Controllers\Admin\ManagePesertaController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\Member\ApproveMember;
@@ -244,6 +246,21 @@ Route::prefix('admin')->name('admin.')->group(function(){
         
         Route::post('menu-asosiasi-reorder/{asosiasi}',[ManageMenuController::class,'reorder'])->name('menu-asosiasi-reorder');
 
+        /** Page */
+
+        Route::get('page-asosiasi/{asosiasi}',[ManagePageController::class,'index'])->name('page-asosiasi.index');
+
+        Route::post('page-asosiasi/{asosiasi}',[ManagePageController::class,'store'])->name('page-asosiasi.store');
+
+        Route::put('page-asosiasi/{asosiasi}/{page}',[ManagePageController::class,'update'])->name('page-asosiasi.update');
+
+        /** Article */
+
+        Route::get('article-asosiasi/{asosiasi}',[ManageArticleController::class,'index'])->name('article-asosiasi.index');
+
+        Route::post('article-asosiasi/{asosiasi}',[ManageArticleController::class,'store'])->name('article-asosiasi.store');
+
+        Route::put('article-asosiasi/{article}',[ManageArticleController::class,'update'])->name('article-asosiasi.update');
 
         /** Members */
 
