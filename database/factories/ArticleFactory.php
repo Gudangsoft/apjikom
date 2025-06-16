@@ -18,7 +18,7 @@ class ArticleFactory extends Factory
      */
     public function definition(): array
     {
-        $title = fake()->word();
+        $title = fake()->words(3,true);
 
         return [
             'asosiasi_id'=>'default',

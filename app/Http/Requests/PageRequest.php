@@ -25,6 +25,7 @@ class PageRequest extends FormRequest
         return [
             'title'=>['required',...Utils::defaultFormLength()],
             'deskripsi'=>['sometimes',...Utils::defaultMarkdown()],
+            'published'=>['sometimes','boolean']
         ];
     }
 }

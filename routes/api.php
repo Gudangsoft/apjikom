@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\Image\TextEditorUpload as AdminTextEditorUpload;
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Admin\Picture\UploadBrosurSempro;
 use App\Http\Controllers\Admin\LibrariesController as AdminLibrariesController;
+use App\Http\Controllers\Admin\ManageArticleCategory;
 use App\Http\Controllers\Admin\ManageArticleController;
 use App\Http\Controllers\Admin\ManageAsosiasiController as AdminManageAsosiasiController;
 use App\Http\Controllers\Admin\ManageMemberController;
@@ -33,6 +34,7 @@ use App\Http\Controllers\Admin\Member\ApproveMember;
 use App\Http\Controllers\Admin\Member\ApproveReactivate;
 use App\Http\Controllers\Admin\Peserta\ApprovePeserta;
 use App\Http\Controllers\Admin\Picture\UploadSertifikatSempro;
+use App\Http\Controllers\Admin\Picture\UploadThumbnailArticle;
 use App\Http\Controllers\Admin\Profile\UploadAvatarImage as AdminUploadAvatarImage;
 use App\Http\Controllers\Admin\Sempro\LimitQuota as SemproLimitQuota;
 use App\Http\Controllers\Admin\Sempro\PreviewSertifikat;
@@ -261,6 +263,18 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::post('article-asosiasi/{asosiasi}',[ManageArticleController::class,'store'])->name('article-asosiasi.store');
 
         Route::put('article-asosiasi/{article}',[ManageArticleController::class,'update'])->name('article-asosiasi.update');
+
+        /** Article Category */
+
+        Route::get('article-category/{asosiasi}',[ManageArticleCategory::class,'index'])->name('article-category.index');
+
+        Route::post('article-category/{asosiasi}',[ManageArticleCategory::class,'store'])->name('article-category.store');
+
+        Route::put('article-category/{category}',[ManageArticleCategory::class,'update'])->name('article-category.update');
+
+        Route::delete('article-category/{category}',[ManageArticleCategory::class,'destroy'])->name('article-category.destroy');
+
+        Route::post('article-upload-thumbnail/{article}',UploadThumbnailArticle::class)->name('article-upload-thumbnail');
 
         /** Members */
 

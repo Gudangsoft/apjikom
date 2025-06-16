@@ -14,6 +14,9 @@ return new class extends Migration
         Schema::create('articles', function (Blueprint $table) {
             $table->ulid('id')->primary();
             $table->foreignUlid('asosiasi_id');
+            $table->foreignUlid('category_id')->nullable()
+                    ->constrained('article_categories')
+                    ->onDelete('set null');
             $table->string('thumbnail',2083)->nullable();
             $table->string('title');
             $table->string('slug');

@@ -59,6 +59,13 @@ export default {
     "content":"Konten",
     "page":"Halaman",
     "article":"Artikel",
+    "reorder":"Atur posisi",
+    "published":"Diterbitkan",
+    "not_publish":"Tidak diterbitkan",
+    "category":"Kategori",
+    "names":"Nama",
+    "created":"Dibuat",
+    "no_content":"Konten tidak tersedia...",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
@@ -77,6 +84,7 @@ export default {
         "captcha":"Captcha",
         "password_confirmation":"Ulangi password",
         "nama":"Nama",
+        "names":"Nama",
         "pemilik":"Pemilik",
         "kontak":"Telepon/Handphone/Whatsapp",
         "tipe_asosiasi_id":"Jenis Asosiasi",
@@ -121,6 +129,9 @@ export default {
         "link":"Link",
         "parent":"Parent",
         "content":"Konten",
+        "publish":"Terbitkan",
+        "not_publish":"Tidak diterbitkan",
+        "category":"Kategori"
       },
       password:{
         "lowercase": "Harus mengandung huruf kecil",
@@ -213,6 +224,12 @@ export default {
       "verified":"Terverifikasi",
       "waiting_payment":"Menunggu pembayaran",
       "payment_verification":"Proses pembayaran diverifikasi"
+    },
+    article_status:{
+      "DRAFT":"Draf",
+      "PENDING":"Menuggu",
+      "PUBLISHED":"Dipublikasikan",
+      "ARCHIEVED":"Diarsipkan",
     },
     filters:{
       "mysempro":"seminar & prosiding saya",

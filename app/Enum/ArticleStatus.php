@@ -9,4 +9,14 @@ enum ArticleStatus: int
     case PUBLISHED = 3;
     case ARCHIEVED = 4;
 
+    public function label()
+    {
+        return match($this){
+            self::DRAFT=>'DRAFT',
+            self::PENDING=>'PENDING',
+            self::PUBLISHED=>'PUBLISHED',
+            self::ARCHIEVED=>'ARCHIEVED',
+        };
+    }
+
 }

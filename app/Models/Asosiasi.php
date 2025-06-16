@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 #[ScopedBy(StatusScope::class)]
 class Asosiasi extends Model implements ActivityRecordable,TextEditor
@@ -178,4 +179,12 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
     {
         return 'asosiasi'.DIRECTORY_SEPARATOR.$this->id;
     }
+
+    /** Accessor & Mutators */
+
+    public function getAsosiasiLabelAttribute()
+    {
+        return Str::headline($this->nama);
+    }
+
 }

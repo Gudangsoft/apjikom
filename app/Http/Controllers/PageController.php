@@ -13,6 +13,8 @@ class PageController extends Controller
 {
     public function show(Page $page,Asosiasi $asosiasi,ModelsMenu $menuModel)
     {
+        $page->isPublished();
+
         $mainAsoasiasi = WebConfig::get('main_asosiasi');
 
         if(!$mainAsoasiasi)

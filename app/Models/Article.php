@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Contracts\ActivityRecordable;
 use App\Contracts\TextEditor;
+use App\Enum\ArticleStatus;
+use App\Facades\Utils;
 use App\Traits\HasActivityRecord;
 use App\Traits\HasPicture;
 use App\Traits\HasTextEditor;
@@ -13,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
@@ -87,6 +90,11 @@ class Article extends Model implements TextEditor,ActivityRecordable
 
     /** Relationship */
 
+    public function category()
+    {
+        return $this->belongsTo(ArticleCategory::class);
+    }
+
     public function author():MorphTo
     {
         return $this->morphTo('author');
@@ -103,6 +111,47 @@ class Article extends Model implements TextEditor,ActivityRecordable
     }
 
     /** Functions */
+
+    public function updateThumbnail($image)
+    {
+        $contentImage = Utils::imageResizeWidth($image->getRealPath());
+
+        $savedThumbnail = null;
+
+        if($contentImage)
+        {
+            $savedThumbnail = $this->updatePictureString($contentImage,$image->hashName(),'article.thumbnail');
+        }else
+        {
+            $savedThumbnail = $this->updatePicture($image,'article.thumbnail');
+        }
+
+        if(!$savedThumbnail->exists)return null;
+
+        $savedData = $this->update(['thumbnail'=>$savedThumbnail->url]);
+
+        return $savedData ? $savedThumbnail->url :null;       
+    }
+
+    public function updateArticle($data)
+    {
+        if(array_key_exists('published',$data))
+        {
+            if($data['published']==ArticleStatus::PUBLISHED->value)
+            {
+                $data['published_at'] = now();
+            }
+
+            change_key($data,'published','status');
+        }
+
+        return $this->update($data);
+    }
+
+    public function statusReader()
+    {
+        return ArticleStatus::from($this->status)->label();
+    }
 
     public function isOwner()
     {
@@ -130,7 +179,7 @@ class Article extends Model implements TextEditor,ActivityRecordable
 
     public function storagePath()
     {
-        return 'page'.DIRECTORY_SEPARATOR.$this->id;
+        return 'article'.DIRECTORY_SEPARATOR.$this->id;
     }
 
     public function logPath():string
@@ -138,10 +187,27 @@ class Article extends Model implements TextEditor,ActivityRecordable
         return storage_path('app/logs/'.$this->storagePath().'/laravel.log');
     }
 
+    /** Scope Query */
+
+    public function scopeSearch($query,$key)
+    {
+        return $query->where('title','like','%'.$key.'%');
+    }
+
+    public function scopePublishStatus($query,$key)
+    {
+        return $query->where('status',$key);
+    }
+
     /** Accessor & Mutators */
 
     public function getUrlSlugAttribute()
     {
         return 'articles/'.$this->slug;
+    }
+
+    public function getCreatedAttribute()
+    {
+        return Carbon::parse($this->created_at)->format('d M Y H:i');
     }
 }

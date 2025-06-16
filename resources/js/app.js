@@ -43,6 +43,12 @@ const app ={
         "notjoin":"notjoin",
         "joined":"joined"
       },
+      articleStatus:{
+        "DRAFT":1,
+        "PENDING":2,
+        "PUBLISHED":3,
+        "ARCHIEVED":4
+      },
       static:"/assets/static/"
 }
 
@@ -217,6 +223,7 @@ window.cz = {
 window.savedSchema  = {
   defaultString:z.string().min(3).max(255),
   boolValue: z.string().transform(val=>val==1?1:0),
+  booleans:z.boolean().transform(val=>val?1:0),
   usernameSchema:z.string().min(2).max(50).refine(..._o.values(cz.alphaDash)),
   nameSchema:z.string().max(100).refine(..._o.values(cz.fullName)),
   captchaSchema:z.string().max(5),
@@ -293,6 +300,9 @@ window.savedSchema  = {
 window.Str = {
     capitalize:(e)=>{
       return e?.replace(/\b\w/g, char => char.toUpperCase());
+    },
+    capitalizeFirst:(text)=>{
+      return  text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
     },
     truncate:(text,length)=>{
       if(text==undefined)return '';

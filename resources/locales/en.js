@@ -58,6 +58,11 @@ export default{
     "content":"Content",
     "page":"Page",
     "article":"Article",
+    "reorder":"Reorder",
+    "published":"Published",
+    "names":"Name",
+    "created":"Created",
+    "no_content":"Content empty...",
     "type":{
       "success":"Success",
       "alert":"Alert",
@@ -71,6 +76,7 @@ export default{
       field:{
         "username":"Username",
         "name":"Full Name",
+        "names":"Name",
         "email":"Email",
         "password":"Password",
         "captcha":"Captcha",
@@ -120,6 +126,9 @@ export default{
         "link":"Link",
         "parent":"Parent",
         "content":"Content",
+        "publish":"Publish",
+        "not_publish":"Not published",
+        "category":"Category"
       },
       password:{
         "lowercase":"Must include a lowercase letter",
@@ -199,6 +208,12 @@ export default{
       "verified":"Verified",
       "waiting_payment":"Waiting for payment",
       "payment_verification":"Waiting payment verification"
+    },
+    article_status:{
+      "DRAFT":"Draft",
+      "PENDING":"Pending",
+      "PUBLISHED":"Published",
+      "ARCHIEVED":"Archieved",
     },
     filters:{
       "mysempro":"My seminar & prosiding",

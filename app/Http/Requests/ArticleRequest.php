@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Enum\ArticleStatus;
 use App\Facades\Utils;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ArticleRequest extends FormRequest
 {
@@ -24,6 +26,8 @@ class ArticleRequest extends FormRequest
     {
         return [
             'title'=>['required',...Utils::defaultFormLength()],
+            'category_id'=>['sometimes','exists:article_categories,id'],
+            'published'=>['sometimes',Rule::enum(ArticleStatus::class)],
             'deskripsi'=>['sometimes',...Utils::defaultMarkdown()],
         ];
     }

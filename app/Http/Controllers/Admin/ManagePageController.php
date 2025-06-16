@@ -18,7 +18,7 @@ class ManagePageController extends AdminRoot
 
         $asosiasi->hasAdmin($request->user());
 
-        return view('admin.page')->with('menu',$this->menu());
+        return view('admin.page')->with('menu',$this->menu())->with('asosiasi',$asosiasi);
     }
 
     public function index(Asosiasi $asosiasi,FilterRequest $request)
@@ -29,6 +29,8 @@ class ManagePageController extends AdminRoot
                 ->where('asosiasi_id',$asosiasi->id)
                 ->when(!$request->user()->super(),fn($q)=>$q->asosiasiAdminArea($request->user()))
                 ->when($request->filled('search'),fn($q)=>$q->search($request->search))
+                ->when($request->filled('published'),fn($q)=>$q->publishStatus($request->published))
+                ->orderBy('title')
                 ->paginate($request->limitPage());
 
                 $data->getCollection()->transform(function($data)use($asosiasi){

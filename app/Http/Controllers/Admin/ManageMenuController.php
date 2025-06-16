@@ -12,9 +12,13 @@ use Illuminate\Support\Facades\Log;
 
 class ManageMenuController extends AdminRoot
 {
-    public function create()
+
+    public function create(Asosiasi $asosiasi,Request $request)
     {
-        return view('admin.menu-builder')->with('menu',$this->menu());
+
+        $asosiasi->hasAdmin($request->user());
+
+        return view('admin.menu-builder')->with('menu',$this->menu())->with('asosiasi',$asosiasi);
     }
 
     public function index(Asosiasi $asosiasi,Request $request)

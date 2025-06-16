@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('slug');
             $table->text('deskripsi')->nullable();
-            $table->boolean('published')->default(true);
+            $table->boolean('published')->default(false);
             $table->timestamps();
 
             $table->unique(['asosiasi_id','slug'],'unique_slug');

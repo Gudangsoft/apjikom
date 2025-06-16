@@ -97,6 +97,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('website',WebsiteController::class)->name('website');
 
+        Route::get('menu-asosiasi/{asosiasi}',[ManageMenuController::class,'create'])->name('menu-asosiasi.create');
+
         Route::get('page-asosiasi/{asosiasi}',[ManagePageController::class,'create'])->name('page-asosiasi');
 
         Route::get('article-asosiasi/{asosiasi}',[ManageArticleController::class,'create'])->name('article-asosiasi');

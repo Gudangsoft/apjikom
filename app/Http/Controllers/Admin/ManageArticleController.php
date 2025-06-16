@@ -10,6 +10,7 @@ use App\Http\Requests\FilterRequest;
 use App\Models\Article;
 use App\Models\Asosiasi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class ManageArticleController extends AdminRoot
 {
@@ -18,7 +19,7 @@ class ManageArticleController extends AdminRoot
 
         $asosiasi->hasAdmin($request->user());
 
-        return view('admin.article')->with('menu',$this->menu());
+        return view('admin.article')->with('menu',$this->menu())->with('asosiasi',$asosiasi);
     }
 
     public function index(Asosiasi $asosiasi,FilterRequest $request)
@@ -29,14 +30,21 @@ class ManageArticleController extends AdminRoot
         /** @var \Illuminate\Pagination\LengthAwarePaginator $data */
         $data  = Article::query()
                 ->with('author')
+                ->with('category')
                 ->where('asosiasi_id',$asosiasi->id)
-                // ->when(!$request->user()->super(),fn($q)=>$q->asosiasiAdminArea($request->user()))
-                // ->when($request->filled('search'),fn($q)=>$q->search($request->search))
+                ->when($request->filled('search'),fn($q)=>$q->search($request->search))
+                ->when($request->filled('articleStatus'),fn($q)=>$q->publishStatus($request->articleStatus))
                 ->paginate($request->limitPage());
 
                 $data->getCollection()->transform(function($data)use($asosiasi){
         
                     $data->url = $data->link($asosiasi->website);
+
+                    $data->created = $data->created;
+
+                    $data->published_label = $data->published_at ? Carbon::parse($data->published_at)->diffForHumans() : null;
+
+                    $data->status_label = $data->statusReader();
 
                     return $data;
                 });
@@ -59,7 +67,9 @@ class ManageArticleController extends AdminRoot
             Utils::filterImageDeskripsi($article,$data['deskripsi']);
         }
 
-        return response()->noContent($article->update($data)?204:200);
+        $update = $article->updateArticle($data);
+
+        return response()->noContent($update?204:200);
     }
 
     public function store(Asosiasi $asosiasi,ArticleRequest $request)

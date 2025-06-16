@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Contracts\ActivityRecordable;
 use App\Contracts\TextEditor;
+use App\Enum\BooleanStatus;
 use App\Traits\HasActivityRecord;
 use App\Traits\HasTextEditor;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -91,6 +92,14 @@ class Page extends Model implements TextEditor,ActivityRecordable
 
     /** Function */
 
+    public function isPublished()
+    {
+        if($this->published != BooleanStatus::TRUE->value)
+        {
+            abort(404);
+        }
+    }
+
     public function resolveRouteBinding($value,$field = null)
     {
         return Str::isUlid($value)
@@ -130,6 +139,11 @@ class Page extends Model implements TextEditor,ActivityRecordable
         return $query->whereHas('asosiasi',function($q)use($user){
             $q->adminArea($user->id);
         });
+    }
+
+    public function scopePublishStatus($query,$key)
+    {
+        return $query->where('published',$key);
     }
 
     /** Accessor & Mutators */
