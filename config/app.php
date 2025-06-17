@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\App;
-
 return [
 
     /*
@@ -142,6 +140,8 @@ return [
      'prefix'=>[
         'super'=>env('PREFIX_SUPER','super'),
         'admin'=>env('PREFIX_ADMIN','admin')
-     ]
+     ],
+
+     'localtimezone'=>'Asia/Jakarta',
 
 ];

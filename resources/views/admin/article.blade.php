@@ -245,7 +245,7 @@
                                 <!--Category-->
                                 <div x-cloak x-show="panel.is('update')" class="col-span-5">
                                     <label for="title" x-text="__('form.field.category')"></label>
-                                    <select class="input w-fit!" x-model="articleForm.field.category_id" id="category_id">
+                                    <select class="input" :class="!articleCategory.length||'w-fit!'" x-model="articleForm.field.category_id" id="category_id">
                                         <option value=""></option>
                                         <template x-for="category in articleCategory">
                                             <option  :value="category.id" x-text="category.name"></option>
@@ -567,7 +567,8 @@
 
                 api.get(`${this.routes['admin.article-category.index']}/${this.selectedAsosiasi}`)
                 .then(Res.statusCode(200,e=>{
-                    this.categoryData = e.data['message']                    
+                    this.categoryData = e.data['message']  
+                    this.articleCategory=e.data['message']                  
                 }))
                 .finally(()=>this.load.toggle('category.index'))
                 

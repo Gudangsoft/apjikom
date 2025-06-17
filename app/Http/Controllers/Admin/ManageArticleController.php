@@ -10,7 +10,6 @@ use App\Http\Requests\FilterRequest;
 use App\Models\Article;
 use App\Models\Asosiasi;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 
 class ManageArticleController extends AdminRoot
 {
@@ -34,22 +33,19 @@ class ManageArticleController extends AdminRoot
                 ->where('asosiasi_id',$asosiasi->id)
                 ->when($request->filled('search'),fn($q)=>$q->search($request->search))
                 ->when($request->filled('articleStatus'),fn($q)=>$q->publishStatus($request->articleStatus))
+                ->latest()
                 ->paginate($request->limitPage());
 
                 $data->getCollection()->transform(function($data)use($asosiasi){
         
                     $data->url = $data->link($asosiasi->website);
 
-                    $data->created = $data->created;
-
-                    $data->published_label = $data->published_at ? Carbon::parse($data->published_at)->diffForHumans() : null;
-
-                    $data->status_label = $data->statusReader();
+                    $data->labelReader($data);
 
                     return $data;
                 });
         
-                return response()->json($data);
+        return response()->json($data);
     }
 
     public function update(Article $article,ArticleRequest $request)

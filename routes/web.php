@@ -157,7 +157,7 @@ Route::name('google.')->group(function(){
 
 Route::resource('pages',PageController::class)->only(['show']);
 
-Route::resource('articles',ArticleController::class)->only(['show']);
+Route::resource('articles',ArticleController::class)->only(['index','show']);
 
 Route::get('sample',function(){
     return view('samples.index');

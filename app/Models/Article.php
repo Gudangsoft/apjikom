@@ -186,6 +186,15 @@ class Article extends Model implements TextEditor,ActivityRecordable
     {
         return storage_path('app/logs/'.$this->storagePath().'/laravel.log');
     }
+    
+    public function labelReader($model)
+    {
+        $model->created = $this->created;
+
+        $model->published_label = $this->publishedLabel;
+
+        $model->status_label = $this->statusReader();
+    }
 
     /** Scope Query */
 
@@ -206,8 +215,13 @@ class Article extends Model implements TextEditor,ActivityRecordable
         return 'articles/'.$this->slug;
     }
 
+    public function getPublishedLabelAttribute()
+    {
+        return $this->published_at ? Carbon::parse($this->published_at)->diffForHumans() : null;
+    }
+
     public function getCreatedAttribute()
     {
-        return Carbon::parse($this->created_at)->format('d M Y H:i');
+        return $this->created_at->timezone(config('app.localtimezone'))->format('d M Y H:i');
     }
 }
