@@ -1254,6 +1254,28 @@ Alpine.store('users',{
   }
 })
 
+Alpine.store('webApp',{
+    get lang()
+    {
+      return document.documentElement.lang;
+    },
+    get isDarkTheme()
+    {
+      return localStorage.getItem('app.isDark')=='true';
+    },
+    changeTheme(el)
+    {
+      localStorage.setItem('app.isDark',el.target.checked)
+      document.documentElement.setAttribute('data-theme',el.target.checked ? 'dark' : 'light')
+      
+    },
+    changeLang(lang)
+    {
+      localStorage.setItem('app.lang',lang)
+      window.location.reload()
+    }
+})
+
 window.users = ()=>Alpine.store('users')
 
 Alpine.store('magnify',{

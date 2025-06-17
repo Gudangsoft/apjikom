@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source "../**/*.blade.php";
@@ -32,7 +34,23 @@
 @theme {
     --font-sans: 'custom font','Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
 }
+
+:root{
+  --primary-color:var(--color-red-900)
+}
+
+[data-theme="dark"] 
+{ 
+   --primary-color: var(--color-blue-900)
+}
+
+@theme static {
+
+  --color-primary:var(--primary-color);
+}
+
 
 .refresh-button{
   @apply text-gray-600 p-2 hover:cursor-pointer rounded-full active:bg-gray-200 active:text-indigo-900 focus:bg-gray-200 focus:text-indigo-900

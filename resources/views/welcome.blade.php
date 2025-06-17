@@ -34,39 +34,74 @@
 
                         <div x-data="{open:false}" @click.outside="open=false" class="w-full justify-between hidden lg:flex lg:items-center">
 
-                            <div >
+                            <!--Dynamic-menu-->
+                            <div>
                                 <x-themes.basic.menu-desktop :menu="$menu"></x-themes.basic.menu-desktop>
                             </div>
 
-                            @guest('account')
-                            <a href="{{route('account.login.create')}}" class="button-accent-indigo" x-text="__('form.sign_in')"></a>
-                            @endguest
-                            
-                            @auth('account')
-                            <div class=" relative " >
-                                <a href="#" @click.prevent="open=!open" class="flex items-center gap-x-2">
-                                    <img class="size-8 rounded-full bg-gray-50" src="{{asset('/assets/avatar.png')}}" alt="">
-                                    <p class="text-gray-600">{{auth('account')->user()->fullName}}</p>
-                                </a>
-                                <div x-cloak x-show="open" class="absolute flex flex-col gap-1 right-0 shadow-lg py-2  my-4 rounded-xl bg-white">
-                                    <a href="{{route('account.dashboard')}}" class="text-gray-600 font-semibold px-9 py-2 hover:bg-gray-200">Dashboard</a>
-                                    <div>
-                                        <form action="{{route('logout')}}" method="post">
-                                            @csrf
-                                            <button type="submit" class="text-red-400 flex items-center w-full justify-end gap-2 px-4 py-2 hover:bg-gray-200 hover:cursor-pointer">
-                                                <p class="font-semibold" x-text="__('form.sign_out')"></p>
-                                                <div class="bg-red-100 p-1 px-2 rounded">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 text-red-400">
-                                                        <path fill-rule="evenodd" d="M3 4.25A2.25 2.25 0 0 1 5.25 2h5.5A2.25 2.25 0 0 1 13 4.25v2a.75.75 0 0 1-1.5 0v-2a.75.75 0 0 0-.75-.75h-5.5a.75.75 0 0 0-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 0 0 .75-.75v-2a.75.75 0 0 1 1.5 0v2A2.25 2.25 0 0 1 10.75 18h-5.5A2.25 2.25 0 0 1 3 15.75V4.25Z" clip-rule="evenodd" />
-                                                        <path fill-rule="evenodd" d="M6 10a.75.75 0 0 1 .75-.75h9.546l-1.048-.943a.75.75 0 1 1 1.004-1.114l2.5 2.25a.75.75 0 0 1 0 1.114l-2.5 2.25a.75.75 0 1 1-1.004-1.114l1.048-.943H6.75A.75.75 0 0 1 6 10Z" clip-rule="evenodd" />
-                                                    </svg>
-                                                </div>
-                                            </button>
-                                        </form>
+                            <!--Right-menu-->
+                            <div class="flex gap-4 items-center">
+
+                                <!--Site-configuration-->
+                                <div  class="flex gap-1 items-center">
+
+                                    <!--Theme-->
+                                    <!-- <div>
+                                        <div class="flex items-center gap-2">
+                                            <label class="relative inline-flex items-center cursor-pointer">
+                                              <input type="checkbox" @change="$store.webApp.changeTheme" :checked="$store.webApp.isDarkTheme" class="sr-only peer">
+                                              <div class="w-7 h-4 bg-gray-300 peer-checked:bg-indigo-900 rounded-full peer transition-colors"></div>
+                                              <div class="absolute left-0.5 top-0.5 w-3 h-3 bg-white rounded-full shadow-md transform transition-transform peer-checked:translate-x-3"></div>
+                                            </label>
+                                        </div>                                   
+                                     </div> -->
+                                    <!--Language-->
+                                    <div class="flex gap-1">
+                                        <div class="bg-gray-200 text-gray-600 p-1 rounded">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                                <path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-1.5 0a6.5 6.5 0 1 1-11-4.69v.447a3.5 3.5 0 0 0 1.025 2.475L8.293 10 8 10.293a1 1 0 0 0 0 1.414l1.06 1.06a1.5 1.5 0 0 1 .44 1.061v.363a1 1 0 0 0 .553.894l.276.139a1 1 0 0 0 1.342-.448l1.454-2.908a1.5 1.5 0 0 0-.281-1.731l-.772-.772a1 1 0 0 0-1.023-.242l-.384.128a.5.5 0 0 1-.606-.25l-.296-.592a.481.481 0 0 1 .646-.646l.262.131a1 1 0 0 0 .447.106h.188a1 1 0 0 0 .949-1.316l-.068-.204a.5.5 0 0 1 .149-.538l1.44-1.234A6.492 6.492 0 0 1 16.5 10Z" clip-rule="evenodd" />
+                                            </svg>                                
+                                        </div>
+                                        <div class="divide-x divide-gray-300">
+                                            <button @click="$store.webApp.changeLang('en')" :class="$store.webApp.lang=='en'&&'underline font-semibold text-gray-900'" class="px-2 hover:cursor-pointer text-gray-500">En</button>
+                                            <button @click="$store.webApp.changeLang('id')" :class="$store.webApp.lang=='id'&&'underline font-semibold text-gray-900'" class="px-2 hover:cursor-pointer text-gray-500">Id</button>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                                <!--Account-->
+                                @guest('account')
+                                <a href="{{route('account.login.create')}}" class="button-accent-indigo" x-text="__('form.sign_in')"></a>
+                                @endguest
+                                
+                                @auth('account')
+                                <div class=" relative " >
+                                    <a href="#" @click.prevent="open=!open" class="flex items-center gap-x-2">
+                                        <img class="size-8 rounded-full bg-gray-50" src="{{asset('/assets/avatar.png')}}" alt="">
+                                        <p class="text-gray-600">{{auth('account')->user()->fullName}}</p>
+                                    </a>
+                                    <div x-cloak x-show="open" class="absolute flex flex-col gap-1 right-0 shadow-lg py-2  my-4 rounded-xl bg-white">
+                                        <a href="{{route('account.dashboard')}}" class="text-gray-600 font-semibold px-9 py-2 hover:bg-gray-200">Dashboard</a>
+                                        <div>
+                                            <form action="{{route('logout')}}" method="post">
+                                                @csrf
+                                                <button type="submit" class="text-red-400 flex items-center w-full justify-end gap-2 px-4 py-2 hover:bg-gray-200 hover:cursor-pointer">
+                                                    <p class="font-semibold" x-text="__('form.sign_out')"></p>
+                                                    <div class="bg-red-100 p-1 px-2 rounded">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 text-red-400">
+                                                            <path fill-rule="evenodd" d="M3 4.25A2.25 2.25 0 0 1 5.25 2h5.5A2.25 2.25 0 0 1 13 4.25v2a.75.75 0 0 1-1.5 0v-2a.75.75 0 0 0-.75-.75h-5.5a.75.75 0 0 0-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 0 0 .75-.75v-2a.75.75 0 0 1 1.5 0v2A2.25 2.25 0 0 1 10.75 18h-5.5A2.25 2.25 0 0 1 3 15.75V4.25Z" clip-rule="evenodd" />
+                                                            <path fill-rule="evenodd" d="M6 10a.75.75 0 0 1 .75-.75h9.546l-1.048-.943a.75.75 0 1 1 1.004-1.114l2.5 2.25a.75.75 0 0 1 0 1.114l-2.5 2.25a.75.75 0 1 1-1.004-1.114l1.048-.943H6.75A.75.75 0 0 1 6 10Z" clip-rule="evenodd" />
+                                                        </svg>
+                                                    </div>
+                                                </button>
+                                            </form>
+                                        </div>
                                     </div>
                                 </div>
+                                @endauth
+
                             </div>
-                            @endauth
+
                         </div>
 
                     </nav>
