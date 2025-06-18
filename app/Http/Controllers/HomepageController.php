@@ -27,7 +27,7 @@ class HomepageController extends Controller
         {
             $menu = Menu::generateMenu($menuModel->getMenuAsosiasi($asosiasi)->toArray());
         }
-      
-        return view('welcome',compact('menu'));
+              
+        return view('welcome',compact('menu','asosiasi'));
     }
 }

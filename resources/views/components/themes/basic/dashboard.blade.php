@@ -1,3 +1,6 @@
+@push('heads')
+<title>{{$asosiasi->nama??env('APP_NAME')}}</title>
+@endpush
 <x-layouts.default-dashboard>
     <div class="bg-white">
         

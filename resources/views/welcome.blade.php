@@ -1,3 +1,9 @@
+@push('heads')
+<link rel="icon" href="{{$asosiasi->logo??asset('assets/placeholders/logo.png')}}">
+<meta name="description" content="{{$asosiasi->nama}}">
+<meta name="keywords" content="{{$asosiasi->nama}}">
+<title>{{$asosiasi->nama??env('APP_NAME')}}</title>
+@endpush
 <x-layouts.default>
     
     <div class="bg-white">
@@ -21,8 +27,8 @@
                     <nav class="flex items-center px-4 justify-between lg:justify-start" aria-label="Global">
 
                         <a href="/" class="-m-1.5 p-1.5">
-                            <span class="sr-only">iset</span>
-                            <img class="h-12 rounded-md rounded w-auto" src="{{asset('assets/logo.jpg')}}">
+                            <span class="sr-only">{{env('APP_NAME')}}</span>
+                            <img class="h-12 sm:h-14 rounded-md rounded w-auto" src="{{$asosiasi->logo??asset('assets/placeholders/logo.png')}}">
                         </a>
 
                         <button type="button" class="-m-2.5 rounded-md p-2.5 text-gray-700 lg:hidden" @click="open = true">

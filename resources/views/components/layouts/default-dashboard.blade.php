@@ -6,6 +6,7 @@
     <title>{{ env('APP_NAME')}}</title>
     @vite('resources/css/app.css')
     @vite('resources/js/app.js')
+    @stack('heads')
     @stack('styles')
     <script>
         document.documentElement.lang= localStorage.getItem('app.lang') || 'en'
