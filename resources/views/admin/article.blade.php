@@ -124,12 +124,12 @@
                                 </div>
 
                                 <!--Content-->
-                                <div class="h-32 overflow-hidden relative p-2 my-2">
-                                    <div class="border border-gray-200 bg-gradient-to-t from-gray-200/60 to-indigo-50/10 absolute inset-0 rounded-lg"></div>
+                                <div class="h-32 overflow-hidden relative p-2">
                                     <x-themes.basic.markdown-viewer :data="'article.deskripsi'"/>
                                     <div x-cloak x-show="!article?.deskripsi">
                                         <h1 x-text="__('no_content')"></h1>
                                     </div>
+                                    <div class="bg-gradient-to-t from-white to-transparent absolute inset-0"></div>
                                 </div>
                             </div>
 
@@ -245,7 +245,7 @@
                                 <!--Category-->
                                 <div x-cloak x-show="panel.is('update')" class="col-span-5">
                                     <label for="title" x-text="__('form.field.category')"></label>
-                                    <select class="input" :class="!articleCategory.length||'w-fit!'" x-model="articleForm.field.category_id" id="category_id">
+                                    <select class="input pr-12!" :class="!articleCategory.length||'w-fit!'" x-model="articleForm.field.category_id" id="category_id">
                                         <option value=""></option>
                                         <template x-for="category in articleCategory">
                                             <option  :value="category.id" x-text="category.name"></option>
@@ -256,7 +256,7 @@
                                 <!--Status-->
                                 <div x-cloak x-show="panel.is('update')" class="col-span-5">
                                     <label for="title" x-text="__('form.field.publish')"></label>
-                                    <select class="input w-fit!" id="published" x-model="articleForm.field.published">
+                                    <select class="input w-fit! pr-12!" id="published" x-model="articleForm.field.published">
                                         <template x-for="status in _o.keys(app.articleStatus)">
                                             <option :value="app.articleStatus[status]" x-text="Str.capitalizeFirst(status)"></option>
                                         </template>
