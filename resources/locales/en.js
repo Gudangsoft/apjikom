@@ -73,6 +73,9 @@ export default{
     "member_of":"Member of",
     "member":"Member",
     "pending":"Pending",
+    "latest":"Latest",
+    "news":"News",
+    "latest_updates":"Latest updates",
     pages:{
       "about_us":"About us",
       "sempro":"Seminar & webinar",
@@ -85,7 +88,9 @@ export default{
       "join_sempro":"Follow Seminar or webinar",
       "register_now":"Register Now",
       "read_more":"Read more..",
-      "latest_news":"Get latest news information"
+      "latest_news":"Get latest news information",
+      "latest_article":"Latest article",
+      "more_info":"More info",
     },
     form:{
       field:{

@@ -27,7 +27,21 @@ class HomepageController extends AsosiasiRoot
             
             return $data;
         });
-              
-        return view('welcome',compact('menu','asosiasi','articles'));
+
+        $sempro = $asosiasi->sempro()
+                            ->onGoingSempro()
+                            ->limit(6)
+                            ->get();
+
+        $sempro = $sempro->map(function($data){
+
+            $data->url = route('static.seminar-webinar.show',$data->id);
+
+            $data->labelReader($data);
+
+            return $data;
+        });
+                            
+        return view('welcome',compact('menu','asosiasi','articles','sempro'));
     }
 }

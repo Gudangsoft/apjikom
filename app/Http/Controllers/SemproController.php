@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Sempro;
 use Illuminate\Http\Request;
 
 class SemproController extends Controller
@@ -11,7 +12,7 @@ class SemproController extends Controller
         
     }
 
-    public function show()
+    public function show(Sempro $seminar_webinar)
     {
         
     }

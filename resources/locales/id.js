@@ -76,6 +76,9 @@ export default {
     "member_of":"Anggota",
     "member":"Anggota",
     "pending":"Menunggu persetujuan",
+    "latest":"Terbaru",
+    "news":"Berita",
+    "latest_updates":"Berita Terbaru",
     pages:{
       "about_us":"Tentang kami",
       "sempro":"Seminar & webinar",
@@ -88,7 +91,9 @@ export default {
       "join_sempro":"Ikuti Seminar atau webinar",
       "register_now":"Daftar Sakarang",
       "read_more":"Selengkapnya...",
-      "latest_news":"Informasi dan berita terbaru"
+      "latest_news":"Informasi dan berita terbaru",
+      "latest_article":"Artikel terbaru",
+      "more_info":"Info selengkapnya",
     },
     form:{
       field:{
