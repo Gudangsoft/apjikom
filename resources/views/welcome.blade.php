@@ -4,9 +4,9 @@
         <div class="pt-4"></div>
 
         <!--Slider-->
-        <div class="flex bg-white flex-col xl:-mx-10 lg:flex-row items-start lg:items-center justify-end w-screen p-2 gap-2 lg:gap-2">
+        <div class="flex flex-col xl:-mx-10 lg:flex-row items-start lg:items-center justify-end w-screen p-2 gap-2 lg:gap-2">
 
-            <div x-data class="min-w-full sm:min-w-md lg:pl-10 lg:min-w-md">
+            <!-- <div x-data class="min-w-full sm:min-w-md lg:pl-10 lg:min-w-md">
                 <h2 class="text-5xl lg:text-7xl" x-text="___(['pages.register','.'])"></h2>
                 <h2 class="text-5xl lg:text-7xl" x-text="___(['pages.join','.'])"></h2>
                 <div class="mt-3 lg:mt-6">
@@ -19,7 +19,7 @@
                     </div>
                     <a href="{{route('account.register.create')}}" class="button-primary-indigo rounded-none!" x-text="__('pages.register_now')"></a>
                 </div>
-            </div>
+            </div> -->
 
             <div class="relative w-full overflow-hidden">
               

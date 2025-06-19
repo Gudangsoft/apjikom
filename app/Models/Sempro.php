@@ -249,12 +249,21 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
                     ->firstOrFail();
     }
 
+    public function isActive()
+    {
+        if(!(bool)$this->status)
+        {
+            abort(404);
+        }
+    }
+
     /** Scope Query */
 
     public function scopeOngoingSempro($query)
     {
         return $query->with(['asosiasi:id,nama,logo'])
                     ->filterSemproStatus(SemproStatus::ONGOING->value)
+                    ->active()
                     ->withCount(['peserta as total_peserta'=>function($query){
                         $query->whereNotNull('payment_validate_at')
                                 ->whereNotNull('approve_by');

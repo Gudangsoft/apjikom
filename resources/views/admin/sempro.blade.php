@@ -11,6 +11,7 @@
 <script src="{{asset('assets/js/dayjs/timezone.min.js')}}"></script>
 <script src="{{asset('assets/js/dayjs/relativeTime.min.js')}}"></script>
 <script src="{{asset('assets/js/dayjs/customParseFormat.min.js')}}"></script>
+<script src="{{asset('assets/js/dayjs/id.min.js')}}"></script>
 @endpush
 @endonce
 <x-themes.basic.dashboard :menu="$menu">
@@ -337,7 +338,7 @@
 
             <!--Pagination-->
             <div x-cloak x-show="semproData?.data?.data?.length"  class="border-t border-gray-300 my-2">
-                <x-themes.basic.pagination :data="'semproData.data'" :nav="'userNav'"/>
+                <x-themes.basic.pagination :data="'semproData?.data'" :nav="'userNav'"/>
             </div>
 
         </div>
@@ -846,6 +847,7 @@
     dayjs.extend(window.dayjs_plugin_utc)
     dayjs.extend(window.dayjs_plugin_timezone)
     dayjs.extend(window.dayjs_plugin_customParseFormat)
+    dayjs.locale(document.documentElement.lang);
     dayjs.tz.setDefault('Asia/Jakarta')
     const df = ()=>dayjs().tz()
     window.df = df
