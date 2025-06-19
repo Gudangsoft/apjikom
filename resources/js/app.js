@@ -49,7 +49,14 @@ const app ={
         "PUBLISHED":3,
         "ARCHIEVED":4
       },
-      static:"/assets/static/"
+      static:"/assets/static/",
+      socmedShare:{
+        "facebook":"https://www.facebook.com/sharer/sharer.php?u=",
+        "twitter":"https://twitter.com/intent/tweet?url=",
+        "linkedin":"https://www.linkedin.com/sharing/share-offsite/?url=",
+        "whatsapp":"https://wa.me/?text=",
+        "telegram":"https://t.me/share/url?url="
+      }
 }
 
 
@@ -60,6 +67,25 @@ window.copy = {
 }
 
 window.app = app;
+
+/** READING TIME */
+
+window.readingTime = (text)=>{
+  const wordsPerMinute = 200;
+  const wordCount = text.trim().split(/\s+/).length;
+  const minutes = Math.ceil(wordCount / wordsPerMinute);
+
+  const number = new Intl.NumberFormat(document.documentElement.lang).format(minutes);
+
+  const unitMap = {
+    'en': 'min read',
+    'id': 'menit baca',
+  };
+
+  const unit = unitMap[document.documentElement.lang] || 'min read';
+
+  return `${number} ${unit}`
+}
 
 /** Searching */
 

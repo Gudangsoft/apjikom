@@ -6,6 +6,7 @@ use App\Http\Requests\FilterRequest;
 use App\Models\Article;
 use App\Models\Asosiasi;
 use Illuminate\Http\Request;
+use PhpParser\Node\Arg;
 
 class ArticleController extends AsosiasiRoot
 {
@@ -47,6 +48,15 @@ class ArticleController extends AsosiasiRoot
         $menu = $this->menu;
 
         $asosiasi = $this->asosiasi;
+
+        $article = Article::query()
+                        ->publishedArticle()
+                        ->where('id',$article->id)
+                        ->first();
+        
+        $article->url = $article->link($asosiasi->website);
+
+        $article->labelReader($article);
 
         return view('articles.show',compact('menu','asosiasi','article'));
     }

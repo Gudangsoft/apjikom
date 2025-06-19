@@ -20,7 +20,7 @@
                     <div class="p-2 overflow-scroll scroll-container overflow-y-hidden">
                         <div class="flex gap-1">
                             @foreach($articleCategories as $category)
-                            <a class="inline-block border p-1 bg-gray-100 border border-gray-300" href="#">
+                            <a @click.prevent="filterWithCategory('{{$category->name}}')" class="inline-block border p-1 bg-gray-100 border border-gray-300" href="#">
                                 <p class="whitespace-nowrap text-sm text-gray-600">{{$category->name}}</p>
                             </a>
                             @endforeach
@@ -31,7 +31,13 @@
                 <!--Article-->
                 <div class="max-w-3xl">
 
-                    <div class="flex justify-end">
+                    <div class="flex justify-between">
+
+                        <!--Filter-page-->
+                        <div class="flex" @refresh="fetchArticle">
+                            <x-themes.basic.forms.filter-view :query="'query'"/>
+                        </div>
+
                         <div x-data="{open:false}" class="relative">
                             <button @click="open=!open" @click.outside="open=false" class="flex hover:cursor-pointer items-center gap-2">
                                 <p class="text-gray-600" x-text="isOldest?__('oldest'):__('latest')"></p>
@@ -54,9 +60,14 @@
                     </div>
 
                     <!--Article-->
-                    <div class="max-w-3xl md:px-8 flex flex-col gap-6 ">
+                    <div class="max-w-3xl md:px-8 flex flex-col gap-6">
+
+                        <div x-cloak x-show="load.initial">
+                            <x-themes.basic.loading-page/>
+                        </div>
+
                         <!--Content-->
-                        <div x-cloak x-show="articleData?.data?.length" class="flex flex-col gap-2 p-2 divide-y divide-gray-300 -mx-4">
+                        <div x-cloak x-show="articleData?.data?.length" class="flex flex-col gap-2 p-2 divide-y divide-gray-300 -mx-4" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
                             <template x-for="article in articleData?.data">
                                 <div class="flex flex-col gap-1 p-4">
                                     <div class="flex flex-col">
@@ -75,7 +86,9 @@
                                                 <p x-cloak x-show="article?.status == app.articleStatus.PUBLISHED" x-text="article?.published_label"></p>
                                             </div>
                                             <div class="px-2" x-cloak x-show="article?.category">
-                                                <p class="text-indigo-950 text-sm underline" x-text="Str.capitalize(article?.category?.name)"></p>
+                                                <a href="#" @click.prevent="filterWithCategory(article?.category?.name)">
+                                                    <p class="text-indigo-950 text-sm underline" x-text="Str.capitalize(article?.category?.name)"></p>
+                                                </a>
                                             </div>
                                             <div class="px-2 flex gap-1" x-cloak x-show="article?.created">
                                                 <p x-text="__('created')"></p>
@@ -85,16 +98,36 @@
 
                                         <!--Author-->
                                         <div class="flex">
-                                            <x-themes.basic.pages.avatar-default :image="'article.author.avatar'" :default="'app.defaultUser'" :title="'article.author.name'" />
+                                            <a href="#" class="hover:underline" @click.prevent="filterByAuthor(article.author)">
+                                                <x-themes.basic.pages.avatar-default :image="'article.author.avatar'" :default="'app.defaultUser'" :title="'article.author.name'" />
+                                            </a>
+                                        </div>
+
+                                        <!--Thumbail-->
+                                        <div x-cloak x-show="article?.thumbnail">
+                                            <img class="object-contain w-full h-full" :src="article?.thumbnail" alt="">
                                         </div>
 
                                         <!--Content-->
-                                        <div class="h-32 overflow-hidden relative p-2">
+                                        <div class="h-64 overflow-hidden relative p-2">
                                             <x-themes.basic.markdown-viewer :data="'article.deskripsi'"/>
                                             <div x-cloak x-show="!article?.deskripsi">
                                                 <h1 x-text="__('no_content')"></h1>
                                             </div>
                                             <div class="bg-gradient-to-t from-white to-transparent absolute inset-0"></div>
+                                        </div>
+
+                                        <!--Read-more-->
+                                        <div class="flex items-center justify-center">
+                                            <div>
+                                                <a :href="article.url" class="flex flex-col hover:underline items-center px-2 py-1" >
+                                                    <p class="text-sm text-gray-600 leading-tight" x-text="__('pages.read_more')"></p>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+                                                        <path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                                                      </svg>
+                                                      
+                                                </a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -108,6 +141,12 @@
                                 </button>
                             </div>
                         </div>
+
+                        <!--Empty-->
+                        <div x-cloak x-show="!load['article'] && !articleData?.data?.length">
+                            <x-themes.basic.empty-state/>
+                        </div>
+
                     </div>
 
                     <!--Sidebar-->
@@ -138,7 +177,7 @@
             },
             articleData:null,
             page:Page(['article']),
-            load:Loader(['article']),
+            load:Loader(['article','initial','category']),
             query:Query(['isOldest']),
             articleActive:1,
             loadMore()
@@ -148,9 +187,21 @@
             },
             changeSort(isOldest)
             {                
+                if(this.isOldest==isOldest)return
                 this.isOldest = isOldest;
-                this.query.set('isOldest',isOldest?1:0)
+                this.query.set('isOldest',isOldest?1:0,true)
+                if(!isOldest)this.query.remove('isOldest')
                 this.fetchArticle(true)
+            },
+            filterByAuthor(author)
+            {
+                this.query.set('author',author.id,true)
+                this.fetchArticle(true)
+            },
+            filterWithCategory(category)
+            {
+                this.query.set('category',category)
+                this.fetchArticle(true)                
             },
             fetchArticle(initial=false)
             {
@@ -169,7 +220,7 @@
                    params.append(e.key,e.value) 
                 })
 
-                this.load.toggle('article')
+                this.load.init(initial,'article')
                 api.get(`${this.routes['public.article.index']}/${this.asosiasi.id}?${params}`)
                 .then(Res.statusCode(200,(e)=>{
                                         
@@ -184,7 +235,7 @@
                     this.articleActive++
                                         
                 }))
-                .finally(()=>this.load.toggle('article'))
+                .finally(()=>this.load.init(initial,'article'))
             }
         }))
     })

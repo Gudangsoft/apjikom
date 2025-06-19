@@ -65,6 +65,7 @@ export default{
     "created":"Created",
     "no_content":"Content empty...",
     "follow_us":"Follow us",
+    "share":"Share",
     "type":{
       "success":"Success",
       "alert":"Alert",
@@ -240,7 +241,10 @@ export default{
     filters:{
       "mysempro":"My seminar & prosiding",
       "date":"Dates",
-      "status":"Status"
+      "status":"Status",
+      "category":"Category",
+      "isOldest":"Oldest",
+      "author":"Author"
     },
     "validation_error":"Check your submitted data again!",
     "created_success":"Data {{name}} has been successfully added to the database.",
@@ -281,5 +285,6 @@ export default{
     "copied_contact":"Contact copied",
     "copied_text":"Text copied",
     "total_payment":"Total payment",
-    "proof_document":"Image proof document"
+    "proof_document":"Image proof document",
+    "share_it":"Share if you find this helpful"
 }

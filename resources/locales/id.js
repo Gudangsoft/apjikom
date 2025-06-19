@@ -68,6 +68,7 @@ export default {
     "created":"Dibuat",
     "no_content":"Konten tidak tersedia...",
     "follow_us":"Temui kami",
+    "share":"Bagikan",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
@@ -256,7 +257,10 @@ export default {
     filters:{
       "mysempro":"seminar & prosiding saya",
       "date":"Tanggal",
-      "status":"Status"
+      "status":"Status",
+      "category":"Kategori",
+      "isOldest":"Terlama",
+      "author":"Penulis"
     },
     "validation_error":"Periksa isian anda kembali",
     "created_success":"Data {{name}} berhasil ditambahkan ke database.",
@@ -297,5 +301,6 @@ export default {
     "copied_contact":"Kontak tersalin",
     "copied_text":"Teks tersalin",
     "total_payment":"Jumlah yang harus dibayar",
-    "proof_document":"Gambar dokumen pembayaran"
+    "proof_document":"Gambar dokumen pembayaran",
+    "share_it":"Bagikan jika ini bermanfaat"
 }

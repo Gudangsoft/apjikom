@@ -210,20 +210,25 @@
 
                 @if(!$loop->first)
                     <!--Top-3-article-->
-                    <div class="col-span-3 lg:col-span-1 shadow bg-white rounded-lg m-2">
+                    <div class="col-span-3 lg:col-span-1 sm:p-3 shadow bg-white rounded-lg m-2">
                             
                         <div class="p-4">
 
                             <div>
                                 <a href="{{$article->url}}" class="hover:underline">
-                                    <h2 class="font-semibold text-gray-700 leading-tight">{{$article->title}}</h2>
+                                    <h2 class="font-semibold text-xl text-gray-700 leading-tight">{{$article->title}}</h2>
                                 </a>
                             </div>
 
                             <!--Status-->
                             <div class="text-gray-500 text-sm flex flex-col gap-1 sm:flex-row sm:divide-x my-2 sm:divide-gray-300">
                                 <div class="pr-2 flex gap-1">
-                                    <p>{{$article->published_label}}</p>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-fit">
+                                            <p class="text-xs px-1.5 whitespace-nowrap rounded-full border border-green-300 text-green-900 bg-green-200" x-text="__('{{strtolower($article->status_label)}}')"></p>
+                                        </div>                            
+                                        <p>{{$article->published_label}}</p>
+                                    </div>
                                 </div>
                                 <div class="px-2">
                                     <p>{{$article->category?->name}}</p>
@@ -231,8 +236,12 @@
                             </div>
 
                             <!--Author-->
-                            <div class="flex">
+                            <div class="flex items-center">
                                 <x-themes.basic.blades.avatar :user="$article->author" />
+                                    <!--Reading-time-->
+                                    <div class="p-2">
+                                        <p class="font-semibold text-sm border-l px-2 border-gray-300 text-gray-600" x-text="readingTime(`{{$article->deskripsi}}`)"></p>
+                                    </div>
                             </div>
                         </div>
 
@@ -241,7 +250,7 @@
                             @if($article->thumbnail)
 
                             <!--Thumbnail-->
-                            <div class="h-32 overflow-hidden relative">
+                            <div class="h-48 overflow-hidden relative">
                                 <img src="{{$article->thumbnail}}" alt="thumbnail">
                                 <div class="bg-gradient-to-t from-white to-transparent absolute inset-0"></div>
                             </div>
@@ -259,7 +268,7 @@
                             @else
 
                             <!--Article-content-->
-                            <div class="h-32 overflow-hidden relative">
+                            <div class="h-48 overflow-hidden relative">
                                 <div x-data="{data:`{{$article->deskripsi}}`}">
                                     <div x-html="md.render(data)" class="prose"></div>
                                 </div>
