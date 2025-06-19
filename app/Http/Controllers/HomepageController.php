@@ -2,32 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use App\Facades\Menu;
-use App\Facades\WebConfig;
-use App\Models\Asosiasi;
-use App\Models\Menu as ModelsMenu;
 use Illuminate\Http\Request;
 
-class HomepageController extends Controller
+class HomepageController extends AsosiasiRoot
 {
-    public function create(Asosiasi $asosiasi,ModelsMenu $menuModel)
+    public function create()
     {
-        $mainAsoasiasi = WebConfig::get('main_asosiasi');
+        $menu = $this->menu;
 
-        if(!$mainAsoasiasi)
-        {
-            return view('welcome-default');
-        }
+        $asosiasi = $this->asosiasi;
 
-        $menu = [];
-
-        $asosiasi = Asosiasi::find($mainAsoasiasi);
-
-        if($asosiasi)
-        {
-            $menu = Menu::generateMenu($menuModel->getMenuAsosiasi($asosiasi)->toArray());
-        }
+        $articles = $asosiasi
+                        ->article()
+                        ->publishedArticle()
+                        ->orderBy('updated_at','desc')
+                        ->orderBy('published_at','desc')
+                        ->limit(4)
+                        ->get();
+        $articles = $articles->map(function($data)use($asosiasi){
+            
+            $data->url = $data->link($asosiasi->website);
+                        
+            $data->labelReader($data);
+            
+            return $data;
+        });
               
-        return view('welcome',compact('menu','asosiasi'));
+        return view('welcome',compact('menu','asosiasi','articles'));
     }
 }

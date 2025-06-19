@@ -46,7 +46,8 @@ use App\Http\Controllers\Admin\Sempro\UpdatePrintSertifikat as SemproUpdatePrint
 use App\Http\Controllers\Admin\Sempro\UpdateSistemAbsensi as SemproUpdateSistemAbsensi;
 use App\Http\Controllers\Admin\Sempro\UpdateStatus as SemproUpdateStatus;
 use App\Http\Controllers\Admin\ShareAsosiasiController;
-use App\Http\Controllers\IdentityController;
+use App\Http\Controllers\Share\IdentityController;
+use App\Http\Controllers\Share\SetLanguage;
 use App\Http\Controllers\Super\Asosiasi\PreviewMembercard;
 use App\Http\Controllers\Super\Asosiasi\TipeAsosiasiController;
 use App\Http\Controllers\Super\Asosiasi\UpdateStatus;
@@ -320,6 +321,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
 });
 
 Route::prefix('share')->name('share.')->group(function(){
+
+    Route::post('set-language',SetLanguage::class)->name('set-language');
 
     Route::middleware('auth:sanctum')->group(function(){
         Route::get('profile',IdentityController::class)->name('profile');

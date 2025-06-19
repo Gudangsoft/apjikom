@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Account\AsosiasiController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
@@ -27,7 +28,9 @@ use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\Sempro\PreviewSertifikat;
 use App\Http\Controllers\Admin\WebsiteController;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\MemberController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\SemproController;
 use App\Http\Controllers\Super\Asosiasi\PreviewMembercard;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
@@ -155,9 +158,19 @@ Route::name('google.')->group(function(){
     Route::post('/google-one-tap-login',[LoginGoogleController::class,'oneTap'])->name('one-tap');
 });
 
-Route::resource('pages',PageController::class)->only(['show']);
+Route::name('static.')->group(function(){
 
-Route::resource('articles',ArticleController::class)->only(['index','show']);
+    Route::resource('pages',PageController::class)->only(['show']);
+
+    Route::resource('members',MemberController::class)->only(['index','show']);
+
+    Route::resource('articles',ArticleController::class)->only(['index','show']);
+
+    Route::resource('seminar-webinar',SemproController::class)->only(['index','show']);
+
+    Route::get('about-us',AboutController::class)->name('about-us');
+
+});
 
 Route::get('sample',function(){
     return view('samples.index');

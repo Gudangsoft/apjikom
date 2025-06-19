@@ -2,42 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\Enum\ArticleStatus;
-use App\Facades\Menu;
-use App\Facades\WebConfig;
 use App\Http\Requests\FilterRequest;
 use App\Models\Article;
-use App\Models\Asosiasi;
-use App\Models\Menu as ModelsMenu;
 use Illuminate\Http\Request;
 
-class ArticleController extends Controller
+class ArticleController extends AsosiasiRoot
 {
-    public function index(ModelsMenu $menuModel,FilterRequest $request)
+    public function index(FilterRequest $request)
     {
-        $mainAsoasiasi = WebConfig::get('main_asosiasi');
+        $menu = $this->menu;
 
-        if(!$mainAsoasiasi)
-        {
-            return view('welcome-default');
-        } 
-
-        $menu = [];
-
-        $asosiasi = Asosiasi::find($mainAsoasiasi);
-
-        if($asosiasi)
-        {
-            $menu = Menu::generateMenu($menuModel->getMenuAsosiasi($asosiasi)->toArray());
-        }
+        $asosiasi = $this->asosiasi;
 
         /** Articles */
 
         /** @var \Illuminate\Pagination\LengthAwarePaginator $articles */
         $articles  = Article::query()
-                    ->publishStatus(ArticleStatus::PUBLISHED)
-                    ->with('author')
-                    ->with('category')
+                    ->publishedArticle()
                     ->where('asosiasi_id',$asosiasi->id)
                     ->when($request->filled('search'),fn($q)=>$q->search($request->search))
                     ->latest()
@@ -51,29 +32,16 @@ class ArticleController extends Controller
                         
                         return $data;
                     });
-        
 
-        return view('articles.index',compact('menu','articles'));
+        return view('articles.index',compact('menu','asosiasi','articles'));
     }
 
-    public function show(Article $article,Asosiasi $asosiasi,ModelsMenu $menuModel)
+    public function show(Article $article)
     {
-        $mainAsoasiasi = WebConfig::get('main_asosiasi');
+        $menu = $this->menu;
 
-        if(!$mainAsoasiasi)
-        {
-            return view('welcome-default');
-        }
+        $asosiasi = $this->asosiasi;
 
-        $menu = [];
-
-        $asosiasi = Asosiasi::find($mainAsoasiasi);
-
-        if($asosiasi)
-        {
-            $menu = Menu::generateMenu($menuModel->getMenuAsosiasi($asosiasi)->toArray());
-        }
-
-        return view('articles.show',compact('article','menu'));
+        return view('articles.show',compact('menu','asosiasi','article'));
     }
 }

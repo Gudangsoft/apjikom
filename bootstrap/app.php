@@ -3,6 +3,7 @@
 use App\Http\Middleware\AccessAccount;
 use App\Http\Middleware\AccessAdministrator;
 use App\Http\Middleware\AccessSuperuser;
+use App\Http\Middleware\SetLocale;
 use Carbon\Carbon;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
@@ -10,6 +11,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
+use Illuminate\Session\Middleware\StartSession;
 use Laravel\Socialite\Two\InvalidStateException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
@@ -27,6 +29,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'account'=>AccessAccount::class
         ]);
         $middleware->statefulApi();
+        $middleware->appendToGroup('web',SetLocale::class);
+        $middleware->appendToGroup('api',SetLocale::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
 

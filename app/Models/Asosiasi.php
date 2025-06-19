@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Contracts\ActivityRecordable;
 use App\Contracts\TextEditor;
+use App\Enum\ArticleStatus;
 use App\Facades\Utils;
 use App\Models\Scopes\StatusScope;
 use App\Traits\HasActivityRecord;
@@ -73,6 +74,11 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
     public function sempro():HasMany
     {
         return $this->hasMany(Sempro::class,'asosiasi_id');
+    }
+
+    public function article()
+    {
+        return $this->hasMany(Article::class);
     }
 
     /** Scope Query */

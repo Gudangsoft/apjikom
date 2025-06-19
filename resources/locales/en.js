@@ -63,6 +63,7 @@ export default{
     "names":"Name",
     "created":"Created",
     "no_content":"Content empty...",
+    "follow_us":"Follow us",
     "type":{
       "success":"Success",
       "alert":"Alert",
@@ -72,6 +73,20 @@ export default{
     "member_of":"Member of",
     "member":"Member",
     "pending":"Pending",
+    pages:{
+      "about_us":"About us",
+      "sempro":"Seminar & webinar",
+      "articles":"Articles",
+      "member":"Member",
+      "register":"Register",
+      "join":"Join",
+      "get_certificate":"Get certificate",
+      "get_benefit":"Get new knowledge",
+      "join_sempro":"Follow Seminar or webinar",
+      "register_now":"Register Now",
+      "read_more":"Read more..",
+      "latest_news":"Get latest news information"
+    },
     form:{
       field:{
         "username":"Username",

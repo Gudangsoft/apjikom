@@ -66,6 +66,7 @@ export default {
     "names":"Nama",
     "created":"Dibuat",
     "no_content":"Konten tidak tersedia...",
+    "follow_us":"Temui kami",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
@@ -75,6 +76,20 @@ export default {
     "member_of":"Anggota",
     "member":"Anggota",
     "pending":"Menunggu persetujuan",
+    pages:{
+      "about_us":"Tentang kami",
+      "sempro":"Seminar & webinar",
+      "articles":"Artikel",
+      "member":"Anggota",
+      "register":"Daftar",
+      "join":"Gabung",
+      "get_certificate":"Dapat sertifikat",
+      "get_benefit":"Dapatkan pengetahuan baru",
+      "join_sempro":"Ikuti Seminar atau webinar",
+      "register_now":"Daftar Sakarang",
+      "read_more":"Selengkapnya...",
+      "latest_news":"Informasi dan berita terbaru"
+    },
     form:{
       field:{
         "username":"Username",
