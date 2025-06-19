@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\FilterRequest;
 use App\Models\Article;
+use App\Models\Asosiasi;
 use Illuminate\Http\Request;
 
 class ArticleController extends AsosiasiRoot
@@ -33,7 +34,12 @@ class ArticleController extends AsosiasiRoot
                         return $data;
                     });
 
-        return view('articles.index',compact('menu','asosiasi','articles'));
+        $articleCategories = $asosiasi->articleCategory()
+                            ->latest()
+                            ->limit(10)
+                            ->get();
+
+        return view('articles.index',compact('menu','asosiasi','articles','articleCategories'));
     }
 
     public function show(Article $article)

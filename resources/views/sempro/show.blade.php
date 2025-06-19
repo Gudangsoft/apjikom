@@ -32,7 +32,7 @@
                         <div class="flex flex-col">
                             <!--Group-1-->
                             <div class="flex flex-col">
-                                <h2 class="text-3xl font-bold text-gray-800" x-text="Str.capitalize(semproEdit?.judul)"></h2>
+                                <h2 class="text-lg leading-tight sm:leading-normal sm:text-3xl font-bold text-gray-800" x-text="Str.capitalize(semproEdit?.judul)"></h2>
                                 <div class="flex gap-2 my-2">
                                     <p x-text="semproEdit.kode" class="px-2 py-1 bg-gray-900 text-sm font-semibold text-white w-fit"></p>
                                     <p x-text="semproEdit.jenis_label"></p>

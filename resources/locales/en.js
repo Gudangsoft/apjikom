@@ -39,6 +39,7 @@ export default{
     "users":"Users",
     "available":"Available",
     "latest":"Latest",
+    "oldest":"Oldest",
     "month":"Month",
     "approve":"Approve",
     "join":"Join",
@@ -76,6 +77,7 @@ export default{
     "latest":"Latest",
     "news":"News",
     "latest_updates":"Latest updates",
+    "load_more":"Load more",
     pages:{
       "about_us":"About us",
       "sempro":"Seminar & webinar",

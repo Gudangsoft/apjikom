@@ -32,7 +32,8 @@ class FilterRequest extends FormRequest
             'endDate'=>['nullable','date_format:d-m-Y','required_with:startDate','after_or_equal:startDate'],
             'memberStatus'=>['sometimes',Rule::enum(MemberStatus::class)],
             'published'=>['sometimes',Rule::enum(BooleanStatus::class)],
-            'articleStatus'=>['sometimes',Rule::enum(ArticleStatus::class)]
+            'articleStatus'=>['sometimes',Rule::enum(ArticleStatus::class)],
+            'isOldest'=>['sometimes','accepted']
         ];
     }
 

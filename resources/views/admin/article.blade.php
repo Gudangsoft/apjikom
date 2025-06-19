@@ -437,6 +437,16 @@
             categoryAction:'add',
             categoryData:[],
             categorySelected:null,
+            articleNav:{
+                prev(){
+                    this.articlePage.dec('article')
+                    this.fetchArticle()
+                },
+                next(){
+                    this.articlePage.inc('article')
+                    this.fetchArticle()                    
+                }
+            },
             updateThumbnail(e)
             {
                 let files = e.target.files[0];

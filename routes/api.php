@@ -46,6 +46,7 @@ use App\Http\Controllers\Admin\Sempro\UpdatePrintSertifikat as SemproUpdatePrint
 use App\Http\Controllers\Admin\Sempro\UpdateSistemAbsensi as SemproUpdateSistemAbsensi;
 use App\Http\Controllers\Admin\Sempro\UpdateStatus as SemproUpdateStatus;
 use App\Http\Controllers\Admin\ShareAsosiasiController;
+use App\Http\Controllers\Public\ArticleController;
 use App\Http\Controllers\Public\SemproController as PublicSemproController;
 use App\Http\Controllers\Share\IdentityController;
 use App\Http\Controllers\Share\SetLanguage;
@@ -139,6 +140,8 @@ Route::prefix('v1')->group(function(){
     Route::prefix('public')->name('public.')->group(function(){
 
         Route::get('seminar-webinar/{asosiasi}',[PublicSemproController::class,'index'])->name('seminar-webinar.index');
+
+        Route::get('article/{asosiasi}',[ArticleController::class,'index'])->name('article.index');
     });
 
 });

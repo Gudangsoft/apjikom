@@ -1,5 +1,5 @@
 <x-themes.basic.root-page :menu="$menu" :asosiasi="$asosiasi">
-<div class="relative z-10 pt-14">
+<div class="relative bg-white z-10 pt-14">
 
 <div class="pt-4"></div>
 

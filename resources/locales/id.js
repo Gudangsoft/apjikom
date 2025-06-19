@@ -40,6 +40,7 @@ export default {
     "users":"Pengguna",
     "available":"Tersedia",
     "latest":"Terbaru",
+    "oldest":"Terlama",
     "month":"Bulan",
     "approve":"Setujui",
     "join":"Gabung",
@@ -79,6 +80,7 @@ export default {
     "latest":"Terbaru",
     "news":"Berita",
     "latest_updates":"Berita Terbaru",
+    "load_more":"Muat lagi",
     pages:{
       "about_us":"Tentang kami",
       "sempro":"Seminar & webinar",

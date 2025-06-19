@@ -203,6 +203,11 @@ class Article extends Model implements TextEditor,ActivityRecordable
         return $query->where('title','like','%'.$key.'%');
     }
 
+    public function scopePublishStatus($query,$status)
+    {
+        return $query->where('status',$status);
+    }
+
     public function scopePublishedArticle($query)
     {
         return $query->with('author')

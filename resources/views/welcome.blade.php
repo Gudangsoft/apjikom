@@ -109,10 +109,9 @@
 
                             <div class="shrink-0 sm:w-md xl:w-2xl h-96">
 
-                                @if($article->thumbnail)
                                 <!--Thumbail-->
                                 <img class="object-contain w-full h-full" src="{{$article->thumbnail??asset('assets/placeholders/activity.svg')}}" alt="">
-                                @endif
+ 
                             </div>
 
                             <div>
@@ -145,7 +144,7 @@
                             <div class="flex items-center gap-2">
                                 <x-themes.basic.blades.avatar :user="$article->author"/>   
                                 <p>-</p>
-                                <p class="font-semibold text-gray-600">{{$article->category->name}}</p>
+                                <p class="font-semibold text-gray-600">{{$article->category?->name}}</p>
                                 <p class="text-gray-500">{{$article->published_label}}</p>
                             </div>
                         </div>
@@ -227,7 +226,7 @@
                                     <p>{{$article->published_label}}</p>
                                 </div>
                                 <div class="px-2">
-                                    <p>{{$article->category->name}}</p>
+                                    <p>{{$article->category?->name}}</p>
                                 </div>
                             </div>
 

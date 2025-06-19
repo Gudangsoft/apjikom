@@ -44,7 +44,7 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
 
     /** Relationship */
 
-    public function memberActivity()
+    public function memberActivity():MorphMany
     {
         return $this->morphMany(MemberActivity::class,'subject');
     }
@@ -76,9 +76,14 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
         return $this->hasMany(Sempro::class,'asosiasi_id');
     }
 
-    public function article()
+    public function article():HasMany
     {
         return $this->hasMany(Article::class);
+    }
+
+    public function articleCategory():HasMany
+    {   
+        return $this->hasMany(ArticleCategory::class);
     }
 
     /** Scope Query */
