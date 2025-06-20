@@ -1300,7 +1300,7 @@ Alpine.store('webApp',{
       const form = new FormData;
 
       form.append('locale',lang)
-
+      
       api.post(`/api/share/set-language`,form)
       .then(Res.statusCode(204,()=>{
         localStorage.setItem('app.lang',lang)

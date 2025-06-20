@@ -257,7 +257,7 @@
                 <div class="flex flex-col sm:flex-row gap-3 justify-center m-10 items-center">
                     <p class="text-gray-700 sm:text-lg">&copy; Copyright {{now()->year}} {{$asosiasi->nama}}.</p>
                     <div x-data>
-                        <select x-model="$store.webApp.lang" @change="$store.webApp.changeLang($el.value)">
+                        <select x-model="$store.webApp.lang" @input="$store.webApp.changeLang($el.value)">
                             <option value="id">Indonesia</option>
                             <option value="en">English</option>
                         </select>

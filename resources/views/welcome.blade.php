@@ -1,34 +1,19 @@
 <x-themes.basic.root-page :menu="$menu" :asosiasi="$asosiasi">
-    <div x-data="welcomeController" class="relative z-10 pt-14 lg:w-full pb-5">
+    <div x-data="welcomeController" class="z-10 pt-14 lg:w-full pb-5">
         
         <div class="pt-4"></div>
 
         <!--Slider-->
-        <div class="flex flex-col xl:-mx-10 lg:flex-row items-start lg:items-center justify-end w-screen p-2 gap-2 lg:gap-2">
+        <div class="sm:absolute sm:w-screen left-0 sm:h-96">
 
-            <!-- <div x-data class="min-w-full sm:min-w-md lg:pl-10 lg:min-w-md">
-                <h2 class="text-5xl lg:text-7xl" x-text="___(['pages.register','.'])"></h2>
-                <h2 class="text-5xl lg:text-7xl" x-text="___(['pages.join','.'])"></h2>
-                <div class="mt-3 lg:mt-6">
-                    <h2 class="text-2xl text-gray-600 lg:text-3xl" x-text="__('pages.join_sempro')"></h2>
-                    <h2 class="text-4xl text-gray-800 lg:text-6xl whitespace-nowrap" x-text="__('pages.get_certificate')"></h2>
-                </div>
-                <div class="flex gap-1 py-5 justify-end">
-                    <div class="p-3 flex-grow bg-gray-200">
-                        <p x-text="__('pages.get_benefit')"></p>
-                    </div>
-                    <a href="{{route('account.register.create')}}" class="button-primary-indigo rounded-none!" x-text="__('pages.register_now')"></a>
-                </div>
-            </div> -->
-
-            <div class="relative w-full overflow-hidden">
+            <div class="relative sm:h-100  overflow-hidden">
               
                 <!-- Slide container -->
-                <div x-data id="carousel" class="flex w-full rounded-lg transition-transform duration-500 ease-in-out">
+                <div x-data id="carousel" class="flex sm:h-96 transition-transform duration-500 ease-in-out">
 
-                    <template x-for="(a,x) in [1,2]">
-                        <div class="w-full shrink-0 relative">
-                            <img :src="`/assets/placeholders/slider-${a}.jpg`" class="object-cover rounded-lg object-center w-full shrink-0" />
+                    <template x-for="(a,x) in [1]">
+                        <div class="w-full shrink-0 sm:h-full  relative">
+                            <img :src="`/assets/placeholders/slider-${a}.jpg`" class="object-cover object-center sm:h-full w-full shrink-0" />
                             <div class="absolute inset-x-0 bottom-0 flex justify-end rounded-b-lg backdrop-blur p-2 items-center">
                                 <div class="max-w-md flex h-fit sm:h-12 items-start lg:items-center gap-1 overflow-hidden">
                                     <p class="text-white text-sm sm:text-medium leading-none">Agenda bersama pak bupati jawa timur seusai minum kopi siandia yalin kayak anita</p>
@@ -75,6 +60,9 @@
               </script>
 
         </div>
+
+        <!--Slider-sr-->
+        <div class="sm:h-96"></div>
 
         <!--Latest-updates-->
         <div>

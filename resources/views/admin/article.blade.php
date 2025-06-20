@@ -83,7 +83,7 @@
                 </div>
                 
                 <!--Content-->
-                <div x-cloak x-show="articleData?.data?.length" class="flex flex-col gap-2 p-2 divide-y divide-gray-300 -mx-4">
+                <div x-cloak x-show="articleData?.data?.length" class="flex flex-col gap-2 p-2 max-w-3xl m-auto divide-y divide-gray-300 -mx-4">
 
                     <template x-for="article in articleData?.data">
                         <div class="flex flex-col gap-1 p-4">
@@ -124,7 +124,7 @@
                                 </div>
 
                                 <!--Content-->
-                                <div class="h-32 overflow-hidden relative p-2">
+                                <div class="h-64 overflow-hidden relative p-2">
                                     <x-themes.basic.markdown-viewer :data="'article.deskripsi'"/>
                                     <div x-cloak x-show="!article?.deskripsi">
                                         <h1 x-text="__('no_content')"></h1>
