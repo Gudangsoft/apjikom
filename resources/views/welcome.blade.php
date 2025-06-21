@@ -192,7 +192,7 @@
                             </div>
 
                             <!--Status-->
-                            <div class="text-gray-500 text-sm flex flex-col gap-1 sm:flex-row sm:divide-x my-2 sm:divide-gray-300">
+                            <div class="text-gray-500 text-sm flex flex-wrap gap-1 sm:flex-row sm:divide-x my-2 sm:divide-gray-300">
                                 <div class="pr-2 flex gap-1">
                                     <div class="flex items-center gap-2">
                                         <div class="w-fit">

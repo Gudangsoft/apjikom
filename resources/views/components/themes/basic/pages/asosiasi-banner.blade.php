@@ -81,7 +81,7 @@
                             
                             <div class="flex items-center justify-between sm:col-span-5 border-b border-gray-300 -mx-2 sm:mx-0 p-2 sm:px-0">
                                 <p class="text-gray-600 text-sm font-semibold" x-text="__('description')"></p>
-                                <button x-cloak x-show="selectedBanner?.caption || selectedBanner?.url" :disabled="load['banner.reset']" @click.prevent="removeDescription" class="button-accent-red flex items-center gap-1">
+                                <button x-cloak x-show="actionBanner=='update'&&(selectedBanner?.caption || selectedBanner?.url)" :disabled="load['banner.reset']" @click.prevent="removeDescription" class="button-accent-red flex items-center gap-1">
                                     <div x-cloak x-show="load['banner.reset']" class="loading loading-sm loading-spinner"></div>
                                     <p class="text-sm" x-text="__('remove_description')"></p>
                                 </button>
