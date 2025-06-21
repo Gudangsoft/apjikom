@@ -86,6 +86,29 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
         return $this->hasMany(ArticleCategory::class);
     }
 
+    public function banner()
+    {
+        return $this->hasMany(WebBanner::class);
+    }
+
+    public function addBannerWebsite(Asosiasi $asosiasi,array $data)
+    {
+        $banner = Utils::saveGraphicToAsset($data['image'],$this->storagePath());
+
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+
+        $disk = Utils::assets();
+
+        $link = $disk->url($banner);
+
+        $data['link']=$link;
+
+        $data['image']=$banner;
+
+        return $asosiasi->banner()->create($data);
+
+    }
+
     /** Scope Query */
 
     public function scopeSearch($query,$key)

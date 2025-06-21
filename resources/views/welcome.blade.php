@@ -4,26 +4,32 @@
         <div class="pt-4"></div>
 
         <!--Slider-->
-        <div class="sm:absolute sm:w-screen left-0 sm:h-96">
+        <div class="sm:absolute sm:w-screen left-0">
 
-            <div class="relative sm:h-100  overflow-hidden">
+            <div class="relative sm:h-[32rem] overflow-hidden">
               
                 <!-- Slide container -->
-                <div x-data id="carousel" class="flex sm:h-96 transition-transform duration-500 ease-in-out">
+                <div x-data id="carousel" class="flex transition-transform duration-500 ease-in-out">
 
-                    <template x-for="(a,x) in [1]">
-                        <div class="w-full shrink-0 sm:h-full  relative">
-                            <img :src="`/assets/placeholders/slider-${a}.jpg`" class="object-cover object-center sm:h-full w-full shrink-0" />
-                            <div class="absolute inset-x-0 bottom-0 flex justify-end rounded-b-lg backdrop-blur p-2 items-center">
-                                <div class="max-w-md flex h-fit sm:h-12 items-start lg:items-center gap-1 overflow-hidden">
-                                    <p class="text-white text-sm sm:text-medium leading-none">Agenda bersama pak bupati jawa timur seusai minum kopi siandia yalin kayak anita</p>
+                    @foreach($banners as $banner)
+                        <div class="w-full shrink-0 sm:h-[32rem] relative">
+                            <img src="{{$banner->link}}" class="object-cover object-center sm:h-full w-full shrink-0" />
+                            @if($banner->url  || $banner->caption)
+                            <div class="absolute inset-x-0 bottom-0 rounded-b-lg backdrop-blur p-2">
+                                <div class="flex items-center xl:justify-center gap-1 justify-end overflow-hidden">
+                                    @if($banner->caption)
+                                    <p class="text-white text-sm xl:text-lg leading-none">{{$banner->caption}}</p>
+                                    @endif
+                                    @if($banner->url)
                                     <div class="shrink-0">
-                                        <a  class="button-primary-indigo text-xs! sm:text-sm!" href="#">Join Now</a>
+                                        <a  class="button-primary-indigo text-xs! sm:text-sm! xl:text-lg!" href="{{$banner->url}}">{{$banner->url_text}}</a>
                                     </div>
+                                    @endif
                                 </div>
                             </div>
+                            @endif
                         </div>
-                    </template>
+                    @endforeach
 
                  </div>
               
@@ -56,13 +62,13 @@
                 }
               
                 // Autoplay every 5 seconds
-                setInterval(next, 2000);
+                setInterval(next, 5000);
               </script>
 
         </div>
 
         <!--Slider-sr-->
-        <div class="sm:h-96"></div>
+        <div class="sm:h-[32rem]"></div>
 
         <!--Latest-updates-->
         <div>

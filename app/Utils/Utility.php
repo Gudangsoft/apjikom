@@ -52,7 +52,8 @@ class Utility{
         $data =[
             'membercard'=>[1064,662],
             'avatar'=>[256,320],
-            'certificate'=>[3508,2480]
+            'certificate'=>[3508,2480],
+            'banner'=>[1400,800]
         ];
 
         return $data[$image];

@@ -79,6 +79,8 @@ export default{
     "news":"News",
     "latest_updates":"Latest updates",
     "load_more":"Load more",
+    "description":"Description",
+    "link":"Link",
     pages:{
       "about_us":"About us",
       "sempro":"Seminar & webinar",
@@ -94,6 +96,8 @@ export default{
       "latest_news":"Get latest news information",
       "latest_article":"Latest article",
       "more_info":"More info",
+      "web_profile":"Website profile",
+      "banner":"Banner"
     },
     form:{
       field:{
@@ -151,7 +155,11 @@ export default{
         "content":"Content",
         "publish":"Publish",
         "not_publish":"Not published",
-        "category":"Category"
+        "category":"Category",
+        "banner":"Banner",
+        "caption":"Caption",
+        "url":"Link URL",
+        "url_text":"Text URL"
       },
       password:{
         "lowercase":"Must include a lowercase letter",

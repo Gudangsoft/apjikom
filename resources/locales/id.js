@@ -82,6 +82,8 @@ export default {
     "news":"Berita",
     "latest_updates":"Berita Terbaru",
     "load_more":"Muat lagi",
+    "description":"Deskripsi",
+    "link":"Tautan",
     pages:{
       "about_us":"Tentang kami",
       "sempro":"Seminar & webinar",
@@ -97,6 +99,8 @@ export default {
       "latest_news":"Informasi dan berita terbaru",
       "latest_article":"Artikel terbaru",
       "more_info":"Info selengkapnya",
+      "web_profile":"Profil website",
+      "banner":"Baner"
     },
     form:{
       field:{
@@ -149,12 +153,16 @@ export default {
         "keanggotaan":"Keanggotaan",
         "kode":"Kode",
         "title":"Judul",
-        "link":"Link",
+        "link":"Tautan",
         "parent":"Parent",
         "content":"Konten",
         "publish":"Terbitkan",
         "not_publish":"Tidak diterbitkan",
-        "category":"Kategori"
+        "category":"Kategori",
+        "banner":"Baner",
+        "caption":"Teks",
+        "url":"Link URL",
+        "url_text":"Teks URL"
       },
       password:{
         "lowercase": "Harus mengandung huruf kecil",

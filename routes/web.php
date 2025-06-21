@@ -25,6 +25,7 @@ use App\Http\Controllers\Admin\ManageMenuController;
 use App\Http\Controllers\Admin\ManagePageController;
 use App\Http\Controllers\Admin\ManagePesertaController;
 use App\Http\Controllers\Admin\ManageSemproController;
+use App\Http\Controllers\Admin\ManageWebAsosiasi;
 use App\Http\Controllers\Admin\Sempro\PreviewSertifikat;
 use App\Http\Controllers\Admin\WebsiteController;
 use App\Http\Controllers\ArticleController;
@@ -105,6 +106,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::get('page-asosiasi/{asosiasi}',[ManagePageController::class,'create'])->name('page-asosiasi');
 
         Route::get('article-asosiasi/{asosiasi}',[ManageArticleController::class,'create'])->name('article-asosiasi');
+
+        Route::get('web-asosiasi/{asosiasi}',ManageWebAsosiasi::class)->name('web-asosiasi');
 
     });
 

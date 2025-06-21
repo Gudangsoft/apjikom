@@ -25,6 +25,7 @@ use App\Http\Controllers\Admin\LibrariesController as AdminLibrariesController;
 use App\Http\Controllers\Admin\ManageArticleCategory;
 use App\Http\Controllers\Admin\ManageArticleController;
 use App\Http\Controllers\Admin\ManageAsosiasiController as AdminManageAsosiasiController;
+use App\Http\Controllers\Admin\ManageBannerAsosiasi;
 use App\Http\Controllers\Admin\ManageMemberController;
 use App\Http\Controllers\Admin\ManageMenuController;
 use App\Http\Controllers\Admin\ManagePageController;
@@ -257,6 +258,16 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::delete('menu-asosiasi/{asosiasi}/{menu}',[ManageMenuController::class,'destroy'])->name('menu-asosiasi.destroy');
         
         Route::post('menu-asosiasi-reorder/{asosiasi}',[ManageMenuController::class,'reorder'])->name('menu-asosiasi-reorder');
+
+        /** Web Configuration */
+
+        Route::get('banner-asosiasi/{asosiasi}',[ManageBannerAsosiasi::class,'index'])->name('banner-asosiasi.index');
+
+        Route::post('banner-asosiasi/{asosiasi}',[ManageBannerAsosiasi::class,'store'])->name('banner-asosiasi.store');
+
+        Route::delete('banner-asosiasi/{banner}',[ManageBannerAsosiasi::class,'destroy'])->name('banner-asosiasi.destroy');
+
+        Route::put('banner-asosiasi/{banner}',[ManageBannerAsosiasi::class,'update'])->name('banner-asosiasi.update');
 
         /** Page */
 
