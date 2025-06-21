@@ -34,10 +34,10 @@
                  </div>
               
                 <!-- Controls -->
-                <button onclick="carouselPrev" class="absolute top-1/2 left-3 -translate-y-1/2 bg-white/80 hover:bg-white text-black rounded-full px-3 py-1 shadow">
+                <button @click="carouselPrev" class="absolute top-1/2 left-3 -translate-y-1/2 bg-white/80 hover:bg-white text-black rounded-full px-3 py-1 shadow">
                   ❮
                 </button>
-                <button onclick="carouselNext" class="absolute top-1/2 right-3 -translate-y-1/2 bg-white/80 hover:bg-white text-black rounded-full px-3 py-1 shadow">
+                <button @click="carouselNext" class="absolute top-1/2 right-3 -translate-y-1/2 bg-white/80 hover:bg-white text-black rounded-full px-3 py-1 shadow">
                   ❯
                 </button>
             </div>
@@ -292,25 +292,30 @@
             {
                 const carousel = this.$refs.carousel;
 
-                this.totalSlides = carousel.children.length;
+                this.carouselConfig.totalSlides = carousel.children.length;
 
-                if(this.banners.length)
-                {                    
-                    setInterval(this.carouselNext,5000)
+                if (this.banners.length) {
+                    setInterval(() => {
+                        this.carouselNext();
+                    }, 5000);
                 }
 
             },
             updateCarousel()
             {
-                this.$refs.carousel.style.transform = `translateX(-${currentIndex * 100}%)`;;
+                this.$refs.carousel.style.transform = `translateX(-${this.carouselConfig.currentIndex * 100}%)`;;
             },  
             carouselPrev()
             {
                 this.carouselConfig.currentIndex = (this.carouselConfig.currentIndex-1+this.carouselConfig.totalSlides)%this.carouselConfig.totalSlides;
+                this.updateCarousel();
+
             },
             carouselNext()
-            {
+            {                
                 this.carouselConfig.currentIndex = (this.carouselConfig.currentIndex+1)%this.carouselConfig.totalSlides;
+                this.updateCarousel();
+
             }
 
         }))
