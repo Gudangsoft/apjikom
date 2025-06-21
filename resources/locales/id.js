@@ -84,6 +84,8 @@ export default {
     "load_more":"Muat lagi",
     "description":"Deskripsi",
     "link":"Tautan",
+    "reset":"Reset",
+    "upload":"Unggah",
     pages:{
       "about_us":"Tentang kami",
       "sempro":"Seminar & webinar",
@@ -310,5 +312,6 @@ export default {
     "copied_text":"Teks tersalin",
     "total_payment":"Jumlah yang harus dibayar",
     "proof_document":"Gambar dokumen pembayaran",
-    "share_it":"Bagikan jika ini bermanfaat"
+    "share_it":"Bagikan jika ini bermanfaat",
+    "remove_description":"Hapus deskripsi"
 }

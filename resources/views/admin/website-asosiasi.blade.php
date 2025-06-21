@@ -54,63 +54,22 @@
                 
                 <!--Banner-->
                 <div x-cloak x-show="panel.is('banner')" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
-                    <h2 class="text-xl hidden sm:inline text-gray-700 md:text-3xl font-semibold" x-text="__('pages.banner')"></h2>
+
+                    <!--Title-navigation-->
+                    <div>
+                        <h2 class="text-xl hidden sm:inline text-gray-700 md:text-3xl font-semibold" x-text="__('pages.banner')"></h2>
+                        <div class="my-4" x-cloak x-show="actionBanner==''">
+                            <button class="button-primary" @click="actionBanner='add'" x-text="___(['add','banner'])"></button>
+                        </div>
+                    </div>
 
                     <!--Loading-banner-->
                     <div x-cloak x-show="load['banner.index']">
                         <x-themes.basic.loading-page/>
                     </div>
 
-                    <!--Lists-->
-                    <div x-cloak x-show="!load['banner.index']" class="p-2 flex flex-col gap-2" >
-
-                        <h2 class="font-semibold text-lg text-gray-600" x-text="__('list')"></h2>
-
-                        <div>
-                            <div class="flex flex-wrap gap-2 relative">
-                                <template x-for="banner in bannerData">
-                                    <div class="relative">
-                                        <div class="w-full xl:w-72 shrink-0 relative">
-                                            <img class="object-cover object-center sm:h-full w-full shrink-0" :src="banner.link" alt="">
-                                            <div  class="absolute inset-x-0 bottom-0 h-12 backdrop-blur p-2">
-                                                <div class="flex items-center gap-1 justify-end overflow-hidden">
-                                                    <p  class="text-white text-xs leading-none" x-text="banner.caption"></p>
-                                                    <div x-cloak x-show="banner.url" class="shrink-0">
-                                                        <a class="button-primary-indigo text-xs! "  :href="banner.url" x-text="banner.url_text"></a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!--Actions-->
-                                        <div class="absolute bg-white/30 inset-0  flex flex-col">
-                                            <div class="flex justify-end">
-                                                <button @click="deleteBanner(banner)" class="button-accent-red rounded-none!">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
-                                                        <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clip-rule="evenodd" />
-                                                      </svg>                                                      
-                                                </button>
-                                            </div>
-                                            <div class="flex items-center justify-center  flex-grow">
-                                                <button @click="editBanner(banner)" class="flex items-center border p-2 gap-1 bg-white button-primary">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
-                                                        <path d="M13.488 2.513a1.75 1.75 0 0 0-2.475 0L6.75 6.774a2.75 2.75 0 0 0-.596.892l-.848 2.047a.75.75 0 0 0 .98.98l2.047-.848a2.75 2.75 0 0 0 .892-.596l4.261-4.262a1.75 1.75 0 0 0 0-2.474Z" />
-                                                        <path d="M4.75 3.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h6.5c.69 0 1.25-.56 1.25-1.25V9A.75.75 0 0 1 14 9v2.25A2.75 2.75 0 0 1 11.25 14h-6.5A2.75 2.75 0 0 1 2 11.25v-6.5A2.75 2.75 0 0 1 4.75 2H7a.75.75 0 0 1 0 1.5H4.75Z" />
-                                                    </svg>
-                                                    
-                                                    <p x-text="__('edit')"></p>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </template>
-
-                            </div>
-                        </div>
-
-                    </div>
-
                     <!--Create|update-->
-                    <div x-cloak x-show="!load['banner.index']" class="my-4">
+                    <div x-cloak x-show="!load['banner.index'] && actionBanner" class="my-4" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
                         <!--Form-->
                         <form x-ref="bannerFormRef" class="main-form relative w-full md:w-3xl">
 
@@ -174,8 +133,12 @@
                                     <!--Group-2-->
                                     <div class="form-group">
 
-                                        <div class="sm:col-span-5 border-b border-gray-300 -mx-2 sm:mx-0 p-2 sm:px-0">
+                                        <div class="flex items-center justify-between sm:col-span-5 border-b border-gray-300 -mx-2 sm:mx-0 p-2 sm:px-0">
                                             <p class="text-gray-600 text-sm font-semibold" x-text="__('description')"></p>
+                                            <button x-cloak x-show="selectedBanner?.caption || selectedBanner?.url" :disabled="load['banner.reset']" @click.prevent="removeDescription" class="button-accent-red flex items-center gap-1">
+                                                <div x-cloak x-show="load['banner.reset']" class="loading loading-sm loading-spinner"></div>
+                                                <p class="text-sm" x-text="__('remove_description')"></p>
+                                            </button>
                                         </div>
                                         
                                         <div class="sm:col-span-5">
@@ -220,14 +183,63 @@
                             <!--Form-navigation-->
                             <div class="form-navigation ">
                                 <div class="flex justify-end gap-2">
-                                    <button class="button-optional" @click.prevent="resetBannerForm" x-text="__('reset')"></button>
-                                    <button :disabled="!bannerImage" class="button-primary" @click.prevent="uploadAction" x-text="actionBanner=='add'?('upload'):__('update')"></button>
+                                    <button class="button-optional" @click.prevent="resetBannerForm" x-text="__('cancel')"></button>
+                                    <button :disabled="!bannerImage" class="button-primary" @click.prevent="uploadAction" x-text="actionBanner=='add'?__('upload'):__('update')"></button>
                                 </div>
                             </div>
                             
                         </form>
 
                     </div>
+
+                    <!--Lists-->
+                    <div x-cloak x-show="!load['banner.index']" class="p-2 flex flex-col gap-2" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+                        
+                        <h2 class="font-semibold text-lg text-gray-600" x-text="__('list')"></h2>
+                        
+                        <div>
+                            <div class="flex flex-wrap gap-2 relative">
+                                <template x-for="banner in bannerData">
+                                    <div class="relative">
+                                        <div class="w-full xl:w-72 shrink-0 relative">
+                                            <img class="object-cover object-center sm:h-full w-full shrink-0" :src="banner.link" alt="">
+                                            <div  class="absolute inset-x-0 bottom-0 h-12 backdrop-blur p-2">
+                                                <div class="flex items-center gap-1 justify-end overflow-hidden">
+                                                    <p  class="text-white text-xs leading-none" x-text="banner.caption"></p>
+                                                    <div x-cloak x-show="banner.url" class="shrink-0">
+                                                        <a class="button-primary-indigo text-xs! "  :href="banner.url" x-text="banner.url_text"></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--Actions-->
+                                        <div class="absolute bg-white/30 inset-0  flex flex-col">
+                                            <div class="flex justify-end">
+                                                <button @click="deleteBanner(banner)" class="button-accent-red rounded-none!">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                                        <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clip-rule="evenodd" />
+                                                    </svg>                                                      
+                                                </button>
+                                            </div>
+                                            <div class="flex items-center justify-center  flex-grow">
+                                                <button @click="editBanner(banner)" class="flex items-center border p-2 gap-1 bg-white button-primary">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+                                                        <path d="M13.488 2.513a1.75 1.75 0 0 0-2.475 0L6.75 6.774a2.75 2.75 0 0 0-.596.892l-.848 2.047a.75.75 0 0 0 .98.98l2.047-.848a2.75 2.75 0 0 0 .892-.596l4.261-4.262a1.75 1.75 0 0 0 0-2.474Z" />
+                                                        <path d="M4.75 3.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h6.5c.69 0 1.25-.56 1.25-1.25V9A.75.75 0 0 1 14 9v2.25A2.75 2.75 0 0 1 11.25 14h-6.5A2.75 2.75 0 0 1 2 11.25v-6.5A2.75 2.75 0 0 1 4.75 2H7a.75.75 0 0 1 0 1.5H4.75Z" />
+                                                    </svg>
+                                                    
+                                                    <p x-text="__('edit')"></p>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                                
+                            </div>
+                        </div>
+                        
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -244,18 +256,19 @@
                 "admin.banner-asosiasi.store":"/api/admin/banner-asosiasi",
                 "admin.banner-asosiasi.update":"/api/admin/banner-asosiasi",
                 "admin.banner-asosiasi.destroy":"/api/admin/banner-asosiasi",
+                "admin.banner-asosiasi-reset":"/api/admin/banner-asosiasi-reset"
             },
             initVar(key)
             {
                 const actions={
                     setDefault:()=>{
-                        this.panel.to('banner')
-                        this.activeMenu = 'banner'
+                        this.panel.to('profile')
+                        this.activeMenu = 'profile'
                     },
                     bannerImage:()=>{
                         this.bannerImage=null;
                         this.bannerImagePreview='';
-                        this.actionBanner='add'
+                        this.actionBanner=''
                     }
                 }
 
@@ -275,7 +288,7 @@
                 })
 
             },
-            load:Loader(['banner.upload','banner.index','banner.update']),
+            load:Loader(['banner.upload','banner.index','banner.update','banner.delete','banner.reset']),
             bannerForm:FormRequest(['caption','url','url_text']),
             menuOpen:false,
             bannerImage:null,
@@ -327,10 +340,21 @@
             },
             deleteBanner(banner)
             {
-                if(this.bannerImage==null)return
-
-                this.bannerForm.bind(this.$refs.bannerFormRef)
-
+            
+                prompter.show('delete')
+                    .then(e=>{
+                        if(e)
+                        {
+                            api.delete(`${this.routes['admin.banner-asosiasi.destroy']}/${banner.id}`)
+                                .then(Res.statusCode(204,()=>{
+                                    this.resetBannerForm()
+                                    this.fetchBanner()
+                                    notif.success(__('delete_success'))
+                                }))
+                                .finally(()=>prompter.close())
+                        }
+                    })
+                
 
             },
             editBanner(banner)
@@ -345,6 +369,18 @@
 
                 this.$refs.bannerFormRef.scrollIntoView({behavior:'smooth'})
 
+            },
+            removeDescription()
+            {
+                this.load.toggle('banner.reset')
+
+                api.get(`${this.routes['admin.banner-asosiasi-reset']}/${this.selectedBanner.id}`)
+                    .then(Res.statusCode(204,()=>{
+                        this.resetBannerForm()
+                        this.fetchBanner()
+                        notif.success(__('action_success'))
+                    }))
+                    .finally(()=>this.load.toggle('banner.reset'))
             },
             bannerSchema()
             {

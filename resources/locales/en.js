@@ -81,6 +81,8 @@ export default{
     "load_more":"Load more",
     "description":"Description",
     "link":"Link",
+    "reset":"Reset",
+    "upload":"Upload",
     pages:{
       "about_us":"About us",
       "sempro":"Seminar & webinar",
@@ -294,5 +296,6 @@ export default{
     "copied_text":"Text copied",
     "total_payment":"Total payment",
     "proof_document":"Image proof document",
-    "share_it":"Share if you find this helpful"
+    "share_it":"Share if you find this helpful",
+    "remove_description":"Reset description"
 }

@@ -1,15 +1,15 @@
 <x-themes.basic.root-page :menu="$menu" :asosiasi="$asosiasi">
-    <div x-data="welcomeController" class="z-10 pt-14 lg:w-full pb-5">
+    <div x-data="welcomeController(@js($banners))" class="z-10 pt-14 lg:w-full pb-5">
         
-        <div class="pt-4"></div>
+        <div class="sm:pt-4"></div>
 
         <!--Slider-->
-        <div class="sm:absolute sm:w-screen left-0">
+        <div x-cloak x-show="banners.length" class="sm:absolute sm:w-screen left-0">
 
             <div class="relative sm:h-[32rem] overflow-hidden">
               
                 <!-- Slide container -->
-                <div x-data id="carousel" class="flex transition-transform duration-500 ease-in-out">
+                <div id="carousel" x-ref="carousel" class="flex transition-transform duration-500 ease-in-out">
 
                     @foreach($banners as $banner)
                         <div class="w-full shrink-0 sm:h-[32rem] relative">
@@ -34,41 +34,18 @@
                  </div>
               
                 <!-- Controls -->
-                <button onclick="prev()" class="absolute top-1/2 left-3 -translate-y-1/2 bg-white/80 hover:bg-white text-black rounded-full px-3 py-1 shadow">
+                <button onclick="carouselPrev" class="absolute top-1/2 left-3 -translate-y-1/2 bg-white/80 hover:bg-white text-black rounded-full px-3 py-1 shadow">
                   ❮
                 </button>
-                <button onclick="next()" class="absolute top-1/2 right-3 -translate-y-1/2 bg-white/80 hover:bg-white text-black rounded-full px-3 py-1 shadow">
+                <button onclick="carouselNext" class="absolute top-1/2 right-3 -translate-y-1/2 bg-white/80 hover:bg-white text-black rounded-full px-3 py-1 shadow">
                   ❯
                 </button>
             </div>
-              
-              <script>
-                const carousel = document.getElementById("carousel");
-                const totalSlides = carousel.children.length;
-                let currentIndex = 0;
-              
-                function updateCarousel() {
-                  carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
-                }
-              
-                function prev() {
-                  currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
-                  updateCarousel();
-                }
-              
-                function next() {
-                  currentIndex = (currentIndex + 1) % totalSlides;
-                  updateCarousel();
-                }
-              
-                // Autoplay every 5 seconds
-                setInterval(next, 5000);
-              </script>
 
         </div>
 
         <!--Slider-sr-->
-        <div class="sm:h-[32rem]"></div>
+        <div x-cloal x-show="banners.length" class="sm:h-[32rem]"></div>
 
         <!--Latest-updates-->
         <div>
@@ -300,8 +277,42 @@
 </x-themes.basic.root-page>
 <script>
     document.addEventListener('alpine:init',()=>{
-        Alpine.data('welcomeController',()=>({
-            
+        Alpine.data('welcomeController',(banners)=>({
+            banners,
+            init()
+            {
+                this.carouselInit()
+                
+            },
+            carouselConfig:{
+                totalSlides:0,
+                currentIndex:0
+            },
+            carouselInit()
+            {
+                const carousel = this.$refs.carousel;
+
+                this.totalSlides = carousel.children.length;
+
+                if(this.banners.length)
+                {                    
+                    setInterval(this.carouselNext,5000)
+                }
+
+            },
+            updateCarousel()
+            {
+                this.$refs.carousel.style.transform = `translateX(-${currentIndex * 100}%)`;;
+            },  
+            carouselPrev()
+            {
+                this.carouselConfig.currentIndex = (this.carouselConfig.currentIndex-1+this.carouselConfig.totalSlides)%this.carouselConfig.totalSlides;
+            },
+            carouselNext()
+            {
+                this.carouselConfig.currentIndex = (this.carouselConfig.currentIndex+1)%this.carouselConfig.totalSlides;
+            }
+
         }))
     })
 </script>

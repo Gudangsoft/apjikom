@@ -16,6 +16,7 @@ use App\Http\Controllers\Account\Sempro\JoinSempro;
 use App\Http\Controllers\Account\Sempro\PrintSertifikat;
 use App\Http\Controllers\Account\SemproController as AccountSemproController;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController as AdminResetPasswordController;
+use App\Http\Controllers\Admin\Banner\RemoveDescription;
 use App\Http\Controllers\Admin\Config\AdminConfiguration;
 use App\Http\Controllers\Admin\Image\TextEditorCopy as AdminTextEditorCopy;
 use App\Http\Controllers\Admin\Image\TextEditorUpload as AdminTextEditorUpload;
@@ -268,6 +269,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::delete('banner-asosiasi/{banner}',[ManageBannerAsosiasi::class,'destroy'])->name('banner-asosiasi.destroy');
 
         Route::put('banner-asosiasi/{banner}',[ManageBannerAsosiasi::class,'update'])->name('banner-asosiasi.update');
+
+        Route::get('banner-asosiasi-reset/{banner}',RemoveDescription::class)->name('banner-asosiasi-reset');
 
         /** Page */
 
