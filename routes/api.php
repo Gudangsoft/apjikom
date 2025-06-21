@@ -48,6 +48,8 @@ use App\Http\Controllers\Admin\Sempro\UpdatePrintSertifikat as SemproUpdatePrint
 use App\Http\Controllers\Admin\Sempro\UpdateSistemAbsensi as SemproUpdateSistemAbsensi;
 use App\Http\Controllers\Admin\Sempro\UpdateStatus as SemproUpdateStatus;
 use App\Http\Controllers\Admin\ShareAsosiasiController;
+use App\Http\Controllers\Admin\WebAsosiasi\SetProfile;
+use App\Http\Controllers\Admin\WebAsosiasi\SetSocmed;
 use App\Http\Controllers\Public\ArticleController;
 use App\Http\Controllers\Public\SemproController as PublicSemproController;
 use App\Http\Controllers\Share\IdentityController;
@@ -271,6 +273,20 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::put('banner-asosiasi/{banner}',[ManageBannerAsosiasi::class,'update'])->name('banner-asosiasi.update');
 
         Route::get('banner-asosiasi-reset/{banner}',RemoveDescription::class)->name('banner-asosiasi-reset');
+
+        /** Web Asosiasi */
+
+        /** --Profile */
+
+        Route::put('web-asosiasi-profile/{asosiasi}',[SetProfile::class,'update'])->name('web-asosiasi-profile.update');
+
+        Route::delete('web-asosiasi-profile/{asosiasi}',[SetProfile::class,'destroy'])->name('web-asosiasi-profile.destroy');
+
+        /** --Socmed */
+
+        Route::put('web-asosiasi-socmed/{asosiasi}',[SetSocmed::class,'update'])->name('web-asosiasi-socmed.update');
+
+        Route::delete('web-asosiasi-socmed/{asosiasi}',[SetSocmed::class,'destroy'])->name('web-asosiasi-socmed.destroy');
 
         /** Page */
 

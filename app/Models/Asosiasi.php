@@ -109,6 +109,11 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
 
     }
 
+    public function web()
+    {
+        return $this->hasOne(WebAsosiasi::class,'asosiasi_id','id');
+    }
+
     /** Scope Query */
 
     public function scopeSearch($query,$key)

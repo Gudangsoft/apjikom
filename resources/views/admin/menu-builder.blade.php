@@ -571,7 +571,7 @@
                 this.menuConfig.flatMenu = this.flattenOrder(nested);
             },
             saveOrder() {
-
+                
                 this.load.toggle('menu.reorder')
                 api.post(`${this.routes['admin.menu-asosiasi-reorder']}/${this.selectedAsosiasi}`, {
                     order: this.menuConfig.flatMenu
