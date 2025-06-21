@@ -86,6 +86,7 @@ export default {
     "link":"Tautan",
     "reset":"Reset",
     "upload":"Unggah",
+    "socmed":"Sosial media",
     pages:{
       "about_us":"Tentang kami",
       "sempro":"Seminar & webinar",
@@ -164,7 +165,11 @@ export default {
         "banner":"Baner",
         "caption":"Teks",
         "url":"Link URL",
-        "url_text":"Teks URL"
+        "url_text":"Teks URL",
+        "address":"Alamat",
+        "maps":"Peta Lokasi",
+        "email_asosiasi":"Email asosiasi",
+        "work_hour":"Jam kerja",
       },
       password:{
         "lowercase": "Harus mengandung huruf kecil",

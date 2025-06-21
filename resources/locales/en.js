@@ -83,6 +83,7 @@ export default{
     "link":"Link",
     "reset":"Reset",
     "upload":"Upload",
+    "socmed":"Social media",
     pages:{
       "about_us":"About us",
       "sempro":"Seminar & webinar",
@@ -99,7 +100,7 @@ export default{
       "latest_article":"Latest article",
       "more_info":"More info",
       "web_profile":"Website profile",
-      "banner":"Banner"
+      "banner":"Banner",
     },
     form:{
       field:{
@@ -161,7 +162,11 @@ export default{
         "banner":"Banner",
         "caption":"Caption",
         "url":"Link URL",
-        "url_text":"Text URL"
+        "url_text":"Text URL",
+        "address":"Address",
+        "maps":"Maps",
+        "email_asosiasi":"Email Association",
+        "work_hour":"Work Hour",
       },
       password:{
         "lowercase":"Must include a lowercase letter",
