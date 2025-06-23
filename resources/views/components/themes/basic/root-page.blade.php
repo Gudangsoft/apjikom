@@ -293,9 +293,9 @@
             socmed:null,
             init()
             {
-                if(this.webAsosiasi.socmed)
+                if(this.webAsosiasi?.socmed)
                 {
-                    this.socmed = JSON.parse(this.webAsosiasi.socmed).socmed
+                    this.socmed = JSON.parse(this.webAsosiasi?.socmed).socmed
                     
                 }
                 
