@@ -9,7 +9,7 @@
                     <x-themes.basic.menu-mobile-dropdown :title="$item['title']" :linkItems="$item['lists']"></x-themes.basic.menu-mobile-dropdown>
                     @else
                     <li>
-                        <a href="{{$item['url']}}" class="hover:bg-gray-50 block rounded-md py-2 pr-2 pl-10 text-base/7  font-semibold text-gray-700" x-state:on="Current" x-state:off="Default" x-state-description="Current: &quot;bg-gray-50&quot;, Default: &quot;hover:bg-gray-50&quot;">{{$item['text']}}</a>
+                        <a href="{{$item['url']}}" target="{{$item['target']??'_self'}}"  class="hover:bg-gray-50 block rounded-md py-2 pr-2 pl-10 text-base/7  font-semibold text-gray-700" x-state:on="Current" x-state:off="Default" x-state-description="Current: &quot;bg-gray-50&quot;, Default: &quot;hover:bg-gray-50&quot;">{{$item['text']}}</a>
                     </li>
                     @endif
                     @endforeach

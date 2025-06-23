@@ -10,7 +10,7 @@
 
             @foreach($linkItems as $item)
             <li>
-                <a href="{{$item['url']}}" class="hover:bg-gray-50 block rounded-md py-2 pr-2 pl-9 text-base/7  text-gray-700">{{$item['text']}}</a>
+                <a href="{{$item['url']}}" target="{{$item['target']??'_self'}}" class="hover:bg-gray-50 block rounded-md py-2 pr-2 pl-9 text-base/7  text-gray-700">{{$item['text']}}</a>
             </li>
             @endforeach
             

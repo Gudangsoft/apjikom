@@ -3,7 +3,7 @@
         @if(array_key_exists('type',$item) && $item['type'] == 'dropdown')
         <x-themes.basic.menu-desktop-dropdown :title="$item['title']" :linkItems="$item['lists']"></x-themes.basic.menu-desktop-dropdown>
         @else
-        <a href="{{$item['url']}}" class="font-semibold text-gray-900 hover:text-indigo-600">{{$item['text']}}</a>
+        <a href="{{$item['url']}}" target="{{$item['target']??'_self'}}"  class="font-semibold text-gray-900 hover:text-indigo-600">{{$item['text']}}</a>
         @endif
     @endforeach
 

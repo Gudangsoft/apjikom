@@ -11,7 +11,7 @@
         <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-1" x-description="Flyout menu, show/hide based on flyout menu state." class="absolute left-1/2 z-10 mt-5 flex w-screen max-w-min -translate-x-1/2 px-4" x-ref="panel" @click.away="open = false">
             <div class="min-w-40 rounded-xl bg-white font-semibold text-gray-900 ring-1 shadow-lg ring-gray-900/5">
                 @foreach($linkItems as $item)
-                <a href="{{$item['url']}}" class="inline-block my-1 p-4 w-full whitespace-nowrap p-2 leading-none hover:text-indigo-600 hover:bg-gray-100 hover:rounded-md">{{$item['text']}}</a>
+                <a href="{{$item['url']}}" target="{{$item['target']??'_self'}}" class="inline-block my-1 p-4 w-full whitespace-nowrap p-2 leading-none hover:text-indigo-600 hover:bg-gray-100 hover:rounded-md">{{$item['text']}}</a>
                 @endforeach
                 
             </div>
