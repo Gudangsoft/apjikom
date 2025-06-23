@@ -114,8 +114,6 @@ class ManageMenuController extends AdminRoot
             'order.*.sort_order' => 'required|integer',
             'order.*.title' => 'required|string',
         ]);
-
-        dd($validated);
     
         try {
             DB::beginTransaction();

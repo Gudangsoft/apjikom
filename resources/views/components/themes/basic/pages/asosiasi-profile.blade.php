@@ -251,10 +251,7 @@
 
                         for(const pair of data.entries()) 
                         {
-                            console.log(pair[0],pair[1]);
-
-                            socmedData.socmed[pair[0]]=pair[1]
-                            
+                            socmedData.socmed[pair[0]]=pair[1]   
                         }                                               
                         
                         this.load.toggle('update.socmed')

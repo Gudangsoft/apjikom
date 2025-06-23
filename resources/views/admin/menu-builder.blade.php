@@ -582,7 +582,7 @@
                     this.showMenu()
                 }))
                 .catch((f)=>{
-                    notif.alet(__('action_failed'))
+                    notif.alert(__('action_failed'))
                 })
                 .finally(()=>this.load.toggle('menu.reorder'))
             }
