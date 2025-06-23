@@ -67,7 +67,7 @@ class WebAsosiasiTest extends TestCase
         $data =[
             'address'=>fake()->address(),
             'email_asosiasi'=>fake()->email(),
-            'maps'=>'default',
+            'maps'=>'<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d6525.519813173285!2d106.760332!3d-6.410382!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69e90580913193%3A0x252b7925c88c85a1!2sBukit%20Rivaria%20Sawangan!5e1!3m2!1sid!2sid!4v1750654536830!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
             'work_hour'=>'default'
         ];
 

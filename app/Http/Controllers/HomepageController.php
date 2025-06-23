@@ -43,7 +43,20 @@ class HomepageController extends AsosiasiRoot
         });
 
         $banners = $asosiasi->banner;
+
+        $webAsosiasi = $asosiasi->web;
+
+        $additional = [
+            'articles'=>$articles,
+            'banners'=>$banners,
+            'sempro'=>$sempro,
+            'webAsosiasi'=>$webAsosiasi,
+            'links'=>[
+                'all_article'=>route('static.articles.index'),
+                'all_sempro'=>route('static.seminar-webinar.index')
+            ]
+        ];
                             
-        return view('welcome',compact('menu','asosiasi','articles','sempro','banners'));
+        return view('welcome',compact('menu','asosiasi','additional'));
     }
 }

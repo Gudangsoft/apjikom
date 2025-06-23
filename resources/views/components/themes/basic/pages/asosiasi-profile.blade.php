@@ -1,8 +1,18 @@
 <div x-data="asosiasiProfile">
-    <div class="flex flex-col gap-2">
+    
+    <div x-cloak x-show="load.initial">
+        <x-themes.basic.loading-page/>
+    </div>
+
+    <div x-cloak x-show="!load.initial" class="flex flex-col gap-2">
 
         <!--Profile-->
-        <div>
+        <div class="relative max-w-md">
+
+            <!--Loading-action-profile-->
+            <div x-cloak x-show="load['update.profile'] || load['reset.profile']">
+                <x-themes.basic.loading-content/>
+            </div>
 
             <!--Title-->
             <div class="flex justify-between rounded p-2 bg-gray-50 gap-1 max-w-md">
@@ -13,14 +23,17 @@
                     <h2 class="font-semibold text-gray-600" x-text="__('profiles')"></h2>
                 </div>
                 <div>
-                    <button class="button-accent-red text-xs!" x-text="__('reset')"></button>
+                    <button @click="resetProfile" class="button-accent-red text-xs! flex gap-1" >
+                        <p x-text="__('reset')"></p>
+                    </button>
                 </div>
             </div>
 
             <!--Content-->
-            <div >
+            <div class="max-w-md">
 
-                <form x-ref="profileRef" class="flex flex-col gap-y-2 my-2">
+                <form x-ref="formProfileRef" class="flex flex-col gap-y-2 my-2">
+
                     
                     <!--Status-->
                     <div class="flex flex-col gap-2">
@@ -38,6 +51,7 @@
                     <div class="flex flex-col gap-2">
                         <div class="max-w-md">
                             <p class="font-semibold text-sm text-gray-600" x-text="__('form.field.maps')"></p>
+                            <p class="label-caption">Embed Google maps &lt;iframe&gt;...&lt;/iframe&gt;</p>
                         </div>
                         
                         <div class="flex  max-w-md">
@@ -73,14 +87,19 @@
                 </form>
 
                 <div>
-                    <button class="button-primary-indigo" x-text="__('save')"></button>
+                    <button @click.prevent="saveProfile" class="button-primary-indigo" x-text="__('save')"></button>
                 </div>
 
             </div>
         </div>
 
         <!--Socmed-->
-        <div>
+        <div class="relative max-w-md">
+
+            <!--Loading-action-socmed-->
+            <div x-cloak x-show="load['update.socmed'] || load['reset.socmed']">
+                <x-themes.basic.loading-content/>
+            </div>
 
             <!--Title-->
             <div class="flex justify-between rounded p-2 bg-gray-50 gap-1 max-w-md">
@@ -91,7 +110,7 @@
                     <h2 class="font-semibold text-gray-600" x-text="__('socmed')"></h2>
                 </div>
                 <div>
-                    <button class="button-accent-red text-xs!" x-text="__('reset')"></button>
+                    <button @click="resetSocmed" class="button-accent-red text-xs!" x-text="__('reset')"></button>
                 </div>
             </div>
 
@@ -108,16 +127,22 @@
                             </div>
                             
                             <div class="flex  max-w-md">
-                                <input type="text" class="input" x-model="formProfile.field.facebook" id="facebook">
+                                <input type="text" class="input" x-model="formSocmed.field[socmed]" :id="socmed">
                             </div>
                             
                         </div>
                     </template>
                     
+                    <!--Alert-->
+                    <div x-cloak x-show="formSocmed.errorForm">
+                        <x-themes.basic.alert-form :form="'formSocmed.errorForm'"></x-themes.basic.alert-form>
+                    </div>
+
                 </form>
 
+
                 <div>
-                    <button class="button-primary-indigo" x-text="__('save')"></button>
+                    <button @click.prevent="saveSocmed" class="button-primary-indigo" x-text="__('save')"></button>
                 </div>
 
             </div>
@@ -130,10 +155,147 @@
     document.addEventListener('alpine:init',()=>{
         Alpine.data('asosiasiProfile',()=>({
             routes:{
-
+                "admin.web-asosiasi.index":"/api/admin/web-asosiasi",
+                "admin.web-asosiasi-profile.update":"/api/admin/web-asosiasi-profile",
+                "admin.web-asosiasi-profile.destroy":"/api/admin/web-asosiasi-profile",
+                "admin.web-asosiasi-socmed.destroy":"/api/admin/web-asosiasi-socmed",
+                "admin.web-asosiasi-socmed.update":"/api/admin/web-asosiasi-socmed"
+            },
+            init()
+            {
+                this.fetchWebAsosiasiConfiguration(true)
             },
             formProfile:FormRequest(['address','email_asosiasi','maps','work_hour']),
-            formSocmed:FormRequest(['facebook','instagram','twitter','linkedin','youtube'])
+            formSocmed:FormRequest(['facebook','instagram','twitter','linkedin','youtube']),
+            load:Loader(['initial','webAsosiasi','update.profile','reset.profile','update.socmed','reset.socmed']),
+            fetchWebAsosiasiConfiguration(initial=false)
+            {
+                this.load.init(initial,'webAsosiasi')
+                
+                api.get(`${this.routes['admin.web-asosiasi.index']}/${this.selectedAsosiasi}`)
+                    .then(Res.statusCode(200,data=>{
+                        this.syncForm(data.data['message'])
+                    }))
+                    .finally(()=>this.load.init(initial,'webAsosiasi'))
+
+            },
+            resetProfile()
+            {
+                this.load.toggle('reset.profile')
+                
+                api.delete(`${this.routes['admin.web-asosiasi-profile.destroy']}/${this.selectedAsosiasi}`)
+                .then(Res.statusCode(204,()=>{
+                    this.formProfile.reset()
+                    this.fetchWebAsosiasiConfiguration(false)
+                }))
+                .finally(()=>this.load.toggle('reset.profile'))
+            },
+            resetSocmed()
+            {
+                this.load.toggle('reset.socmed')
+
+                api.delete(`${this.routes['admin.web-asosiasi-socmed.destroy']}/${this.selectedAsosiasi}`)
+                    .then(Res.statusCode(204,()=>{
+                        this.formSocmed.reset()
+                        this.fetchWebAsosiasiConfiguration(false)
+                    }))
+                    .finally(()=>this.load.toggle('reset.socmed'))
+            },
+            syncForm(data)
+            {
+                for(profile of _o.keys(this.formProfile.field))
+                {
+                    this.formProfile.field[profile] = data[profile]                    
+                }
+
+                if(data.socmed)
+                {
+                    const socmedData = JSON.parse(data.socmed)
+
+                    for(socmed of _o.keys(socmedData.socmed))
+                    {                        
+                        this.formSocmed.field[socmed] = socmedData.socmed[socmed]
+                    }
+                    
+                }
+                    
+            },
+            saveSocmed()
+            {
+                this.formSocmed.bind(this.$refs.formSocmedRef)
+
+                const schema = z.object({
+                    facebook:z.string().url().optional(),
+                    instagram:z.string().url().optional(),
+                    twitter:z.string().url().optional(),
+                    linkedin:z.string().url().optional(),
+                    youtube:z.string().url().optional()
+                }).strict()
+
+                this.formSocmed.bindSchema(schema)
+
+                this.formSocmed.execute()
+                    .then(data=>{
+
+                        if(data.entries().next().done)
+                        {
+                            return notif.warning('Silahkan isi field')
+                        }
+
+                        const socmedData = {
+                            socmed:{}
+                        }
+
+                        for(const pair of data.entries()) 
+                        {
+                            console.log(pair[0],pair[1]);
+
+                            socmedData.socmed[pair[0]]=pair[1]
+                            
+                        }                                               
+                        
+                        this.load.toggle('update.socmed')
+
+                        api.put(`${this.routes['admin.web-asosiasi-socmed.update']}/${this.selectedAsosiasi}`,socmedData)
+                        .then(Res.statusCode(204,()=>{
+                            this.fetchWebAsosiasiConfiguration(false)
+                            notif.success(__('action_success'))
+                        }))
+                        .finally(()=>this.load.toggle('update.socmed'))
+                })
+            },
+            saveProfile()
+            {
+                this.formProfile.bind(this.$refs.formProfileRef)
+
+                const schema = z.object({
+                    address:savedSchema.defaultString.optional(),
+                    maps:z.string().optional(),
+                    email_asosiasi:savedSchema.defaultString.optional(),
+                    work_hour:savedSchema.defaultString.optional()
+                }).strict()
+
+                this.formProfile.bindSchema(schema)
+            
+                this.formProfile.execute()
+                    .then(data=>{
+                        if(data.entries().next().done)
+                        {
+                            return notif.warning('Silahkan isi field')
+                        }
+
+                        this.load.toggle('update.profile')
+
+                        api.put(`${this.routes['admin.web-asosiasi-profile.update']}/${this.selectedAsosiasi}`,data)
+                            .then(Res.statusCode(204,()=>{
+                                this.fetchWebAsosiasiConfiguration(false)
+                                notif.success(__('action_success'))
+                            }))
+                            .finally(()=>this.load.toggle('update.profile'))
+                    })
+                
+            }
+
         }))
     })
 </script>

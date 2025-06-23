@@ -16,12 +16,26 @@ class SetProfile extends Controller
     {
         $data = $request->validate([
             'address'=>['sometimes',...Utils::defaultFormLength()],
-            'maps'=>['sometimes',...Utils::defaultFormLength()],
+            'maps'=>['sometimes','string',function ($attribute, $value, $fail) {
+                    // Check if it contains an <iframe> with src attribute
+                    if (!preg_match('/<iframe\s+[^>]*src=["\']([^"\']+)["\'][^>]*><\/iframe>/i', $value, $matches)) {
+                        return $fail("The $attribute must contain a valid iframe.");
+                    }
+
+                    $src = $matches[1]; // Get the iframe src
+
+                    // Validate it's from Google Maps
+                    if (!preg_match('/^https:\/\/www\.google\.com\/maps\/embed\?/', $src)) {
+                        return $fail("Only Google Maps iframe embeds are allowed.");
+                    }
+            }],
             'email_asosiasi'=>['sometimes','email',...Utils::defaultFormLength()],
             'work_hour'=>['sometimes',...Utils::defaultFormLength()]
         ]);
 
         $asosiasi->hasAdmin($request->user());
+
+        $data['maps'] = strip_tags($data['maps'],'<iframe>');
 
         $data['asosiasi_id']=$asosiasi->id;
 

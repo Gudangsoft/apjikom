@@ -15,7 +15,7 @@ return new class extends Migration
             $table->ulid('id')->primary();
             $table->foreignUlid('asosiasi_id')->unique();
             $table->string('address')->nullable();
-            $table->string('maps')->nullable();
+            $table->string('maps',1000)->nullable();
             $table->string('email_asosiasi')->nullable();
             $table->string('work_hour')->nullable();
             $table->json('socmed')->nullable();

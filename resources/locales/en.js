@@ -302,5 +302,5 @@ export default{
     "total_payment":"Total payment",
     "proof_document":"Image proof document",
     "share_it":"Share if you find this helpful",
-    "remove_description":"Reset description"
+    "remove_description":"Reset description",
 }

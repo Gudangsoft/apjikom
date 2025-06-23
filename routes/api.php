@@ -32,6 +32,7 @@ use App\Http\Controllers\Admin\ManageMenuController;
 use App\Http\Controllers\Admin\ManagePageController;
 use App\Http\Controllers\Admin\ManagePesertaController;
 use App\Http\Controllers\Admin\ManageSemproController;
+use App\Http\Controllers\Admin\ManageWebAsosiasi;
 use App\Http\Controllers\Admin\Member\ApproveMember;
 use App\Http\Controllers\Admin\Member\ApproveReactivate;
 use App\Http\Controllers\Admin\Peserta\ApprovePeserta;
@@ -275,6 +276,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::get('banner-asosiasi-reset/{banner}',RemoveDescription::class)->name('banner-asosiasi-reset');
 
         /** Web Asosiasi */
+
+        Route::get('web-asosiasi/{asosiasi}',[ManageWebAsosiasi::class,'index'])->name('web-asosiasi.index');
 
         /** --Profile */
 

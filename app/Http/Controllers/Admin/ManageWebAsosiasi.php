@@ -11,10 +11,19 @@ class ManageWebAsosiasi extends AdminRoot
     /**
      * Handle the incoming request.
      */
-    public function __invoke(Asosiasi $asosiasi,Request $request)
+    public function create(Asosiasi $asosiasi,Request $request)
     {
         $asosiasi->hasAdmin($request->user());
 
         return view('admin.website-asosiasi')->with('menu',$this->menu());
+    }
+
+    public function index(Asosiasi $asosiasi,Request $request)
+    {
+        $asosiasi->hasAdmin($request->user());
+
+        $configurations = $asosiasi->web;
+
+        return response()->json(['message'=>$configurations]);
     }
 }

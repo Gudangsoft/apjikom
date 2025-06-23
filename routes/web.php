@@ -107,7 +107,7 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::get('article-asosiasi/{asosiasi}',[ManageArticleController::class,'create'])->name('article-asosiasi');
 
-        Route::get('web-asosiasi/{asosiasi}',ManageWebAsosiasi::class)->name('web-asosiasi');
+        Route::get('web-asosiasi/{asosiasi}',[ManageWebAsosiasi::class,'create'])->name('web-asosiasi.create');
 
     });
 

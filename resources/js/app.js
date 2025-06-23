@@ -24,6 +24,7 @@ const app ={
       organisationImage:"/assets/organisation.png",
       defaultCamera:"/assets/camera.svg",
       defaultUser:"/assets/user.png",
+      defaultActivirt:"/assets/placeholders/activity.svg",
       timezone:"Asia/Jakarta",
       image:{
         thumbnail:"thumb-",
