@@ -274,7 +274,7 @@
                     </div>
                 </div>
 
-                <div x-cloak x-show="webAsosiasi.address" class="flex items-center gap-4">
+                <div x-cloak x-show="webAsosiasi?.address" class="flex items-center gap-4">
                     <div class="bg-indigo-100 p-3 rounded-full text-indigo-900">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
                             <path fill-rule="evenodd" d="m11.54 22.351.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041a16.975 16.975 0 0 0 1.144-.742 19.58 19.58 0 0 0 2.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 0 0 2.682 2.282 16.975 16.975 0 0 0 1.145.742ZM12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" clip-rule="evenodd" />
@@ -284,11 +284,11 @@
                     <div>
                         
                         <p class="text-gray-600 font-semibold" x-text="__('form.field.address')"></p>
-                        <p class="text-gray-600" x-text="webAsosiasi.address"></p>
+                        <p class="text-gray-600" x-text="webAsosiasi?.address"></p>
                     </div>
                 </div>
                 
-                <div x-cloak x-show="webAsosiasi.email_asosiasi" class="flex items-center gap-4">
+                <div x-cloak x-show="webAsosiasi?.email_asosiasi" class="flex items-center gap-4">
                     <div class="bg-indigo-100 p-3 rounded-full text-indigo-900">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
                             <path d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z" />
@@ -298,11 +298,11 @@
                     </div>
                     <div>
                         <p class="text-gray-600 font-semibold" x-text="__('form.field.email_asosiasi')"></p>
-                        <p class="text-gray-600" x-text="webAsosiasi.email_asosiasi"></p>
+                        <p class="text-gray-600" x-text="webAsosiasi?.email_asosiasi"></p>
                     </div>
                 </div>
                 
-                <div x-cloak x-show="webAsosiasi.work_hour" class="flex items-center gap-4">
+                <div x-cloak x-show="webAsosiasi?.work_hour" class="flex items-center gap-4">
                     <div class="bg-indigo-100 p-3 rounded-full text-indigo-900">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
                             <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z" clip-rule="evenodd" />
@@ -311,7 +311,7 @@
                     </div>
                     <div>
                         <p class="text-gray-600 font-semibold" x-text="__('form.field.work_hour')"></p>
-                        <p class="text-gray-600 whitespace-pre-line" x-text="webAsosiasi.work_hour"></p>
+                        <p class="text-gray-600 whitespace-pre-line" x-text="webAsosiasi?.work_hour"></p>
                     </div>
                 </div>
                 
