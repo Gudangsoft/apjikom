@@ -35,7 +35,11 @@ class SetProfile extends Controller
 
         $asosiasi->hasAdmin($request->user());
 
-        $data['maps'] = strip_tags($data['maps'],'<iframe>');
+        if(isset($data['maps']))
+        {
+            $data['maps'] = strip_tags($data['maps'],'<iframe>');
+        }
+
 
         $data['asosiasi_id']=$asosiasi->id;
 

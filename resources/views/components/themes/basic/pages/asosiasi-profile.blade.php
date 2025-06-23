@@ -174,7 +174,10 @@
                 
                 api.get(`${this.routes['admin.web-asosiasi.index']}/${this.selectedAsosiasi}`)
                     .then(Res.statusCode(200,data=>{
-                        this.syncForm(data.data['message'])
+                        if(data.data['message'])
+                        {
+                            this.syncForm(data.data['message'])
+                        }
                     }))
                     .finally(()=>this.load.init(initial,'webAsosiasi'))
 

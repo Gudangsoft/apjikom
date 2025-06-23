@@ -64,7 +64,9 @@
 
                     <div class="bg-white border-gray-100 m-2 flex flex-col gap-2 shadow rounded-lg p-2 sm:p-8">
 
-                        <p class="text-xl md:text-3xl font-semibold text-gray-700" x-text="firstArticle.title"></p>
+                        <a :href="firstArticle.url" class="hover:underline">
+                            <p class="text-xl md:text-3xl font-semibold text-gray-700" x-text="firstArticle.title"></p>
+                        </a>
 
                         <div class="flex flex-col lg:flex-row  gap-3 m-4">
                             <div class="shrink-0 sm:w-md xl:w-2xl h-96">
@@ -250,13 +252,13 @@
         </div>
 
         <!--Contact-->
-        <div class="flex flex-col lg:flex-row bg-white p-4 lg:p-8 rounded-lg shadow gap-4 my-4">
+        <div class="flex mx-2 flex-col lg:flex-row bg-white p-4 lg:p-8 rounded-lg shadow gap-4 my-4">
 
             <!--Secondary-contact-->
             <div class="my-4 max-w-md flex flex-col gap-2">
 
                 <div>
-                    <h2 class="text-4xl font-semibold text-gray-800" x-text="__('pages.contact_service')"></h2>
+                    <h2 class="text-2xl sm:text-4xl font-semibold text-gray-800" x-text="__('pages.contact_service')"></h2>
                     <p class="text-gray-500 leading-tight" x-text="__('pages.contact_service_label')"></p>
                 </div>
                 
