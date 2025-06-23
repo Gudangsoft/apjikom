@@ -33,6 +33,23 @@ abstract class AsosiasiRoot{
 
         $this->menu = Menu::generateMenu($menuModel->getMenuAsosiasi($asosiasi)->toArray());
 
+        $this->target($this->menu);
+
+    }
+
+    protected function target(array &$menu)
+    {
+        foreach($menu as &$item)
+        {
+            if(isset($item['url']) && strpos($item['url'],env('APP_URL'))!==0)
+            {
+                $item['target']='_blank';
+            }
+
+            if (isset($item['lists']) && is_array($item['lists'])) {
+                $this->target($item['lists']);
+            }
+        }
     }
 
 }
