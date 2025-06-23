@@ -103,7 +103,9 @@ export default {
       "latest_article":"Artikel terbaru",
       "more_info":"Info selengkapnya",
       "web_profile":"Profil website",
-      "banner":"Baner"
+      "banner":"Baner",
+      "contact_service":"Kontak layanan",
+      "contact_service_label":"Kirimkan pesan kepada kami, kami akan membalas Anda segera, terima kasih telah mempercayai kami."
     },
     form:{
       field:{

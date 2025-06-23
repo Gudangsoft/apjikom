@@ -101,6 +101,8 @@ export default{
       "more_info":"More info",
       "web_profile":"Website profile",
       "banner":"Banner",
+      "contact_service":"Contact service",
+      "contact_service_label":"Feel free to send us a message — we'll get back to you shortly. Thank you for your trust!"
     },
     form:{
       field:{

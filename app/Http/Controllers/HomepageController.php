@@ -47,6 +47,7 @@ class HomepageController extends AsosiasiRoot
         $webAsosiasi = $asosiasi->web;
 
         $additional = [
+            'asosiasi_contact'=>$asosiasi->kontak,
             'articles'=>$articles,
             'banners'=>$banners,
             'sempro'=>$sempro,
