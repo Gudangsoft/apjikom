@@ -157,7 +157,7 @@
                         <div>
                             <div x-cloak x-show="key=='kontak'" class="lg:flex my-2 items-start">
                                 <p class="font-semibold shrink-0 lg:w-28 text-gray-600/70" x-text="__('form.field.'+[key])"></p>
-                                <x-themes.basic.pages.kontak :kontak="'memberProfile?.detail[key]'"/>
+                                <x-themes.basic.pages.wa :kontak="'memberProfile?.detail[key]'"/>
                             </div>
                             <div  x-cloak x-show="key!='kontak'" class="lg:flex  items-start">
                                 <p class="font-semibold shrink-0 lg:w-28 text-gray-600/70" x-text="__('form.field.'+[key])"></p>

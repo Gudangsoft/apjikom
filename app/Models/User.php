@@ -5,11 +5,13 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Contracts\ActionablePermission;
+use App\Contracts\ActivityRecordable;
 use App\Contracts\Identiable;
 use App\Contracts\UseTextEditor;
 use App\Facades\Utils;
 use App\Http\Requests\AdminRequest;
 use App\Traits\HasActionablePermission;
+use App\Traits\HasActivityRecord;
 use App\Traits\HasPicture;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -23,10 +25,10 @@ use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Str;
 use PhpParser\Node\Stmt\Return_;
 
-class User extends Authenticatable implements ActionablePermission,UseTextEditor,Identiable
+class User extends Authenticatable implements ActionablePermission,UseTextEditor,Identiable,ActivityRecordable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable,HasUlids,HasApiTokens,HasActionablePermission,HasPicture;
+    use HasFactory, Notifiable,HasUlids,HasApiTokens,HasActionablePermission,HasPicture,HasActivityRecord;
 
     /**
      * The attributes that are mass assignable.
@@ -70,6 +72,18 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
 
     /** Relationship */
 
+    public function log(): MorphMany
+    {
+        return $this->morphMany(ActivityRecord::class,'subject');
+    }
+
+    public function logPath():string
+    {
+        $path = "user".DIRECTORY_SEPARATOR.$this->id;
+
+        return storage_path('app/logs/'.$path.'/laravel.log');
+    }
+
     public function role():BelongsTo
     {
         return $this->belongsTo(Role::class,'role_id');
@@ -101,6 +115,11 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
     }
 
     /** Function */
+
+    public function logLogin()
+    {
+        $this->logCustom($this,$this,'login.user',['ua'=>request()->userAgent(),'ip'=>request()->ip()]);
+    }
 
     public function createArticle($data)
     {

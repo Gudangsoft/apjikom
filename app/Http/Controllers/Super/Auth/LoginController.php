@@ -27,8 +27,10 @@ class LoginController extends Controller
             return back()->withErrors(['message'=>__('auth.account_active')])->onlyInput('username');
         }
 
-        if($auth->super($request))
-        {           
+        if($super=$auth->super($request))
+        {   
+            $super->logLogin();      
+
             $request->session()->regenerate();
 
             return redirect(route('super.dashboard'));

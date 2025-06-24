@@ -6,6 +6,7 @@ use App\Facades\Action;
 use App\Http\Controllers\Auth\AuthManagerController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginUserRequest;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -28,8 +29,10 @@ class LoginController extends Controller
             return back()->withErrors(['message'=>__('auth.account_active')])->onlyInput('username');
         }
 
-        if ($auth->admin($request)) 
+        if ($admin = $auth->admin($request)) 
         {
+            $admin->logLogin();
+
             $request->session()->regenerate();
 
             return redirect(route('admin.dashboard'));

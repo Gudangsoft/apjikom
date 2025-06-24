@@ -27,8 +27,10 @@ class LoginController extends Controller
             return  back()->withErrors(['message'=>__('auth.user_active')]);
         }
 
-        if($auth->account($request))
+        if($account = $auth->account($request))
         {
+            $account->logLogin();
+
             $request->session()->regenerate();
 
             return redirect(route('account.dashboard'));

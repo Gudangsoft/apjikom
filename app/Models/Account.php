@@ -85,6 +85,11 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
 
     /** Function */
 
+    public function logLogin()
+    {
+        $this->logCustom($this,$this,'login.account',['ua'=>request()->userAgent(),'ip'=>request()->ip()]);
+    }
+
     public function getIdentity()
     {
         $this->makeHidden(['account_id','status']);
