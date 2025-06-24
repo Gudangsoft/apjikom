@@ -61,6 +61,8 @@ export default{
     "article":"Article",
     "reorder":"Reorder",
     "published":"Published",
+    "not_publish":"Not published",
+    "category":"Category",
     "names":"Name",
     "created":"Created",
     "no_content":"Content empty...",
@@ -84,6 +86,9 @@ export default{
     "reset":"Reset",
     "upload":"Upload",
     "socmed":"Social media",
+    "information":"Information",
+    "example":"Example",
+    "membercard":"Membercard",
     pages:{
       "about_us":"About us",
       "sempro":"Seminar & webinar",
@@ -159,7 +164,7 @@ export default{
         "parent":"Parent",
         "content":"Content",
         "publish":"Publish",
-        "not_publish":"Not published",
+        "not_publish":"Not publish",
         "category":"Category",
         "banner":"Banner",
         "caption":"Caption",
@@ -263,6 +268,21 @@ export default{
       "isOldest":"Oldest",
       "author":"Author"
     },
+    sempro_configuration: {
+      "setting_sempro": "Setting Seminar/prosiding",
+      "status_label": "When status is disabled, seminar/prosiding data will not be visible to members.",
+      "allow_print": "Allow Certificate Printing",
+      "allow_print_label": "Participants will be allowed to print certificates from their dashboard.",
+      "allow_print_label_warn": "Setting can be enabled after the seminar/prosiding ends and certificate files are available.",
+      "lock": "Temporary Lock",
+      "lock_label": "When enabled, participants will not be able to register while the seminar/prosiding is in ongoing status.",
+      "limit": "Participant Quota",
+      "limit_label": "Setting can be configured before the seminar/prosiding ongoing status.",
+      "delete_sempro": "Delete Seminar/prosiding*",
+      "delete_sempro_label": "Warning: Deleting a seminar/prosiding will also remove registered participant data and invalidate certificates that have been printed. Only perform this action if there are no participants or before the seminar/proceeding begins. Alternatively, you can",
+      "delete_sempro_label_alt": "disable the status instead.",
+      "certificate_label": "Allowed image resolution: 3508 x 2480 px (A4 Landscape)"
+    },    
     "validation_error":"Check your submitted data again!",
     "created_success":"Data {{name}} has been successfully added to the database.",
     "delete_success":"Data successfully deleted.",
@@ -305,4 +325,7 @@ export default{
     "proof_document":"Image proof document",
     "share_it":"Share if you find this helpful",
     "remove_description":"Reset description",
+    "get_payment": "Registration successful. Please proceed with the payment as soon as possible.",
+    "reorder_label":"Drag menu to change position",
+    "membercard_label":"Allowed image resolution: 1064 x 662 px."
 }

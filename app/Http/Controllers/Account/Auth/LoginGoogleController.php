@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Account\Auth;
 
+use App\Facades\Noticer;
 use App\Http\Controllers\Controller;
 use App\Models\Account;
 use Exception;
@@ -39,6 +40,21 @@ class LoginGoogleController extends Controller
 
     protected function isVerifiedEmailGoogle($user)
     {
+
+        /** Pastikan tidak ada akun user active */
+
+        if(Auth::guard('web')->check())
+        {
+            if(request()->wantsJson())
+            {
+                return response(['message'=>__('auth.user_active')],401);
+            }
+
+            Noticer::message(__('auth.user_active'));
+
+            return redirect(route('admin.dashboard'));
+        }
+
         $email = $user['email'];
 
         $id=$user['id'];

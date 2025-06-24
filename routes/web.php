@@ -26,22 +26,16 @@ use App\Http\Controllers\Admin\ManagePageController;
 use App\Http\Controllers\Admin\ManagePesertaController;
 use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\ManageWebAsosiasi;
-use App\Http\Controllers\Admin\Sempro\PreviewSertifikat;
 use App\Http\Controllers\Admin\WebsiteController;
 use App\Http\Controllers\ArticleController;
-use App\Http\Controllers\MemberController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SemproController;
-use App\Http\Controllers\Super\Asosiasi\PreviewMembercard;
 use App\Http\Controllers\Super\ManageProfileController as SuperManageProfileController;
 use App\Http\Controllers\Super\DashboardController as SuperDashboardController;
 use App\Http\Controllers\Super\Auth\LoginController as SuperLoginController;
 use App\Http\Controllers\Super\ManageAdminUserController;
 use App\Http\Controllers\Super\ManageAsosiasiController as SuperManageAsosiasiController;
 use App\Http\Controllers\Super\ManageTrashController;
-use App\Models\Account;
-use App\Models\Article;
-use App\Models\Asosiasi;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 
 Route::get('/',[HomepageController::class,'create'])->name('home');
@@ -165,8 +159,6 @@ Route::name('static.')->group(function(){
 
     Route::resource('pages',PageController::class)->only(['show']);
 
-    Route::resource('members',MemberController::class)->only(['index','show']);
-
     Route::resource('articles',ArticleController::class)->only(['index','show']);
 
     Route::resource('seminar-webinar',SemproController::class)->only(['index','show']);
@@ -175,42 +167,6 @@ Route::name('static.')->group(function(){
 
 });
 
-Route::get('sample',function(){
-    return view('samples.index');
-});
-
-Route::get('tes/{asosiasi}',function(Asosiasi $asosiasi){
-
-        $user = Account::first();
-
-        $dataAsosiasi = $user->asosiasi()
-                    ->wherePivot('asosiasi_id',$asosiasi->id)
-                    ->first();
-
-        $dataAsosiasi->pivotMemberAsosiasi($dataAsosiasi);
-
-        $status = $dataAsosiasi->getMemberStatus();
-
-        $dataAsosiasi->member_status_label= $status;
-
-        $dataAsosiasi->makeHidden('pivot');
-
-        $membercard = $dataAsosiasi->kartu_anggota;
-
-        $avatar = $user->avatar;
-
-        $data =[
-            'No.Anggota'=>'SM000002323',
-            'nama'=>$user->name,
-            'Institusi'=>$user->detail->nama_institusi,
-            'Kontak'=>$user->detail->kontak,
-            'Alamat'=>$user->detail->alamat,
-            'Berlaku'=>$dataAsosiasi->validfor_label,
-            'Disahkan'=>$dataAsosiasi->join_label,
-        ];
-
-        return view('samples.index',compact('data','membercard','avatar'));
-});
 
 
 

@@ -204,7 +204,8 @@
                         
                     </div>
                     <div class="flex flex-col">
-                        <h2 class="font-semibold text-base/7 text-gray-600" x-text="__(panel.label())+' menu'"></h2>
+                        <h2 class="font-semibold text-base/7 text-gray-600 leading-tight" x-text="__(panel.label())+' menu'"></h2>
+                        <p class="text-sm text-gray-400" x-text="__('reorder_label')"></p>
                     </div>
                     
                 </div>

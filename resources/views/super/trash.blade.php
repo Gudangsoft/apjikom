@@ -98,10 +98,6 @@
             load:Loader(['index']),
             actions:[
                 {
-                    title:'asosiasi',
-                    text:'Asosiasi'
-                },
-                {
                     title:'sempro',
                     text:'Seminar & Prosiding'
                 },

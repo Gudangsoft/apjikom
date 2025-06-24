@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Sempro;
 
+use App\Enum\SemproStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Sempro;
 use Illuminate\Http\Request;
@@ -21,6 +22,14 @@ class UpdateLock extends Controller
         ]);
 
         change_key($data,'lock','kunci_sempro');
+
+        /** Pastikan sempro sedang berlansung */
+
+        if($sempro->checkSemproStatus()!==SemproStatus::ONGOING)
+        {
+            return response()->json(['message'=>__('message.sempro_not_ongoing')],202);
+
+        }
 
         $updated = $sempro->update($data);
 

@@ -113,13 +113,16 @@
     document.addEventListener('alpine:init',()=>{
         Alpine.data('asosiasiAccount',()=>({
             routes:{
+                "account.profile":"/api/v1/account/profile",
                 "asosiasi.index":"/api/v1/asosiasi",
                 "account.asosiasi-join":"/api/v1/account/asosiasi-join",
                 "account.asosiasi-reactivate":"/api/v1/account/asosiasi-reactivate"
             },
             init()
             {                        
+                this.fetchProfile()
                 this.fetchAsosiasi(true);
+
             },
             load:Loader(['asosiasi.index']),
             views:'show',
@@ -145,6 +148,19 @@
             },
             searchKey:'',
             load:Loader(['asosiasi.index']),
+            fetchProfile()
+            {
+                api.get(`${this.routes['account.profile']}`)
+                    .then(Res.statusCode(200,(data)=>{
+                        if(data.data['message'])
+                        {
+                            const user = data.data['message'];
+                            
+                            users().setAsosiasi(user?.asosiasi)   
+                                    
+                        }
+                    }))
+            },
             fetchAsosiasi(initial=false)
             {
                 let params = new URLSearchParams()

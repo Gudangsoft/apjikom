@@ -104,7 +104,7 @@
                                 </a>
 
                                 <!--Status-->
-                                <div class="text-gray-500 text-sm flex flex-col gap-1 sm:flex-row sm:divide-x my-2 sm:divide-gray-300">
+                                <div class="text-gray-500 text-sm flex gap-1 flex-row flex-wrap sm:divide-x my-2 sm:divide-gray-300">
                                     <div class="pr-2 flex gap-1">
                                         <x-themes.basic.pages.status-article :status="'article.status_label'"/>
                                         <p x-cloak x-show="article?.status == app.articleStatus.PUBLISHED" x-text="article?.published_label"></p>

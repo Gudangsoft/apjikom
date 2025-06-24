@@ -27,7 +27,8 @@ class FilterSemproByPeserta extends FormRequest
             'search' => 'sometimes|string|max:100', // Max length 100
             'page' => 'sometimes|integer|min:1', // Ensure page is a number
             'mysempro'=>['sometimes','boolean'],
-            'status'=>Rule::enum(SemproStatus::class)
+            'status'=>Rule::enum(SemproStatus::class),
+            'id'=>['sometimes','ulid']
              ];
     }
 

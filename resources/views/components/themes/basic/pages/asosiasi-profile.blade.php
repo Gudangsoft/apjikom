@@ -42,7 +42,7 @@
                         </div>
                         
                         <div class="flex max-w-md">
-                            <textarea class="input h-16" x-model="formProfile.field.address" id="address"></textarea>
+                            <textarea class="input h-32" x-model="formProfile.field.address" id="address"></textarea>
                         </div>
                         
                     </div>
@@ -64,6 +64,7 @@
                     <div class="flex flex-col gap-2">
                         <div class="max-w-md">
                             <p class="font-semibold text-sm text-gray-600" x-text="__('form.field.email_asosiasi')"></p>
+                            <label class="label-caption">info@company.or.id</label>
                         </div>
                         
                         <div class="flex  max-w-md">
@@ -76,10 +77,15 @@
                     <div class="flex flex-col gap-2">
                         <div class="max-w-md">
                             <p class="font-semibold text-sm text-gray-600" x-text="__('form.field.work_hour')"></p>
+                            <label class="label-caption flex flex-col leading-tight">
+                                <span>Example</span>
+                                <span>Monday - Saturday</span>
+                                <span>08:00 - 17:00</span>
+                            </label>
                         </div>
                         
                         <div class="flex max-w-md">
-                            <textarea class="input h-16" x-model="formProfile.field.work_hour" id="work_hour"></textarea>
+                            <textarea class="input h-32" x-model="formProfile.field.work_hour" id="work_hour" placeholder=""></textarea>
                         </div>
                         
                     </div>
@@ -127,7 +133,7 @@
                             </div>
                             
                             <div class="flex  max-w-md">
-                                <input type="text" class="input" x-model="formSocmed.field[socmed]" :id="socmed">
+                                <input type="text" class="input" x-model="formSocmed.field[socmed]" placeholder="https://" :id="socmed">
                             </div>
                             
                         </div>

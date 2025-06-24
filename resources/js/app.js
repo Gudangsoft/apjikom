@@ -1119,6 +1119,34 @@ window.prompter = {
   }
 }
 
+/** POPUP */
+
+Alpine.store('popup',{
+  show:false,
+  title:'',
+  text:'',
+  close()
+  {
+    this.show = false
+    this.title=''
+    this.text=''
+    dialog.toggle()
+  }
+})
+
+window.popup = {
+  show:(message,title)=>{
+    Alpine.store('popup').show=true
+    Alpine.store('popup').title=title||__('information')
+    Alpine.store('popup').text=message
+    dialog.toggle()
+    
+    setTimeout(() => {
+      Alpine.store('popup').close()      
+    }, 2000);
+  }
+}
+
 window.up =()=>{
   window.scrollTo({
     top: 0,
@@ -1241,6 +1269,10 @@ Alpine.store('users',{
       .then(e=>{
           this.data=e.data                
       })
+  },
+  setAsosiasi(asosiasi)
+  {
+    this.data['asosiasi']=asosiasi;
   },
   isMember(id)
   {

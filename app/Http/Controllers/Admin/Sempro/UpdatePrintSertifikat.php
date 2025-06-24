@@ -6,7 +6,6 @@ use App\Enum\SemproStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Sempro;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class UpdatePrintSertifikat extends Controller
@@ -33,10 +32,7 @@ class UpdatePrintSertifikat extends Controller
 
         /** Jika sempro belum selesai */
 
-        $openDate = Carbon::createFromFormat('d-m-Y',$sempro->tgl_buka);
-        $closeDate = Carbon::createFromFormat('d-m-Y',$sempro->tgl_selesai);
-
-        if($sempro->checkSchedule($openDate,$closeDate)!==SemproStatus::EXPIRED)
+        if($sempro->checkSemproStatus()!==SemproStatus::EXPIRED)
         {
             return response()->json(['message'=>__('message.sempro_closed_yet')]);
         }

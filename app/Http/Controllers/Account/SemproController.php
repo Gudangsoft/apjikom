@@ -33,6 +33,7 @@ class SemproController extends AccountRoot
             ->when($request->filled('search'),fn($q)=>$q->search($request->search))
             ->when($request->filled('mysempro') && $request->mysempro,fn($q)=>$q->hasPeserta($request->user()))
             ->when($request->filled('status'),fn($q)=>$q->filterSemproStatus($request->status))
+            ->when($request->filled('id'),fn($q)=>$q->where('id',$request->id))
             ->with('datapeserta')
             ->withCount(['peserta as total_peserta'=>function($query){
                 $query->whereNotNull('payment_validate_at')

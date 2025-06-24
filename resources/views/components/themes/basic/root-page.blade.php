@@ -220,7 +220,6 @@
                         <a class="font-semibold text-gray-600 px-2" href="{{route('static.about-us')}}" x-text="__('pages.about_us')"></a>
                         <a class="font-semibold text-gray-600 px-2" href="{{route('static.seminar-webinar.index')}}" x-text="__('pages.sempro')"></a>
                         <a class="font-semibold text-gray-600 px-2" href="{{route('static.articles.index')}}" x-text="__('pages.articles')"></a>
-                        <a class="font-semibold text-gray-600 px-2" href="{{route('static.members.index')}}" x-text="__('pages.member')"></a>
                     </div>
                 </div>
 

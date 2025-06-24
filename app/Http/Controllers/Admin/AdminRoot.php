@@ -12,7 +12,7 @@ class AdminRoot extends Controller
     {
         return Menu::createMenu()
         ->iconMenu(asset('assets/home.svg'),route('admin.dashboard'),'Home')
-        ->iconDropdownMenu(asset('assets/master.svg'),'Pustaka Data',function($dropdown){
+        ->iconDropdownMenu(asset('assets/master.svg'),'Master Data',function($dropdown){
             $dropdown->simpleMenu(route('admin.asosiasi'),'Asosiasi')
                     ->simpleMenu(route('admin.member'),'Member');
                     // ->simpleMenu('#','Surat Tugas');

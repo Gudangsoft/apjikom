@@ -98,7 +98,7 @@
     document.addEventListener('alpine:init',()=>{
         Alpine.data('asosiasiView',()=>({
             get isMember()
-            {
+            {              
                 return users().isMember(this.asosiasiDetail?.id)
             },
             get memberStatus()
@@ -113,7 +113,7 @@
                 .then(e=>{
                     const status = {
                         201:()=>{
-                            users().fetchUser()
+                            this.fetchProfile()
                         },
                         204:()=>{
                             notif.warning('Permintaan sedang diproses')
@@ -123,7 +123,9 @@
                         }
                     }
 
-                    status[e?.status]()
+                    try{
+                        status[e?.status]()
+                    }catch(e){}
                 })
                 .finally(()=>{
                     this.load.toggle('reactivate')
@@ -133,7 +135,7 @@
             {
                 this.load.toggle('joinLoading')
                 api.get(`${this.routes['account.asosiasi-join']}/${data.id}`)
-                .then(e=>Res.statusCode(201,users().fetchUser()))
+                .then(Res.statusCode(201,()=>this.fetchProfile()))
                 .finally(()=>this.load.toggle('joinLoading'))
             }
         }))

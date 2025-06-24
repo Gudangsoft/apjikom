@@ -466,10 +466,10 @@
                             </svg>                                
                         </div>
                         <div class="flex flex-col ">
-                            <h2 class="font-semibold text-gray-600">Kartu Anggota</h2>
-                            <span class="text-xs text-gray-500 flex flex-col sm:flex-row">
-                                <p>Resolusi gambar yang diperbolehkan 1064 x 662 px. </p>
-                                <a class="italic underline hover:cursor-pointer text-indigo-700" href="{{asset('assets/placeholders/membercard.png')}}" target="_blank">Contoh Kartu anggota</a>
+                            <h2 class="font-semibold text-gray-600" x-text="__('membercard')"></h2>
+                            <span class="text-xs text-gray-500 flex flex-col gap-2 sm:flex-row">
+                                <p x-text="__('membercard_label')"> </p>
+                                <a class="italic underline hover:cursor-pointer text-indigo-700" href="{{asset('assets/placeholders/membercard.png')}}" target="_blank" x-text="___(['example','membercard'])"></a>
                             </span>
                         </div>
                     </div>

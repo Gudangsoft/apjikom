@@ -682,7 +682,7 @@
                                                                                            
                         </div>
                         <div class="flex flex-col ">
-                            <h2 class="font-semibold text-gray-600">Atur seminar/prosiding</h2>
+                            <h2 class="font-semibold text-gray-600" x-text="__('sempro_configuration.setting_sempro')"></h2>
                         </div>
                     </div>
 
@@ -692,9 +692,7 @@
                         <div class="flex flex-col gap-2">
                             <div class="max-w-md">
                                 <p class="font-semibold text-sm text-gray-600">Status</p>
-                                <p class="label-caption not-italic!">
-                                    Jika dinonaktifkan maka seminar/prosiding data tidak akan muncul di member.
-                                </p>
+                                <p class="label-caption not-italic!" x-text="__('sempro_configuration.status_label')"></p>
                             </div>
 
                             <div class="flex justify-end max-w-md">
@@ -711,8 +709,11 @@
                         <!--Print-->
                         <div class="flex flex-col gap-2">
                             <div class="max-w-md">
-                                <p class="font-semibold text-sm text-gray-600">Perbolehkan sertifikat dicetak</p>
-                                <p class="label-caption not-italic!">Peserta mulai diperbolehkan untuk mencetak sertifikat melalui dashboard masing-masing.<span class="font-semibold">Hanya bisa diaktifkan setelah selesai seminar/prosiding dan sudah tersedia file sertifikat</span></p>
+                                <p class="font-semibold text-sm text-gray-600" x-text="__('sempro_configuration.allow_print')"></p>
+                                <p class="label-caption not-italic!">
+                                    <span x-text="__('sempro_configuration.allow_print_label')"></span>
+                                    <span class="font-semibold" x-text="__('sempro_configuration.allow_print_label_warn')"></span>
+                                </p>
                             </div>
                             
                             <div class="flex justify-end max-w-md">
@@ -729,8 +730,8 @@
                         <!--Locked-->
                         <div class="flex flex-col gap-2">
                             <div class="max-w-md">
-                                <p class="font-semibold text-sm text-gray-600">Kunci sementara</p>
-                                <p class="label-caption not-italic!">Dengan mengaktifkan kunci sementara, maka peserta tidak akan bisa melakukan registrasi saat seminar/prosiding sedang berlangsung.</p>
+                                <p class="font-semibold text-sm text-gray-600" x-text="__('sempro_configuration.lock')"></p>
+                                <p class="label-caption not-italic!" x-text="__('sempro_configuration.lock_label')"></p>
                             </div>
 
                             <div class="flex justify-end max-w-md">
@@ -747,8 +748,8 @@
                         <!--Quota-->
                         <div class="flex flex-col gap-2">
                             <div class="max-w-md">
-                                <p class="font-semibold text-sm text-gray-600">Kuota peserta</p>
-                                <p class="label-caption not-italic!">Hanya bisa di konfigurasi sebelum seminar/prosiding berlangsung</p>
+                                <p class="font-semibold text-sm text-gray-600" x-text="__('sempro_configuration.limit')"></p>
+                                <p class="label-caption not-italic!"  x-text="__('sempro_configuration.limit_label')"></p>
                             </div>
                             <div class="flex gap-2 max-w-md">
                                 <div>
@@ -766,8 +767,11 @@
                         <!--Delete-->
                         <div class="flex flex-col gap-2 rounded max-w-md">
                             <div class="max-w-md">
-                                <p class="font-semibold text-sm text-red-400">Hapus seminar/prosiding*</p>
-                                <p class="label-caption not-italic!">Perhatian jika seminar/prosiding dihapus, akan menghapus data peserta yang sudah registrasi serta peserta yang mencetak sertifikat mengakibatkan sertifikat tidak ditemukan.Lakukan aksi ini jika belum ada peserta maupun sebelum seminar/prodising dimulai, alternatif lain bisa <span class="font-semibold">nonaktifkan status</span>. </p>
+                                <p class="font-semibold text-sm text-red-400"  x-text="__('sempro_configuration.delete_sempro')"></p>
+                                <p class="label-caption not-italic!">
+                                    <span x-text="__('sempro_configuration.delete_sempro_label')"></span>
+                                    <span class="font-semibold" x-text="__('sempro_configuration.delete_sempro_label_alt')"></span>
+                                </p>
                             </div>
                             <div class="flex gap-2 max-w-md justify-end items-end">
                                 <div class="flex ">
@@ -792,10 +796,10 @@
                               </svg>                                                          
                         </div>
                         <div class="flex flex-col ">
-                            <h2 class="font-semibold text-gray-600">Sertifikat</h2>
-                            <span class="text-xs text-gray-500 flex flex-col sm:flex-row">
-                                <p>Resolusi gambar yang diperbolehkan 3508 x 2480 px. </p>
-                                <a class="italic underline hover:cursor-pointer text-indigo-700" href="{{asset('assets/placeholders/certificate.png')}}" target="_blank">Contoh Sertifikat</a>
+                            <h2 class="font-semibold text-gray-600" x-text="__('certificate')"></h2>
+                            <span class="text-xs text-gray-500 flex flex-col sm:flex-row gap-2">
+                                <p x-text="__('sempro_configuration.certificate_label')"> </p>
+                                <a class="italic underline hover:cursor-pointer text-indigo-700" href="{{asset('assets/placeholders/certificate.png')}}" target="_blank" x-text="___(['example','certificate'])"></a>
                             </span>
                         </div>
                     </div>
@@ -1213,10 +1217,21 @@
                 this.load.toggle('lockedAction')
  
                 api.post(this.routes['admin.sempro-lock']+`/${this.semproConfig.id}`,form)
-                .then(Res.statusCode(204,()=>{
-                    this.semproConfig.kunci_sempro = lock
-                    this.fetchSempro(true)
-                }))
+                .then(e=>{
+                    const status ={
+                        204:()=>{
+                            this.semproConfig.kunci_sempro = lock
+                            this.fetchSempro(true)
+                        },
+                        202:()=>{
+                            notif.warning(e.data['message'])
+                        }
+                    }
+
+                    try{
+                        status[e.status]()
+                    }catch(e){}
+                })
                 .finally(()=>this.load.toggle('lockedAction'))
             },
             printConfig()

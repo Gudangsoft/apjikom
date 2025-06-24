@@ -12,5 +12,6 @@ return [
     'sempro_closed_yet'=>'Perhatian, seminar atau prosiding belum selesai.',
     'absensi_not_configure'=>'Sistem absensi belum dikonfigurasi, silahkan konfigurasi terlebih dahulu.',
     "certificate_notavailable"=>"Sertifikat belum tersedia",
-    "configure_before_ongoing"=>"Hany bisa dikonfigurasi sebelum sedang berlangsung"
+    "configure_before_ongoing"=>"Hany bisa dikonfigurasi sebelum sedang berlangsung",
+    "sempro_not_ongoing"=>"Seminar atau prosiding sedang tidak berlangsung"
 ];

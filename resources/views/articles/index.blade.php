@@ -67,18 +67,18 @@
                         </div>
 
                         <!--Content-->
-                        <div x-cloak x-show="articleData?.data?.length" class="flex flex-col gap-2 p-2 divide-y divide-gray-300 -mx-4" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+                        <div x-cloak x-show="articleData?.data?.length" class="flex flex-col gap-2 p-2 divide-y divide-gray-300" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
                             <template x-for="article in articleData?.data">
-                                <div class="flex flex-col gap-1 p-4">
-                                    <div class="flex flex-col">
 
+                                <div class="flex flex-col gap-1 sm:p-4">
+                                    <div class="flex flex-col">
                                         <!--Title-->
                                         <a :href="article.url" class="hover:cursor-pointer hover:underline ">
                                             <span>
                                                 <span class="text-gray-600 font-semibold inline text-lg sm:text-2xl leading-0" x-text="article.title"></span>
                                             </span>
                                         </a>
-
+                                        
                                         <!--Status-->
                                         <div class="text-gray-500 text-sm flex flex-wrap gap-1 sm:flex-row sm:divide-x my-2 sm:divide-gray-300">
                                             <div class="pr-2 flex gap-1">
@@ -97,19 +97,23 @@
                                         </div>
 
                                         <!--Author-->
-                                        <div class="flex">
+                                        <div class="flex items-center">
                                             <a href="#" class="hover:underline" @click.prevent="filterByAuthor(article.author)">
                                                 <x-themes.basic.pages.avatar-default :image="'article.author.avatar'" :default="'app.defaultUser'" :title="'article.author.name'" />
                                             </a>
+                                            <!--Reading-time-->
+                                            <div class="p-2">
+                                                <p class="font-semibold text-sm border-l px-2 border-gray-300 text-gray-600" x-text="readingTime(article?.deskripsi)"></p>
+                                            </div>
                                         </div>
 
                                         <!--Thumbail-->
-                                        <div x-cloak x-show="article?.thumbnail">
+                                        <div x-cloak x-show="article?.thumbnail" class="my-3">
                                             <img class="object-contain w-full h-full" :src="article?.thumbnail" alt="">
                                         </div>
 
                                         <!--Content-->
-                                        <div class="h-64 overflow-hidden relative p-2">
+                                        <div class="h-64 overflow-hidden relative sm:p-2 my-3">
                                             <x-themes.basic.markdown-viewer :data="'article.deskripsi'"/>
                                             <div x-cloak x-show="!article?.deskripsi">
                                                 <h1 x-text="__('no_content')"></h1>
@@ -129,8 +133,10 @@
                                                 </a>
                                             </div>
                                         </div>
+
                                     </div>
                                 </div>
+
                             </template>
 
                             <!--load-more-->

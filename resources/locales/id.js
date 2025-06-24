@@ -87,6 +87,9 @@ export default {
     "reset":"Reset",
     "upload":"Unggah",
     "socmed":"Sosial media",
+    "information":"Informasi",
+    "example":"Contoh",
+    "membercard":"Kartu anggota",
     pages:{
       "about_us":"Tentang kami",
       "sempro":"Seminar & webinar",
@@ -279,6 +282,21 @@ export default {
       "isOldest":"Terlama",
       "author":"Penulis"
     },
+    sempro_configuration:{
+      "setting_sempro":"Atur seminar/prosiding",
+      "status_label":"Jika dinonaktifkan maka seminar/prosiding data tidak akan muncul di member.",
+      "allow_print":"Perbolehkan sertifikat dicetak",
+      "allow_print_label":"Peserta mulai diperbolehkan untuk mencetak sertifikat melalui dashboard masing-masin",
+      "allow_print_label_warn":"Hanya bisa diaktifkan setelah selesai seminar/prosiding dan sudah tersedia file sertifikat",
+      "lock":"Kunci sementara",
+      "lock_label":"Dengan mengaktifkan kunci sementara, maka peserta tidak akan bisa melakukan registrasi saat seminar/prosiding sedang berlangsung.",
+      "limit":"Kouta peserta",
+      "limit_label":"Hanya bisa di konfigurasi sebelum seminar/prosiding berlangsung",
+      "delete_sempro":"Hapus seminar/prosiding*",
+      "delete_sempro_label":"Perhatian jika seminar/prosiding dihapus, akan menghapus data peserta yang sudah registrasi serta peserta yang mencetak sertifikat mengakibatkan sertifikat tidak ditemukan.Lakukan aksi ini jika belum ada peserta maupun sebelum seminar/prodising dimulai, alternatif lain bisa ",
+      "delete_sempro_label_alt":"nonaktifkan status",
+      "certificate_label":"Resolusi gambar yang diperbolehkan 3508 x 2480 px (A4 Landscape)"
+    },
     "validation_error":"Periksa isian anda kembali",
     "created_success":"Data {{name}} berhasil ditambahkan ke database.",
     "deleted_success":"Data berhasil dihapus.",
@@ -320,5 +338,8 @@ export default {
     "total_payment":"Jumlah yang harus dibayar",
     "proof_document":"Gambar dokumen pembayaran",
     "share_it":"Bagikan jika ini bermanfaat",
-    "remove_description":"Hapus deskripsi"
+    "remove_description":"Hapus deskripsi",
+    "get_payment":"Pendaftaran berhasil, silahkan segera lakukan pembayaran",
+    "reorder_label":"Geser menu untuk mengganti posisi",
+    "membercard_label":"Resolusi gambar yang diperbolehkan 1064 x 662 px."
 }

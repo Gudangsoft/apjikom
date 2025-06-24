@@ -12,5 +12,6 @@ return [
     'sempro_closed_yet'=>'Sorry, seminar or prosiding is not closed yet.',
     'absensi_not_configure'=>'Absensi not configure yet, pleas configure first.',
     "certificate_notavailable"=>"Certificate not available",
-    "configure_before_ongoing"=>"Confuguration only before ongoing"
+    "configure_before_ongoing"=>"Confuguration only before ongoing",
+    "sempro_not_ongoing"=>"Seminar is not ongoing"
 ];

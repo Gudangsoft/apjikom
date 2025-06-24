@@ -101,10 +101,14 @@
         Alpine.data('accountDashboard',()=>({
             routes:{
                 "asosiasi.index":"/api/v1/asosiasi",
-                "account.asosiasi-join":"/api/v1/account/asosiasi-join"
+                "account.asosiasi-join":"/api/v1/account/asosiasi-join",
+                "account.profile":"/api/v1/account/profile",
+                "account.asosiasi-reactivate":"/api/v1/account/asosiasi-reactivate"
             },
+            account:null,
             init(){
                 this.fetchAsosiasi()
+                this.fetchProfile()
             },
             views:'feed',
             showPage(page)
@@ -117,6 +121,17 @@
             {
                 this.asosiasiDetail=data
                 this.showPage('asosiasi')
+            },
+            fetchProfile()
+            {
+                api.get(`${this.routes['account.profile']}`)
+                    .then(Res.statusCode(200,(data)=>{
+                        if(data.data['message'])
+                        {
+                            this.account = data.data['message']  
+                            users().setAsosiasi(this.account?.asosiasi)                          
+                        }
+                    }))
             },
             fetchAsosiasi()
             {

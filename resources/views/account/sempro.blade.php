@@ -28,7 +28,7 @@
                     <!--Loading-uploadProofAction--> 
                     <div x-cloak x-show="load.uploadProofAction"><x-themes.basic.loading-content/></div>
                     
-                    <form x-ref="uploadProofRef">
+                    <form x-ref="uploadProofRef" class="min-w-xs sm:min-w-sm">
                         
                         <!--Form-content-->
                         <div>
@@ -284,10 +284,10 @@
 
                                 <!--Button-join-->
                                 <div  x-cloak x-show="data?.schedule=='ongoing' && !data?.datapeserta">
-                                    <button :disabled="load.joinNowAction" class="button-primary-indigo" @click="joinNow(data)">
-                                        <div x-cloak x-show="load.joinNowAction" class="loading loading-sm loading-spinner"></div>
+                                    <button :disabled="load.joinNowAction && selectedJoin==data?.id" class="button-primary-indigo" @click="joinNow(data)">
+                                        <div x-cloak x-show="load.joinNowAction && selectedJoin==data?.id" class="loading loading-sm loading-spinner"></div>
                                         <span  x-text="___(['join','now'])"></span>
-                                        <svg x-cloak x-show="!load.joinNowAction" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                        <svg x-cloak x-show="!load.joinNowAction || selectedJoin!==data?.id" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
                                             <path fill-rule="evenodd" d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
                                         </svg>
                                     </button>
@@ -413,10 +413,10 @@
                         <div>
  
                             <div  x-cloak x-show="semproDetail && semproDetail.schedule=='ongoing' && !semproDetail?.datapeserta">
-                                <button :disabled="load.joinNowAction" class="button-primary-indigo" @click="joinNow(semproDetail)">
-                                    <div x-cloak x-show="load.joinNowAction" class="loading loading-sm loading-spinner"></div>
+                                <button :disabled="load.joinNowAction && selectedJoin==semproDetail?.id" class="button-primary-indigo" @click="joinNow(semproDetail)">
+                                    <div x-cloak x-show="load.joinNowAction && selectedJoin==semproDetail?.id" class="loading loading-sm loading-spinner"></div>
                                     <span  x-text="___(['join','now'])"></span>
-                                    <svg x-cloak x-show="!load.joinNowAction" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                                    <svg x-cloak x-show="!load.joinNowAction || selectedJoin!==semproDetail?.id" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5">
                                         <path fill-rule="evenodd" d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
                                     </svg>
                                 </button>
@@ -517,7 +517,8 @@
             routes:{
                 "account.sempro.index":"/api/v1/sempro",
                 "account.sempro-join":"/api/v1/account/sempro-join",
-                "account.sempro-payment-proof":"/api/v1/account/sempro-payment-proof"
+                "account.sempro-payment-proof":"/api/v1/account/sempro-payment-proof",
+                "sempro.index":"/api/v1/sempro"
             },
             init(){
                 this.fetchSempro(true)  
@@ -534,7 +535,11 @@
                 this.fetchSempro(true)
             },
             load:Loader(['initial','sempro.index','joinNowAction','uploadProofAction']),
+            selectedJoin:'',
             joinNow(data){
+
+                this.selectedJoin=data.id
+                                           
                 this.load.toggle('joinNowAction')
                 api.get(`${this.routes['account.sempro-join']}/${data.id}`)
                     .then(e=>{
@@ -547,12 +552,13 @@
                             },
                             201:()=>{
                                 notif.success(__('join_success'))
+                                this.fetchActionSempro(data)
                                 this.fetchSempro(true)
-                                this.panel.to('show')
                             }
                         }
 
-                        status[e.status]()
+                        try{status[e.status]()}
+                        catch(e){}
                     })
                     .finally(()=>this.load.toggle('joinNowAction'))
             },
@@ -560,6 +566,13 @@
             semproDetail:null,
             dialogs:{
                 content:'',
+            },
+            fetchActionSempro(data)
+            {
+                api.get(`${this.routes['account.sempro.index']}?id=${data.id}`)
+                    .then(Res.statusCode(200,(e)=>{                        
+                            this.detailSempro(e.data.data[0])
+                    }))
             },
             filterSemproStatus()
             {

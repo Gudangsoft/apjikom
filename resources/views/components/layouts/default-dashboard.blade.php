@@ -25,6 +25,9 @@
 
     <!--Prompter-->
     <x-themes.basic.prompter/>
+    
+    <!--Popup-->
+    <x-themes.basic.popup/>
 
     <!--Magnify-->
     <x-themes.basic.magnify/>

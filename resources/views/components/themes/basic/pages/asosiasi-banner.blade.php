@@ -88,7 +88,7 @@
                             </div>
                             
                             <div class="sm:col-span-5">
-                                <label class="input-label" for="caption" x-text="__('form.field.caption')"></label>
+                                <label class="input-label leading-0" for="caption" x-text="__('form.field.caption')"></label>
                                 <div class="mt-2">
                                     <input x-model="bannerForm.field.caption" type="text" id="caption" class="input">
                                 </div>
