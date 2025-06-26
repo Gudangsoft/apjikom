@@ -2,8 +2,10 @@
 
 namespace Tests\Feature\Admin\Member;
 
+use App\Enum\ActivityMember;
 use App\Models\Account;
 use App\Models\Asosiasi;
+use App\Models\MemberActivity;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -31,11 +33,6 @@ class ApproveMemberTest extends TestCase
 
         $account->asosiasi()->attach([$asosiasi->id]);
 
-        $asosiasi->memberActivity()->create([
-            'account_id'=>$account->id,
-            'action'=>'join'
-        ]);
-
         $this->getJson(route('admin.member-approve',[$asosiasi,$account]))->assertStatus(201);
         
         $this->getJson(route('admin.member-approve',[$asosiasi,$account]))->assertStatus(204);
@@ -45,8 +42,12 @@ class ApproveMemberTest extends TestCase
             'valid_until'=>now()->addMonths($asosiasi->keanggotaan)->format('Y-m-d')
         ]);
 
-        $this->assertDatabaseEmpty('member_activity');
-
         $this->assertCount(1,$asosiasi->memberActive()->get());
+
+        $this->assertDatabaseHas('member_activity',[
+            'subject_id'=>$asosiasi->id,
+            'account_id'=>$account->id,
+            'action'=>ActivityMember::JOIN_ASOSIASI->value
+        ]);
     }
 }

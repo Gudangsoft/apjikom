@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Contracts\ActivityRecordable;
+use Illuminate\Contracts\Auth\Authenticatable;
 use App\Exceptions\DevException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\Log;
  *  - must implements App\Contracts\ActivityRecordable
  *  - must have protected static array $logEvents
  *  - must have logPath()
+ *  - must have log():MorphMany
  */
 
  /**
@@ -19,75 +21,125 @@ use Illuminate\Support\Facades\Log;
 
 trait HasActivityRecord {
 
-    protected static function boot()
+    public static function bootHasActivityRecord()
     {
-        parent::boot();
-        
         foreach(static::getActivityEvents() as $event)
         {
-            static::$event(function($data)use($event){
-                
-                static::isLogable(class_implements($data));
-                
-                $actor = [
-                    'action'=>$event,
-                    'actor_id'=>Auth::user()?->id ?? 'system',
-                    'actor_type'=>Auth::user() ? get_class(Auth::user()) : 'system'
-                ];
-                
-                static::recordDatabase($data,$actor);
-                
-                static::recordFile($data,$actor);
-                
+            static::$event(function($model)use($event){
+
+                static::isLogable(class_implements($model));
+
+                $model->logWrite($event,Auth::user());
+
             });
         }
     }
 
-    public static function logCustom($model,$actor,$action,$context=null)
+    public function logWrite(string $action,?Authenticatable $user=null)
     {
-        $data = [
+        $actionActor = [
             'action'=>$action,
-            'actor_id'=>$actor?->id,
-            'actor_type'=>get_class($actor)
+            'actor_type'=>$user? get_class($user) : 'system',
+            'actor_id'=>$user? $user->id : 'system',
         ];
 
-        if($context)
-        {
-            $data['context']=json_encode($context);
-        }
-        
-        $model->log()->create($data);
-        
+        $this->logToDatabase(...$actionActor);
+
+        $this->logToFile(...$actionActor);
     }
 
-    protected static function channelsName($data)
+    public function logWriteContext(string $action,array $context,?Authenticatable $user=null)
     {
-        $channel = 'activity.'.$data['id'];
+        $actionActor = [
+            'action'=>$action,
+            'actor_type'=>$user? get_class($user) : 'system',
+            'actor_id'=>$user? $user->id : 'system',
+            'context'=>$context
+        ];
+
+        $this->logToDatabase(...$actionActor);
+
+        $this->logToFile(...$actionActor);
+    }
+
+    protected function channelsName()
+    {
+        $channel = 'activity.'.$this->id;
 
         config([
-                'logging.channels.'.$channel=>[
+            'logging.channels.'.$channel=>[
                 'driver'=>'daily',
-                'path'=>$data->logPath(),
+                'path'=>$this->logPath(),
                 'days'=>0,
                 'replace_placeholders'=>true
-            ]
-        ]);
+                ]
+            ]);
 
         return $channel;
     }
 
-    protected static function recordFile($data,$actor)
+    public function logToFile(string $action,string $actor_type,string $actor_id,?array $context=null)
     {
         if(!config('settings.activity_log'))return;
-
-        $content = $data->getDirty();
-
-        Log::channel(static::channelsName($data))->info($actor['action'],[compact('content'),compact('actor')]);
+        
+        $content = $this->getDirty();
+        
+        $actor = [
+            'action'=>$action,
+            'actor_type'=>$actor_type,
+            'actor_id'=>$actor_id
+        ];
+        
+        $data = [
+            compact('actor')
+        ];
+        
+        if($content)
+        {
+            array_push($data,['content'=>$content]);
+        }
+        
+        if($context)
+        {
+            array_push($data,['context'=>$context]);
+        }
+        
+        Log::channel($this->channelsName())->info($action,$data);
     }
 
-    protected static function recordDatabase($data,$actor)
+    public function logToDatabase(string $action,string $actor_type,string $actor_id,?array $context=null)
     {
-        $data->log()->create($actor);
+        $data = [
+            'action'=>$action,
+            'actor_type'=>$actor_type,
+            'actor_id'=>$actor_id
+        ];
+
+        $content = array_keys($this->getDirty());
+
+        if($content)
+        {
+            $data['context']=json_encode(['content'=>$content]);
+        }
+
+        if($context)
+        {
+            $contexts = $context;
+
+            if($content)
+            {
+                $contexts['content']=$content;
+            }
+
+            $data['context']=json_encode($contexts);
+        }
+
+        $this->log()->create($data);
+    }
+
+    public function customDirty($data)
+    {
+        return ['content'=>array_keys($data)];
     }
 
     protected static function isLogable($implementation)

@@ -6,7 +6,9 @@ use App\Contracts\ActivityRecordable;
 use App\Traits\HasActivityRecord;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Facades\Auth;
 
 class ArticleCategory extends Model implements ActivityRecordable
 {
@@ -30,12 +32,25 @@ class ArticleCategory extends Model implements ActivityRecordable
         return $this->morphMany(ActivityRecord::class,'subject');
     }
 
-    public function asosiasi()
+    public function asosiasi():BelongsTo
     {
         return $this->belongsTo(Asosiasi::class);
     }
 
     /** Functions */
+
+    public function addCategory($data)
+    {
+        $action = $this->upsert($data,uniqueBy:['name'],update:['name']);
+
+        $category = $this->query()
+                        ->where('name',$data['name'])
+                        ->first();
+
+        $category->logWriteContext('created',$this->customDirty($data),Auth::user());
+
+        return $action;
+    }
 
     public function storagePath()
     {

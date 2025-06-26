@@ -144,7 +144,7 @@
                                 <div class="sm:col-span-5 lg:col-span-2 with-label">
                                     <label for="link" x-text="__('form.field.link')"></label>
                                     <div class="mt-2 ">
-                                        <input x-model="menuForm.field.link" type="text" id="link" class="input">
+                                        <input x-model="menuForm.field.link" placeholder="https://" type="text" id="link" class="input">
                                     </div>
                                 </div>
                                 

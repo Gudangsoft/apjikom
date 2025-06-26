@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-use App\Contracts\Accountable;
 use App\Contracts\ActionablePermission;
 use App\Contracts\ActivityRecordable;
 use App\Contracts\Identiable;
+use App\Enum\LogAction;
 use App\Enum\MemberStatus;
 use App\Enum\PesertaStatus;
 use App\Notifications\EmailVerifyAccount;
@@ -20,19 +20,28 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
-class Account extends User implements ActionablePermission,MustVerifyEmail,ActivityRecordable,Identiable
+class Account extends User implements ActionablePermission,MustVerifyEmail,Identiable,ActivityRecordable
 {
     public const ACTIVE = 'active';
     public const BANNED = 'banned';
 
-    use HasUlids,Notifiable,HasFactory,HasApiTokens,HasActionablePermission,HasActivityRecord,HasPicture,HasMemberAsosiasi;
+    use HasUlids,
+        Notifiable,
+        HasFactory,
+        HasApiTokens,
+        HasActionablePermission,
+        HasPicture,
+        HasMemberAsosiasi,
+        HasActivityRecord;
 
     protected $guarded = [];
 
@@ -53,7 +62,33 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
         ];
     }
 
-    protected static $logEvents = ['created','updated'];
+    protected static $logEvents = ['created'];
+
+    protected static function booted():void
+    {
+
+        static::updated(function($model){
+
+            $changed = $model->getDirty();
+
+            if(array_key_exists('password',$changed))
+            {
+                $model->logWrite(LogAction::UPDATE_PASSWORD->value,Auth::user());
+            }
+
+            if(array_key_exists('email_verified_at',$changed))
+            {
+                $model->logWrite(LogAction::ACCOUNT_VERIFIED_EMAIL->value,Auth::user());
+            }
+
+            $allowed = ['name','avatar','status'];
+
+            if(array_intersect($allowed,array_keys($changed)))
+            {
+                $model->logWrite('updated',Auth::user());
+            }
+        });
+    }
 
     /** Relationship */
 
@@ -78,7 +113,7 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
        return $this->hasOne(AccountDetail::class,'id','account_id');
     }
 
-    public function peserta()
+    public function peserta():HasMany
     {
         return $this->hasMany(Peserta::class,'account_id','id');
     }
@@ -87,7 +122,7 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Activ
 
     public function logLogin()
     {
-        $this->logCustom($this,$this,'login.account',['ua'=>request()->userAgent(),'ip'=>request()->ip()]);
+        $this->logWriteContext(LogAction::LOGIN_ACCOUNT->value,['ua'=>request()->userAgent(),'ip'=>request()->ip()],$this);
     }
 
     public function getIdentity()

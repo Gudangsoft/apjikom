@@ -9,8 +9,8 @@ use App\Traits\HasActivityRecord;
 use App\Traits\HasTextEditor;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class Page extends Model implements TextEditor,ActivityRecordable
@@ -24,7 +24,7 @@ class Page extends Model implements TextEditor,ActivityRecordable
         'updated_at'
     ];
 
-    protected static $logEvents=[];
+    protected static $logEvents=['created','updated'];
 
     protected static $customEvents=['creating','updating'];
 
@@ -49,16 +49,6 @@ class Page extends Model implements TextEditor,ActivityRecordable
                         $page->slug = static::generateUniqueSlug($page,true);
                     }
                 }
-
-                $actor = [
-                    'action'=>$event,
-                    'actor_id'=>Auth::user()?->id ?? 'system',
-                    'actor_type'=>Auth::user() ? get_class(Auth::user()) : 'system'
-                ];
-                
-                static::recordDatabase($page,$actor);
-                
-                static::recordFile($page,$actor);
             });
         }
     }
@@ -85,7 +75,7 @@ class Page extends Model implements TextEditor,ActivityRecordable
         return $this->morphMany(ActivityRecord::class,'subject');
     }
 
-    public function asosiasi()
+    public function asosiasi():BelongsTo
     {
         return $this->belongsTo(Asosiasi::class,'asosiasi_id');
     }
@@ -115,7 +105,6 @@ class Page extends Model implements TextEditor,ActivityRecordable
 
         return $website ? $base.'/'.$this->urlSlug : '#';
     }
-
 
     public function storagePath()
     {

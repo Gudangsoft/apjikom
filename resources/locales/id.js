@@ -90,6 +90,7 @@ export default {
     "information":"Informasi",
     "example":"Contoh",
     "membercard":"Kartu anggota",
+    "validate":"Validasi",
     pages:{
       "about_us":"Tentang kami",
       "sempro":"Seminar & webinar",
@@ -341,5 +342,7 @@ export default {
     "remove_description":"Hapus deskripsi",
     "get_payment":"Pendaftaran berhasil, silahkan segera lakukan pembayaran",
     "reorder_label":"Geser menu untuk mengganti posisi",
-    "membercard_label":"Resolusi gambar yang diperbolehkan 1064 x 662 px."
+    "membercard_label":"Resolusi gambar yang diperbolehkan 1064 x 662 px.",
+    "validate_payment":"Validasi pembayaran !",
+    "validate_payment_label":"Apakah anda sudah yakin pembayaran sudah sesuai ?"
 }

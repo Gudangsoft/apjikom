@@ -4,7 +4,9 @@ namespace App\Models;
 
 use App\Contracts\ActivityRecordable;
 use App\Contracts\TextEditor;
-use App\Enum\ArticleStatus;
+use App\Enum\ActivityMember;
+use App\Enum\LogAction;
+use App\Enum\WebConfigName;
 use App\Facades\Utils;
 use App\Models\Scopes\StatusScope;
 use App\Traits\HasActivityRecord;
@@ -18,15 +20,17 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 #[ScopedBy(StatusScope::class)]
-class Asosiasi extends Model implements ActivityRecordable,TextEditor
+class Asosiasi extends Model implements TextEditor,ActivityRecordable
 {
     /** @use HasFactory<\Database\Factories\AsosiasiFactory> */
-    use HasFactory,HasUlids,HasActivityRecord,HasTextEditor,HasPicture,SoftDeletes,HasMemberAsosiasi;
+    use HasFactory,HasUlids,HasTextEditor,HasPicture,SoftDeletes,HasMemberAsosiasi,HasActivityRecord;
 
     protected $table = 'asosiasi';
 
@@ -86,30 +90,12 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
         return $this->hasMany(ArticleCategory::class);
     }
 
-    public function banner()
+    public function banner():HasMany
     {
         return $this->hasMany(WebBanner::class);
     }
 
-    public function addBannerWebsite(Asosiasi $asosiasi,array $data)
-    {
-        $banner = Utils::saveGraphicToAsset($data['image'],$this->storagePath());
-
-        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
-
-        $disk = Utils::assets();
-
-        $link = $disk->url($banner);
-
-        $data['link']=$link;
-
-        $data['image']=$banner;
-
-        return $asosiasi->banner()->create($data);
-
-    }
-
-    public function web()
+    public function web():HasOne
     {
         return $this->hasOne(WebAsosiasi::class,'asosiasi_id','id');
     }
@@ -139,6 +125,138 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
 
     /** Function */
 
+    public function setConfigWeb(Asosiasi $asosiasi,WebConfigName $config,array $configuration,array $columToUpdate)
+    {
+        $update = $asosiasi->web()
+            ->upsert($configuration,uniqueBy:['asosiasi_id'],update:$columToUpdate);
+
+        if($update)
+        {
+            $asosiasi->logWriteContext(WebAsosiasi::setConfigName($config),$asosiasi->customDirty($configuration),Auth::user());
+        }    
+
+        return $update;
+    }
+
+    public function removeAdmin(Asosiasi $asosiasi,User $user)
+    {
+        $remove = $asosiasi->admin()->detach($user->id);
+
+        if(!$asosiasi->admin()->where('user_id',$user->id)->exists())
+        {
+            $asosiasi->logWriteContext(LogAction::REMOVE_ADMIN_ASOSIASI->value,['user_id'=>$user->id],Auth::user());
+        }
+
+        return $remove;
+    }
+
+    public function addAdmin(Asosiasi $asosiasi,User $user)
+    {
+        $add = $asosiasi->admin()->syncWithoutDetaching($user->id);
+
+        if($asosiasi->admin()->where('user_id',$user->id)->exists())
+        {
+            $asosiasi->logWriteContext(LogAction::ADD_ADMIN_ASOSIASI->value,['user_id'=>$user->id],Auth::user());
+        }
+
+        return $add;
+    }
+
+    public function wantReactivate(Account $account)
+    {
+        $update = $this->account()->updateExistingPivot($account->id,[
+                    'revalidate_at'=>now()->format('Y-m-d')
+                    ]);
+
+        $this->memberActivity()->create([
+            'account_id'=>$account->id,
+            'action'=>ActivityMember::WANT_REVALIDATE->value
+        ]);
+
+        $this->logWrite(ActivityMember::WANT_REVALIDATE->value,$account);
+
+        return $update;
+    }
+
+    public function wantJoin(Account $account)
+    {
+        $join = $account->asosiasi()->syncWithoutDetaching($this->id);
+
+        $this->memberActivity()->create([
+            'account_id'=>$account->id,
+            'action'=>ActivityMember::WANT_JOIN->value
+        ]);
+
+        $this->logWrite(ActivityMember::WANT_JOIN->value,$account);
+
+        return $join;
+    }
+
+    public function reactivateMember(Account $account)
+    {
+        $context = ['approve_by'=>Auth::user()->id];
+
+        $approve = $this->account()
+                    ->updateExistingPivot($account->id,[
+                    'revalidate_at'=>null,
+                    'validate_at'=>now()->format('Y-m-d'),
+                    'valid_until'=>now()->addMonths($this->keanggotaan)->format('Y-m-d')
+                ]);
+
+        $this->memberActivity()
+                ->create([
+                    'action'=>ActivityMember::RENEW_MEMBER->value,
+                    'account_id'=>$account->id,
+                    'context'=>json_encode($context)
+                ]);
+        
+        $this->logWriteContext(ActivityMember::RENEW_MEMBER->value,$context,$account);
+
+        return $approve;
+
+    }
+
+    public function approveMember(Account $account)
+    {
+        $context = ['approve_by'=>Auth::user()->id];
+
+        $approve = $this->account()
+                        ->updateExistingPivot($account->id,[
+                            'joined_at'=>now()->format('Y-m-d'),
+                            'validate_at'=>now()->format('Y-m-d'),
+                            'valid_until'=>now()->addMonths($this->keanggotaan)->format('Y-m-d')
+                        ]);
+
+        $this->memberActivity()
+                        ->create([
+                            'action'=>ActivityMember::JOIN_ASOSIASI->value,
+                            'account_id'=>$account->id,
+                            'context'=>json_encode($context)
+                        ]);
+
+        $this->logWriteContext(ActivityMember::JOIN_ASOSIASI->value,$context,$account);
+
+        return $approve;
+    }
+
+    public function addBannerWebsite(Asosiasi $asosiasi,array $data)
+    {
+        $banner = Utils::saveGraphicToAsset($data['image'],$this->storagePath());
+
+        /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
+
+        $disk = Utils::assets();
+
+        $link = $disk->url($banner);
+
+        $data['link']=$link;
+
+        $data['image']=$banner;
+
+        return $asosiasi->banner()->create($data);
+
+    }
+
     public function alreadyJoined($account):bool
     {
         return $this->account()
@@ -164,6 +282,8 @@ class Asosiasi extends Model implements ActivityRecordable,TextEditor
                     ->wherePivotNotNull('validate_at')
                     ->wherePivot('valid_until','>=',today());
     }
+
+
 
     public function hasAdmin($user)
     {

@@ -24,32 +24,11 @@ class ApproveReactivate extends Controller
 
         $membership = $asosiasi->account()->wherePivot('account_id',$account->id)->get();
 
-        if($membership->isNotEmpty())
+        if($membership->isNotEmpty() && $membership->first()->getMemberStatus() == MemberStatus::REVALIDATE)
         {
-            if($membership->first()->getMemberStatus() == MemberStatus::REVALIDATE)
-            {
-                $approve = $asosiasi->account()
-                            ->updateExistingPivot($account->id,[
-                            'revalidate_at'=>null,
-                            'validate_at'=>now()->format('Y-m-d'),
-                            'valid_until'=>now()->addMonths($asosiasi->keanggotaan)->format('Y-m-d')
-                        ]);
+            $approve = $asosiasi->reactivateMember($account);
 
-                        $activity = $asosiasi->memberActivity()
-                                ->where('account_id',$account->id)
-                                ->where('action','revalidate')
-                                ->first();
-
-                        $activity?->delete();
-
-                        Asosiasi::logCustom($asosiasi,$account,'renewed',['verficator'=>[
-                            'id'=>$user->id,
-                            'type'=>get_class($user)
-                        ]]);
-
-                return response()->noContent(!!$approve?201:200);
-                
-            }
+            return response()->noContent(!!$approve?201:200);   
         }
 
     }

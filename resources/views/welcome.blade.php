@@ -1,4 +1,5 @@
 <x-themes.basic.root-page :menu="$menu" :asosiasi="$asosiasi" x-bind="webAsosiasi">
+    
     <div x-data="welcomeController(@js($additional))" class="z-10 pt-14 lg:w-full pb-5">
         
         <div class="sm:pt-4"></div>
@@ -64,8 +65,8 @@
 
                     <div class="bg-white border-gray-100 m-2 flex flex-col gap-2 shadow rounded-lg p-2 sm:p-8">
 
-                        <a :href="firstArticle.url" class="hover:underline">
-                            <p class="text-xl md:text-3xl font-semibold text-gray-700" x-text="firstArticle.title"></p>
+                        <a :href="firstArticle?.url" class="hover:underline">
+                            <p class="text-xl md:text-3xl font-semibold text-gray-700" x-text="firstArticle?.title"></p>
                         </a>
 
                         <div class="flex flex-col lg:flex-row  gap-3 m-4">
@@ -79,8 +80,8 @@
                             <div>
                                 <!--Article-content-->
                                 <div class="h-96 overflow-hidden relative">
-                                    <div>
-                                        <div x-html="md.render(firstArticle?.deskripsi)" class="prose"></div>
+                                    <div >
+                                        <div x-html="md.render(firstArticle?.deskripsi||'')" class="prose"></div>
                                     </div>
                                     <div class="bg-gradient-to-t from-white to-transparent absolute inset-0"></div>
                                 </div>
@@ -116,7 +117,7 @@
         </div>
 
         <!--Seminar-->
-        <div>
+        <div x-cloak x-show="sempro.length">
             <div class="my-4 p-2 flex gap-1">
                 <div class="p-1">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -142,7 +143,7 @@
         </div>
 
         <!--Article-->
-        <div x-cloak x-show="articles.length">
+        <div x-cloak x-show="articles.length > 1">
 
             <div class="my-4 p-2 flex gap-1">
                 <div class="p-1">
@@ -221,7 +222,7 @@
                                 <!--Article-content-->
                                 <div class="h-48 overflow-hidden relative">
                                     <div>
-                                        <div x-html="md.render(article?.deskripsi)" class="prose"></div>
+                                        <div x-html="md.render(article?.deskripsi||'')" class="prose"></div>
                                     </div>
                                     <div class="bg-gradient-to-t from-white to-transparent absolute inset-0"></div>
                                 </div>
@@ -326,8 +327,8 @@
 
         </div>
 
-
     </div>
+
 </x-themes.basic.root-page>
 <script>
     document.addEventListener('alpine:init',()=>{
@@ -386,7 +387,6 @@
                 this.updateCarousel();
 
             }
-
         }))
     })
 </script>

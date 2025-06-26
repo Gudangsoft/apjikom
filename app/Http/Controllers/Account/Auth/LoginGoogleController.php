@@ -71,6 +71,8 @@ class LoginGoogleController extends Controller
 
             Auth::guard('account')->login($accountExist);
 
+            $accountExist->logLogin();
+
             if(request()->wantsJson()){
 
                 return response()->json(['message'=>route('account.dashboard')],302);
@@ -84,6 +86,8 @@ class LoginGoogleController extends Controller
         if($accountExist && $accountExist->hasGoogleAccount())
         {
             Auth::guard('account')->login($accountExist);
+
+            $accountExist->logLogin();
 
             if(request()->wantsJson()){
                 return response()->json(['message'=>route('account.dashboard')],302);
@@ -108,6 +112,8 @@ class LoginGoogleController extends Controller
             $accountExist->updateGoogleId($id);
 
             Auth::guard('account')->login($accountExist);
+
+            $accountExist->logLogin();
 
             if(request()->wantsJson()){
                 return response()->json(['message'=>route('account.dashboard')],302);

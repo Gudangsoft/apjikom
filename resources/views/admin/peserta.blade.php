@@ -230,7 +230,7 @@
                                         </div>
                                     </div>
                                     <div  x-cloak x-show="detailPeserta?.status=='payment_verification'">
-                                        <button @click="validasiPeserta(detailPeserta)"  class="button-primary">Validasi</button>
+                                        <button @click="validasiPeserta(detailPeserta)"  class="button-primary" x-text="__('validate')"></button>
                                     </div>
                                 </div>
                             </div>
@@ -443,11 +443,20 @@
             page:Page(['peserta']),
             validasiPeserta(peserta)
             {
-                api.get(`${this.routes['admin.peserta-approve']}/${peserta.sempro_id}/${peserta.account_id}`)
-                    .then(Res.statusCode(204,()=>{
-                        this.fetchPeserta(true)
-                        this.panel.to('show')
-                    }))
+                prompter.custom(__('validate_payment'),__('validate_payment_label'))
+                .then(e=>{
+
+                    if(e)
+                    {
+                        
+                        api.get(`${this.routes['admin.peserta-approve']}/${peserta.sempro_id}/${peserta.account_id}`)
+                        .then(Res.statusCode(204,()=>{
+                            this.fetchPeserta(true)
+                            this.panel.to('show')
+                        }))
+                        .finally(()=>prompter.close())
+                    }
+                })
             },
             filterPesertaStatus()
             {

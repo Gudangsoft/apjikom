@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Account\Asosiasi;
 
+use App\Enum\ActivityMember;
 use App\Models\Account;
+use App\Models\ActivityRecord;
 use App\Models\Asosiasi;
 use App\Models\MemberActivity;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -15,7 +17,6 @@ class JoinAsosiasiTest extends TestCase
 
     public function test_account_gabung_member()
     {
-
         $this->seed();
 
         /** @var \Illuminate\Contracts\Auth\Authenticatable  **/ 
@@ -37,7 +38,9 @@ class JoinAsosiasiTest extends TestCase
 
         $this->assertCount(1,$account->asosiasi);
 
-        $this->assertDatabaseHas('member_activity',['account_id'=>$account->id]);
+        $this->assertDatabaseHas('member_activity',['account_id'=>$account->id,'action'=>ActivityMember::WANT_JOIN->value]);
+
+        $this->assertDatabaseHas('activity_log',['subject_id'=>$asosiasi->id,'actor_id'=>$account->id,'action'=>ActivityMember::WANT_JOIN->value]);
 
     }
     

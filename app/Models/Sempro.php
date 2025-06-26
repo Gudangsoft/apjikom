@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Contracts\ActivityRecordable;
 use App\Contracts\TextEditor;
+use App\Enum\ActivityMember;
+use App\Enum\LogAction;
 use App\Enum\SemproRegistrant;
 use App\Enum\SemproStatus;
 use App\Facades\Utils;
@@ -13,14 +15,17 @@ use App\Traits\HasTextEditor;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 
-class Sempro extends Model implements ActivityRecordable,TextEditor
+class Sempro extends Model implements TextEditor,ActivityRecordable
 {
-    use HasUlids,HasActivityRecord,HasFactory,HasTextEditor,HasPicture,SoftDeletes;
+    use HasUlids,HasFactory,HasTextEditor,HasPicture,SoftDeletes,HasActivityRecord;
 
     const PROSIDING = 'Prosiding';
 
@@ -34,6 +39,29 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
 
     protected static $logEvents=['created','updated','deleted'];
 
+    protected static $customEvents = ['created','updated'];
+
+    protected static function booted():void
+    {
+        foreach(static::$customEvents as $event)
+        {
+            static::$event(function($sempro)use($event){
+
+                if($event=='created')
+                {
+                    $sempro->logWrite(LogAction::PUBLISHED_SEMPRO->value,Auth::user());
+                }
+
+                if($event=='updated')
+                {
+                    if(array_key_exists('cetak_sertifikat',$sempro->getDirty()) && $sempro->cetak_sertifikat)
+                    {
+                        $sempro->logWrite(LogAction::READY_PRINT_CERTIFIED->value,Auth::user());
+                    }
+                }
+            });
+        }
+    }
     /** Relationship */
 
     public function log(): MorphMany
@@ -41,21 +69,25 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
         return $this->morphMany(ActivityRecord::class,'subject');
     }
 
-    public function asosiasi()
+    public function asosiasi():BelongsTo
     {
         return $this->belongsTo(Asosiasi::class,'asosiasi_id');
     }
 
-    public function peserta()
+    public function peserta():HasMany
     {
         return $this->hasMany(Peserta::class,'sempro_id','id');
     }
 
-    public function datapeserta()
+    public function datapeserta():HasOne
     {
         return $this->hasOne(Peserta::class,'sempro_id','id')->where('account_id',Auth::user()->id);
     }
 
+    public function memberActivity():MorphMany
+    {
+        return $this->morphMany(MemberActivity::class,'subject');
+    }
     /** Function */
 
     public function isReadyPrintSertifikat():bool
@@ -89,13 +121,26 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
     {
         $isMember = $this->asosiasi()->hasMemberActive($account)->exists();
 
-        return $this->peserta()
-                ->create([
-                    'account_id'=>$account->id,
-                    'kode'=>Utils::codeGenerator('PA'),
-                    'is_member'=>$isMember,
-                    'amount'=>$isMember?$this->member:$this->non_member,
-        ]);
+        $join =  $this->peserta()
+                    ->create([
+                        'account_id'=>$account->id,
+                        'kode'=>Utils::codeGenerator('PA'),
+                        'is_member'=>$isMember,
+                        'amount'=>$isMember?$this->member:$this->non_member,
+                    ]);
+
+        if($join->exists)
+        {
+            $this->logWrite(ActivityMember::WANT_SEMPRO->value,$account);
+
+            $this->memberActivity()
+                    ->create([
+                        'action'=>ActivityMember::WANT_SEMPRO,
+                        'account_id'=>$account->id
+                    ]);
+        }
+
+        return $join->exists;
     }
 
     public function totalPesertaYangTerverifikasi()
@@ -269,7 +314,6 @@ class Sempro extends Model implements ActivityRecordable,TextEditor
                                 ->whereNotNull('approve_by');
                     }])
                     ->orderBy('tgl_buka','desc');
-
     }
 
     public function scopeFilterSemproStatus($query, $status)

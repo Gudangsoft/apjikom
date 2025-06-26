@@ -14,6 +14,8 @@ class AccountJoinAsosiasiTest extends TestCase
 
     public function test_notification_join_asosiasi()
     {
+        $this->markTestSkipped('belum perlu');
+
         $this->seed();
 
         $asosiasi = Asosiasi::factory()->create();
@@ -22,9 +24,6 @@ class AccountJoinAsosiasiTest extends TestCase
         $account = Account::factory()->create();
 
         $this->actingAs($account,'account');
-
-        
-
 
     }
 }

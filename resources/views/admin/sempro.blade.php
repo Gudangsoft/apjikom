@@ -485,7 +485,7 @@
                                 <div class="col-span-1 lg:col-span-2">
                                     <label x-text="__('form.field.url_grup_wa')"></label>
                                     <div class="mt-2">
-                                        <input x-model="semproForm.field.url_grup_wa" type="text" id="url_grup_wa" class="input">
+                                        <input x-model="semproForm.field.url_grup_wa" placeholder="https://wa.me/62..." type="text" id="url_grup_wa" class="input">
                                     </div>
                                 </div>
                             </div>
@@ -621,12 +621,14 @@
                         <div class="">
                             <p class="font-semibold text-gray-600" x-text="__('guide')"></p>
                             <div class="grid grid-cols-1 sm:grid-cols-1  gap-1 mx-2 my-1">
-                                <div class="grid grid-cols-1 md:grid-cols-6  text-gray-500/80">
+                                <div class="grid grid-cols-1 md:grid-cols-6 flex flex-col  text-gray-500/80">
                                     <p class="font-semibold col-span-1" x-text="__('form.field.url_grup_wa')"></p>
-                                    <div x-cloak x-show="semproEdit?.url_grup_wa">
-                                        <x-themes.basic.pages.wa :kontak="'semproEdit.url_grup_wa'" />
+                                    <div class="col-span-5">
+                                        <div x-cloak x-show="semproEdit?.url_grup_wa">
+                                            <p class="col-span-5" x-text="semproEdit?.url_grup_wa||'-'"></p>  
+                                        </div>
+                                        <p x-cloak x-show="!semproEdit?.url_grup_wa">-</p>
                                     </div>
-                                    <p x-cloak x-show="!semproEdit?.url_grup_wa">-</p>
                                 </div>
                             </div>
                         </div>
@@ -1223,6 +1225,7 @@
                 .then(e=>{
                     const status ={
                         204:()=>{
+                        
                             this.semproConfig.kunci_sempro = lock
                             this.fetchSempro(true)
                         },
@@ -1243,16 +1246,11 @@
 
                 const form = new FormData();
                 
-                const status = !this.semproConfig.cetak_sertifikat ? 1:0;
+                const statusSertifikat = !this.semproConfig.cetak_sertifikat ? 1:0;                
                 
-                form.append('status',status)
+                form.append('status',statusSertifikat)
 
                 this.load.toggle('printConfigAction')
-                Res.statusCode(204,()=>{
-                    this.semproConfig.kunci_sempro = lock
-                    this.fetchSempro(true)
-                })
-
                 api.post(this.routes['admin.sempro-print-sertifikat']+`/${this.semproConfig.id}`,form)
                 .then(e=>{
                     const status ={
@@ -1260,7 +1258,7 @@
                             notif.warning(e.data['message'])
                         },
                         204:()=>{
-                            this.semproConfig.cetak_sertifikat = status
+                            this.semproConfig.cetak_sertifikat = statusSertifikat
                             this.fetchSempro(true)
                         }
                     }

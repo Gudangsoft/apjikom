@@ -26,7 +26,7 @@ class ApprovePeserta extends Controller
         
         if($peserta->statusKepesertaan()==PesertaStatus::PAYMENT_VERIFICATION)
         {
-           return response()->noContent($peserta->verify()?204:200);
+           return response()->noContent($peserta->verify($sempro,$account)?204:200);
         }
 
     }

@@ -8,6 +8,7 @@ use App\Contracts\ActionablePermission;
 use App\Contracts\ActivityRecordable;
 use App\Contracts\Identiable;
 use App\Contracts\UseTextEditor;
+use App\Enum\LogAction;
 use App\Facades\Utils;
 use App\Http\Requests\AdminRequest;
 use App\Traits\HasActionablePermission;
@@ -17,13 +18,14 @@ use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Str;
-use PhpParser\Node\Stmt\Return_;
 
 class User extends Authenticatable implements ActionablePermission,UseTextEditor,Identiable,ActivityRecordable
 {
@@ -70,6 +72,28 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
         ];
     }
 
+    public const ADMIN_DEFAULT_PASSWORD = 'admin';
+
+    protected static function booted():void
+    {
+        static::updated(function($model){
+
+            $changed = $model->getDirty();
+
+            if(array_key_exists('password',$changed))
+            {
+                $model->logWrite(LogAction::UPDATE_PASSWORD->value,Auth::user());
+            }
+
+            $allowed = ['name','avatar'];
+
+            if(array_intersect($allowed,array_keys($changed)))
+            {
+                $model->logWrite('updated',Auth::user());
+            }
+        });
+    }
+
     /** Relationship */
 
     public function log(): MorphMany
@@ -77,24 +101,12 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
         return $this->morphMany(ActivityRecord::class,'subject');
     }
 
-    public function logPath():string
-    {
-        $path = "user".DIRECTORY_SEPARATOR.$this->id;
-
-        return storage_path('app/logs/'.$path.'/laravel.log');
-    }
-
     public function role():BelongsTo
     {
         return $this->belongsTo(Role::class,'role_id');
     }
 
-    public function hasRole(string $role)
-    {
-        return $this->role?->name == $role;
-    }
-
-    public function article()
+    public function article():MorphMany
     {
         return $this->morphMany(Article::class,'author');
     }
@@ -109,16 +121,26 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
         return $this->belongsToMany(Asosiasi::class,'admin_asosiasi','user_id','asosiasi_id');
     }
 
-    public function configuration()
+    public function configuration():HasMany
     {
         return $this->hasMany(UserConfiguration::class,'user_id','id');
     }
 
     /** Function */
 
+    public function logPath():string
+    {
+        return storage_path('app/logs/'.$this->storagePath().'/laravel.log');
+    }
+
+    public function hasRole(string $role) :bool
+    {
+        return $this->role?->name == $role;
+    }
+
     public function logLogin()
     {
-        $this->logCustom($this,$this,'login.user',['ua'=>request()->userAgent(),'ip'=>request()->ip()]);
+        $this->logWriteContext(LogAction::LOGIN_USER->value,['ua'=>request()->userAgent(),'ip'=>request()->ip()],$this);
     }
 
     public function createArticle($data)
@@ -162,9 +184,16 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
                 );
     }
 
-    public function saveWebConfiguration($data)
+    public function saveWebConfiguration($data,Asosiasi $asosiasi)
     {
-        return WebConfiguration::upsert($data,['key']);
+        $config = WebConfiguration::upsert($data,['key']);
+
+        if($config)
+        {
+            $asosiasi->logWrite(LogAction::SET_MAIN_ASOSIASI->value,Auth::user());
+        }
+
+        return $config;
     }
 
     public function getConfiguration($key)
@@ -265,7 +294,7 @@ class User extends Authenticatable implements ActionablePermission,UseTextEditor
 
         $data['role_id']=(new Role)->roleId('administrator');
 
-        $data['password']='admin';
+        $data['password']=User::ADMIN_DEFAULT_PASSWORD;
 
         return User::create($data); 
     }

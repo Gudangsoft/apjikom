@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Enum\ActivityMember;
+use App\Enum\LogAction;
 use App\Enum\PesertaStatus;
 use App\Facades\Utils;
 use App\Traits\HasPicture;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Auth;
 
 class Peserta extends Model
@@ -28,11 +31,11 @@ class Peserta extends Model
 
     /** Relationship */
 
-    public function sempro()
+    public function sempro():BelongsTo
     {
         return $this->belongsTo(Sempro::class);
     }
-    public function account()
+    public function account():BelongsTo
     {
         return $this->belongsTo(Account::class);
     }
@@ -96,15 +99,31 @@ class Peserta extends Model
 
     /** functions */
 
-    public function verify()
+    public function verify(Sempro $sempro,Account $account)
     {
-        return $this->update([
+        $update = $this->update([
             'payment_validate_at'=>now(),
             'approve_by'=>Auth::user()->id
         ]);
+
+        if($update)
+        {
+            $context = ['approve_by'=>Auth::user()->id];
+
+            $sempro->logWriteContext(ActivityMember::JOIN_SEMPRO->value,$context,$account);
+
+            $sempro->memberActivity()
+                    ->create([
+                        'action'=>ActivityMember::JOIN_SEMPRO->value,
+                        'account_id'=>$account->id,
+                        'context'=>json_encode($context)
+                    ]);
+        }
+
+        return $update;
     }
 
-    public function updateProofPayment($data)
+    public function updateProofPayment($data,Sempro $sempro)
     {
         $savedDocument = $this->updatePicture($data['image'],'sempro.payment',['preview']);
 
@@ -125,6 +144,11 @@ class Peserta extends Model
         }
 
         $savedData = $this->update($dataUpdate);
+
+        if($savedData)
+        {
+            $sempro->logWrite(LogAction::PROOF_PAYMENT_SEMPRO->value,Auth::user());
+        }
 
         return $savedData && $savedPreview ? $savedDocument->url :null;
 

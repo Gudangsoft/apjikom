@@ -3,10 +3,14 @@
 namespace App\Models;
 
 use App\Contracts\ActivityRecordable;
+use App\Enum\LogAction;
+use App\Enum\WebConfigName;
 use App\Traits\HasActivityRecord;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Facades\Auth;
 
 class WebAsosiasi extends Model implements ActivityRecordable
 {
@@ -30,14 +34,14 @@ class WebAsosiasi extends Model implements ActivityRecordable
         return $this->morphMany(ActivityRecord::class,'subject');
     }
 
-    public function asosiasi()
+    public function asosiasi():BelongsTo
     {
         return $this->belongsTo(Asosiasi::class);
     }
 
     /** Functions */
 
-    public function resetWebAsosiasi(array $columns,Asosiasi $asosiasi)
+    public function resetWebAsosiasi(array $columns,Asosiasi $asosiasi,WebConfigName $config)
     {
         $columnNull =[];
 
@@ -48,7 +52,21 @@ class WebAsosiasi extends Model implements ActivityRecordable
 
         $columnNull['asosiasi_id']=$asosiasi->id;
 
-        return $this->upsert($columnNull,uniqueBy:['asosiasi_id'],update:$columns);
+        $resetAction =  $this->upsert($columnNull,uniqueBy:['asosiasi_id'],update:$columns);
+
+        $asosiasi->logWriteContext(self::resetConfigName($config),$asosiasi->customDirty($columnNull),Auth::user());
+
+        return $resetAction;
+    }
+
+    public static function setConfigName(WebConfigName $config):string
+    {
+        return 'set-'.$config->value.'.asosiasi';
+    }
+
+    public static function resetConfigName(WebConfigName $config):string
+    {
+        return 'reset-'.$config->value.'.asosiasi';
     }
 
     public function storagePath()

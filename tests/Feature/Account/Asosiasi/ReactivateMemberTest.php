@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Account\Asosiasi;
 
+use App\Enum\ActivityMember;
 use App\Models\Account;
 use App\Models\Asosiasi;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -47,6 +48,8 @@ class ReactivateMemberTest extends TestCase
         
         $this->assertDatabaseHas('member_asosiasi',['revalidate_at'=>now()->format('Y-m-d')]);
 
-        $this->assertDatabaseHas('member_activity',['action'=>'revalidate']);
+        $this->assertDatabaseHas('member_activity',['action'=>ActivityMember::WANT_REVALIDATE->value]);
+
+        $this->assertDatabaseHas('activity_log',['action'=>ActivityMember::WANT_REVALIDATE->value,'subject_id'=>$asosiasi->id]);
     }
 }

@@ -24,9 +24,9 @@ class ManageAdminAsosiasi extends Controller
 
     public function destroy(Asosiasi $asosiasi,User $user)
     {
-        $remove = $asosiasi->admin()->detach($user->id);
+        $action = $asosiasi->removeAdmin($asosiasi,$user);
 
-        return response()->noContent(!!$remove?204:200);
+        return response()->noContent(!!$action?204:200);
     }
 
     public function store(Asosiasi $asosiasi,User $user)
@@ -36,8 +36,8 @@ class ManageAdminAsosiasi extends Controller
             return response()->noContent(204);
         }
 
-        $add = $asosiasi->admin()->syncWithoutDetaching($user->id);
+        $action = $asosiasi->addAdmin($asosiasi,$user);
 
-        return response()->noContent(!!count($add['attached'])?201:200);
+        return response()->noContent(!!count($action['attached'])?201:200);
     }
 }

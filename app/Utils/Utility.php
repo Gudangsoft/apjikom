@@ -12,6 +12,11 @@ use Illuminate\Support\Facades\Storage;
 
 class Utility{
 
+    public function logFormat():string
+    {
+        return "laravel-".now()->format('Y-m-d').".log";
+    }
+
     public function assets()
     {
         return Storage::disk('assets');

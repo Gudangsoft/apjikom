@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Log;
+namespace Tests\Log;
 
 use App\Models\Asosiasi;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -9,6 +9,10 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
+
+/**
+ * ADA LOG FILE
+ */
 
 class AsosiasiLogTest extends TestCase
 {
@@ -54,7 +58,6 @@ class AsosiasiLogTest extends TestCase
         $this->assertDatabaseHas('activity_log',['subject_id'=>$response1['message']['id']]);
 
         $this->assertDatabaseHas('activity_log',['subject_id'=>$response2['message']['id']]);
-
     }
 
 }

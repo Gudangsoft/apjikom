@@ -7,6 +7,7 @@ use App\Facades\Utils;
 use App\Traits\HasActivityRecord;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class WebBanner extends Model implements ActivityRecordable
@@ -26,7 +27,7 @@ class WebBanner extends Model implements ActivityRecordable
 
     /** Relationship */
 
-    public function asosiasi()
+    public function asosiasi():BelongsTo
     {
         return $this->belongsTo(Asosiasi::class);
     }

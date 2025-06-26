@@ -26,23 +26,7 @@ class ApproveMember extends Controller
             return response()->noContent();
         }
 
-        $approve = $asosiasi->account()
-                ->updateExistingPivot($account->id,[
-                    'joined_at'=>now()->format('Y-m-d'),
-                    'validate_at'=>now()->format('Y-m-d'),
-                    'valid_until'=>now()->addMonths($asosiasi->keanggotaan)->format('Y-m-d')
-                ]);
-
-        $activity = $asosiasi->memberActivity()
-                                ->where('account_id',$account->id)
-                                ->where('action','join')
-                                ->first();
-        $activity?->delete();
-    
-        Asosiasi::logCustom($asosiasi,$account,'joined',['verficator'=>[
-            'id'=>$user->id,
-            'type'=>get_class($user)
-        ]]);
+        $approve = $asosiasi->approveMember($account);
 
         return response()->noContent(!!$approve?201:200);
     }

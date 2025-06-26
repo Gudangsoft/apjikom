@@ -81,12 +81,6 @@
                                             </x-themes.basic.pages.avatar-default>
                                         </div>
                                         
-                                        
-                                        
-                                    </div>
-                                    
-                                    <div class="flex items-center justify-center my-2 h-96">
-                                        <img class="object-contain h-full w-full" :src="Str.imageUrl(data?.sempro?.brosur,app.image.preview)" alt="">
                                     </div>
                                     
                                     <div class="flex justify-end">

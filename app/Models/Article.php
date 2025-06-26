@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Contracts\ActivityRecordable;
 use App\Contracts\TextEditor;
 use App\Enum\ArticleStatus;
+use App\Enum\LogAction;
 use App\Facades\Utils;
 use App\Traits\HasActivityRecord;
 use App\Traits\HasPicture;
@@ -12,6 +13,7 @@ use App\Traits\HasTextEditor;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -19,10 +21,9 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
-
 class Article extends Model implements TextEditor,ActivityRecordable
 {
-    use HasUlids,HasFactory,HasTextEditor,HasActivityRecord,HasPicture,SoftDeletes;
+    use HasUlids,HasFactory,HasTextEditor,HasPicture,SoftDeletes,HasActivityRecord;
 
     protected $guarded = [];
 
@@ -34,7 +35,7 @@ class Article extends Model implements TextEditor,ActivityRecordable
         'updated_at'
     ];
 
-    protected static $logEvents=[];
+    protected static $logEvents=['created','updated'];
 
     protected static $customEvents=['creating','updating'];
 
@@ -42,33 +43,31 @@ class Article extends Model implements TextEditor,ActivityRecordable
     {
         foreach(static::$customEvents as $event)
         {
-            static::$event(function($page)use($event){
+            static::$event(function($article)use($event){
 
                 if($event=='creating')
                 {
-                    if(empty($page->slug))
+                    if(empty($article->slug))
                     {
-                        $page->slug = static::generateUniqueSlug($page);
+                        $article->slug = static::generateUniqueSlug($article);
                     }
                 }
 
                 if($event=='updating')
                 {
-                    if(array_key_exists('title',$page->getDirty()))
+                    if(array_key_exists('title',$article->getDirty()))
                     {
-                        $page->slug = static::generateUniqueSlug($page,true);
+                        $article->slug = static::generateUniqueSlug($article,true);
+                    }
+
+                    if(array_key_exists('status',$article->getDirty()))
+                    {
+                        if($article->status == ArticleStatus::PUBLISHED->value)
+                        {
+                            $article->logWrite(LogAction::PUBLISHED_ARTICLE->value,Auth::user());
+                        }
                     }
                 }
-
-                $actor = [
-                    'action'=>$event,
-                    'actor_id'=>Auth::user()?->id ?? 'system',
-                    'actor_type'=>Auth::user() ? get_class(Auth::user()) : 'system'
-                ];
-                
-                static::recordDatabase($page,$actor);
-                
-                static::recordFile($page,$actor);
             });
         }
     }
@@ -90,7 +89,7 @@ class Article extends Model implements TextEditor,ActivityRecordable
 
     /** Relationship */
 
-    public function category()
+    public function category():BelongsTo
     {
         return $this->belongsTo(ArticleCategory::class);
     }
@@ -105,7 +104,7 @@ class Article extends Model implements TextEditor,ActivityRecordable
         return $this->morphMany(ActivityRecord::class,'subject');
     }
 
-    public function asosiasi()
+    public function asosiasi():BelongsTo
     {
         return $this->belongsTo(Asosiasi::class,'asosiasi_id');
     }

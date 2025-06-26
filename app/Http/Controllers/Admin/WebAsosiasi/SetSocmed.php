@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\WebAsosiasi;
 
+use App\Enum\WebConfigName;
 use App\Facades\Utils;
 use App\Http\Controllers\Controller;
 use App\Models\Asosiasi;
@@ -27,8 +28,7 @@ class SetSocmed extends Controller
             'socmed'=>json_encode($data)
         ];
 
-        $update = $asosiasi->web()
-                 ->upsert($socmed,uniqueBy:['asosiasi_id'],update:['socmed']);
+        $update = $asosiasi->setConfigWeb($asosiasi,WebConfigName::SOCMED,$socmed,['socmed']);
 
         return response()->noContent((bool)$update?204:200);
 
@@ -38,7 +38,7 @@ class SetSocmed extends Controller
     {
         $asosiasi->hasAdmin($request->user());
 
-        $update = $asosiasi->web->resetWebAsosiasi(['socmed'],$asosiasi);
+        $update = $asosiasi->web->resetWebAsosiasi(['socmed'],$asosiasi,WebConfigName::SOCMED);
 
         return response()->noContent($update?204:200);
     }

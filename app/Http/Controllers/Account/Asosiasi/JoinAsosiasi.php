@@ -14,7 +14,7 @@ class JoinAsosiasi extends Controller
      */
     public function __invoke(Asosiasi $asosiasi)
     {
-        /** @var App\Models\Account $account */
+        /** @var \App\Models\Account $account */
         $account = Auth::user();
 
         if($this->checkPivot($account,$asosiasi->id))
@@ -22,12 +22,7 @@ class JoinAsosiasi extends Controller
             return response()->noContent(204);
         }
 
-        $join = $account->asosiasi()->syncWithoutDetaching([$asosiasi->id]);
-
-        $asosiasi->memberActivity()->create([
-            'account_id'=>$account->id,
-            'action'=>'join'
-        ]);
+        $join = $asosiasi->wantJoin($account);
 
         return response()->noContent(!!count($join['attached'])?201:200);
     }

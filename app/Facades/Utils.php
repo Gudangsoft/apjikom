@@ -25,6 +25,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static string getPrefixUrl($url,$prefix)
  * @method static array pictureSize($image)
  * @method static string codeSertifikatGenerator(\App\Models\Peserta $peserta)
+ * @method static string logFormat()
  */
 
 class Utils extends Facade{

@@ -37,7 +37,7 @@ class UploadProofPayment extends Controller
             return response()->noContent();
         }
 
-        $url = $peserta->updateProofPayment($data);
+        $url = $peserta->updateProofPayment($data,$sempro);
 
         return response()->noContent($url?201:200);
     }

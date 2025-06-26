@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enum\LogAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MenuRequest;
 use App\Models\Asosiasi;
 use App\Models\Menu as MenuModel;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -132,6 +134,8 @@ class ManageMenuController extends AdminRoot
                 ['id'],                 // unique by id
                 ['sort_order','updated_at']  // fields to update on conflict
             );
+
+            $asosiasi->logWrite(LogAction::CHANGE_MENU->value,Auth::user());
     
             DB::commit();
     

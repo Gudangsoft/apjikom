@@ -29,8 +29,8 @@ class JoinSempro extends Controller
             return response()->noContent();
         }
 
-        $join = $sempro->joinSempro($account);
+        $joinAction = $sempro->joinSempro($account);
 
-        return response()->noContent($join->exists?201:200);
+        return response()->noContent($joinAction?201:200);
     }
 }

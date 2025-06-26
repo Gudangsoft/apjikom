@@ -53,7 +53,7 @@ class ManageWebConfiguration extends Controller
             return response()->json(['message','asosiasi not found'],202);
         }
 
-        $saveConfig = $this->user->savewebconfiguration($config);
+        $saveConfig = $this->user->savewebconfiguration($config,$asosiasi);
 
         return response()->noContent($saveConfig?201:200);
         

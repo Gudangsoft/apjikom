@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\WebAsosiasi;
 
+use App\Enum\WebConfigName;
 use App\Facades\Utils;
 use App\Http\Controllers\Controller;
 use App\Models\Asosiasi;
@@ -40,11 +41,9 @@ class SetProfile extends Controller
             $data['maps'] = strip_tags($data['maps'],'<iframe>');
         }
 
-
         $data['asosiasi_id']=$asosiasi->id;
-
-        $update = $asosiasi->web()
-                        ->upsert($data,uniqueBy:['asosiasi_id'],update:$this->availableColumn);
+    
+        $update = $asosiasi->setConfigWeb($asosiasi,WebConfigName::PROFILE,$data,$this->availableColumn);
         
         return response()->noContent((bool)$update?204:200);
     }
@@ -53,7 +52,7 @@ class SetProfile extends Controller
     {
         $asosiasi->hasAdmin($request->user());
 
-        $update = $asosiasi->web->resetWebAsosiasi($this->availableColumn,$asosiasi);
+        $update = $asosiasi->web->resetWebAsosiasi($this->availableColumn,$asosiasi,WebConfigName::PROFILE);
 
         return response()->noContent($update?204:200);
     }

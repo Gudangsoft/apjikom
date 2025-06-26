@@ -48,15 +48,16 @@ class SemproController extends AccountRoot
 
             $data->labelReader($data);
         
-            $data->makeHidden(['sertifikat_sempro','url_grup_wa','kunci_sempro','status','sertifikat_sempro_preview']);
+            $data->makeHidden(['sertifikat_sempro','kunci_sempro','url_grup_wa','status','sertifikat_sempro_preview']);
 
                 if($data->datapeserta)
-                {
-                    
+                {  
                     $data->datapeserta->status = $data->datapeserta->statusKepesertaan();
                     
                     if($data->datapeserta->status == PesertaStatus::VERIFIED)
                     {
+                        $data->makeVisible('url_grup_wa');
+
                         $data->datapeserta->makeHidden(['payment_document','payment_detail']);
                     }
                 }

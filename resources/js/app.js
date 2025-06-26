@@ -24,7 +24,7 @@ const app ={
       organisationImage:"/assets/organisation.png",
       defaultCamera:"/assets/camera.svg",
       defaultUser:"/assets/user.png",
-      defaultActivirt:"/assets/placeholders/activity.svg",
+      defaultActivity:"/assets/placeholders/activity.svg",
       timezone:"Asia/Jakarta",
       image:{
         thumbnail:"thumb-",
@@ -1103,6 +1103,18 @@ window.prompter = {
   show:(config)=>{
     Alpine.store('prompter').show = true
     Alpine.store('prompter').config = config
+    dialog.toggle()
+    return new Promise((resolve, reject) => {
+      Alpine.store('prompter')._resolve = resolve
+      Alpine.store('prompter')._reject = reject
+    })
+  },
+  custom:(title,description)=>{
+    Alpine.store('prompter').show = true;
+    Alpine.store('prompter').config ={
+      title:title,
+      text:description
+    };
     dialog.toggle()
     return new Promise((resolve, reject) => {
       Alpine.store('prompter')._resolve = resolve

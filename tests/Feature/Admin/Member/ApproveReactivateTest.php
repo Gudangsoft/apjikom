@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Admin\Member;
 
+use App\Enum\ActivityMember;
 use App\Models\Account;
 use App\Models\Asosiasi;
 use App\Models\User;
@@ -34,16 +35,15 @@ class ApproveReactivateTest extends TestCase
             'joined_at'=>'2024-01-01'
         ]);
 
-        $asosiasi->memberActivity()->create([
-            'account_id'=>$account->id,
-            'action'=>'revalidate'
-        ]);
-
         $this->getJson(route('admin.member-approve-reactivate',[$asosiasi,$account]))->assertStatus(201);
 
-        $this->getJson(route('admin.member-approve-reactivate',[$asosiasi,$account]))->assertStatus(200);
+        $this->assertDatabaseHas('member_activity',[
+            'subject_id'=>$asosiasi->id,
+            'account_id'=>$account->id,
+            'action'=>ActivityMember::RENEW_MEMBER->value
+        ]);
 
-        $this->assertDatabaseEmpty('member_activity');
+        $this->getJson(route('admin.member-approve-reactivate',[$asosiasi,$account]))->assertStatus(200);
 
         $asosiasi->refresh();
 
@@ -53,6 +53,5 @@ class ApproveReactivateTest extends TestCase
             'validate_at'=>now()->format('Y-m-d'),
             'valid_until'=>now()->addMonths($asosiasi->keanggotaan)->format('Y-m-d')
         ]);
-
     }
 }

@@ -307,6 +307,8 @@ Route::prefix('admin')->name('admin.')->group(function(){
 
         Route::put('article-asosiasi/{article}',[ManageArticleController::class,'update'])->name('article-asosiasi.update');
 
+        Route::post('article-upload-thumbnail/{article}',UploadThumbnailArticle::class)->name('article-upload-thumbnail');
+
         /** Article Category */
 
         Route::get('article-category/{asosiasi}',[ManageArticleCategory::class,'index'])->name('article-category.index');
@@ -316,8 +318,6 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::put('article-category/{category}',[ManageArticleCategory::class,'update'])->name('article-category.update');
 
         Route::delete('article-category/{category}',[ManageArticleCategory::class,'destroy'])->name('article-category.destroy');
-
-        Route::post('article-upload-thumbnail/{article}',UploadThumbnailArticle::class)->name('article-upload-thumbnail');
 
         /** Members */
 

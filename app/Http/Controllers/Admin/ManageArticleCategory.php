@@ -23,7 +23,7 @@ class ManageArticleCategory extends Controller
         return response()->json(['message'=>$data]);
     }
 
-    public function store(Asosiasi $asosiasi,Request $request)
+    public function store(Asosiasi $asosiasi,Request $request,ArticleCategory $articleCategory)
     {
         $data = $request->validate([
             'names'=>['required',new AlphaSpaces,...Utils::defaultFormLength()]
@@ -35,7 +35,7 @@ class ManageArticleCategory extends Controller
 
         $data['asosiasi_id']=$asosiasi->id;
 
-        $action = ArticleCategory::upsert($data,uniqueBy:['name'],update:['name']);
+        $action = $articleCategory->addCategory($data);
 
         return response()->noContent($action?201:200);
     }

@@ -89,6 +89,7 @@ export default{
     "information":"Information",
     "example":"Example",
     "membercard":"Membercard",
+    "validate":"Validate",
     pages:{
       "about_us":"About us",
       "sempro":"Seminar & webinar",
@@ -327,5 +328,7 @@ export default{
     "remove_description":"Reset description",
     "get_payment": "Registration successful. Please proceed with the payment as soon as possible.",
     "reorder_label":"Drag menu to change position",
-    "membercard_label":"Allowed image resolution: 1064 x 662 px."
+    "membercard_label":"Allowed image resolution: 1064 x 662 px.",
+    "validate_payment":"Validate payment !",
+    "validate_payment_label":"Are you sure the payment is correct ?"
 }

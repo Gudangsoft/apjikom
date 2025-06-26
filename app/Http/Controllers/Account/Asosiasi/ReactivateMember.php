@@ -15,7 +15,7 @@ class ReactivateMember extends Controller
      */
     public function __invoke(Asosiasi $asosiasi)
     {
-        /** @var App\Models\Account $account */
+        /** @var \App\Models\Account $account */
         $account = Auth::user();
 
         $membership = $asosiasi->account()->wherePivot('account_id',$account->id)
@@ -33,14 +33,7 @@ class ReactivateMember extends Controller
             return response()->json(['message'=>__('message.member_not_expired')],202);
         }
 
-       $update = $asosiasi->account()->updateExistingPivot($account->id,[
-        'revalidate_at'=>now()->format('Y-m-d')
-       ]);
-
-        $asosiasi->memberActivity()->create([
-            'account_id'=>$account->id,
-            'action'=>'revalidate'
-        ]);
+        $update = $asosiasi->wantReactivate($account);
 
         return response()->noContent($update?201:200);
     }

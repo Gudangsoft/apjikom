@@ -25,7 +25,9 @@ class UpdateLockTest extends TestCase
         $asosisasi->admin()->attach($admin->id);
 
         $sempro = Sempro::factory()->create([
-            'asosiasi_id'=>$asosisasi->id
+            'asosiasi_id'=>$asosisasi->id,
+            'tgl_buka'=>now()->subDays(7)->format('d-m-Y'),
+            'tgl_selesai'=>now()->addDays(30)->format('d-m-Y')
         ]);
 
         $this->actingAs($admin);
