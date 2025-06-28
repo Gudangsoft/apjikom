@@ -13,7 +13,7 @@
     </script>
 </head>
 <body>
-<!-- <script src="https://accounts.google.com/gsi/client" async></script> -->
+<script src="https://accounts.google.com/gsi/client" async></script>
 
     {{ $slot }}
 
