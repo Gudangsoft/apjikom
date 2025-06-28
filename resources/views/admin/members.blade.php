@@ -83,7 +83,7 @@
                                         <div class="flex gap-2 items-start h-full">
                                             <x-themes.basic.avatar :image="'member?.avatar||app.defaultUser'" />
                                             <div class="flex flex-col py-2 items-start">
-                                                <p class="text-gray-700 font-semibold" x-text="Str.capitalize(member?.name)"></p>
+                                                <p class="text-gray-700 font-semibold text-start leading-tight" x-text="Str.capitalize(member?.name)"></p>
                                                 <div class="py-2 sm:my-0"> 
                                                     <x-themes.basic.pages.organisation-list :asosiasi="'member?.asosiasi'" :limit="'2'">
                                                         @slot('content')

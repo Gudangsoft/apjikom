@@ -96,7 +96,7 @@
                                                 <div class="flex gap-2 items-center">
                                                     <x-themes.basic.avatar :image="'peserta?.avatar||app.defaultUser'" />
                                                     <div class="flex flex-col items-start">
-                                                        <p class="text-gray-700" x-text="Str.capitalize(peserta?.account?.name)"></p>
+                                                        <p class="text-gray-700 text-start leading-tight" x-text="Str.capitalize(peserta?.account?.name)"></p>
                                                         <x-themes.basic.pages.status-peserta :status="'peserta.status'" />
                                                     </div>
                                                 </div>
@@ -304,7 +304,18 @@
                                             <div class="grid grid-cols-1 sm:grid-cols-1  gap-1 mx-2 my-1">
                                                 <div class="grid grid-cols-1 md:grid-cols-6  text-gray-500/80">
                                                     <p class="font-semibold col-span-1" x-text="__('form.field.url_grup_wa')"></p>
-                                                    <p class="col-span-5" x-text="detailPeserta?.sempro.url_grup_wa||'-'"></p>  
+                                                    <div x-cloak x-show="detailPeserta?.sempro?.url_grup_wa" class="col-span-5">
+                                                        <a :href="detailPeserta?.sempro?.url_grup_wa" target="_blank" class="flex gap-1">
+                                                            <p class="col-span-5" x-text="detailPeserta?.sempro?.url_grup_wa"></p>  
+                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 text-blue-700">
+                                                                <path fill-rule="evenodd" d="M4.25 5.5a.75.75 0 0 0-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 1 1.5 0v4A2.25 2.25 0 0 1 12.75 17h-8.5A2.25 2.25 0 0 1 2 14.75v-8.5A2.25 2.25 0 0 1 4.25 4h5a.75.75 0 0 1 0 1.5h-5Z" clip-rule="evenodd" />
+                                                                <path fill-rule="evenodd" d="M6.194 12.753a.75.75 0 0 0 1.06.053L16.5 4.44v2.81a.75.75 0 0 0 1.5 0v-4.5a.75.75 0 0 0-.75-.75h-4.5a.75.75 0 0 0 0 1.5h2.553l-9.056 8.194a.75.75 0 0 0-.053 1.06Z" clip-rule="evenodd" />
+                                                            </svg>
+                                                        </a>
+                                                    </div>
+                                                    <div x-cloak x-show="!detailPeserta?.sempro?.url_grup_wa">
+                                                        <p>-</p>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

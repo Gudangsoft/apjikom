@@ -387,4 +387,14 @@ class Sempro extends Model implements TextEditor,ActivityRecordable
     {
         $this->attributes['tgl_selesai'] = Utils::indoUtc($value);
     }
+
+    public function getOpenDateAttribute()
+    {
+        return Carbon::createFromFormat('d-m-Y',$this->tgl_buka)->translatedFormat('d F Y');
+    }
+
+    public function getCloseDateAttribute()
+    {
+        return Carbon::createFromFormat('d-m-Y',$this->tgl_selesai)->translatedFormat('d F Y');
+    }
 }

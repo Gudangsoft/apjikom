@@ -60,6 +60,9 @@ const app ={
       }
 }
 
+window.activity =(activity)=>{
+  return __('activity.'+activity)
+}
 
 window.copy = {
   text:(str)=>{

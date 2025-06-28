@@ -88,16 +88,6 @@
                                         </template>
                                     </div>
                                 </div>
-                                <!--C-3-->
-                                <div class="">
-                                    <p class="font-semibold text-gray-600" x-text="__('guide')"></p>
-                                    <div class="grid grid-cols-1 sm:grid-cols-1  gap-1 mx-2 my-1">
-                                        <div class="grid grid-cols-1 md:grid-cols-6  text-gray-500/80">
-                                            <p class="font-semibold col-span-1" x-text="__('form.field.url_grup_wa')"></p>
-                                            <p class="col-span-5" x-text="semproEdit.url_grup_wa||'-'"></p>  
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>

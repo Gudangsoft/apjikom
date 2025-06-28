@@ -13,11 +13,20 @@ class MemberActivity extends Model
 
     protected $guarded = [];
 
+    protected $visible =['action','account','activity'];
+
     /** Relationship */
 
     public function subject()
     {
         return $this->morphTo();
     }
+
+    public function account()
+    {
+        return $this->belongsTo(Account::class);
+    }
+
+    
 
 }

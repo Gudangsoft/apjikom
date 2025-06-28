@@ -284,6 +284,19 @@ export default{
       "delete_sempro_label_alt": "disable the status instead.",
       "certificate_label": "Allowed image resolution: 3508 x 2480 px (A4 Landscape)"
     },    
+    activity:{
+      "want.join":"want join association",
+      "join.asosiasi":"joined association of",
+      "want.revalidate":"want revalidate membership in",
+      "renew.member":"was renewed membership in",
+      "join.sempro":"joined event",
+      "want.sempro":"want join event",
+      "login.user":"was login",
+      "proof-payment.sempro":"upload payment proof in",
+      "mail-verified.account":"has verified their email",
+      "published.sempro":"was published event"
+    },
+    "member_activity":"Member Activity",
     "validation_error":"Check your submitted data again!",
     "created_success":"Data {{name}} has been successfully added to the database.",
     "delete_success":"Data successfully deleted.",
@@ -330,5 +343,9 @@ export default{
     "reorder_label":"Drag menu to change position",
     "membercard_label":"Allowed image resolution: 1064 x 662 px.",
     "validate_payment":"Validate payment !",
-    "validate_payment_label":"Are you sure the payment is correct ?"
+    "validate_payment_label":"Are you sure the payment is correct ?",
+    "latest_activity":"Latest activity",
+    "active_member":"Active member",
+    "payment_paid":"Payment paid",
+    "payment_pending":"Payment pending"
 }

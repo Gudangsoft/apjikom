@@ -53,7 +53,7 @@
                     <div class="my-2 flex flex-col gap-2">
                         
                         <!--List-->
-                        <div class="flex flex-col divide-y -mx-2 divide-gray-200 gap-2" x-cloak x-show="dataSertifikat?.data">
+                        <div class="flex flex-col divide-y -mx-2 divide-gray-200 gap-2 p-6 border border-gray-200 rounded-md" x-cloak x-show="dataSertifikat?.data">
                             <template x-for="data in dataSertifikat?.data">
                                 <div class="p-2">
                                     <p class="leading-tight text-gray-700 sm:text-xl lg:text-2xl font-semibold" x-text="data?.sempro?.judul "></p>

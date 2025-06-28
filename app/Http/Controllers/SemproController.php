@@ -30,6 +30,8 @@ class SemproController extends AsosiasiRoot
 
         $data->labelReader($data);
 
+        $data->makeHidden('url_grup_wa');
+
         $menu = $this->menu;
 
         $asosiasi = $this->asosiasi;

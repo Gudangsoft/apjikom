@@ -29,7 +29,14 @@ class HomepageController extends AsosiasiRoot
         });
 
         $sempro = $asosiasi->sempro()
-                            ->onGoingSempro()
+                            ->with(['asosiasi:id,nama,logo'])
+                            ->whereDate('tgl_selesai','>',now())
+                            ->active()
+                            ->withCount(['peserta as total_peserta'=>function($query){
+                                $query->whereNotNull('payment_validate_at')
+                                        ->whereNotNull('approve_by');
+                            }])
+                            ->orderBy('tgl_buka','desc')
                             ->limit(6)
                             ->get();
 

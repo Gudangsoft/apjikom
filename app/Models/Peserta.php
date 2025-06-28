@@ -42,6 +42,16 @@ class Peserta extends Model
 
     /** Scope query */
 
+    public function scopePaymentPaid($query)
+    {
+        return $query->whereNotNull('payment_validate_at');
+    }
+
+    public function scopePaymentPending($query)
+    {
+        return $query->whereNull('payment_validate_at');
+    }
+
     public function scopeManageByAdmin($query,$user,$request)
     {
         if($user->super())

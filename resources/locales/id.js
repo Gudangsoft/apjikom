@@ -298,6 +298,19 @@ export default {
       "delete_sempro_label_alt":"nonaktifkan status",
       "certificate_label":"Resolusi gambar yang diperbolehkan 3508 x 2480 px (A4 Landscape)"
     },
+    activity:{
+      "want.join":"ingin bergabung di asosiasi",
+      "join.asosiasi":"telah bergabung di asosiasi",
+      "want.revalidate":"ingin memperpanjang keanggotaan di",
+      "renew.member":"telah memperpanjang keanggotaannya di",
+      "join.sempro":"telah mendaftar di acara",
+      "want.sempro":"ingin bergabung di acara",
+      "login.user": "telah login",
+      "proof-payment.sempro": "mengunggah bukti pembayaran di",
+      "mail-verified.account": "telah memverifikasi emailnya",
+      "published.sempro":"telah membuat acara"
+    },
+    "member_activity":"Aktivitas angota",
     "validation_error":"Periksa isian anda kembali",
     "created_success":"Data {{name}} berhasil ditambahkan ke database.",
     "deleted_success":"Data berhasil dihapus.",
@@ -344,5 +357,9 @@ export default {
     "reorder_label":"Geser menu untuk mengganti posisi",
     "membercard_label":"Resolusi gambar yang diperbolehkan 1064 x 662 px.",
     "validate_payment":"Validasi pembayaran !",
-    "validate_payment_label":"Apakah anda sudah yakin pembayaran sudah sesuai ?"
+    "validate_payment_label":"Apakah anda sudah yakin pembayaran sudah sesuai ?",
+    "latest_activity":"Aktivitas terbaru",
+    "active_member":"Anggota aktif",
+    "payment_paid":"Tagihan terbayar",
+    "payment_pending":"Tagihan pending"
 }
