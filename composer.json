@@ -17,6 +17,7 @@
         "mailersend/laravel-driver": "^2.11",
         "mews/captcha": "^3.4",
         "phpoffice/phpword": "^1.3",
+        "resend/resend-php": "^0.18.0",
         "spatie/simple-excel": "^3.7"
     },
     "require-dev": {
