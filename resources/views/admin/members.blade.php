@@ -46,6 +46,11 @@
                                 </svg>                                  
                             </button>
                         </div>
+
+                        <!--Member-notification-->
+                        <div class="flex flex-col border-y border-gray-300 py-5 justify-end gap-4 p-2 sm:p-4">
+                            <x-themes.basic.pages.member-notification x-bind="memberNotification" />
+                        </div>
                         
                         <!--Filter-->
                         <div class="flex flex-col gap-2">
@@ -259,6 +264,7 @@
                 "admin.member-approve":"/api/admin/member-approve",
                 "admin.asosiasi.show":"/api/admin/asosiasi",
                 "admin.member-approve-reactivate":"/api/admin/member-approve-reactivate",
+                "member-notification":"/api/admin/member-notification"
             },
             init(){     
                 this.comboData = ComboBox(this.routes['admin.share-asosiasi'],'id','nama')
@@ -276,7 +282,16 @@
                 })
 
                 this.fetchMembers(true)
+                this.fetchMemberNotification()
 
+            },
+            memberNotification:null,
+            fetchMemberNotification()
+            {
+                api.get(`${this.routes['member-notification']}`)
+                    .then(e=>{
+                        this.memberNotification = e.data['message']
+                    })
             },
             searchMember(query)
             {
@@ -297,6 +312,7 @@
                     notif.success(__('action_success'))
                     this.panel.to('show')
                     this.fetchMembers(true)
+                    this.fetchMemberNotification()
                 }))
                 .finally(()=>this.load.toggle('approve'))
                 
@@ -311,6 +327,7 @@
                             201:()=>{
                                 notif.success(__('action_success'))
                                 this.fetchMembers(true)
+                                this.fetchMemberNotification()
                                 this.panel.to('show')
                             },
                             202:()=>{

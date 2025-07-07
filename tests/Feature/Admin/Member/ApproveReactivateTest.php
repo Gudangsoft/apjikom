@@ -35,6 +35,11 @@ class ApproveReactivateTest extends TestCase
             'joined_at'=>'2024-01-01'
         ]);
 
+        $asosiasi->memberNotification()->create([
+            'account_id'=>$account->id,
+            'action'=>ActivityMember::WANT_REVALIDATE->value
+        ]);
+
         $this->getJson(route('admin.member-approve-reactivate',[$asosiasi,$account]))->assertStatus(201);
 
         $this->assertDatabaseHas('member_activity',[
@@ -53,5 +58,7 @@ class ApproveReactivateTest extends TestCase
             'validate_at'=>now()->format('Y-m-d'),
             'valid_until'=>now()->addMonths($asosiasi->keanggotaan)->format('Y-m-d')
         ]);
+
+        $this->assertDatabaseEmpty('member_notification');
     }
 }

@@ -68,13 +68,14 @@ export default{
     "no_content":"Content empty...",
     "follow_us":"Follow us",
     "share":"Share",
+    "account":"Account",
     "type":{
       "success":"Success",
       "alert":"Alert",
       "warning":"Warning"
     },
     "asosiasi":"Association",
-    "member_of":"Member of",
+    "member_of":"Member",
     "member":"Member",
     "pending":"Pending",
     "latest":"Latest",
@@ -288,6 +289,7 @@ export default{
       "want.join":"want join association",
       "join.asosiasi":"joined association of",
       "want.revalidate":"want revalidate membership in",
+      "want.revalidated":"want revalidate their membership",
       "renew.member":"was renewed membership in",
       "join.sempro":"joined event",
       "want.sempro":"want join event",
@@ -347,5 +349,7 @@ export default{
     "latest_activity":"Latest activity",
     "active_member":"Active member",
     "payment_paid":"Payment paid",
-    "payment_pending":"Payment pending"
+    "payment_pending":"Payment pending",
+    "member_notification":"Member notification",
+    "empty_notification":"No notification"
 }

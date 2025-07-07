@@ -42,6 +42,8 @@ class JoinAsosiasiTest extends TestCase
 
         $this->assertDatabaseHas('activity_log',['subject_id'=>$asosiasi->id,'actor_id'=>$account->id,'action'=>ActivityMember::WANT_JOIN->value]);
 
+        $this->assertDatabaseHas('member_notification',['account_id'=>$account->id,'action'=>ActivityMember::WANT_JOIN->value]);
+
     }
     
 }

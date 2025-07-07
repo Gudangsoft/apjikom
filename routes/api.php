@@ -35,6 +35,7 @@ use App\Http\Controllers\Admin\ManageSemproController;
 use App\Http\Controllers\Admin\ManageWebAsosiasi;
 use App\Http\Controllers\Admin\Member\ApproveMember;
 use App\Http\Controllers\Admin\Member\ApproveReactivate;
+use App\Http\Controllers\Admin\Member\NotificationMember;
 use App\Http\Controllers\Admin\Peserta\ApprovePeserta;
 use App\Http\Controllers\Admin\Picture\UploadSertifikatSempro;
 use App\Http\Controllers\Admin\Picture\UploadThumbnailArticle;
@@ -139,11 +140,6 @@ Route::prefix('v1')->group(function(){
         });
     });
 
-    // Route::prefix('asosiasi')->name('asosiasi.')->group(function(){
-
-    //     Route::apiResource('/',AccountAsosiasiController::class)->only('index');
-    // });
-
     Route::prefix('public')->name('public.')->group(function(){
 
         Route::get('seminar-webinar/{asosiasi}',[PublicSemproController::class,'index'])->name('seminar-webinar.index');
@@ -225,6 +221,10 @@ Route::prefix('admin')->name('admin.')->group(function(){
         Route::post('reset-password',AdminResetPasswordController::class)->name('reset-password');
 
         Route::post('update-avatar',AdminUploadAvatarImage::class)->name('update-avatar');
+
+        /** Notification */
+
+        Route::get('member-notification',NotificationMember::class)->name('member-notification');
 
         /** Share Asosiasi */
 

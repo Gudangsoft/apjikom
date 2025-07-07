@@ -51,5 +51,7 @@ class ReactivateMemberTest extends TestCase
         $this->assertDatabaseHas('member_activity',['action'=>ActivityMember::WANT_REVALIDATE->value]);
 
         $this->assertDatabaseHas('activity_log',['action'=>ActivityMember::WANT_REVALIDATE->value,'subject_id'=>$asosiasi->id]);
+
+        $this->assertDatabaseHas('member_notification',['account_id'=>$account->id,'action'=>ActivityMember::WANT_REVALIDATE->value]);
     }
 }

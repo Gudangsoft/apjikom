@@ -6,6 +6,7 @@ use App\Enum\ActivityMember;
 use App\Models\Account;
 use App\Models\Asosiasi;
 use App\Models\MemberActivity;
+use App\Models\MemberNotification;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -33,6 +34,11 @@ class ApproveMemberTest extends TestCase
 
         $account->asosiasi()->attach([$asosiasi->id]);
 
+        $asosiasi->memberNotification()->create([
+            'account_id'=>$account->id,
+            'action'=>ActivityMember::WANT_JOIN->value,
+        ]);
+
         $this->getJson(route('admin.member-approve',[$asosiasi,$account]))->assertStatus(201);
         
         $this->getJson(route('admin.member-approve',[$asosiasi,$account]))->assertStatus(204);
@@ -49,5 +55,7 @@ class ApproveMemberTest extends TestCase
             'account_id'=>$account->id,
             'action'=>ActivityMember::JOIN_ASOSIASI->value
         ]);
+
+        $this->assertDatabaseEmpty('member_notification');
     }
 }

@@ -69,6 +69,7 @@ export default {
     "no_content":"Konten tidak tersedia...",
     "follow_us":"Temui kami",
     "share":"Bagikan",
+    "account":"Akun",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
@@ -302,6 +303,7 @@ export default {
       "want.join":"ingin bergabung di asosiasi",
       "join.asosiasi":"telah bergabung di asosiasi",
       "want.revalidate":"ingin memperpanjang keanggotaan di",
+      "want.revalidated":"ingin memperpanjang keanggotaannya",
       "renew.member":"telah memperpanjang keanggotaannya di",
       "join.sempro":"telah mendaftar di acara",
       "want.sempro":"ingin bergabung di acara",
@@ -361,5 +363,7 @@ export default {
     "latest_activity":"Aktivitas terbaru",
     "active_member":"Anggota aktif",
     "payment_paid":"Tagihan terbayar",
-    "payment_pending":"Tagihan pending"
+    "payment_pending":"Tagihan pending",
+    "member_notification":"Notifikasi anggota",
+    "empty_notification":"Notifikasi kosong"
 }

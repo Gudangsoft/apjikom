@@ -79,6 +79,11 @@
             </div>
         </div>
 
+        <!--Member-notification-->
+        <div class="flex flex-col border-y border-gray-300 py-5 justify-end gap-4 p-2 sm:p-4">
+            <x-themes.basic.pages.member-notification x-bind="memberNotification" />
+        </div>
+
         <!--Activities-->
         <div x-cloak x-show="activities" class="flex flex-col gap-4 p-2 sm:p-4">
             
@@ -145,14 +150,26 @@
     document.addEventListener('alpine:init',()=>{
 
         Alpine.data('adminDashboard',(resume)=>({
+            routes:{
+                "member-notification":"/api/admin/member-notification"
+            },
             resume,
             activities:null,
             counter:null,
+            memberNotification:null,
             init()
             {
                 this.activities = this.resume.activities
                 this.counter = this.resume.counter
+                this.fetchMemberNotification()
 
+            },
+            fetchMemberNotification()
+            {
+                api.get(`${this.routes['member-notification']}`)
+                    .then(e=>{
+                        this.memberNotification = e.data['message']
+                    })
             },
             popup(){
                 prompter()

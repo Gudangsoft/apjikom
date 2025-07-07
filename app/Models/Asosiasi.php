@@ -55,6 +55,11 @@ class Asosiasi extends Model implements TextEditor,ActivityRecordable
         return $this->morphMany(MemberActivity::class,'subject');
     }
 
+    public function memberNotification():MorphMany
+    {
+        return $this->morphMany(MemberNotification::class,'subject');
+    }
+
     public function log(): MorphMany
     {
         return $this->morphMany(ActivityRecord::class,'subject');
@@ -175,6 +180,11 @@ class Asosiasi extends Model implements TextEditor,ActivityRecordable
             'action'=>ActivityMember::WANT_REVALIDATE->value
         ]);
 
+        $this->memberNotification()->create([
+            'account_id'=>$account->id,
+            'action'=>ActivityMember::WANT_REVALIDATE->value
+        ]);
+
         $this->logWrite(ActivityMember::WANT_REVALIDATE->value,$account);
 
         return $update;
@@ -185,6 +195,11 @@ class Asosiasi extends Model implements TextEditor,ActivityRecordable
         $join = $account->asosiasi()->syncWithoutDetaching($this->id);
 
         $this->memberActivity()->create([
+            'account_id'=>$account->id,
+            'action'=>ActivityMember::WANT_JOIN->value
+        ]);
+
+        $this->memberNotification()->create([
             'account_id'=>$account->id,
             'action'=>ActivityMember::WANT_JOIN->value
         ]);
@@ -211,10 +226,23 @@ class Asosiasi extends Model implements TextEditor,ActivityRecordable
                     'account_id'=>$account->id,
                     'context'=>json_encode($context)
                 ]);
+
+        if($notification = $this->notifiedAccount($account,ActivityMember::WANT_REVALIDATE)->first())
+        {
+            $notification->delete();
+        }
         
         $this->logWriteContext(ActivityMember::RENEW_MEMBER->value,$context,$account);
 
         return $approve;
+
+    }
+
+    public function notifiedAccount(Account $account,ActivityMember $activityMember)
+    {
+        return $this->memberNotification()
+                ->where('account_id',$account->id)
+                ->where('action',$activityMember->value);
 
     }
 
@@ -235,6 +263,11 @@ class Asosiasi extends Model implements TextEditor,ActivityRecordable
                             'account_id'=>$account->id,
                             'context'=>json_encode($context)
                         ]);
+
+        if($notification = $this->notifiedAccount($account,ActivityMember::WANT_JOIN)->first())
+        {
+            $notification->delete();
+        }
 
         $this->logWriteContext(ActivityMember::JOIN_ASOSIASI->value,$context,$account);
 
