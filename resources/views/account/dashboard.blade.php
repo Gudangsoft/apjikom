@@ -3,10 +3,10 @@
     <section x-data="accountDashboard(@Js($activities))" class="content-dashboard edges content-nonav">
 
         <!--Main Area-->
-        <div class="md:flex md:justify-between ">
+        <div class="md:flex md:justify-between">
             
             <!--Feed-->
-            <div x-cloak x-show="views=='feed'" class="p-4 flex flex-col gap-2" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
+            <div x-cloak x-show="views=='feed'" class="p-4 flex flex-col gap-2 w-full" x-transition:enter="transition-opacity duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" >
 
                 
                 <!--Upcoming-event-->
@@ -38,12 +38,12 @@
                     </div>
 
                     <!--Activities-->
-                    <div x-cloak x-show="activities?.data?.length">
+                    <div x-cloak x-show="activities?.data?.length" >
 
                         <div class="flex flex-col gap-2">
 
                         <template x-for="data in activities?.data">
-                            <div >
+                            <div>
 
                                 <!--Asosiasi-->
                                 <template x-if="data.activity.type=='asosiasi'">
@@ -225,16 +225,14 @@
     document.addEventListener('alpine:init',()=>{
         Alpine.data('accountDashboard',(activities)=>({
             routes:{
-                "asosiasi.index":"/api/v1/asosiasi",
+                "account.asosiasi":"/api/v1/account/asosiasi",
                 "account.asosiasi-join":"/api/v1/account/asosiasi-join",
-                "account.profile":"/api/v1/account/profile",
                 "account.asosiasi-reactivate":"/api/v1/account/asosiasi-reactivate"
             },
             activities,
             account:null,
             init(){
                 this.fetchAsosiasi()
-                this.fetchProfile()                
             },
             views:'feed',
             showPage(page)
@@ -248,20 +246,9 @@
                 this.asosiasiDetail=data
                 this.showPage('asosiasi')
             },
-            fetchProfile()
-            {
-                api.get(`${this.routes['account.profile']}`)
-                    .then(Res.statusCode(200,(data)=>{
-                        if(data.data['message'])
-                        {
-                            this.account = data.data['message']  
-                            users().setAsosiasi(this.account?.asosiasi)                          
-                        }
-                    }))
-            },
             fetchAsosiasi()
             {
-                api.get(`${this.routes['asosiasi.index']}?per_page=5`)
+                api.get(`${this.routes['account.asosiasi']}?per_page=5`)
                 .then(e=>{
                     this.asosiasiData = e.data
                     

@@ -37,6 +37,8 @@ class Asosiasi extends Model implements TextEditor,ActivityRecordable
     protected $guarded = [];
 
     protected $hidden = [
+        'sertifikat_asosiasi',
+        'sk_pengangkatan',
         'kartu_anggota',
         'tipeAsosiasi',
         'created_at',

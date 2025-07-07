@@ -101,6 +101,8 @@ Route::prefix('v1')->group(function(){
             Route::post('update-avatar',UploadAvatarImage::class)->name('update-avatar');
 
             Route::post('update-profile',[ManageProfileController::class,'update'])->name('update-profile');
+
+            Route::get('asosiasi',[AccountAsosiasiController::class,'index'])->name('asosiasi.index');
             
             /**Verified User Only */
             
@@ -137,10 +139,10 @@ Route::prefix('v1')->group(function(){
         });
     });
 
-    Route::prefix('asosiasi')->name('asosiasi.')->group(function(){
+    // Route::prefix('asosiasi')->name('asosiasi.')->group(function(){
 
-        Route::apiResource('/',AccountAsosiasiController::class)->only('index');
-    });
+    //     Route::apiResource('/',AccountAsosiasiController::class)->only('index');
+    // });
 
     Route::prefix('public')->name('public.')->group(function(){
 

@@ -208,8 +208,8 @@
                                         <!--Actions-->
                                         <div class="my-1">
                                             <div  x-cloak x-show="data?.member_status_label=='pending'">
-                                                <button :disabled="load.approve" @click="approveMember(data?.id)" class="button-primary-indigo">
-                                                    <div x-cloak x-show="load.approve" class="loading loading-sm loading-spinner"></div>
+                                                <button :disabled="load.approve && actionAsosiasi == data?.id" @click="approveMember(data?.id)" class="button-primary-indigo">
+                                                    <div x-cloak x-show="load.approve && actionAsosiasi == data?.id" class="loading loading-sm loading-spinner"></div>
                                                     <svg x-cloak x-show="!load.approve" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                                     </svg>
@@ -217,8 +217,8 @@
                                                 </button>
                                             </div>
                                             <div  x-cloak x-show="data?.member_status_label=='revalidate'">
-                                                <button :disabled="load.reactivate" @click="approveReactivate(data?.id)" class="button-primary-indigo">
-                                                    <div x-cloak x-show="load.reactivate" class="loading loading-sm loading-spinner"></div>
+                                                <button :disabled="load.reactivate && actionAsosiasi==data?.id" @click="approveReactivate(data?.id)" class="button-primary-indigo">
+                                                    <div x-cloak x-show="load.reactivate && actionAsosiasi==data?.id" class="loading loading-sm loading-spinner"></div>
                                                     <svg x-cloak x-show="!load.reactivate" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                                     </svg>
@@ -287,9 +287,10 @@
                 this.query.set('memberStatus',this.query.data.memberStatus)      
                 this.fetchMembers(true)          
             },
+            actionAsosiasi:null,
             approveMember(asosiasi_id)
             {
-                
+                this.actionAsosiasi = asosiasi_id;
                 this.load.toggle('approve')
                 api.get(`${this.routes['admin.member-approve']}/${asosiasi_id}/${this.memberProfile.id}`)
                 .then(Res.statusCode(201,()=>{
@@ -302,6 +303,7 @@
             },
             approveReactivate(asosiasi_id)
             {
+                this.actionAsosiasi = asosiasi_id;
                 this.load.toggle('reactivate')
                 api.get(`${this.routes['admin.member-approve-reactivate']}/${asosiasi_id}/${this.memberProfile.id}`)
                     .then(e=>{
