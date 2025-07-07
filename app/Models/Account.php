@@ -135,18 +135,29 @@ class Account extends User implements ActionablePermission,MustVerifyEmail,Ident
     public function followSempro($request)
     {
         return $this->peserta()
-                        ->select('id','kode','account_id','sempro_id')
-                        ->pesertaStatus(PesertaStatus::VERIFIED->value)
-                        ->whereHas('sempro', function ($query) use ($request) {
-                            $query->when($request->filled('search'), function ($q) use ($request) {
-                                $q->search($request->search);
-                            });
-                        })
-                        ->with([
-                            'account:id,name,avatar',
-                            'sempro:id,judul,cetak_sertifikat,asosiasi_id,tgl_buka,tgl_selesai,brosur',
-                            'sempro.asosiasi:id,nama,logo',
-                        ]);
+                ->select(
+                'peserta.id',
+                'peserta.kode',
+                'peserta.account_id',
+                'peserta.sempro_id',
+                'peserta.absen_at',
+                'peserta_absensi.image as absensi_image'
+                )
+                ->leftJoin('peserta_absensi', function ($join) {
+                    $join->on('peserta.account_id', '=', 'peserta_absensi.account_id')
+                    ->on('peserta.sempro_id', '=', 'peserta_absensi.sempro_id');
+                })
+                ->pesertaStatus(PesertaStatus::VERIFIED->value)
+                ->whereHas('sempro', function ($query) use ($request) {
+                    $query->when($request->filled('search'), function ($q) use ($request) {
+                        $q->search($request->search);
+                    });
+                })
+                ->with([
+                    'account:id,name,avatar',
+                    'sempro:id,judul,cetak_sertifikat,asosiasi_id,tgl_buka,tgl_selesai,brosur,absensi,absensi_manual',
+                    'sempro.asosiasi:id,nama,logo',
+                ]);
     }
 
     public function hasRole(string $role)

@@ -26,6 +26,13 @@ class PrintSertifikat extends Controller
             return response()->json(['message'=>__('message.certificate_notavailable')],202);
         }
 
+        /** Absensi */
+
+        if($sempro->absensi && !$peserta->absen_at)
+        {
+            return response()->json(['message'=>'Absen dulu'],202);
+        }
+
         $account = $peserta->account;
 
         $nomorSertifikat = Utils::codeSertifikatGenerator($peserta);

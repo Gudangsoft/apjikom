@@ -717,6 +717,24 @@
 
                         </div>
 
+                        <!--Absensi-->
+
+                        <div class="flex flex-col gap-2">
+                            <div class="max-w-md">
+                                <p class="font-semibold text-sm text-gray-600" x-text="__('sempro_configuration.allow_absent')"></p>
+                            </div>
+                            
+                            <div class="flex justify-end max-w-md">
+                                <div class="relative">
+                                    <div x-cloak x-show="load.absentConfigAction" :class="semproConfig?.absensi_manual&&'justify-end'" class="absolute z-9 flex items-center inset-0">
+                                        <div  class="loading loading-spinner text-white"></div>
+                                    </div>
+                                    <x-themes.basic.forms.toggle :action="'manualAbsent'" :checked="'semproConfig?.absensi_manual'"/>
+                                </div>
+                            </div>
+                            
+                        </div>
+
                         <!--Print-->
                         <div class="flex flex-col gap-2">
                             <div class="max-w-md">
@@ -887,7 +905,8 @@
                 "admin.sempro-lock":"/api/admin/sempro-lock",
                 "admin.sempro-quota":"/api/admin/sempro-quota",
                 "admin.preview-sertifikat":"/api/admin/sempro-preview-sertifikat",
-                "admin.sempro-print-sertifikat":"/api/admin/sempro-print-sertifikat"
+                "admin.sempro-print-sertifikat":"/api/admin/sempro-print-sertifikat",
+                "admin.sempro-absensi-manual":"/api/admin/sempro-absensi-manual"
             },
             initVar(key)
             {
@@ -1025,7 +1044,7 @@
             },
             configEditor:{},
             panel:Panels,
-            load:Loader(['actionSempro','initial','sempro.index','loadingBrosur','certificates','lockedAction','limitAction','deleteAction','sertifikatPreviewAction']),
+            load:Loader(['actionSempro','initial','sempro.index','absentConfigAction','loadingBrosur','certificates','lockedAction','limitAction','deleteAction','sertifikatPreviewAction']),
             configureSempro(data)
             {
                 this.semproConfig = data
@@ -1200,6 +1219,24 @@
             semproEdit:{},
             semproConfig:{},
             quota:0,
+            manualAbsent()
+            {
+                const form = new FormData();
+
+                const absent = !this.semproConfig.absensi_manual ? 1:0;
+
+                form.append('status',absent);
+
+                this.load.toggle('absentConfigAction')
+
+                api.post(this.routes['admin.sempro-absensi-manual']+`/${this.semproConfig.id}`,form)
+                .then(Res.statusCode(204,()=>{
+                    this.semproConfig.absensi_manual = absent
+                    this.fetchSempro(true)
+                }))
+                .finally(()=>this.load.toggle('absentConfigAction'))
+
+            },
             changeStatus()
             {      
                 const form = new FormData();

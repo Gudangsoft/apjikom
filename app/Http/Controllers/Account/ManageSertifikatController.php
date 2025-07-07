@@ -8,6 +8,7 @@ use App\Http\Requests\SearchRequest;
 use App\Models\Account;
 use App\Models\Peserta;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class ManageSertifikatController extends AccountRoot
@@ -28,6 +29,7 @@ class ManageSertifikatController extends AccountRoot
         $peserta->getCollection()->transform(function($data){
             
             $data->asosiasi=$data->sempro->asosiasi;
+            $data->absent = $data->absen_at ? Carbon::parse($data->absen_at,'UTC')->setTimezone('Asia/Jakarta')->translatedFormat('d F Y H:i') : null; 
             
             return $data;
         });

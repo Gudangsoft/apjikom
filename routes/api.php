@@ -54,6 +54,7 @@ use App\Http\Controllers\Admin\WebAsosiasi\SetProfile;
 use App\Http\Controllers\Admin\WebAsosiasi\SetSocmed;
 use App\Http\Controllers\Public\ArticleController;
 use App\Http\Controllers\Public\SemproController as PublicSemproController;
+use App\Http\Controllers\Sempro\AbsensiViaImage;
 use App\Http\Controllers\Share\IdentityController;
 use App\Http\Controllers\Share\SetLanguage;
 use App\Http\Controllers\Super\Asosiasi\PreviewMembercard;
@@ -122,6 +123,8 @@ Route::prefix('v1')->group(function(){
                 Route::get('sempro-sertifikat/{sempro}',PrintSertifikat::class)->name('sempro-sertifikat');
 
                 Route::get('sempro-absen/{sempro}',AbsensiKehadiran::class)->name('sempro-absen');
+
+                Route::post('sempro-absen-image/{sempro}',AbsensiViaImage::class)->name('sempro-absen-image');
 
                 Route::apiResource('sertifikat',ManageSertifikatController::class)->only('index');
                          

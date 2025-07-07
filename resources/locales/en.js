@@ -91,6 +91,7 @@ export default{
     "example":"Example",
     "membercard":"Membercard",
     "validate":"Validate",
+    "attendance":"Attendance",
     pages:{
       "about_us":"About us",
       "sempro":"Seminar & webinar",
@@ -273,6 +274,7 @@ export default{
     sempro_configuration: {
       "setting_sempro": "Setting Seminar/prosiding",
       "status_label": "When status is disabled, seminar/prosiding data will not be visible to members.",
+      "allow_absent":"Activate participant attendance",
       "allow_print": "Allow Certificate Printing",
       "allow_print_label": "Participants will be allowed to print certificates from their dashboard.",
       "allow_print_label_warn": "Setting can be enabled after the seminar/prosiding ends and certificate files are available.",
@@ -298,6 +300,10 @@ export default{
       "mail-verified.account":"has verified their email",
       "published.sempro":"was published event"
     },
+    absensi:{
+      "title": "Participant attendance",
+      "subtitle": "Make sure the image is clear and clearly shows your presence at the event."
+    },    
     "member_activity":"Member Activity",
     "validation_error":"Check your submitted data again!",
     "created_success":"Data {{name}} has been successfully added to the database.",
@@ -351,5 +357,6 @@ export default{
     "payment_paid":"Payment paid",
     "payment_pending":"Payment pending",
     "member_notification":"Member notification",
-    "empty_notification":"No notification"
+    "empty_notification":"No notification",
+    "certificate_not_render":"Certificate fail to print"
 }

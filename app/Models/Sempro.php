@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -88,6 +89,12 @@ class Sempro extends Model implements TextEditor,ActivityRecordable
     {
         return $this->morphMany(MemberActivity::class,'subject');
     }
+
+    public function absenList():HasMany
+    {
+        return $this->hasMany(PesertaAbsensi::class,'sempro_id','id');
+    }
+
     /** Function */
 
     public function isReadyPrintSertifikat():bool
@@ -260,6 +267,15 @@ class Sempro extends Model implements TextEditor,ActivityRecordable
         return $savedData && $savedPreview ? $savedBrosur->url :null;
     }
 
+    public function absensiPeserta($image):?string
+    {
+        $savedImage = $this->updatePicture($image,'absensi.peserta');
+
+        if(!$savedImage->exists)return null;
+
+        return $savedImage ? $savedImage->url : null;
+    }
+
     public function updateSertifikat($image):?string
     {
         $savedSertifikat = $this->updatePicture($image,'sempro.sertifikat',['preview']);
@@ -283,6 +299,7 @@ class Sempro extends Model implements TextEditor,ActivityRecordable
     public function createSempro(array $data)
     {
         $data['kode']=Utils::codeGenerator('SM');
+        $data['absensi']=true;
 
         return $this->create($data);
     }

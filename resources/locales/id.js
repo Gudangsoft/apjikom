@@ -92,6 +92,7 @@ export default {
     "example":"Contoh",
     "membercard":"Kartu anggota",
     "validate":"Validasi",
+    "attendance":"Absensi",
     pages:{
       "about_us":"Tentang kami",
       "sempro":"Seminar & webinar",
@@ -287,6 +288,7 @@ export default {
     sempro_configuration:{
       "setting_sempro":"Atur seminar/prosiding",
       "status_label":"Jika dinonaktifkan maka seminar/prosiding data tidak akan muncul di member.",
+      "allow_absent":"Aktifkan absensi peserta",
       "allow_print":"Perbolehkan sertifikat dicetak",
       "allow_print_label":"Peserta mulai diperbolehkan untuk mencetak sertifikat melalui dashboard masing-masin",
       "allow_print_label_warn":"Hanya bisa diaktifkan setelah selesai seminar/prosiding dan sudah tersedia file sertifikat",
@@ -311,6 +313,10 @@ export default {
       "proof-payment.sempro": "mengunggah bukti pembayaran di",
       "mail-verified.account": "telah memverifikasi emailnya",
       "published.sempro":"telah membuat acara"
+    },
+    absensi:{
+      "title": "Absensi peserta",
+      "subtitle": "Pastikan gambar jelas dan menampilkan keikutsertaan Anda dalam acara tersebut."
     },
     "member_activity":"Aktivitas angota",
     "validation_error":"Periksa isian anda kembali",
@@ -365,5 +371,6 @@ export default {
     "payment_paid":"Tagihan terbayar",
     "payment_pending":"Tagihan pending",
     "member_notification":"Notifikasi anggota",
-    "empty_notification":"Notifikasi kosong"
+    "empty_notification":"Notifikasi kosong",
+    "certificate_not_render":"Sertifikat gagal dicetak"
 }

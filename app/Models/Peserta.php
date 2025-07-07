@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Auth;
 
 class Peserta extends Model
@@ -38,6 +40,17 @@ class Peserta extends Model
     public function account():BelongsTo
     {
         return $this->belongsTo(Account::class);
+    }
+
+    public function absensiPeserta():BelongsTo
+    {
+        return $this->belongsTo(PesertaAbsensi::class,'account_id','account_id')
+                ->whereColumn('peserta_absensi.sempro_id', 'peserta.sempro_id');
+    }
+
+    public function absenList():HasMany
+    {
+        return $this->hasMany(PesertaAbsensi::class,'account_id','account_id');
     }
 
     /** Scope query */
