@@ -6,9 +6,7 @@ use App\Http\Requests\FilterRequest;
 use App\Models\Asosiasi;
 use App\Models\MemberActivity;
 use App\Models\Sempro;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 
 class DashboardController extends AccountRoot
 {
@@ -48,6 +46,21 @@ class DashboardController extends AccountRoot
             return $data;
         });
 
-        return view('account.dashboard',compact('activities'))->with('menu',$this->menu());
+        /** Collect data */
+
+        $newUser=false;
+
+        if($request->session()->exists('newUser'))
+        {
+            $newUser=true;
+            $request->session()->forget('newUser');
+        }
+
+        $collections=[
+            'activities'=>$activities,
+            'newUser'=>$newUser
+        ];
+
+        return view('account.dashboard',compact('collections'))->with('menu',$this->menu());
     }
 }

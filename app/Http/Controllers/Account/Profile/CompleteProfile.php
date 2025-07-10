@@ -31,6 +31,10 @@ class CompleteProfile extends Controller
 
         $updateDetail = $accountdetail->completingProfile($data);
 
+        /** New user popup */
+
+        $request->session()->put('newUser',true);
+
         $account->update(['account_id'=>$updateDetail->id]);
 
         return response()->noContent($updateDetail->exists?204:200);

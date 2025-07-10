@@ -70,6 +70,7 @@ export default {
     "follow_us":"Temui kami",
     "share":"Bagikan",
     "account":"Akun",
+    "hello":"Halo",
     "type":{
       "success":"Sukses",
       "alert":"Terjadi kesalahan",
@@ -372,5 +373,6 @@ export default {
     "payment_pending":"Tagihan pending",
     "member_notification":"Notifikasi anggota",
     "empty_notification":"Notifikasi kosong",
-    "certificate_not_render":"Sertifikat gagal dicetak"
+    "certificate_not_render":"Sertifikat gagal dicetak",
+    "suggest_asosiasi_label":"Segera gabung dan ikuti asosiasi untuk mendapatkan manfaat eksklusif. Temukan dan ikuti asosiasi sesuai minat Anda."
 }

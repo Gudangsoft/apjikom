@@ -1,6 +1,56 @@
 <x-themes.basic.dashboard :menu="$menu">
     <!--Content-dashboard-->
-    <section x-data="accountDashboard(@Js($activities))" class="content-dashboard edges content-nonav">
+    <section x-data="accountDashboard(@Js($collections))" class="content-dashboard edges content-nonav">
+
+        <!--Dialogs-->
+        <div>            
+            <!--Create-->
+            <template x-teleport="#dialog-content">
+                <div x-show="dialogs.content=='suggestAsosiasi'" class="relative bg-white rounded-lg w-100">
+                    
+                    <!--Content placeholder-->
+                    <div class="p-4 relative">
+
+
+                        <div class="flex gap-2 items-center text-lg font-semibold text-gray-600">
+                            <div class="bg-yellow-100 rounded p-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 text-yellow-600">
+                                    <path d="M16.881 4.345A23.112 23.112 0 0 1 8.25 6H7.5a5.25 5.25 0 0 0-.88 10.427 21.593 21.593 0 0 0 1.378 3.94c.464 1.004 1.674 1.32 2.582.796l.657-.379c.88-.508 1.165-1.593.772-2.468a17.116 17.116 0 0 1-.628-1.607c1.918.258 3.76.75 5.5 1.446A21.727 21.727 0 0 0 18 11.25c0-2.414-.393-4.735-1.119-6.905ZM18.26 3.74a23.22 23.22 0 0 1 1.24 7.51 23.22 23.22 0 0 1-1.41 7.992.75.75 0 1 0 1.409.516 24.555 24.555 0 0 0 1.415-6.43 2.992 2.992 0 0 0 .836-2.078c0-.807-.319-1.54-.836-2.078a24.65 24.65 0 0 0-1.415-6.43.75.75 0 1 0-1.409.516c.059.16.116.321.17.483Z" />
+                                  </svg>
+                                  
+                            </div>
+                              
+                            <h2><span x-text="__('hello')"></span>, <span x-text="Str.capitalize(users().data.name)"></span> !</h2>
+                        </div>
+
+                        <div class="my-3 flex flex-col gap-3">
+                            <span class="text-gray-600" x-text="__('suggest_asosiasi_label')"></span>
+                            <span>
+                                <a class="button-primary-indigo" href="/asosiasi">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                                        <path d="M8.25 10.875a2.625 2.625 0 1 1 5.25 0 2.625 2.625 0 0 1-5.25 0Z" />
+                                        <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.125 4.5a4.125 4.125 0 1 0 2.338 7.524l2.007 2.006a.75.75 0 1 0 1.06-1.06l-2.006-2.007a4.125 4.125 0 0 0-3.399-6.463Z" clip-rule="evenodd" />
+                                    </svg>
+                                    
+                                    <p x-text="__('asosiasi')"></p>
+                                </a>
+                            </span>
+                        </div>
+
+                        <!--Close-->
+                        <a href="#" @click.prevent="closeDialogSuggest" class="absolute top-0 right-0">
+                            <div class="text-gray-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8">
+                                    <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                              
+                        </a>
+                    </div>
+                </div>
+            </template>
+            
+        </div>
 
         <!--Main Area-->
         <div class="md:flex md:justify-between">
@@ -223,16 +273,37 @@
 </x-themes.basic.dashboard>
 <script>
     document.addEventListener('alpine:init',()=>{
-        Alpine.data('accountDashboard',(activities)=>({
+        Alpine.data('accountDashboard',(collections)=>({
             routes:{
                 "account.asosiasi":"/api/v1/account/asosiasi",
                 "account.asosiasi-join":"/api/v1/account/asosiasi-join",
                 "account.asosiasi-reactivate":"/api/v1/account/asosiasi-reactivate"
             },
-            activities,
+            collections,
+            activities:null,
             account:null,
             init(){
+                this.activities=this.collections.activities;                
                 this.fetchAsosiasi()
+                if(this.collections.newUser)
+                {
+                    this.showDialogSuggest()
+                }
+                console.log(this.collections);
+                
+            },
+            closeDialogSuggest()
+            {
+                this.dialogs.content=''
+                dialog.toggle()
+            },
+            showDialogSuggest()
+            {
+                this.dialogs.content='suggestAsosiasi'
+                dialog.toggle();
+            },
+            dialogs:{
+                content:'',
             },
             views:'feed',
             showPage(page)

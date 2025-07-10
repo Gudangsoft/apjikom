@@ -69,6 +69,7 @@ export default{
     "follow_us":"Follow us",
     "share":"Share",
     "account":"Account",
+    "hello":"Hello",
     "type":{
       "success":"Success",
       "alert":"Alert",
@@ -358,5 +359,6 @@ export default{
     "payment_pending":"Payment pending",
     "member_notification":"Member notification",
     "empty_notification":"No notification",
-    "certificate_not_render":"Certificate fail to print"
+    "certificate_not_render":"Certificate fail to print",
+    "suggest_asosiasi_label":"Join and follow associations to receive updates and exclusive benefits. Discover and follow associations that match your interests."
 }
