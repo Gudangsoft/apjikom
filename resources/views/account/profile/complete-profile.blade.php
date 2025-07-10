@@ -42,6 +42,7 @@
                         </div>
                         <div class="col-span-1 lg:col-span-4">
                             <label x-text="___(['form.field.nama','*'])"></label>
+                            <x-themes.basic.labels.nametitle/>
                             <div class="mt-2">
                                 <input x-model="completeForm.field.nama" type="text" id="nama" class="input">
                             </div>
@@ -54,8 +55,9 @@
                         </div>
                         <div class="col-span-1 lg:col-span-4">
                             <label x-text="___(['form.field.kontak','*'])"></label>
+                            <x-themes.basic.labels.phone-intl/>
                             <div class="mt-2">
-                                <input x-model="completeForm.field.kontak" type="text" id="kontak" class="input">
+                                <input x-model="completeForm.field.kontak" placeholder="628xxxxxxxx" type="text" id="kontak" class="input">
                             </div>
                         </div>
                         <div class="col-span-1 lg:col-span-4">

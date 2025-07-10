@@ -440,7 +440,7 @@
                                     <label x-text="__('form.field.kontak')"></label>
                                     <p class="label-caption">Kontak yang dapat dihubungi peserta</p>
                                     <div class="mt-2">
-                                        <input x-model="semproForm.field.kontak" type="text" id="kontak" class="input">
+                                        <input x-model="semproForm.field.kontak" type="text" id="kontak" placeholder="62xxxxxxxx" class="input">
                                     </div>
                                 </div>
                                 <div class="col-span-1 lg:col-span-2 with-label justify-start!">
