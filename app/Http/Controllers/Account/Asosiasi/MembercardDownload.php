@@ -31,7 +31,7 @@ class MembercardDownload extends Controller
                 
         $data =[
             'No.Anggota'=>$member->detail->kode,
-            'nama'=>$member->name,
+            'Nama'=>$member->name,
             'Institusi'=>$member->detail->nama_institusi?:'-',
             'Kontak'=>$member->detail->kontak?:'-',
             'Alamat'=>$member->detail->alamat?:'-',

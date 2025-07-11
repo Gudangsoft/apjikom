@@ -18,10 +18,10 @@ class PreviewMembercard extends Controller
 
         $data =[
             'No.Anggota'=>'SM012345678',
-            'nama'=>'John Doe',
-            'Institusi'=>'University of anonymous',
+            'Nama'=>'Drs. John Doe, M.T',
+            'Institusi'=>'Universitas Contoh',
             'Kontak'=>'08123456789',
-            'Alamat'=>'Jalan cinta damai blok A/90 area VIP, Kec.Sembarang, Kab.Mungkin saja, Kota. Apa saja 5012345',
+            'Alamat'=>'Jalan cinta damai blok A/90 area VIP, Kec.Contoh, Kab.Contoh, Kota. Contoh 5012345',
             'Berlaku'=>'01 Januari 2020 - 01 Desember 2021',
             'Disahkan'=>'01 Januari 2020'
         ];
