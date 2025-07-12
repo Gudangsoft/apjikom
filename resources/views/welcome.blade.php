@@ -5,7 +5,7 @@
         <div class="sm:pt-4"></div>
 
         <!--Slider-->
-        <div x-cloak x-show="banners.length" class="sm:absolute sm:w-screen left-0">
+        <div x-cloak x-show="banners.length" class="sm:absolute w-full left-0">
 
             <div class="relative sm:h-[32rem] overflow-hidden">
               
