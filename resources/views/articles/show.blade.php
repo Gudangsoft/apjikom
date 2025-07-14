@@ -3,7 +3,7 @@
         
         <div class="pt-4"></div>
         
-        <div class="relative p-2 sm:p-4 w-full lg:px-8 lg:py-6 lg:pr-0">
+        <div class="relative flex p-2 sm:p-4 w-full lg:px-8 lg:py-6 lg:pr-0">
             <div class="max-w-3xl">
                 <div class="p-2">
                     <h2 class="text-xl sm:text-4xl font-extrabold text-gray-800" x-text="article?.title"></h2>
@@ -115,18 +115,112 @@
                 </div>
 
             </div>
+
+            <div class="hidden xl:w-sm xl:items-end xl:block">
+                
+                <!--News-article-->
+                <div class="p-4">
+                    
+                    <div class="flex gap-2">
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h3v3H6v-3Z" />
+                            </svg>
+                        </div>
+                        
+                        <h2 x-text="__('news')"></h2>
+                    </div>
+                    
+                    <!--Content-news-->
+                    <div x-cloak x-show="newsArticle.length" class="my-2">
+                        <div class="flex flex-col gap-2">
+                            
+                            <template x-for="news in newsArticle">
+                                <div>
+                                    <div>
+                                        <a :href="news?.url" class="hover:underline">
+                                            <h3 class="font-semibold text-gray-800" x-text="news.title"></h3>
+                                        </a>
+                                        <div class="flex items-center">
+                                            <div class="flex items-center text-gray-400 gap-1">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+                                                    <path fill-rule="evenodd" d="M1 8a7 7 0 1 1 14 0A7 7 0 0 1 1 8Zm7.75-4.25a.75.75 0 0 0-1.5 0V8c0 .414.336.75.75.75h3.25a.75.75 0 0 0 0-1.5h-2.5v-3.5Z" clip-rule="evenodd" />
+                                                </svg>
+                                                
+                                                <p class="text-gray-500 text-sm" x-text="news?.published_label"></p>
+                                            </div>
+                                            <!--Reading-time-->
+                                            <div class="p-2">
+                                                <p class="font-semibold text-sm text-gray-600" x-text="readingTime(news?.deskripsi)"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--Thumbnail-->
+                                    <div x-cloak x-show="news?.thumbnail" class="my-1 h-16 overflow-hidden">
+                                        <img class="object-cover w-full" :src="news?.thumbnail" alt="">
+                                    </div>
+                                    <div class="relative">
+                                        <!--Content-->
+                                        <div class="h-16 overflow-hidden relative">
+                                            <x-themes.basic.markdown-viewer :data="'news.deskripsi'"/>
+                                            <div x-cloak x-show="!news?.deskripsi">
+                                                <h1 x-text="__('no_content')"></h1>
+                                            </div>
+                                            <div class="bg-gradient-to-t from-white to-transparent absolute inset-0"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                            
+                        </div>
+                    </div>
+                    
+                    <!--Empty-news-->
+                    <div x-cloak x-show="!newsArticle.length" class="h-32 flex items-center justify-center">
+                        <div class="flex items-center gap-2">
+                            <div class="text-gray-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z" />
+                                </svg>
+                            </div>
+                            
+                            <p class="text-sm text-gray-500" x-text="__('stay_tune')"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
+        
     </div>
 </x-themes.basic.root-page>
 <script>
     document.addEventListener('alpine:init',()=>{
         Alpine.data('articleController',(additional)=>({
+            routes:{
+                "public.article.index":"/api/v1/public/article"
+            },
             additional,
             article:null,
+            newsArticle:[],
+            asosiasi:null,
             init()
             {
                 this.article = additional.article
-            }
+                this.asosiasi=this.additional.asosiasi_id
+                this.$nextTick(()=>{
+                    this.fetchNewsArticle()
+                })
+            },
+            fetchNewsArticle()
+            {
+                const category='berita'
+
+                api.get(`${this.routes['public.article.index']}/${this.asosiasi}?category=${category}`)
+                    .then(Res.statusCode(200,e=>{
+                        this.newsArticle=e.data.data                        
+                    }))
+            },
         }))
     })
 </script>

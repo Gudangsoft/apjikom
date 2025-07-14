@@ -94,6 +94,7 @@ export default {
     "membercard":"Kartu anggota",
     "validate":"Validasi",
     "attendance":"Absensi",
+    "news":"Berita",
     pages:{
       "about_us":"Tentang kami",
       "sempro":"Seminar & webinar",
@@ -374,5 +375,6 @@ export default {
     "member_notification":"Notifikasi anggota",
     "empty_notification":"Notifikasi kosong",
     "certificate_not_render":"Sertifikat gagal dicetak",
-    "suggest_asosiasi_label":"Segera gabung dan ikuti asosiasi untuk mendapatkan manfaat eksklusif. Temukan dan ikuti asosiasi sesuai minat Anda."
+    "suggest_asosiasi_label":"Segera gabung dan ikuti asosiasi untuk mendapatkan manfaat eksklusif. Temukan dan ikuti asosiasi sesuai minat Anda.",
+    "stay_tune":"Tetap terhubung dengan kami untuk info terbaru"
 }

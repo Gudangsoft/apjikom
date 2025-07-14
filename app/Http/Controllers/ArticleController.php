@@ -59,7 +59,8 @@ class ArticleController extends AsosiasiRoot
         $article->labelReader($article);
 
         $additional = [
-            'article'=>$article
+            'article'=>$article,
+            'asosiasi_id'=>$asosiasi->id
         ];
 
         return view('articles.show',compact('menu','asosiasi','additional'));

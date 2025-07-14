@@ -93,6 +93,7 @@ export default{
     "membercard":"Membercard",
     "validate":"Validate",
     "attendance":"Attendance",
+    "news":"News",
     pages:{
       "about_us":"About us",
       "sempro":"Seminar & webinar",
@@ -360,5 +361,6 @@ export default{
     "member_notification":"Member notification",
     "empty_notification":"No notification",
     "certificate_not_render":"Certificate fail to print",
-    "suggest_asosiasi_label":"Join and follow associations to receive updates and exclusive benefits. Discover and follow associations that match your interests."
+    "suggest_asosiasi_label":"Join and follow associations to receive updates and exclusive benefits. Discover and follow associations that match your interests.",
+    "stay_tune":"Stay tuned with us for more updates"
 }

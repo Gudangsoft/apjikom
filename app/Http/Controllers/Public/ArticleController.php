@@ -20,7 +20,7 @@ class ArticleController extends Controller
 
         if($request->filled('category'))
         {
-            $find = ArticleCategory::where('name',$request->category)
+            $find = ArticleCategory::where('name',strtolower($request->category))
                             ->first();
 
             if($find)
